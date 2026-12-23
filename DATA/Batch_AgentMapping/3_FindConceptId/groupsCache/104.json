@@ -1,0 +1,393 @@
+{
+  "rows": [
+    {
+      "row_id": 4691,
+      "omop_concept_id": "3004309",
+      "omop_concept_name": "Sample hemolyzed [Presence] of Serum or Plasma Qualitative",
+      "reasoning": "Sample hemolyzed bcs -näythem (näyte + hemolyysi) ; [Presence] Qualitative bcs no numeric values (value_missing_p 100) and hemolysis status is qualitative ; of Serum or Plasma bcs no specimen stated in -näythem beyond generic specimen (näyt) so standard Serum or Plasma hemolysis LOINC chosen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4039373",
+          "reason": "SNOMED Examination of specimen for hemolysis matches generic specimen without narrowing to Serum or Plasma, though LOINC is preferred and 3004309 has 6,822,150 records vs 0."
+        }
+      ]
+    },
+    {
+      "row_id": 4692,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/pre-analytical specimen handling code (-näytkäs = näytteen käsittely), not a laboratory measurement, and no candidate represents specimen handling.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4693,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local procedure/order code for bone marrow specimen collection (bm-notto = luuydinnäytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4694,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local procedure/order code for gynecological specimen collection (gyn.notto = gynekologinen näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4695,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local procedure/order code for drug-screen specimen collection (huumn.otto = huumausainenäytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4696,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for specimen collection (n-otto = näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4697,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for specimen collection (n.otto = näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4698,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for specimen collection (notto = näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4699,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for clinic/counseling specimen collection (notto,neuv = näytteenotto, neuvola/neuvonta), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4700,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for specimen collection at TYKS (notto,tyks = näytteenotto, TYKS), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4701,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for isolation/special specimen collection (notto/eris = näytteenotto, eristys), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4702,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for outpatient clinic specimen collection (nottopkl = näytteenotto, poliklinikka), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4703,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local procedure/order code for blood test specimen collection (nottoverikoe = näytteenotto verikoe), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4704,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/pre-analytical specimen handling code (näyt.käsit = näytteen käsittely), not a laboratory measurement, and no candidate represents specimen handling.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4705,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for specimen collection (näyt.ot-1 = näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4706,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for specimen collection (näyt.ot. = näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4707,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for specimen collection (näyt.otto = näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4708,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Ambiguous local specimen/administrative code (näyte = specimen/sample) with no unit or values, cannot determine whether it represents a specimen type observation or a local sample order/label.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4709,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local logistics/administrative code for specimen transport (näytekulje = näytekuljetus), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4710,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for specimen collection (näytt.otto = näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4711,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/reporting code for a specimen statement/report (näytteenlausunto), not a numeric/coded laboratory analyte measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4712,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for specimen collection (näytteenot = näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4713,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for specimen collection (näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4714,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for specimen collection at NordLab (näytteenotto(nordlab)), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4715,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for specimen collection at ISLAB (näytteenottoislab), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4716,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local billing code for specimen collection fee (näytteenottomaksu), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4717,
+      "omop_concept_id": "3026893",
+      "omop_concept_name": "Collection duration of Specimen",
+      "reasoning": "Collection duration bcs UNIT h and value_deciles [2, 3, 4, 4, 4, 5, 6, 7, 8] indicate time in hours despite code ottotapa literally meaning collection method ; of Specimen bcs no specimen stated in ottotapa",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016750",
+          "reason": "Collection duration of Urine has higher record_count and 2-8 h fits bladder incubation/collection duration, though ottotapa states no specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 4718,
+      "omop_concept_id": "3042242",
+      "omop_concept_name": "Collection method - Specimen",
+      "reasoning": "Collection method bcs ottotapa (Finnish for specimen collection method) ; - Specimen bcs no specimen stated in ottotapa",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4719,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for patient specimen collection (pt-notto = potilaan näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4720,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for patient specimen collection (pt-notto-h = potilaan näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4721,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for patient specimen collection (pt-notto1 = potilaan näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4722,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for patient specimen collection (pt-notto2 = potilaan näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4723,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for patient specimen collection (pt-notto3 = potilaan näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4724,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for patient specimen collection (pt-notto4 = potilaan näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4725,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for normal patient specimen collection (pt-nottono = potilaan näytteenotto, normaali), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4726,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for urgent patient specimen collection (pt-nottopä = potilaan näytteenotto, päivystys), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4727,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for patient specimen collection (pt-näytott = potilaan näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4728,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for normal patient specimen collection (pt-näytteenotto,normaali), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4729,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for urgent patient specimen collection (pt-näytteenotto,päivystys), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4730,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local billing code for default patient specimen collection fee (pt-näytteenottomaksu(oletus)), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4731,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local procedure/order code for blood culture specimen collection (s-näytteenotto,veriviljely), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4732,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local procedure/order code for tissue specimen collection (ts-näytker = kudosnäytteen keräys), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4733,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local pre-analytical/administrative code for urine specimen handling/collection (u-näytk10), not an identifiable laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4734,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local pre-analytical/administrative code for urine specimen handling (u-näytkäs = virtsanäytteen käsittely), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4735,
+      "omop_concept_id": "3015749",
+      "omop_concept_name": "Type of Urine collection method",
+      "reasoning": "Collection method bcs ottotap (truncated ottotapa) ; Type bcs categorical collection method ; in Urine bcs u- prefix (Urine)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025954",
+          "reason": "Urinalysis specimen collection method has higher record_count (397,190 vs 153,390), though u-ottotap does not specifically state urinalysis."
+        }
+      ]
+    },
+    {
+      "row_id": 4736,
+      "omop_concept_id": "3015749",
+      "omop_concept_name": "Type of Urine collection method",
+      "reasoning": "Collection method bcs tutk/ottotapa ; Type bcs categorical collection method ; in Urine bcs u- prefix (Urine)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025954",
+          "reason": "Urinalysis specimen collection method has higher record_count (397,190 vs 153,390), though u-tutk/ottotapa does not specifically state urinalysis."
+        }
+      ]
+    }
+  ],
+  "reflection": "Group 104 consists predominantly of Finnish administrative, billing, logistics, and specimen-collection procedure codes (`notto`, `näyt.otto`, `näytteenotto`, `näytteenottomaksu`, `näytekulje`, `näyt.käsit`, `näytteenlausunto`, `pt-notto*`) that are not laboratory Measurement observations and therefore were left unmapped (41 of 46 rows). Only five rows represent laboratory specimen attributes/observations and could be mapped: `-näythem` (4691) to `Sample hemolyzed [Presence] of Serum or Plasma Qualitative` (`3004309`, low certainty because `-näythem` does not specify Serum or Plasma and lacks a generic LOINC specimen hemolysis candidate), `ottotapa` with unit `h` and deciles 2–8 (4717) to `Collection duration of Specimen` (`3026893`), `ottotapa` without units (4718) to `Collection method - Specimen` (`3042242`), and `u-ottotap` / `u-tutk/ottotapa` (4735, 4736) to `Type of Urine collection method` (`3015749`). Filtering out non-measurement sampling/billing/handling codes upstream (or routing them to Procedure/Cost domains) would save substantial review effort in groups like this."
+}

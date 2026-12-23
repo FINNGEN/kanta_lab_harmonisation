@@ -1,0 +1,125 @@
+{
+  "rows": [
+    {
+      "row_id": 9889,
+      "loinc_name_guess": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 9890,
+      "loinc_name_guess": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 9891,
+      "loinc_name_guess": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 9892,
+      "loinc_name_guess": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 9893,
+      "loinc_name_guess": "Collagen type I.beta C-telopeptide [Mass/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 9894,
+      "loinc_name_guess": "Vasoactive intestinal peptide [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 9895,
+      "loinc_name_guess": "Pancreatic polypeptide [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 9896,
+      "loinc_name_guess": "Pancreatic polypeptide [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 9897,
+      "loinc_name_guess": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 9898,
+      "loinc_name_guess": "Natriuretic peptide B [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 9899,
+      "loinc_name_guess": "Natriuretic peptide B [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 9900,
+      "loinc_name_guess": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 9901,
+      "loinc_name_guess": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 9902,
+      "loinc_name_guess": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 9903,
+      "loinc_name_guess": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 9904,
+      "loinc_name_guess": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 9905,
+      "loinc_name_guess": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 9906,
+      "loinc_name_guess": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 9907,
+      "loinc_name_guess": "Parathyroid hormone-related protein [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 9908,
+      "loinc_name_guess": "Parathyroid hormone-related protein [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 9909,
+      "loinc_name_guess": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Pleural fluid"
+    },
+    {
+      "row_id": 9910,
+      "loinc_name_guess": "Collagen type I C-telopeptide [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 9911,
+      "loinc_name_guess": "Procollagen type III N-terminal propeptide [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 9912,
+      "loinc_name_guess": "Procollagen type III N-terminal propeptide [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 9913,
+      "loinc_name_guess": "Procollagen type I N-terminal propeptide [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 9914,
+      "loinc_name_guess": "Procollagen type I N-terminal propeptide [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 9915,
+      "loinc_name_guess": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 9916,
+      "loinc_name_guess": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 9917,
+      "loinc_name_guess": "Collagen type I N-telopeptide/Creatinine [Molar ratio] in Urine"
+    },
+    {
+      "row_id": 9918,
+      "loinc_name_guess": "Collagen type I N-telopeptide in Urine"
+    }
+  ],
+  "reflection": "Key gotchas in group 224: (1) `b-probnp-o` (9892) carries the `-O` qualitative suffix, yet has 0% missing values, `ng/l` units, and numeric deciles (`124` to `5451`), making it a quantitative test despite the code suffix. (2) Several long/truncated local codes (`natriureettinenpeptidi,b-tyypinn-terminaalinenpropeptidi,plasmasta`, `p-natriureett.peptidin-termin.propept.vieritl`, `p-natriureettinenpeptidi,b-tyypinn-terminaalin`, `p-natriureettinenpeptidi,b-tyypn-term.propeptidi`) lacked `LongName` and `analyte_meaning` but clearly named NT-proBNP and point-of-care testing (`vieritl` / `vieritutkimus` in 9889, 9900). (3) `u-intp` (9917) uses `nmol/mmol`, which indicates a creatinine-normalized molar ratio (`Collagen type I N-telopeptide/Creatinine [Molar ratio]`), whereas row 9918 (`u-intp` without unit or values) had to remain without a ratio/property assumption. (4) For `b-pbnp-vt` and `p-natriureett.peptidin-termin.propept.vieritl`, knowing whether LOINC distinguishes POC rapid immunoassays from standard assays for NT-proBNP in blood/plasma would help refine the method slot."
+}

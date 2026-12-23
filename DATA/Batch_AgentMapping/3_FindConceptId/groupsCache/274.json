@@ -1,0 +1,405 @@
+{
+  "rows": [
+    {
+      "row_id": 11840,
+      "omop_concept_id": "3025986",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen by Cyto stain",
+      "reasoning": "Microscopic observation bcs irtosolututkimus means exfoliative cytology ; [Identifier] bcs qualitative cytology result and A[18] flags ; in Specimen bcs leading hyphen with no specimen prefix or word ; by Cyto stain bcs standard staining for exfoliative cytology",
+      "certainty": "low",
+      "alternatives": []
+    },
+    {
+      "row_id": 11841,
+      "omop_concept_id": "3025986",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen by Cyto stain",
+      "reasoning": "Microscopic observation bcs -syto and LongName Irtosolututkimus mean exfoliative cytology ; [Identifier] bcs qualitative cytology result and N/A/AA flags ; in Specimen bcs leading hyphen and LongName muu (other) with no specimen stated ; by Cyto stain bcs standard staining for exfoliative cytology",
+      "certainty": "low",
+      "alternatives": []
+    },
+    {
+      "row_id": 11842,
+      "omop_concept_id": "40766810",
+      "omop_concept_name": "Karyotype [Identifier] in Amniotic fluid Narrative",
+      "reasoning": "Karyotype bcs kromos and LongName Kromosomitutkimus mean chromosome analysis ; [Identifier] and Narrative bcs qualitative interpretation/N[47] outcome with no numeric values ; in Amniotic fluid bcs prefix am- (Amniotic fluid)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40765092",
+          "reason": "Am-Kromos could be mapped as the G-banded chromosome analysis panel rather than the karyotype narrative observation, though G-banding is not explicitly stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 11843,
+      "omop_concept_id": "40758729",
+      "omop_concept_name": "Microscopic observation [Identifier] in Peritoneal fluid by Cyto stain",
+      "reasoning": "Microscopic observation bcs syto and LongName irtosolututkimus mean exfoliative cytology ; [Identifier] bcs qualitative cytology result and N/A/AA flags ; in Peritoneal fluid bcs prefix as- (Ascitic fluid) and LongName Peritoneaalinesteen ; by Cyto stain bcs standard staining for exfoliative cytology",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11844,
+      "omop_concept_id": "40765089",
+      "omop_concept_name": "Chromosome analysis panel - Blood by G-banded",
+      "reasoning": "Chromosome analysis panel bcs kromos and LongName Kromosomitutkimus mean standard chromosome analysis ; in Blood bcs prefix b- (Blood) ; by G-banded bcs standard cytogenetic method for blood karyotyping and no method-free blood karyotype concept is in the candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "G-banding is not explicitly named in B-Kromosomitutkimus and no method-free Blood karyotype concept appears in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 11845,
+      "omop_concept_id": "3031677",
+      "omop_concept_name": "Microscopic observation [Identifier] in Bronchial specimen by Cyto stain",
+      "reasoning": "Microscopic observation bcs irtosolututkimus means exfoliative cytology ; [Identifier] bcs qualitative cytology result and A[16] flags ; in Bronchial specimen bcs prefix bf- (Bronchial fluid) and bronkuseritteen ; by Cyto stain bcs standard staining for exfoliative cytology",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11846,
+      "omop_concept_id": "3031677",
+      "omop_concept_name": "Microscopic observation [Identifier] in Bronchial specimen by Cyto stain",
+      "reasoning": "Microscopic observation bcs syto and LongName irtosolututkimus mean exfoliative cytology ; [Identifier] bcs qualitative cytology result and N/A/AA flags ; in Bronchial specimen bcs prefix bf- (Bronchial fluid) and LongName Bronkuseritteen ; by Cyto stain bcs standard staining for exfoliative cytology",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11847,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Bl-BAL-1 (LongName Bl-Bronkoalveolaarinen huuhtelunayte, solututkimus) orders a bronchoalveolar lavage cell count and differential panel, and the candidate list contains no BAL cell count panel or BAL cytology concept (only individual cell subcomponents or Gram/silver stains).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 11848,
+      "omop_concept_id": "21494434",
+      "omop_concept_name": "Karyotype in Bone marrow",
+      "reasoning": "Karyotype bcs kromos and LongName Kromosomitutkimus mean standard chromosome analysis ; in Bone marrow bcs prefix bm- (Bone marrow)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11849,
+      "omop_concept_id": "3031677",
+      "omop_concept_name": "Microscopic observation [Identifier] in Bronchial specimen by Cyto stain",
+      "reasoning": "Microscopic observation bcs irtosolututkimus means exfoliative cytology ; [Identifier] bcs qualitative cytology test with no numeric values ; in Bronchial specimen bcs bronkuseritteen (bronchial secretion) ; by Cyto stain bcs standard staining for exfoliative cytology",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11850,
+      "omop_concept_id": "40766804",
+      "omop_concept_name": "Karyotype [Identifier] in Chorionic villus sample Narrative",
+      "reasoning": "Karyotype bcs kromos and LongName Kromosomitutkimus mean chromosome analysis ; [Identifier] and Narrative bcs qualitative interpretation/N[21] outcome with no numeric values ; in Chorionic villus sample bcs prefix cv- (Chorionic villus)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40765091",
+          "reason": "Cv-Kromos could be mapped as the G-banded chromosome analysis panel rather than the karyotype narrative observation, though G-banding is not explicitly stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 11851,
+      "omop_concept_id": "3012512",
+      "omop_concept_name": "Microscopic observation [Identifier] in Sputum by Cyto stain",
+      "reasoning": "Microscopic observation bcs syto and LongName irtosolututkimus mean exfoliative cytology ; [Identifier] bcs qualitative cytology result and N[94] flags ; in Sputum bcs prefix ex- (Expectorate) and LongName Yskoksen (sputum) ; by Cyto stain bcs standard staining for exfoliative cytology",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11852,
+      "omop_concept_id": "3025156",
+      "omop_concept_name": "Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain",
+      "reasoning": "Microscopic observation bcs irtosolututkimus means exfoliative cytology ; [Identifier] bcs qualitative cytology test with no numeric values ; in Cervical or vaginal smear or scraping bcs gynegologinen (misspelling of gynekologinen, gynecological) ; by Cyto stain bcs standard Pap/exfoliative cytology stain",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3050380",
+          "reason": "Cytology report concept has higher record_count in OHDSI, though Microscopic observation matches the other -syto concepts."
+        }
+      ]
+    },
+    {
+      "row_id": 11853,
+      "omop_concept_id": "3966445",
+      "omop_concept_name": "Human papilloma virus cytology and high-risk genotypes panel - Cervix",
+      "reasoning": "Human papilloma virus cytology and high-risk genotypes panel bcs hpvnho+ainanestepapa combines HPV nucleic acid testing with liquid-based Pap cytology ; in Cervix bcs gynekologinenirtosolunayte (gynecological cytology sample)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The candidate specifies Cervix without thin-prep/liquid-based qualifier and does not name NAA explicitly, though standard Finnish screening hpvnho detects high-risk HPV genotypes."
+        }
+      ]
+    },
+    {
+      "row_id": 11854,
+      "omop_concept_id": "3966445",
+      "omop_concept_name": "Human papilloma virus cytology and high-risk genotypes panel - Cervix",
+      "reasoning": "Human papilloma virus cytology and high-risk genotypes panel bcs hpvnho+tarvnestepapa combines HPV nucleic acid testing with reflex liquid-based Pap cytology ; in Cervix bcs gynekologinenirtosolunayte (gynecological cytology sample)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36031337",
+          "reason": "Since liquid-based Pap is only performed if needed (tarv), the order might only yield HPV high-risk NAA results when HPV is negative."
+        }
+      ]
+    },
+    {
+      "row_id": 11855,
+      "omop_concept_id": "3025156",
+      "omop_concept_name": "Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain",
+      "reasoning": "Microscopic observation bcs irtosolututkimus means exfoliative cytology ; [Identifier] bcs qualitative cytology result and N[124] flags ; in Cervical or vaginal smear or scraping bcs gynekologinen (gynecological) ; by Cyto stain bcs standard Pap/exfoliative cytology stain",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3050380",
+          "reason": "Cytology report concept has higher record_count in OHDSI, though Microscopic observation matches the other -syto concepts."
+        }
+      ]
+    },
+    {
+      "row_id": 11856,
+      "omop_concept_id": "3025156",
+      "omop_concept_name": "Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain",
+      "reasoning": "Microscopic observation bcs irtosolututkimus means exfoliative cytology ; [Identifier] bcs qualitative cytology test with no numeric values ; in Cervical or vaginal smear or scraping bcs gynekologinen (gynecological) ; by Cyto stain bcs standard Pap/exfoliative cytology stain (seulonta indicates screening indication)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37398132",
+          "reason": "SNOMED Gynaecology cytology screening test explicitly captures seulonta (screening), though LOINC is preferred."
+        },
+        {
+          "omop_concept_id": "3050380",
+          "reason": "Cytology report concept has higher record_count in OHDSI."
+        }
+      ]
+    },
+    {
+      "row_id": 11857,
+      "omop_concept_id": "3025986",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen by Cyto stain",
+      "reasoning": "Microscopic observation bcs irtosolututkimus means exfoliative cytology ; [Identifier] bcs qualitative cytology test with no numeric values ; in Specimen bcs no specimen stated in name ; by Cyto stain bcs standard staining for exfoliative cytology",
+      "certainty": "low",
+      "alternatives": []
+    },
+    {
+      "row_id": 11858,
+      "omop_concept_id": "3031354",
+      "omop_concept_name": "Microscopic observation [Identifier] in Cerebral spinal fluid by Cyto stain",
+      "reasoning": "Microscopic observation bcs syto and LongName irtosolututkimus mean exfoliative cytology ; [Identifier] bcs qualitative cytology result and N/AA flags ; in Cerebral spinal fluid bcs prefix li- (Cerebrospinal fluid) and LongName Likvorin ; by Cyto stain bcs standard staining for exfoliative cytology",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11859,
+      "omop_concept_id": "40758729",
+      "omop_concept_name": "Microscopic observation [Identifier] in Peritoneal fluid by Cyto stain",
+      "reasoning": "Microscopic observation bcs irtosolututkimus means exfoliative cytology ; [Identifier] bcs qualitative cytology result and A[8] flags ; in Peritoneal fluid bcs peritoneaalinesteen (peritoneal fluid) ; by Cyto stain bcs standard staining for exfoliative cytology",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11860,
+      "omop_concept_id": "40758731",
+      "omop_concept_name": "Microscopic observation [Identifier] in Pleural fluid by Cyto stain",
+      "reasoning": "Microscopic observation bcs irtosolututkimus means exfoliative cytology ; [Identifier] bcs qualitative cytology result and A[30] flags ; in Pleural fluid bcs prefix pf- (Pleural fluid) and pleuranesteen ; by Cyto stain bcs standard staining for exfoliative cytology",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11861,
+      "omop_concept_id": "40758731",
+      "omop_concept_name": "Microscopic observation [Identifier] in Pleural fluid by Cyto stain",
+      "reasoning": "Microscopic observation bcs syto and LongName irtosolututkimus mean exfoliative cytology ; [Identifier] bcs qualitative cytology result and N/A/AA flags ; in Pleural fluid bcs prefix pf- (Pleural fluid) and LongName Pleuranesteen ; by Cyto stain bcs standard staining for exfoliative cytology",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11862,
+      "omop_concept_id": "40758731",
+      "omop_concept_name": "Microscopic observation [Identifier] in Pleural fluid by Cyto stain",
+      "reasoning": "Microscopic observation bcs irtosolututkimus means exfoliative cytology ; [Identifier] bcs qualitative cytology result and A[12] flags ; in Pleural fluid bcs pleuranesteen (pleural fluid) ; by Cyto stain bcs standard staining for exfoliative cytology",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11863,
+      "omop_concept_id": "3025156",
+      "omop_concept_name": "Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain",
+      "reasoning": "Microscopic observation bcs irtosolunayte means exfoliative cytology sample ; [Identifier] bcs qualitative cytology result and A[83] flags ; in Cervical or vaginal smear or scraping bcs gynekologinen (gynecological), prefix pt- is patient ; by Cyto stain bcs standard Pap/exfoliative cytology stain",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Trailing ,josta (from which) suggests a truncated name or sub-observation whose exact qualifier is missing."
+        }
+      ]
+    },
+    {
+      "row_id": 11864,
+      "omop_concept_id": "3025156",
+      "omop_concept_name": "Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain",
+      "reasoning": "Microscopic observation bcs irtosolututkimus means exfoliative cytology ; [Identifier] bcs qualitative cytology test with no numeric values ; in Cervical or vaginal smear or scraping bcs gynegologinen (misspelling of gynekologinen, gynecological), prefix pt- is patient ; by Cyto stain bcs standard Pap/exfoliative cytology stain",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11865,
+      "omop_concept_id": "3025156",
+      "omop_concept_name": "Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain",
+      "reasoning": "Microscopic observation bcs irtosolututk (abbreviated irtosolututkimus) means exfoliative cytology ; [Identifier] bcs qualitative cytology test with no numeric values ; in Cervical or vaginal smear or scraping bcs gynekol. (gynecological), prefix pt- is patient ; by Cyto stain bcs standard Pap/exfoliative cytology stain",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11866,
+      "omop_concept_id": "3025156",
+      "omop_concept_name": "Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain",
+      "reasoning": "Microscopic observation bcs irtosolututkimus means exfoliative cytology ; [Identifier] bcs qualitative cytology result and N/A flags ; in Cervical or vaginal smear or scraping bcs gynekologinen (gynecological), prefix pt- is patient ; by Cyto stain bcs standard Pap/exfoliative cytology stain",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3050380",
+          "reason": "Cytology report concept has higher record_count in OHDSI, though Microscopic observation matches the other -syto concepts."
+        }
+      ]
+    },
+    {
+      "row_id": 11867,
+      "omop_concept_id": "3025156",
+      "omop_concept_name": "Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain",
+      "reasoning": "Microscopic observation bcs irtosolututkimus means exfoliative cytology ; [Identifier] bcs qualitative cytology test with no numeric values ; in Cervical or vaginal smear or scraping bcs gynekologinen (gynecological), prefix pt- is patient ; by Cyto stain bcs standard Pap/exfoliative cytology stain (seulonta indicates screening indication)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37398132",
+          "reason": "SNOMED Gynaecology cytology screening test explicitly captures seulonta (screening), though LOINC is preferred."
+        }
+      ]
+    },
+    {
+      "row_id": 11868,
+      "omop_concept_id": "3025156",
+      "omop_concept_name": "Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain",
+      "reasoning": "Microscopic observation bcs papa and LongName Gynekologinen irtosolututkimus mean gynecological Pap cytology ; [Identifier] bcs qualitative cytology result and N/A/AA flags ; in Cervical or vaginal smear or scraping bcs LongName Gynekologinen (VCE Pap smear), prefix pt- is patient ; by Cyto stain bcs standard Pap stain",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3050380",
+          "reason": "Cytology report concept has higher record_count in OHDSI (1.48M vs 17k)."
+        },
+        {
+          "omop_concept_id": "3025991",
+          "reason": "Narrative variant has higher record_count (47.8k) if results are stored primarily as narrative text."
+        },
+        {
+          "omop_concept_id": "3025378",
+          "reason": "Cervix-only concept has very high record_count (2.28M), though Finnish Pap smears sample vagina and cervix."
+        }
+      ]
+    },
+    {
+      "row_id": 11869,
+      "omop_concept_id": "3025156",
+      "omop_concept_name": "Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain",
+      "reasoning": "Microscopic observation bcs papa and LongName Gynekologinen irtosolututkimus mean gynecological Pap cytology ; [Identifier] bcs qualitative cytology test with no numeric values ; in Cervical or vaginal smear or scraping bcs LongName Gynekologinen (VCE Pap smear), prefix pt- is patient ; by Cyto stain bcs standard Pap stain (seulonta in LongName indicates screening indication)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37398132",
+          "reason": "SNOMED Gynaecology cytology screening test explicitly captures seulonta (screening) in Pt-Papa-2, though LOINC is preferred."
+        },
+        {
+          "omop_concept_id": "3050380",
+          "reason": "Cytology report concept has higher record_count in OHDSI."
+        }
+      ]
+    },
+    {
+      "row_id": 11870,
+      "omop_concept_id": "40765094",
+      "omop_concept_name": "Chromosome analysis panel - Skin by G-banded",
+      "reasoning": "Chromosome analysis panel bcs kromos and LongName Kromosomitutkimus mean standard chromosome analysis ; in Skin bcs prefix sk- (Skin) ; by G-banded bcs standard cytogenetic method for skin fibroblast karyotyping and no method-free Skin karyotype concept is in the candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "G-banding is not explicitly named in Sk-Kromosomitutkimus and no method-free Skin karyotype concept appears in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 11871,
+      "omop_concept_id": "3025986",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen by Cyto stain",
+      "reasoning": "Microscopic observation bcs syto and analyte_meaning Irtosolututkimus mean exfoliative cytology ; [Identifier] bcs qualitative cytology test with no numeric values ; in Specimen bcs no specimen prefix or word stated ; by Cyto stain bcs standard staining for exfoliative cytology",
+      "certainty": "low",
+      "alternatives": []
+    },
+    {
+      "row_id": 11872,
+      "omop_concept_id": "3035004",
+      "omop_concept_name": "Microscopic observation [Identifier] in Urine by Cyto stain",
+      "reasoning": "Microscopic observation bcs sytologinenirtosolututkimus means cytological exfoliative examination ; [Identifier] bcs qualitative cytology test with no numeric values ; in Urine bcs virtsasta (from urine) ; by Cyto stain bcs standard staining for exfoliative cytology",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11873,
+      "omop_concept_id": "46236024",
+      "omop_concept_name": "Chromosome analysis basic associated observations panel - Blood or Tissue by Cytogenetics",
+      "reasoning": "Chromosome analysis panel bcs kromos and LongName Kromosomitutkimus mean chromosome analysis ; in Blood or Tissue bcs prefix ts- (Tissue) ; by Cytogenetics bcs standard cytogenetic karyotyping (as opposed to microarray)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "This candidate is a basic associated observations panel rather than a dedicated Tissue chromosome analysis / karyotype concept, which is absent from the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 11874,
+      "omop_concept_id": "3035004",
+      "omop_concept_name": "Microscopic observation [Identifier] in Urine by Cyto stain",
+      "reasoning": "Microscopic observation bcs syto and LongName irtosolututkimus mean exfoliative cytology ; [Identifier] bcs qualitative cytology result and N/A/AA flags ; in Urine bcs prefix u- (Urine) and LongName Virtsan ; by Cyto stain bcs standard staining for exfoliative cytology",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11875,
+      "omop_concept_id": "3035004",
+      "omop_concept_name": "Microscopic observation [Identifier] in Urine by Cyto stain",
+      "reasoning": "Microscopic observation bcs irtosolututkimus means exfoliative cytology ; [Identifier] bcs qualitative cytology result and N/A flags ; in Urine bcs prefix u- (Urine) and virtsan ; by Cyto stain bcs standard staining for exfoliative cytology",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11876,
+      "omop_concept_id": "40758733",
+      "omop_concept_name": "Microscopic observation [Identifier] in Endometrium by Cyto stain",
+      "reasoning": "Microscopic observation bcs syto and LongName irtosolututkimus mean exfoliative cytology ; [Identifier] bcs qualitative cytology test with no numeric values ; in Endometrium bcs prefix ut- (Uterus) and LongName Kohdun (uterine cavity/endometrial cytology) ; by Cyto stain bcs standard staining for exfoliative cytology",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025986",
+          "reason": "Generic Specimen concept could be used if Ut-Syto includes uterine specimens other than endometrium, since no LOINC Uterus Cyto stain concept exists in the candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 11877,
+      "omop_concept_id": "3035004",
+      "omop_concept_name": "Microscopic observation [Identifier] in Urine by Cyto stain",
+      "reasoning": "Microscopic observation bcs irtosolututkimus means exfoliative cytology ; [Identifier] bcs qualitative cytology result and N/A/AA flags ; in Urine bcs virtsan (urine) ; by Cyto stain bcs standard staining for exfoliative cytology",
+      "certainty": "medium",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Group 274 consists of 38 qualitative/panel codes (all `evidence_level` = `name`, 100% missing numeric values): exfoliative cytology (`-Syto`, `Pt-Papa`, and local variants), chromosome analyses (`-Kromos`), and one bronchoalveolar lavage cell study (`bl-bal-1`). 37 of 38 rows could be mapped, mostly at `medium` certainty (with `low` for unspecified specimens, truncated `pt-diagnostinengynekologinenirtosolunäyte,josta`, reflex `hpvnho+tarvnestepapa`, and `ts-kromos`). Row `11847` (`bl-bal-1`) had to be left unmapped because the candidate table lacked `Cell count panel - Bronchoalveolar lavage` (offering only individual BAL cell counts or Pleural fluid's cell count panel). For `-Kromos` codes, the candidate list lacked plain method-free `Chromosome analysis [Interpretation] in <Specimen>` concepts, forcing reliance on either `Karyotype [Identifier] in <Specimen> Narrative` (for `am-kromos`, `cv-kromos`, `bm-kromos`) or `Chromosome analysis panel - <Specimen> by G-banded` (for `b-kromos`, `sk-kromos`) and `46236024` (for `ts-kromos`). For `pt-papa-1`/`pt-papa-2` and gynecological cytology rows, `Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain` (`3025156`) is semantically most consistent with the rest of the `-syto` family, though OHDSI record counts are much higher on `Cytology report ...` (`3050380`) and `Cervix` (`3025378`), and the screening distinction (`seulonta`) only exists in a SNOMED concept (`37398132`)."
+}

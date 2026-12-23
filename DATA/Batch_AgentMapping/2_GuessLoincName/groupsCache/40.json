@@ -1,0 +1,81 @@
+{
+  "rows": [
+    {
+      "row_id": 1856,
+      "loinc_name_guess": "Glucose [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 1857,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1858,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1859,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1860,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1861,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1862,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1863,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 1864,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 1865,
+      "loinc_name_guess": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol"
+    },
+    {
+      "row_id": 1866,
+      "loinc_name_guess": "Hemoglobin A1c/Hemoglobin.total in Blood"
+    },
+    {
+      "row_id": 1867,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1868,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1869,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1870,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 1871,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 1872,
+      "loinc_name_guess": "Streptococcus pyogenes antigen [Presence] in Throat"
+    },
+    {
+      "row_id": 1873,
+      "loinc_name_guess": "Troponin T.cardiac [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1874,
+      "loinc_name_guess": "Ketones [Presence] in Urine"
+    }
+  ],
+  "reflection": "This group consists entirely of local primary-care and emergency nurse point-of-care codes marked with `(hoitaja)`, `(päiv.hoitaja)`, or `(vo.hoitaja)`, none of which matched `LongName` or `analyte_meaning` because of those parenthetical suffixes. Stripping parenthetical role tags before looking up national code/analyte meanings would immediately surface official Finnish names for `crp`, `glukoosi`, `hb`, `ghb-a1c`, `tnt`, and `u-ketoaineet`. Two ambiguities stood out: first, many of these POC tests (`crp`, `glukoosi`, `tnt`) omit the specimen prefix (`b-` or `p-`), so while they are often performed on whole/capillary blood in nurse clinics, they were mapped to `Serum or Plasma` (or `Blood` only where `b-` was explicit) to avoid guessing an unstated specimen; second, `crp` and `tnt` rows with `value_missing_p` near 100% were resolved as quantitative `[Mass/volume]` only because `pos_neg_p` showed 96–100% `BELOW`/`ABOVE` threshold strings (e.g., `<5` mg/l or `<40` ng/l), whereas `u-ketoaineet` had `POS`/`NEG` on 98% of records alongside ordinal `1`/`2` values, confirming `[Presence]`."
+}

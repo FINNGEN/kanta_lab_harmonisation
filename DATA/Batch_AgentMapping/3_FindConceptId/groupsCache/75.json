@@ -1,0 +1,247 @@
+{
+  "rows": [
+    {
+      "row_id": 3313,
+      "omop_concept_id": "40758360",
+      "omop_concept_name": "Electrolytes panel - Blood",
+      "reasoning": "Electrolytes panel bcs veion in TEST_NAME (blood ions/electrolytes without gas) ; in Blood bcs ab- prefix means arterial blood and Blood is the closest broader specimen available in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No Electrolytes panel - Arterial blood candidate exists in the table; Blood omits the arterial specimen qualifier."
+        }
+      ]
+    },
+    {
+      "row_id": 3314,
+      "omop_concept_id": "1988420",
+      "omop_concept_name": "Gas and electrolytes panel - Arterial blood",
+      "reasoning": "Gas and electrolytes panel bcs veka (verikaasu, blood gas) and asl (extended Astrup panel) in TEST_NAME ; in Arterial blood bcs ab- prefix and prefix_meaning Arterial blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1259511",
+          "reason": "If the l in asl stands for laktaatti (lactate) rather than laaja (extended), Gas and Lactate panel - Arterial blood could fit."
+        },
+        {
+          "omop_concept_id": "3019060",
+          "reason": "Plain Gas panel - Arterial blood if asl does not include electrolytes."
+        }
+      ]
+    },
+    {
+      "row_id": 3315,
+      "omop_concept_id": "3019060",
+      "omop_concept_name": "Gas panel - Arterial blood",
+      "reasoning": "Gas panel bcs vekaast (verikaasu-Astrup, blood gas) in TEST_NAME ; in Arterial blood bcs ab- prefix and prefix_meaning Arterial blood",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3316,
+      "omop_concept_id": "1988420",
+      "omop_concept_name": "Gas and electrolytes panel - Arterial blood",
+      "reasoning": "Gas and electrolytes panel bcs veka (blood gas) and el3 (electrolytes 3) in TEST_NAME ; in Arterial blood bcs ab- prefix and prefix_meaning Arterial blood",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3317,
+      "omop_concept_id": "1988420",
+      "omop_concept_name": "Gas and electrolytes panel - Arterial blood",
+      "reasoning": "Gas and electrolytes panel bcs veka (blood gas) and ion (ions/electrolytes) in TEST_NAME ; in Arterial blood bcs ab- prefix and prefix_meaning Arterial blood",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3318,
+      "omop_concept_id": "3019060",
+      "omop_concept_name": "Gas panel - Arterial blood",
+      "reasoning": "Gas panel bcs veka (blood gas) and pkt (pikatesti/paketti) in TEST_NAME with no electrolytes stated ; in Arterial blood bcs ab- prefix and prefix_meaning Arterial blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988420",
+          "reason": "Point-of-care blood gas cartridges (pkt) often bundle electrolytes alongside blood gases."
+        }
+      ]
+    },
+    {
+      "row_id": 3319,
+      "omop_concept_id": "40758360",
+      "omop_concept_name": "Electrolytes panel - Blood",
+      "reasoning": "Electrolytes panel bcs veion in TEST_NAME (blood ions/electrolytes without gas) ; in Blood bcs cb- prefix means capillary blood and Blood is the closest broader specimen available in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No Electrolytes panel - Capillary blood candidate exists in the table; Blood omits the capillary specimen qualifier."
+        }
+      ]
+    },
+    {
+      "row_id": 3320,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs veka (blood gas) in TEST_NAME, though asl (extended Astrup) is truncated by candidate availability ; in Capillary blood bcs cb- prefix and prefix_meaning Capillary blood",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No Gas and electrolytes panel - Capillary blood or Gas and Lactate panel - Capillary blood candidate exists in the table."
+        }
+      ]
+    },
+    {
+      "row_id": 3321,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs veka (blood gas) in TEST_NAME, omitting lactate from cg4 because no capillary gas+lactate candidate is available ; in Capillary blood bcs cb- prefix and prefix_meaning Capillary blood",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "cg4 indicates i-STAT CG4+ (blood gases and lactate), but no Gas and Lactate panel - Capillary blood candidate exists in the table."
+        }
+      ]
+    },
+    {
+      "row_id": 3322,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs veka (blood gas) and os (partial/subset) in TEST_NAME ; in Capillary blood bcs cb- prefix and prefix_meaning Capillary blood",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3323,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs vekapak (verikaasupaketti, blood gas panel) in TEST_NAME ; in Capillary blood bcs cb- prefix and prefix_meaning Capillary blood",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3324,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs veka (blood gas) and pkt (pikatesti/paketti) in TEST_NAME ; in Capillary blood bcs cb- prefix and prefix_meaning Capillary blood",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3325,
+      "omop_concept_id": "3039402",
+      "omop_concept_name": "Gas panel - Mixed venous blood",
+      "reasoning": "Gas panel bcs veka (blood gas) in TEST_NAME, omitting ion (electrolytes) because no mixed venous gas+electrolytes candidate is available ; in Mixed venous blood bcs mb- prefix in TEST_NAME",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No Gas and electrolytes panel - Mixed venous blood candidate exists in the table to capture the ion component."
+        }
+      ]
+    },
+    {
+      "row_id": 3326,
+      "omop_concept_id": "3965213",
+      "omop_concept_name": "Electrolytes panel - Venous blood",
+      "reasoning": "Electrolytes panel bcs veion (blood ions/electrolytes without gas) in TEST_NAME ; in Venous blood bcs vb- prefix and prefix_meaning Venous blood",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3327,
+      "omop_concept_id": "3965213",
+      "omop_concept_name": "Electrolytes panel - Venous blood",
+      "reasoning": "Electrolytes panel bcs veionos (partial blood ions/electrolytes) in TEST_NAME ; in Venous blood bcs vb- prefix and prefix_meaning Venous blood",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3328,
+      "omop_concept_id": "3966454",
+      "omop_concept_name": "Gas and electrolytes panel - Venous blood",
+      "reasoning": "Gas and electrolytes panel bcs veka (blood gas) and asl (extended Astrup panel) in TEST_NAME ; in Venous blood bcs vb- prefix and prefix_meaning Venous blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1259993",
+          "reason": "If the l in asl stands for laktaatti (lactate) rather than laaja (extended), Gas and Lactate panel - Venous blood could fit."
+        },
+        {
+          "omop_concept_id": "3000991",
+          "reason": "Plain Gas panel - Venous blood if asl does not include electrolytes."
+        }
+      ]
+    },
+    {
+      "row_id": 3329,
+      "omop_concept_id": "3000991",
+      "omop_concept_name": "Gas panel - Venous blood",
+      "reasoning": "Gas panel bcs vekaast (verikaasu-Astrup, blood gas) in TEST_NAME ; in Venous blood bcs vb- prefix and prefix_meaning Venous blood",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3330,
+      "omop_concept_id": "1259993",
+      "omop_concept_name": "Gas and Lactate panel - Venous blood",
+      "reasoning": "Gas and Lactate panel bcs veka (blood gas) and cg4 (i-STAT CG4+ blood gas and lactate cartridge) in TEST_NAME ; in Venous blood bcs vb- prefix and prefix_meaning Venous blood",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3331,
+      "omop_concept_id": "3966454",
+      "omop_concept_name": "Gas and electrolytes panel - Venous blood",
+      "reasoning": "Gas and electrolytes panel bcs veka (blood gas) and ion (ions/electrolytes) in TEST_NAME ; in Venous blood bcs vb- prefix and prefix_meaning Venous blood",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3332,
+      "omop_concept_id": "3000991",
+      "omop_concept_name": "Gas panel - Venous blood",
+      "reasoning": "Gas panel bcs veka (blood gas) and lab (laboratory) in TEST_NAME ; in Venous blood bcs vb- prefix and prefix_meaning Venous blood",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3333,
+      "omop_concept_id": "3000991",
+      "omop_concept_name": "Gas panel - Venous blood",
+      "reasoning": "Gas panel bcs veka (blood gas) and pkt (pikatesti/paketti) in TEST_NAME with no electrolytes stated ; in Venous blood bcs vb- prefix and prefix_meaning Venous blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3964699",
+          "reason": "Point-of-care blood gas cartridges (pkt) often bundle electrolytes, matching Gas and electrolytes point of care panel - Venous blood."
+        }
+      ]
+    },
+    {
+      "row_id": 3334,
+      "omop_concept_id": "3005833",
+      "omop_concept_name": "Gas panel - Blood",
+      "reasoning": "Gas panel bcs vekapak1 (verikaasupaketti 1, blood gas panel) in TEST_NAME ; in Blood bcs ve- (veri, blood) and no vascular specimen prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3335,
+      "omop_concept_id": "3005833",
+      "omop_concept_name": "Gas panel - Blood",
+      "reasoning": "Gas panel bcs vekapak4 (verikaasupaketti 4, blood gas panel) in TEST_NAME ; in Blood bcs ve- (veri, blood) and no vascular specimen prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023227",
+          "reason": "Numbered local blood gas package vekapak4 may include additional analytes such as carbon monoxide or electrolytes compared with vekapak1."
+        }
+      ]
+    }
+  ],
+  "reflection": "All 23 rows in this group are blood gas and/or electrolyte order panels (`evidence_level` = `name`, `value_missing_p` = 100, and none decoded in `LongName`). Every row could be mapped to a LOINC panel concept, though several rows required falling back to a less specific candidate due to gaps in the candidate list: specifically, there were no `Electrolytes panel` candidates for Arterial (`3313`) or Capillary (`3319`) blood (requiring fallback to `Electrolytes panel - Blood`), no `Gas and electrolytes panel` or `Gas and Lactate panel` for Capillary blood (`3320`, `3321`), and no `Gas and electrolytes panel` for Mixed venous blood (`3325`). Additionally, `prefix_meaning` failed to decode `mb-` (`3325`) and the local abbreviations `asl`, `ast`, `cg4`, `pkt`, `os`, `pak1`, and `pak4` lack `LongName` definitions, making it slightly uncertain whether `asl` denotes extended electrolytes vs. lactate and whether numbered/POC packages (`vekapkt`, `vekapak4`) include electrolytes."
+}

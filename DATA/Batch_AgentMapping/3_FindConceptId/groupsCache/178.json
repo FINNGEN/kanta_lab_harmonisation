@@ -1,0 +1,167 @@
+{
+  "rows": [
+    {
+      "row_id": 7728,
+      "omop_concept_id": "1616645",
+      "omop_concept_name": "Escherichia coli enteroaggregative DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Escherichia coli enteroaggregative DNA bcs eaec(enteroaggregatiivinene.coli)nukl.haponos ; [Presence] bcs (kval) qualitative suffix ; in Stool bcs no specimen stated in the code and all EAEC candidates are in Stool ; by NAA with probe detection bcs nukl.haponos states nucleic acid detection though probe detection is not specified",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7729,
+      "omop_concept_id": "1469822",
+      "omop_concept_name": "Escherichia coli shiga-like toxin DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Escherichia coli shiga-like toxin DNA bcs ehec(enterohemorraaginene.coli) denotes Shiga toxin-producing E. coli though DNA is not stated in the code ; [Presence] bcs NEG 99% in pos_neg_p ; in Stool bcs no specimen stated in the code ; by NAA with probe detection bcs no method stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020489",
+          "reason": "The code does not state nucleic acid detection; if tested by toxin immunoassay rather than NAA, this would fit."
+        },
+        {
+          "omop_concept_id": "1091794",
+          "reason": "Targets stx1+stx2 genes in Stool without specifying probe detection, though narrower to those named genes."
+        }
+      ]
+    },
+    {
+      "row_id": 7730,
+      "omop_concept_id": "1469822",
+      "omop_concept_name": "Escherichia coli shiga-like toxin DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Escherichia coli shiga-like toxin DNA bcs ehec(enterohemorraaginene.coli)nukl.haponos denotes Shiga toxin-producing E. coli nucleic acid ; [Presence] bcs qualitative pathogen detection ; in Stool bcs no f- prefix though osatutk8905 refers to fecal bacterial NAA panel 8905 ; by NAA with probe detection bcs nukl.haponos states nucleic acid detection though probe detection is not specified",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091794",
+          "reason": "Specifies stx1+stx2 genes in Stool without adding probe detection, though narrower than EHEC overall."
+        }
+      ]
+    },
+    {
+      "row_id": 7731,
+      "omop_concept_id": "1616645",
+      "omop_concept_name": "Escherichia coli enteroaggregative DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Escherichia coli enteroaggregative DNA bcs enteroaggregatiivinene.colinho ; [Presence] bcs NEG 89% in pos_neg_p ; in Stool bcs no specimen stated in the code ; by NAA with probe detection bcs nho states nucleic acid detection though probe detection is not specified",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7732,
+      "omop_concept_id": "1469822",
+      "omop_concept_name": "Escherichia coli shiga-like toxin DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Escherichia coli shiga-like toxin DNA bcs enterohemorraginene.colinho denotes Shiga toxin-producing E. coli nucleic acid ; [Presence] bcs NEG 99% in pos_neg_p ; in Stool bcs no specimen stated in the code ; by NAA with probe detection bcs nho states nucleic acid detection though probe detection is not specified",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091794",
+          "reason": "Specifies stx1+stx2 genes in Stool without probe detection, though narrower than generic shiga-like toxin DNA."
+        }
+      ]
+    },
+    {
+      "row_id": 7733,
+      "omop_concept_id": "1616308",
+      "omop_concept_name": "Escherichia coli enteropathogenic DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Escherichia coli enteropathogenic DNA bcs enteropatogeeninene.colinho ; [Presence] bcs NEG 86% in pos_neg_p ; in Stool bcs no specimen stated in the code ; by NAA with probe detection bcs nho states nucleic acid detection though probe detection is not specified",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7734,
+      "omop_concept_id": "1617228",
+      "omop_concept_name": "Escherichia coli enterotoxigenic DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Escherichia coli enterotoxigenic DNA bcs enterotoksigeeninene.colinho ; [Presence] bcs NEG 97% in pos_neg_p ; in Stool bcs no specimen stated in the code ; by NAA with probe detection bcs nho states nucleic acid detection though probe detection is not specified",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7735,
+      "omop_concept_id": "1616308",
+      "omop_concept_name": "Escherichia coli enteropathogenic DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Escherichia coli enteropathogenic DNA bcs epec(enteropatogeeninene.coli)nukl.haponos ; [Presence] bcs (kval) and NEG 83% in pos_neg_p ; in Stool bcs no specimen stated in the code ; by NAA with probe detection bcs nukl.haponos states nucleic acid detection though probe detection is not specified",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7736,
+      "omop_concept_id": "1617228",
+      "omop_concept_name": "Escherichia coli enterotoxigenic DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Escherichia coli enterotoxigenic DNA bcs etec(enterotoksigeeninene.coli) though DNA is not stated in the code ; [Presence] bcs NEG 99% in pos_neg_p ; in Stool bcs no specimen stated in the code ; by NAA with probe detection bcs no method stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091127",
+          "reason": "Does not add NAA with probe detection, though it specifies ltA+st1a+st1b genes."
+        }
+      ]
+    },
+    {
+      "row_id": 7737,
+      "omop_concept_id": "1617228",
+      "omop_concept_name": "Escherichia coli enterotoxigenic DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Escherichia coli enterotoxigenic DNA bcs etec(enterotoksigeeninene.coli)nukl.haponos ; [Presence] bcs qualitative pathogen detection ; in Stool bcs no f- prefix though osatutk8905 refers to fecal bacterial NAA panel 8905 ; by NAA with probe detection bcs nukl.haponos states nucleic acid detection though probe detection is not specified",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7738,
+      "omop_concept_id": "1616645",
+      "omop_concept_name": "Escherichia coli enteroaggregative DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Escherichia coli enteroaggregative DNA bcs f-eaec(enteroaggregatiivinene.coli),nukleiinihappo ; [Presence] bcs (kval) and POS <1%, NEG 98% in pos_neg_p ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nukleiinihappo states nucleic acid detection though probe detection is not specified",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7739,
+      "omop_concept_id": "1469822",
+      "omop_concept_name": "Escherichia coli shiga-like toxin DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Escherichia coli shiga-like toxin DNA bcs f-ehec(enterohemorraaginene.coli)nukl.haponos denotes Shiga toxin-producing E. coli nucleic acid ; [Presence] bcs NEG 97% in pos_neg_p ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nukl.haponos states nucleic acid detection though probe detection is not specified",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091794",
+          "reason": "Specifies stx1+stx2 genes in Stool without probe detection, though narrower than EHEC."
+        }
+      ]
+    },
+    {
+      "row_id": 7740,
+      "omop_concept_id": "1616308",
+      "omop_concept_name": "Escherichia coli enteropathogenic DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Escherichia coli enteropathogenic DNA bcs f-epec(enteropatogeeninene.coli),nukleiinihappo ; [Presence] bcs (kval) and POS 4%, NEG 93% in pos_neg_p ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nukleiinihappo states nucleic acid detection though probe detection is not specified",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7741,
+      "omop_concept_id": "1617228",
+      "omop_concept_name": "Escherichia coli enterotoxigenic DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Escherichia coli enterotoxigenic DNA bcs f-etec(enterotoksigeeninene.coli)nukl.haponos ; [Presence] bcs NEG 97% in pos_neg_p ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nukl.haponos states nucleic acid detection though probe detection is not specified",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7742,
+      "omop_concept_id": "1469633",
+      "omop_concept_name": "Shigella species+EIEC DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Shigella species+EIEC DNA bcs f-shigellaspp./eiec(enteroinvasiivinene.coli)nukl.haponos ; [Presence] bcs NEG 97% in pos_neg_p ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nukl.haponos states nucleic acid detection though probe detection is not specified",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7743,
+      "omop_concept_id": "1469633",
+      "omop_concept_name": "Shigella species+EIEC DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Shigella species+EIEC DNA bcs shigella/eiec(enteroinvasiivinene.coli) though DNA is not stated in the code ; [Presence] bcs NEG 100% in pos_neg_p ; in Stool bcs no specimen stated in the code ; by NAA with probe detection bcs no method stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The code omits both the specimen (Stool) and the NAA method, and no non-NAA combined Shigella+EIEC concept is in the candidate list."
+        }
+      ]
+    }
+  ],
+  "reflection": "All 16 rows in group 178 represent diarrheagenic Escherichia coli and Shigella/EIEC stool nucleic acid sub-tests (mostly from the Finnish F-BaktNhO 8905 multiplex panel), and all 16 could be mapped to target LOINC concepts. Two systematic gaps required lowering certainty to medium on most rows: (1) 11 of 16 codes lack an explicit `f-` specimen prefix (and rows 7729, 7736, 7743 also omit `nho`/`nukl.haponos`), so Stool and NAA had to be inferred from the enteric pathogen target and the multiplex sub-test context; (2) LOINC does not use the name 'Enterohemorrhagic Escherichia coli' for EHEC/STEC, so the four EHEC rows (7729, 7730, 7732, 7739) map to `Escherichia coli shiga-like toxin DNA [Presence] in Stool by NAA with probe detection` (1469822), which semantic search successfully retrieved despite the terminology difference. Additionally, candidate concepts for generic NAA without 'probe detection' or without specific gene names (`eae`, `aggR+aatA`, `eltA+estB`, `stx1+stx2`) were absent, leaving `with probe detection` as the closest match."
+}

@@ -1,0 +1,61 @@
+{
+  "rows": [
+    {
+      "row_id": 2928,
+      "loinc_name_guess": "Alpha 1 globulin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2929,
+      "loinc_name_guess": "Alpha 1 globulin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2930,
+      "loinc_name_guess": "Alpha 2 globulin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2931,
+      "loinc_name_guess": "Alpha 2 globulin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2932,
+      "loinc_name_guess": "Beta 1 globulin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2933,
+      "loinc_name_guess": "Beta 1 globulin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2934,
+      "loinc_name_guess": "Beta 2 globulin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2935,
+      "loinc_name_guess": "Beta 2 globulin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2936,
+      "loinc_name_guess": "Gamma globulin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2937,
+      "loinc_name_guess": "Gamma globulin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2938,
+      "loinc_name_guess": "Alpha 1 globulin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2939,
+      "loinc_name_guess": "Alpha 2 globulin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2940,
+      "loinc_name_guess": "Beta 1 globulin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2941,
+      "loinc_name_guess": "Beta 2 globulin [Mass/volume] in Serum or Plasma"
+    }
+  ],
+  "reflection": "This group consists entirely of protein electrophoresis globulin fractions (`alfa1-glob`, `alfa2-glob`, `beta1-glob`, `beta2-glob`, `gamma-glob`, and `s-a1glob` through `s-b2glob`). Two main ambiguities came up: first, rows 2928-2937 lack a specimen prefix in `TEST_NAME`, though the analyte names and reference ranges clearly indicate serum/plasma protein electrophoresis (`in Serum or Plasma`); second, LOINC has terms both with and without `by Electrophoresis` (and `in Serum` vs `in Serum or Plasma`), and because the local codes do not explicitly encode the method, omitting `by Electrophoresis` provides the cleanest baseline query. Notably, rows 2929, 2931, 2933, 2935, and 2937 are marked `evidence_level = name` with `value_missing_p = 100` (all sharing `n = 317`, `n_subjects = 112`, likely from a source feed that dropped units and numeric values), yet their own `reference_ranges` (`AF[1,2]`, `AF[5,7]`, `AF[4,6]`, `AF[1,3]`, `AF[5,11]`) still confirm g/l scale (`[Mass/volume]`) rather than percentages; reflecting `reference_ranges` in `evidence_level` or preserving text values when numeric values are missing would make such rows even clearer."
+}

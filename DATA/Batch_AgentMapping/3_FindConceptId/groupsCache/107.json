@@ -1,0 +1,235 @@
+{
+  "rows": [
+    {
+      "row_id": 4828,
+      "omop_concept_id": "3015816",
+      "omop_concept_name": "F5 gene p.Arg506Gln [Presence] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "F5 gene p.Arg506Gln bcs TEST_NAME b-fv-d and LongName Hyytymistekijä V geeni, DNA-tutkimus refer to Factor V Leiden ; [Presence] bcs qualitative DNA test (-d suffix, 100% missing values, UNIT form) ; in Blood or Tissue bcs prefix b- (Blood) ; by Molecular genetics method bcs -d (DNA test) and DNA-tutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37019707",
+          "reason": "UNIT 'form' could represent a structured genotype call rather than simple presence"
+        },
+        {
+          "omop_concept_id": "3009055",
+          "reason": "If the local code reports broader F5 mutation findings as an identifier rather than specifically p.Arg506Gln presence"
+        }
+      ]
+    },
+    {
+      "row_id": 4829,
+      "omop_concept_id": "3015816",
+      "omop_concept_name": "F5 gene p.Arg506Gln [Presence] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "F5 gene p.Arg506Gln bcs TEST_NAME b-fv-d and LongName Hyytymistekijä V geeni, DNA-tutkimus refer to Factor V Leiden ; [Presence] bcs -d suffix, 100% missing values, N/A test_outcome and NEG results ; in Blood or Tissue bcs prefix b- (Blood) ; by Molecular genetics method bcs -d (DNA test) and DNA-tutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37019707",
+          "reason": "Could be reported as a nominal genotype rather than presence"
+        },
+        {
+          "omop_concept_id": "3009055",
+          "reason": "Could be reported as F5 mutations found identifier"
+        }
+      ]
+    },
+    {
+      "row_id": 4830,
+      "omop_concept_id": "3015816",
+      "omop_concept_name": "F5 gene p.Arg506Gln [Presence] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "F5 gene p.Arg506Gln bcs TEST_NAME b-hyytymistekijävgeeni,dna-tutkimus refers to Factor V Leiden ; [Presence] bcs dna-tutkimus with 100% missing values and N[12] outcome ; in Blood or Tissue bcs prefix b- (Blood) ; by Molecular genetics method bcs dna-tutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37019707",
+          "reason": "Could be reported as a nominal genotype rather than presence"
+        },
+        {
+          "omop_concept_id": "3009055",
+          "reason": "Could be reported as F5 mutations found identifier"
+        }
+      ]
+    },
+    {
+      "row_id": 4831,
+      "omop_concept_id": "3015816",
+      "omop_concept_name": "F5 gene p.Arg506Gln [Presence] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "F5 gene p.Arg506Gln bcs TEST_NAME hyytymistekijävgeeni,dna-tutkimus refers to Factor V Leiden ; [Presence] bcs dna-tutkimus with 100% missing values ; in Blood or Tissue bcs no specimen prefix stated in the code and Blood or Tissue is the standard specimen for germline DNA ; by Molecular genetics method bcs dna-tutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37019707",
+          "reason": "Could be reported as a nominal genotype rather than presence"
+        },
+        {
+          "omop_concept_id": "3009055",
+          "reason": "Could be reported as F5 mutations found identifier"
+        }
+      ]
+    },
+    {
+      "row_id": 4832,
+      "omop_concept_id": "3006109",
+      "omop_concept_name": "Coagulation factor IX activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor IX bcs TEST_NAME p-fix and LongName P -Hyytymistekijä IX ; activity actual/normal bcs UNIT % and deciles [46..143] with ref [70,140] ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs standard method for P-FIX when no methodless candidate exists",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4833,
+      "omop_concept_id": "3005757",
+      "omop_concept_name": "Coagulation factor V activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor V bcs TEST_NAME p-fv and LongName P -Hyytymistekijä V ; activity actual/normal bcs UNIT % and deciles [44..140] with ref [65,140] ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs standard method for P-FV when no methodless candidate exists",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4834,
+      "omop_concept_id": "3005757",
+      "omop_concept_name": "Coagulation factor V activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor V bcs TEST_NAME p-fv and LongName P -Hyytymistekijä V ; activity actual/normal bcs deciles [69..134] and ref [79,139]/[70,140] matching percentage activity ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs standard method for P-FV when no methodless candidate exists",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4835,
+      "omop_concept_id": "3011547",
+      "omop_concept_name": "Coagulation factor VII activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor VII bcs TEST_NAME p-fvii and LongName P -Hyytymistekijä VII ; activity actual/normal bcs UNIT % and deciles [48..151] with ref [76,170] ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs standard method for P-FVII when no methodless candidate exists",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4836,
+      "omop_concept_id": "3011547",
+      "omop_concept_name": "Coagulation factor VII activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor VII bcs TEST_NAME p-fvii and LongName P -Hyytymistekijä VII ; activity actual/normal bcs deciles [67..162] and ref [78,155] matching percentage activity ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs standard method for P-FVII when no methodless candidate exists",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4837,
+      "omop_concept_id": "3019250",
+      "omop_concept_name": "Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor VIII bcs TEST_NAME p-fviii and LongName P -Hyytymistekijä VIII ; activity actual/normal bcs UNIT % and deciles [82..325] with ref [70,160] ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs standard method for P-FVIII when no methodless candidate exists",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4838,
+      "omop_concept_id": "3019250",
+      "omop_concept_name": "Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor VIII bcs TEST_NAME p-fviii and LongName P -Hyytymistekijä VIII ; activity actual/normal bcs deciles [86..234] and ref [60,160]/[70,160] matching percentage activity ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs standard method for P-FVIII when no methodless candidate exists",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4839,
+      "omop_concept_id": "3032768",
+      "omop_concept_name": "Coagulation factor VIII activity actual/normal in Platelet poor plasma by Chromogenic method",
+      "reasoning": "Coagulation factor VIII bcs TEST_NAME p-fviiire and LongName P-Hyytymistekijä VIII, rekombinantti ; activity actual/normal bcs UNIT % ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Chromogenic method bcs recombinant FVIII monitoring test (P-FVIIIre) uses chromogenic/specialized assay rather than routine one-stage P-FVIII",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019250",
+          "reason": "LongName does not explicitly state chromogenic method, and 3032768 lacks a target_unit while the row has UNIT '%'; could be a coagulation assay calibrated for recombinant FVIII"
+        }
+      ]
+    },
+    {
+      "row_id": 4840,
+      "omop_concept_id": "3004409",
+      "omop_concept_name": "Coagulation factor X activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor X bcs TEST_NAME p-fx and LongName P -Hyytymistekijä X ; activity actual/normal bcs UNIT % and deciles [46..123] with ref [73,128] ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs standard method for P-FX when no methodless candidate exists",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4841,
+      "omop_concept_id": "3004409",
+      "omop_concept_name": "Coagulation factor X activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor X bcs TEST_NAME p-fx and LongName P -Hyytymistekijä X ; activity actual/normal bcs deciles [66..121] and ref [73,128] matching percentage activity ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs standard method for P-FX when no methodless candidate exists",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4842,
+      "omop_concept_id": "3001850",
+      "omop_concept_name": "Coagulation factor XI activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor XI bcs TEST_NAME p-fxi and LongName P -Hyytymistekijä XI ; activity actual/normal bcs UNIT % and deciles [49..141] with ref [60,120] ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs standard method for P-FXI when no methodless candidate exists",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4843,
+      "omop_concept_id": "3001850",
+      "omop_concept_name": "Coagulation factor XI activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor XI bcs TEST_NAME p-fxi and LongName P -Hyytymistekijä XI ; activity actual/normal bcs standard Finnish P-FXI quantitative activity (H[11] flags and ABOVE 1%, though unit and deciles missing in this row) ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs standard method for P-FXI when no methodless candidate exists",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4844,
+      "omop_concept_id": "3002348",
+      "omop_concept_name": "Coagulation factor XII activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor XII bcs TEST_NAME p-fxii and LongName P -Hyytymistekijä XII ; activity actual/normal bcs UNIT % and deciles [39..120] with ref [52,142] ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs standard method for P-FXII when no methodless candidate exists",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4845,
+      "omop_concept_id": "3002348",
+      "omop_concept_name": "Coagulation factor XII activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor XII bcs TEST_NAME p-fxii and LongName P -Hyytymistekijä XII ; activity actual/normal bcs ref AF[60,150] and BELOW 1% matching percentage activity (unit and deciles missing in this row) ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs standard method for P-FXII when no methodless candidate exists",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4846,
+      "omop_concept_id": "3020066",
+      "omop_concept_name": "Coagulation factor XIII activity actual/normal in Platelet poor plasma by Chromogenic method",
+      "reasoning": "Coagulation factor XIII bcs TEST_NAME p-fxiii and LongName P -Hyytymistekijä XIII ; activity actual/normal bcs UNIT % and deciles [47..142] with ref [76,156] ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Chromogenic method bcs only quantitative % activity candidate for FXIII (standard photometric assay in Finland)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4847,
+      "omop_concept_id": "3020066",
+      "omop_concept_name": "Coagulation factor XIII activity actual/normal in Platelet poor plasma by Chromogenic method",
+      "reasoning": "Coagulation factor XIII bcs TEST_NAME p-fxiii and LongName P -Hyytymistekijä XIII ; activity actual/normal bcs deciles [92..152] and ref [64,154] matching percentage activity ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Chromogenic method bcs only quantitative % activity candidate for FXIII (standard photometric assay in Finland)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4848,
+      "omop_concept_id": "3019250",
+      "omop_concept_name": "Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor VIII bcs TEST_NAME p-hyytymistekijäviii ; activity actual/normal bcs UNIT % and deciles [101..328] with ref [70,160] ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs standard method for FVIII when no methodless candidate exists",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4849,
+      "omop_concept_id": "3019250",
+      "omop_concept_name": "Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor VIII bcs TEST_NAME p-hyytymistekijäviii(t) ; activity actual/normal bcs UNIT % ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs standard method for FVIII when no methodless candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The meaning of the '(t)' suffix in p-hyytymistekijäviii(t) is not stated in LongName (likely functional/toiminnallinen or a local variant)"
+        }
+      ]
+    },
+    {
+      "row_id": 4850,
+      "omop_concept_id": "3019250",
+      "omop_concept_name": "Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor VIII bcs TEST_NAME p-hyytymistekijäviii. ; activity actual/normal bcs UNIT % and deciles [107..367] ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs standard method for FVIII when no methodless candidate exists",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 23 rows in group 107 could be mapped to standard LOINC concepts. The group consists of Factor V Leiden DNA tests (`b-fv-d` and long-form variants, rows 4828-4831) and plasma coagulation factor activity assays (FIX, FV, FVII, FVIII, FX, FXI, FXII, FXIII). For `p-fxiii` (rows 4846-4847), the earlier pass guessed `by Coagulation assay` (which does not exist in LOINC for quantitative `%` FXIII activity), whereas the candidate pool appropriately included `3020066` (`by Chromogenic method`), which matches Finnish clinical practice. Two minor uncertainties remain: (1) whether `b-fv-d` should map to `[Presence]` (`3015816`) vs `[Genotype] ... Nominal` (`37019707`, which has 0 record count) or `mutations found [Identifier]` (`3009055`); and (2) `p-fviiire` (`3032768`, chromogenic method), where the LOINC concept has an empty `target_unit` despite the row clearly reporting `%` values."
+}

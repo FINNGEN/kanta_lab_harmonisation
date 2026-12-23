@@ -1,0 +1,189 @@
+{
+  "rows": [
+    {
+      "row_id": 4691,
+      "loinc_name_guess": "Hemolysis [Presence] in Specimen"
+    },
+    {
+      "row_id": 4692,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4693,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4694,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4695,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4696,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4697,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4698,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4699,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4700,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4701,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4702,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4703,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4704,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4705,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4706,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4707,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4708,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4709,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4710,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4711,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4712,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4713,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4714,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4715,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4716,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4717,
+      "loinc_name_guess": "Collection duration [Time] in Specimen"
+    },
+    {
+      "row_id": 4718,
+      "loinc_name_guess": "Collection method in Specimen"
+    },
+    {
+      "row_id": 4719,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4720,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4721,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4722,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4723,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4724,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4725,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4726,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4727,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4728,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4729,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4730,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4731,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4732,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4733,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4734,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4735,
+      "loinc_name_guess": "Collection method in Urine"
+    },
+    {
+      "row_id": 4736,
+      "loinc_name_guess": "Collection method in Urine"
+    }
+  ],
+  "reflection": "Group 104 consists almost entirely of Finnish laboratory workflow, specimen collection, specimen handling, and billing codes (`notto`, `näyt.otto`, `näytteenotto`, `näytteenottomaksu`, `näytkäs`, `näytekulje`, `pt-notto*`) that carry no laboratory analyte and were left empty. Notably, several purely administrative codes such as `pt-näytteenottomaksu(oletus)` (`N[38546]`), `nottoverikoe` (`N[2106]`), and `näytt.otto` (`N[6543]`) carry large counts of `N` abnormality flags, confirming that `test_outcome` flags are routinely populated on administrative records by source LIS systems. The few rows with plausible LOINC targets are the collection-method codes (`ottotapa`, `u-ottotap`, `u-tutk/ottotapa`), where `ottotapa` in hours (`h`, values 2–8) appears to capture urine bladder incubation or collection duration rather than a categorical collection method, and `-näythem` which may represent specimen hemolysis (though it could also be an internal specimen-handling code). Having sample free-text result values (analogous to `pos_neg_p` for text codes like midstream/catheter or hemolysis comments) would disambiguate `ottotapa` and `-näythem` immediately."
+}

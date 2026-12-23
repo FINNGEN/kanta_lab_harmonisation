@@ -1,0 +1,153 @@
+{
+  "rows": [
+    {
+      "row_id": 10256,
+      "loinc_name_guess": "Eosinophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 10257,
+      "loinc_name_guess": "Pneumocystis jirovecii Ag [Presence] in Specimen"
+    },
+    {
+      "row_id": 10258,
+      "loinc_name_guess": "Pneumocystis jirovecii DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 10259,
+      "loinc_name_guess": "t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript/control transcript [Ratio] in Blood"
+    },
+    {
+      "row_id": 10260,
+      "loinc_name_guess": "Eosinophils in Bronchial fluid"
+    },
+    {
+      "row_id": 10261,
+      "loinc_name_guess": "Cytomegalovirus DNA [Units/volume] in Plasma by NAA with probe detection"
+    },
+    {
+      "row_id": 10262,
+      "loinc_name_guess": "Eosinophils/100 leukocytes in Dialysis fluid"
+    },
+    {
+      "row_id": 10263,
+      "loinc_name_guess": "Eosinophils in Dialysis fluid"
+    },
+    {
+      "row_id": 10264,
+      "loinc_name_guess": "Eosinophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 10265,
+      "loinc_name_guess": "Eosinophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 10266,
+      "loinc_name_guess": "Eosinophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 10267,
+      "loinc_name_guess": "Epstein Barr virus DNA [Units/volume] in Plasma by NAA with probe detection"
+    },
+    {
+      "row_id": 10268,
+      "loinc_name_guess": "Reactive oxygen metabolites in Serum or Plasma"
+    },
+    {
+      "row_id": 10269,
+      "loinc_name_guess": "Hepatitis C virus RNA in Plasma by NAA with probe detection"
+    },
+    {
+      "row_id": 10270,
+      "loinc_name_guess": "Segmented neutrophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 10271,
+      "loinc_name_guess": "Eosinophils/100 leukocytes in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 10272,
+      "loinc_name_guess": "Segmented neutrophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 10273,
+      "loinc_name_guess": "Eosinophils [Presence] in Nose"
+    },
+    {
+      "row_id": 10274,
+      "loinc_name_guess": "Eosinophils/100 leukocytes in Peritoneal dialysis fluid"
+    },
+    {
+      "row_id": 10275,
+      "loinc_name_guess": "Eosinophils/100 leukocytes in Pleural fluid"
+    },
+    {
+      "row_id": 10276,
+      "loinc_name_guess": "Eosinophils in Pleural fluid"
+    },
+    {
+      "row_id": 10277,
+      "loinc_name_guess": "Neurophysiology study [Interpretation]"
+    },
+    {
+      "row_id": 10278,
+      "loinc_name_guess": "Neurophysiology Nurse Consult note"
+    },
+    {
+      "row_id": 10279,
+      "loinc_name_guess": "Neurophysiology study [Interpretation]"
+    },
+    {
+      "row_id": 10280,
+      "loinc_name_guess": "Neuromuscular US"
+    },
+    {
+      "row_id": 10281,
+      "loinc_name_guess": "Prenatal infectious disease screening panel - Serum"
+    },
+    {
+      "row_id": 10282,
+      "loinc_name_guess": "Eosinophil cationic protein [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 10283,
+      "loinc_name_guess": "Eosinophil cationic protein [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 10284,
+      "loinc_name_guess": "Neuron specific enolase [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 10285,
+      "loinc_name_guess": "Neuron specific enolase [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 10286,
+      "loinc_name_guess": "Neuron specific enolase [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 10287,
+      "loinc_name_guess": "Prolactin.monomeric [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 10288,
+      "loinc_name_guess": "Prenatal infectious disease screening panel - Serum"
+    },
+    {
+      "row_id": 10289,
+      "loinc_name_guess": "Neutrophil cytoplasmic Ab.cytoplasmic in Serum"
+    },
+    {
+      "row_id": 10290,
+      "loinc_name_guess": "Eosinophils/100 leukocytes in Synovial fluid"
+    },
+    {
+      "row_id": 10291,
+      "loinc_name_guess": "Bacteria [#/volume] in Urine"
+    },
+    {
+      "row_id": 10292,
+      "loinc_name_guess": "Leukocytes [#/volume] in Urine"
+    }
+  ],
+  "reflection": "Group 238 highlighted several recurring ambiguities: (1) Missing specimen prefixes on `eos`, `-eos`, and `liuskatumaisetneutrofiilit` forced reliance on deciles and reference ranges (`0.006-0.067` ratio, `1-5%`, `0.01-0.4 e9/l`, `40-75%`) to confirm Blood, while unitless fluid eosinophil rows (`di-eos`, `pf-eos`, `bf-eos`) could not safely distinguish percentage from presence or count. (2) `u-bakteerit,virtsatieinfektionseulonta` and `u-leukosyytit,virtsatieinfektionseulonta` carry the `-seulonta` (screening) label usually associated with panels, yet their `e6/l` units and numeric deciles show they are single quantitative analytes rather than bundles; conversely, `raskaudenaikaineninfektioseula` / `s-raskaudenaikaisetinfektioseulonnat` are true panels whose constituent pathogens (HIV, HBsAg, syphilis) are not named in the row. (3) Non-standard or clinical-procedure codes such as `fras,oksidatiivinenstressi` (proprietary oxidative stress instrument) and the `pt-konsn-1` / `pt-konsnh` / `pt-nmus-1` neurophysiology records lack units and values and map awkwardly to lab-style LOINC templates. (4) `s-prlbio,biologisestiaktiivinenprolaktiini` exemplifies a Finnish descriptive qualifier that could map either to monomeric prolactin (after PEG precipitation) or generic prolactin depending on how LOINC represents the assay in the target vocabulary."
+}

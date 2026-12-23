@@ -1,0 +1,157 @@
+{
+  "rows": [
+    {
+      "row_id": 2541,
+      "loinc_name_guess": "Microorganism identified in Specimen"
+    },
+    {
+      "row_id": 2542,
+      "loinc_name_guess": "Microorganism identified in Specimen"
+    },
+    {
+      "row_id": 2543,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2544,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2545,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2546,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2547,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2548,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2549,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2550,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2551,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2552,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2553,
+      "loinc_name_guess": "Microorganism identified in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 2554,
+      "loinc_name_guess": "Alkaline phosphatase.liver 1 [Enzymatic activity/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 2555,
+      "loinc_name_guess": "Alkaline phosphatase.liver 2 [Enzymatic activity/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 2556,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2557,
+      "loinc_name_guess": "Hepatic function panel - Serum or Plasma"
+    },
+    {
+      "row_id": 2558,
+      "loinc_name_guess": "Alkaline phosphatase.liver 1 [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2559,
+      "loinc_name_guess": "Alkaline phosphatase.liver 2 [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2560,
+      "loinc_name_guess": "Alkaline phosphatase.liver 1 [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2561,
+      "loinc_name_guess": "Alkaline phosphatase.liver 2 [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2562,
+      "loinc_name_guess": "Liver Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2563,
+      "loinc_name_guess": "Hepatic function panel - Serum or Plasma"
+    },
+    {
+      "row_id": 2564,
+      "loinc_name_guess": "Hepatic function panel - Serum or Plasma"
+    },
+    {
+      "row_id": 2565,
+      "loinc_name_guess": "Microorganism identified in Serum"
+    },
+    {
+      "row_id": 2566,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2567,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2568,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2569,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2570,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2571,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2572,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2573,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2574,
+      "loinc_name_guess": "Cigarettes smoked per day"
+    },
+    {
+      "row_id": 2575,
+      "loinc_name_guess": "Tobacco smoking status"
+    },
+    {
+      "row_id": 2576,
+      "loinc_name_guess": "Macrophages [#/area] in Urine sediment by Microscopy"
+    },
+    {
+      "row_id": 2577,
+      "loinc_name_guess": "Macrophages [#/area] in Urine sediment by Microscopy"
+    },
+    {
+      "row_id": 2578,
+      "loinc_name_guess": "Macrophages in Urine sediment by Microscopy"
+    }
+  ],
+  "reflection": "Group 55 was grouped around the substrings `mikr`, `pak`/`pakk`, and `maks`, which mixed completely unrelated concepts together. The biggest gotcha was `maksa-1-is` / `maksa-2-is` and `s-maksa-1` / `s-maksa-2`: the name alone (`maksa` = liver) looks unspecific, and only the `u/l` values and adult reference limits (`<68` and `<12` U/L) reveal these are the liver-1 and liver-2 fractions of alkaline phosphatase isoenzymes (`S-AFOS-Is`), since the parent enzyme name (`AFOS`) was dropped from the local fraction code. Conversely, two large sets of codes had no mappable analyte at all: local numbered/occupational-health order packages (`fs-pak-1`, `fs-ttpaka`, `s-ttpaka`) and sample freezing/archiving codes (`s-pakkas*`, `f-pakkasl`, `b-pakk-e`, `p-pakk-si`, `sp-pakd`), where `N` flags in `test_outcome` reflect administrative completion texts rather than lab results. Finally, `tupakka` illustrates how an everyday Finnish noun (`tobacco`) paired with `u/24h` and deciles `[0..10]` cleanly identifies a clinical smoking-rate question (`Cigarettes smoked per day`), whereas having sample result text strings or local Finnish short descriptions would remove remaining ambiguity on `-mikrx`, `-mirc`, and `s-maksaab`."
+}

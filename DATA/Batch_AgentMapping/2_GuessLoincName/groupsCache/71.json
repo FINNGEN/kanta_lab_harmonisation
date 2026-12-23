@@ -1,0 +1,113 @@
+{
+  "rows": [
+    {
+      "row_id": 3179,
+      "loinc_name_guess": "Clot firmness at 10 minutes [Length] in Blood by EXTEM thromboelastometry"
+    },
+    {
+      "row_id": 3180,
+      "loinc_name_guess": "Clot firmness at 15 minutes [Length] in Blood by EXTEM thromboelastometry"
+    },
+    {
+      "row_id": 3181,
+      "loinc_name_guess": "Clot firmness at 5 minutes [Length] in Blood by EXTEM thromboelastometry"
+    },
+    {
+      "row_id": 3182,
+      "loinc_name_guess": "Clot formation time [Time] in Blood by EXTEM thromboelastometry"
+    },
+    {
+      "row_id": 3183,
+      "loinc_name_guess": "Clotting time [Time] in Blood by EXTEM thromboelastometry"
+    },
+    {
+      "row_id": 3184,
+      "loinc_name_guess": "Maximum clot firmness [Length] in Blood by EXTEM thromboelastometry"
+    },
+    {
+      "row_id": 3185,
+      "loinc_name_guess": "Maximum lysis [Ratio] in Blood by EXTEM thromboelastometry"
+    },
+    {
+      "row_id": 3186,
+      "loinc_name_guess": "Temperature [Temperature] in Arterial blood"
+    },
+    {
+      "row_id": 3187,
+      "loinc_name_guess": "Temperature [Temperature] in Arterial blood"
+    },
+    {
+      "row_id": 3188,
+      "loinc_name_guess": "Blood gas panel - Arterial blood"
+    },
+    {
+      "row_id": 3189,
+      "loinc_name_guess": "Temperature [Temperature] in Arterial blood"
+    },
+    {
+      "row_id": 3190,
+      "loinc_name_guess": "APTEM thromboelastometry panel - Blood"
+    },
+    {
+      "row_id": 3191,
+      "loinc_name_guess": "EXTEM thromboelastometry panel - Blood"
+    },
+    {
+      "row_id": 3192,
+      "loinc_name_guess": "FIBTEM thromboelastometry panel - Blood"
+    },
+    {
+      "row_id": 3193,
+      "loinc_name_guess": "HEPTEM thromboelastometry panel - Blood"
+    },
+    {
+      "row_id": 3194,
+      "loinc_name_guess": "INTEM thromboelastometry panel - Blood"
+    },
+    {
+      "row_id": 3195,
+      "loinc_name_guess": "Thromboelastometry (ROTEM) panel - Blood"
+    },
+    {
+      "row_id": 3196,
+      "loinc_name_guess": "Thromboelastometry panel - Blood"
+    },
+    {
+      "row_id": 3197,
+      "loinc_name_guess": "Temperature [Temperature] in Blood"
+    },
+    {
+      "row_id": 3198,
+      "loinc_name_guess": "Temperature [Temperature] in Blood"
+    },
+    {
+      "row_id": 3199,
+      "loinc_name_guess": "Clot firmness at 10 minutes [Length] in Blood by FIBTEM thromboelastometry"
+    },
+    {
+      "row_id": 3200,
+      "loinc_name_guess": "Clot firmness at 15 minutes [Length] in Blood by FIBTEM thromboelastometry"
+    },
+    {
+      "row_id": 3201,
+      "loinc_name_guess": "Clot firmness at 5 minutes [Length] in Blood by FIBTEM thromboelastometry"
+    },
+    {
+      "row_id": 3202,
+      "loinc_name_guess": "Maximum clot firmness [Length] in Blood by FIBTEM thromboelastometry"
+    },
+    {
+      "row_id": 3203,
+      "loinc_name_guess": "Body temperature [Temperature]"
+    },
+    {
+      "row_id": 3204,
+      "loinc_name_guess": "Temperature [Temperature] in Venous blood"
+    },
+    {
+      "row_id": 3205,
+      "loinc_name_guess": "Temperature [Temperature] in Venous blood"
+    }
+  ],
+  "reflection": "This group consists of ROTEM thromboelastometry sub-parameters and panels alongside blood gas temperature codes. A key ambiguity in the ROTEM rows (`-extem/*`, `fibtem/*`, and `b-*tem`) is that `LongName` is completely empty, and the `b-*tem` / `b-rotem` / `b-tem` rows have 100% missing values—indicating they are panel order codes, though whether LOINC models each specific reagent (`EXTEM`, `FIBTEM`, `INTEM`, `APTEM`, `HEPTEM`) as distinct panels or under generic thromboelastometry panels depends on exact LOINC release coverage. Similarly, `ab-vkteho` has 57,639 records with 100% missing values and no `LongName`; interpreting `vk` as *verikaasu* (blood gas) and `teho` as ICU (*teho-osasto*) identifies it as an arterial blood gas panel order, whereas `ab-vktemp` is ambiguous between an ICU/blood-gas temperature parameter and a blood-gas temperature order entry. For `temp` (row 3203), `value_missing_p` is 0.62% yet `evidence_level` is `name` with no deciles or unit, suggesting non-numeric text entries or unparsed values. Providing `LongName` or linked sub-component codes from the ordering hierarchy would disambiguate `ab-vkteho` and `ab-vktemp` and confirm panel structure for the `b-*tem` codes."
+}

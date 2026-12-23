@@ -1,0 +1,586 @@
+{
+  "rows": [
+    {
+      "row_id": 3436,
+      "omop_concept_id": "3024226",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen by Other stain",
+      "reasoning": "Microscopic observation bcs ervr stands for Finnish erikoisvarjays (special stain microscopy) ; [Identifier] bcs qualitative morphological finding ; in Specimen bcs no specimen prefix in -ervr ; by Other stain bcs ervr specifies special stain not named as Gram, acid-fast, or Giemsa",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "evidence_level is name only with 100% missing values and no LongName to confirm the specific special stain"
+        }
+      ]
+    },
+    {
+      "row_id": 3437,
+      "omop_concept_id": "46236971",
+      "omop_concept_name": "CD34 dose in hematopoietic progenitor cell transfusion [#/mass] per recipient body mass",
+      "reasoning": "CD34 dose in hematopoietic progenitor cell transfusion bcs afer-cd34 measures CD34+ stem cells in apheresis product ; [#/mass] per recipient body mass bcs UNIT e6/kg and values 1.71-10.96 match target_unit 10*6/kg",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3438,
+      "omop_concept_id": "3042668",
+      "omop_concept_name": "Hematocrit [Volume Fraction] of Stem cell product by calculation",
+      "reasoning": "Hematocrit bcs hkr in afer-hkr ; [Volume Fraction] bcs UNIT osuus (fraction) and values 0.01-0.13 ; of Stem cell product bcs afer- prefix in stem cell apheresis series ; by calculation bcs no un-methoded stem cell product hematocrit candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "by calculation is not stated in afer-hkr, and target_unit is % whereas UNIT is osuus (pure fraction)"
+        }
+      ]
+    },
+    {
+      "row_id": 3439,
+      "omop_concept_id": "36660486",
+      "omop_concept_name": "Leukocytes [#/volume] in Stem cell product",
+      "reasoning": "Leukocytes bcs leuk in afer-leuk ; [#/volume] bcs UNIT e9/l and values 157.8-388.5 match target_unit 10*9/L ; in Stem cell product bcs afer- prefix alongside afer-cd34 and afer-mns indicates stem cell apheresis product",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3047146",
+          "reason": "afer- could refer more generally to a Blood product unit rather than specifically a Stem cell product"
+        }
+      ]
+    },
+    {
+      "row_id": 3440,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "afer-leukt with UNIT e9/tuote (values 33.71-130.7) is total Leukocytes [#] per apheresis product, but the candidate list only has Leukocytes [#/volume] or Nucleated cells [#] in Blood product unit (different analyte)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3441,
+      "omop_concept_id": "36031359",
+      "omop_concept_name": "Mononuclear cell dose in hematopoietic progenitor cell transfusion [#/mass]",
+      "reasoning": "Mononuclear cell dose in hematopoietic progenitor cell transfusion bcs mns in afer-mns ; [#/mass] bcs UNIT e8/kg and values 2.25-6.94 match MNC dose per kg recipient body weight",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3442,
+      "omop_concept_id": "36031203",
+      "omop_concept_name": "Mononuclear cells [#] in Blood product unit",
+      "reasoning": "Mononuclear cells bcs mns in afer-mnst ; [#] bcs t (tuote) and UNIT e9/tuote with values 18.17-55.92 match target_unit 10*9 ; in Blood product unit bcs afer- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3443,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "afer-trom (UNIT e9/l, values 480-3135) is Platelets [#/volume] in an apheresis / stem cell product, whereas all platelet candidates are for patient Blood, Plasma, Cord blood, or Platelet rich plasma (wrong specimen)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3444,
+      "omop_concept_id": "40771922",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs egfr in b-egfr-pt ; [Volume Rate/Area] bcs values 33-89 fit mL/min/1.73m2 ; in Serum, Plasma or Blood bcs b- prefix ; by based on 1.73 sq M bcs no specific equation is named in b-egfr-pt",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3445,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs verab (veriryhmavasta-aineet) in b-verab-o ; [Presence] bcs -o suffix and pos_neg_p POS 21%, NEG 79% ; in Serum or Plasma bcs standard specimen for blood group antibody screen despite b- whole blood collection prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME carries Blood prefix (b-) while the candidate specimen is Serum or Plasma (plasma is separated from the EDTA blood sample in the lab)"
+        }
+      ]
+    },
+    {
+      "row_id": 3446,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "cerad is the non-laboratory CERAD cognitive/neuropsychological assessment battery; no CERAD-specific concept is in the candidate list (only generic Neuropsychological battery)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3447,
+      "omop_concept_id": "40771922",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfr in p-gfr-kre ; [Volume Rate/Area] bcs values 46-109 fit mL/min/1.73m2 ; in Serum, Plasma or Blood bcs p- prefix ; by based on 1.73 sq M bcs kre names creatinine without specifying CKD-EPI vs MDRD vs Schwartz",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40764999",
+          "reason": "Creatinine-based CKD-EPI is the most common creatinine eGFR formula in Finland if p-gfr-kre uses CKD-EPI"
+        },
+        {
+          "omop_concept_id": "46236952",
+          "reason": "Creatinine-based MDRD is an alternative equation used by older creatinine-based eGFR implementations"
+        }
+      ]
+    },
+    {
+      "row_id": 3448,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfr in p-gfreepi ; [Volume Rate/Area] bcs UNIT ml/min/173m2, values 22.7-74, and reference_ranges AF[69,] AM[59,] ; in Serum, Plasma or Blood bcs p- prefix ; by Creatinine-based formula (CKD-EPI)/1.73 sq M bcs epi in p-gfreepi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3449,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfr in p-gfreepi ; [Volume Rate/Area] bcs pos_neg_p ABOVE 98% (censored quantitative values like >90) and reference_ranges AF[69,] AM[69,] ; in Serum, Plasma or Blood bcs p- prefix ; by Creatinine-based formula (CKD-EPI)/1.73 sq M bcs epi in p-gfreepi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3450,
+      "omop_concept_id": "40771922",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfr in p-gfrtest ; [Volume Rate/Area] bcs values 70.8-110.5 and test_outcome N[1166] fit mL/min/1.73m2 ; in Serum, Plasma or Blood bcs p- prefix ; by based on 1.73 sq M bcs no formula is stated in p-gfrtest",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3451,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Only Pt- (patient) and -r (exercise/functional test) can be read from pt-ar-r; the ar component cannot be reliably identified to choose between cardiac, vascular, or allergy/airway exercise tests",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3452,
+      "omop_concept_id": "609162",
+      "omop_concept_name": "Atherosclerotic cardiovascular disease risk assessment score",
+      "reasoning": "Atherosclerotic cardiovascular disease risk assessment score bcs cert in pt-cert stands for Coronary Event Risk Test (ceramide-based cardiovascular risk score) ; in Patient bcs pt- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "CERT is a specific 0-12 ceramide-based coronary event risk score not present in LOINC/SNOMED candidates; 609162 is a generic ASCVD score"
+        }
+      ]
+    },
+    {
+      "row_id": 3453,
+      "omop_concept_id": "40771922",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfr-arv (estimated GFR) ; [Volume Rate/Area] bcs values 46.2-104.7 and target_unit mL/min fit indexed eGFR despite UNIT ml/min omitting /173m2 ; in Serum, Plasma or Blood bcs pt-gfr-arv ; by based on 1.73 sq M bcs no formula stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is ml/min rather than ml/min/173m2; if BSA-unadjusted GFR [Volume/time] was measured, no unindexed GFR candidate is in the table"
+        }
+      ]
+    },
+    {
+      "row_id": 3454,
+      "omop_concept_id": "40771922",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfr-las (laskettu GFR, calculated GFR) ; [Volume Rate/Area] bcs standard reporting for calculated GFR in Finland despite missing unit and values ; in Serum, Plasma or Blood bcs pt-gfr-las ; by based on 1.73 sq M bcs no specific equation stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3455,
+      "omop_concept_id": "40771922",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfre in pt-gfre-3 ; [Volume Rate/Area] bcs UNIT ml/min/173m2 and values 11-77 ; in Serum, Plasma or Blood bcs pt- prefix ; by based on 1.73 sq M bcs -3 does not identify a specific equation",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40764999",
+          "reason": "Local suffix -3 may denote a specific formula such as CKD-EPI"
+        }
+      ]
+    },
+    {
+      "row_id": 3456,
+      "omop_concept_id": "40771922",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfre in pt-gfre-3 ; [Volume Rate/Area] bcs values 33-96 and reference_ranges AF[60,] AM[60,] ; in Serum, Plasma or Blood bcs pt- prefix ; by based on 1.73 sq M bcs -3 does not identify a specific equation",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40764999",
+          "reason": "Local suffix -3 may denote a specific formula such as CKD-EPI"
+        }
+      ]
+    },
+    {
+      "row_id": 3457,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfre in pt-gfreep ; [Volume Rate/Area] bcs UNIT ml/min/173m2, values 43-96, and reference_ranges AF[60,] AM[60,] ; in Serum, Plasma or Blood bcs pt- prefix ; by Creatinine-based formula (CKD-EPI)/1.73 sq M bcs ep in pt-gfreep (truncated pt-gfreepi)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3458,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfre in pt-gfreep ; [Volume Rate/Area] bcs values 48-100 and reference_ranges AF[69,] AM[59,] ; in Serum, Plasma or Blood bcs pt- prefix ; by Creatinine-based formula (CKD-EPI)/1.73 sq M bcs ep in pt-gfreep (truncated pt-gfreepi)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3459,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfre in pt-gfreepi ; [Volume Rate/Area] bcs values 34-93 and reference_ranges AF[60,] AM[60,] confirm /1.73m2 despite UNIT ml/min (0% share) ; in Serum, Plasma or Blood bcs pt- prefix ; by Creatinine-based formula (CKD-EPI)/1.73 sq M bcs epi in pt-gfreepi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3460,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfre in pt-gfreepi ; [Volume Rate/Area] bcs UNIT ml/min/173m2, values 39-105, and reference_ranges AF[69,] AM[60,] ; in Serum, Plasma or Blood bcs pt- prefix ; by Creatinine-based formula (CKD-EPI)/1.73 sq M bcs epi in pt-gfreepi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3461,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfre in pt-gfreepi ; [Volume Rate/Area] bcs corrected UNIT ml/min/173m2, values 41.4-97.1, and reference_ranges AF[60,] AM[60,] ; in Serum, Plasma or Blood bcs pt- prefix ; by Creatinine-based formula (CKD-EPI)/1.73 sq M bcs epi in pt-gfreepi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3462,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfre in pt-gfreepi ; [Volume Rate/Area] bcs pos_neg_p ABOVE 87% (censored quantitative values like >90) and reference_ranges AF[77,] AM[69,] ; in Serum, Plasma or Blood bcs pt- prefix ; by Creatinine-based formula (CKD-EPI)/1.73 sq M bcs epi in pt-gfreepi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3463,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfre in pt-gfreepio1 ; [Volume Rate/Area] bcs UNIT ml/min/173m2 and values 63-99 ; in Serum, Plasma or Blood bcs pt- prefix ; by Creatinine-based formula (CKD-EPI)/1.73 sq M bcs epi in pt-gfreepio1",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The local o1 suffix in pt-gfreepio1 is unexplained"
+        }
+      ]
+    },
+    {
+      "row_id": 3464,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfre in pt-gfreepio1 ; [Volume Rate/Area] bcs values 21-64 and pos_neg_p ABOVE 43% fit eGFR censored above 60 mL/min/1.73m2 ; in Serum, Plasma or Blood bcs pt- prefix ; by Creatinine-based formula (CKD-EPI)/1.73 sq M bcs epi in pt-gfreepio1",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The local o1 suffix in pt-gfreepio1 is unexplained"
+        }
+      ]
+    },
+    {
+      "row_id": 3465,
+      "omop_concept_id": "36660257",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine and Cystatin C-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfre in pt-gfrekce ; [Volume Rate/Area] bcs UNIT ml/min/173m2, values 19-84, and reference_ranges AF[77,] AM[77,] ; in Serum, Plasma or Blood bcs pt- prefix ; by Creatinine and Cystatin C-based formula (CKD-EPI)/1.73 sq M bcs kce (Kreatiniini + Cystatin C + CKD-EPI)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3466,
+      "omop_concept_id": "36660257",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine and Cystatin C-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfre in pt-gfrekce ; [Volume Rate/Area] bcs values 22-87 and reference_ranges AF[59,] AM[59,] ; in Serum, Plasma or Blood bcs pt- prefix ; by Creatinine and Cystatin C-based formula (CKD-EPI)/1.73 sq M bcs kce (Kreatiniini + Cystatin C + CKD-EPI)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3467,
+      "omop_concept_id": "40771922",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfre in pt-gfrekre ; [Volume Rate/Area] bcs values 46-95 and reference_ranges AF[59,] ; in Serum, Plasma or Blood bcs pt- prefix ; by based on 1.73 sq M bcs kre names creatinine without specifying CKD-EPI vs MDRD vs Schwartz",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40764999",
+          "reason": "Creatinine-based CKD-EPI is the most common adult creatinine eGFR formula in Finland"
+        },
+        {
+          "omop_concept_id": "46236952",
+          "reason": "Creatinine-based MDRD is an alternative creatinine-based eGFR equation"
+        }
+      ]
+    },
+    {
+      "row_id": 3468,
+      "omop_concept_id": "3029859",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Cystatin C-based formula/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfre in pt-gfrekys ; [Volume Rate/Area] bcs UNIT ml/min/173m2, values 12-79, and reference_ranges AF[60,] AM[60,] ; in Serum, Plasma or Blood bcs pt- prefix ; by Cystatin C-based formula/1.73 sq M bcs kys (kystatiini C) in pt-gfrekys",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3469,
+      "omop_concept_id": "3029859",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Cystatin C-based formula/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfre in pt-gfrekys ; [Volume Rate/Area] bcs values 22-94 and reference_ranges AF[60,] AM[60,] ; in Serum, Plasma or Blood bcs pt- prefix ; by Cystatin C-based formula/1.73 sq M bcs kys (kystatiini C) in pt-gfrekys",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3470,
+      "omop_concept_id": "40771922",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfre in pt-gfreyhd ; [Volume Rate/Area] bcs UNIT ml/min/173m2 and values 22-92 ; in Serum, Plasma or Blood bcs pt- prefix ; by based on 1.73 sq M bcs yhd (yhdistetty = combined) does not specify CKD-EPI vs other combined equations",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36660257",
+          "reason": "Combined creatinine and cystatin C CKD-EPI equation is a candidate if pt-gfreyhd uses CKD-EPI rather than another combined formula (e.g. mean of LM-rev and CAPA)"
+        }
+      ]
+    },
+    {
+      "row_id": 3471,
+      "omop_concept_id": "618886",
+      "omop_concept_name": "Peak expiratory flow rate after exercise",
+      "reasoning": "Peak expiratory flow rate bcs pef in pt-pef-ras ; after exercise bcs ras (rasitus = exercise) in pt-pef-ras ; no LOINC post-exercise PEF candidate exists so SNOMED is used",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4106714",
+          "reason": "Generic Peak expiratory flow measurement if pt-pef-ras orders the whole exercise challenge series rather than only post-exercise PEF"
+        }
+      ]
+    },
+    {
+      "row_id": 3472,
+      "omop_concept_id": "3033688",
+      "omop_concept_name": "Peak flow meter device panel",
+      "reasoning": "Peak flow meter device panel bcs pt-pef-vrk (PEF-vuorokausiseuranta, diurnal peak expiratory flow monitoring series) with 100% missing values represents the monitoring panel order",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4106714",
+          "reason": "Peak expiratory flow measurement (SNOMED) if treated as a single generic PEF observation rather than a device panel"
+        }
+      ]
+    },
+    {
+      "row_id": 3473,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-cer1 (Ceramide d18:1/16:0, N-palmitoylsphingosine, UNIT umol/l, values 0.196-0.345) has no single ceramide concentration candidate in the table (only fatty acid C16:0, C16:0 acylcarnitine, and molar ratio candidates)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3474,
+      "omop_concept_id": "1002011",
+      "omop_concept_name": "N-Palmitoylsphingosine/N-Lignoceroylsphingosine [Molar ratio] in Plasma",
+      "reasoning": "N-Palmitoylsphingosine/N-Lignoceroylsphingosine bcs cer1/3 is Cer(d18:1/16:0)/Cer(d18:1/24:0) ; [Molar ratio] bcs values 0.072-0.127 match the dimensionless ratio (0.270/2.730=0.099) while UNIT umol/l is an erroneous unit ; in Plasma bcs s- serum/plasma ceramide panel",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3475,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-cer2 (Ceramide d18:1/18:0, N-stearoylsphingosine, UNIT umol/l, values 0.064-0.148) has no single ceramide concentration candidate in the table (only fatty acid Octadecanoate C18:0 and molar ratio candidates)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3476,
+      "omop_concept_id": "1001574",
+      "omop_concept_name": "N-Stearoylsphingosine/N-Lignoceroylsphingosine [Molar ratio] in Plasma",
+      "reasoning": "N-Stearoylsphingosine/N-Lignoceroylsphingosine bcs cer2/3 is Cer(d18:1/18:0)/Cer(d18:1/24:0) ; [Molar ratio] bcs values 0.022-0.053 match the dimensionless ratio (0.100/2.730=0.037) while UNIT umol/l is an erroneous unit ; in Plasma bcs s- serum/plasma ceramide panel",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3477,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-cer3 (Ceramide d18:1/24:0, N-lignoceroylsphingosine, UNIT umol/l, values 1.873-3.794) has no single ceramide concentration candidate in the table",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3478,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-cer4 (Ceramide d18:1/24:1, N-nervonoylsphingosine, UNIT umol/l, values 0.977-1.933) has no single ceramide concentration candidate in the table",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3479,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-cer4/3 (Ceramide d18:1/24:1 / Ceramide d18:1/24:0 molar ratio, values 0.374-0.702) has no N-nervonoylsphingosine/N-lignoceroylsphingosine ratio candidate in the table",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3480,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-seer.tip names only serum (seer) and drop/sample (tip) with no identifiable analyte",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3481,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-seerumi names only the specimen (seerumi = serum) with no identifiable analyte",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3482,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-seerumn names only a serum sample (seerumn = seeruminayte) with no identifiable analyte",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3483,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-seerutip names only serum (seerutip) with no identifiable analyte",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3484,
+      "omop_concept_id": "3024614",
+      "omop_concept_name": "Yersinia enterocolitica O:3 Ab [Titer] in Serum",
+      "reasoning": "Yersinia enterocolitica O:3 Ab bcs yer3ab in s-yer3ab ; [Titer] bcs UNIT titre, values 40-640, and reference_ranges AF[,320] AM[,320] ; in Serum bcs s- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3485,
+      "omop_concept_id": "3024614",
+      "omop_concept_name": "Yersinia enterocolitica O:3 Ab [Titer] in Serum",
+      "reasoning": "Yersinia enterocolitica O:3 Ab bcs yer3ab in s-yer3ab ; [Titer] bcs pos_neg_p BELOW 98% (censored titers like <40) and reference_ranges AF[,320] AM[,320] ; in Serum bcs s- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3486,
+      "omop_concept_id": "3028504",
+      "omop_concept_name": "Yersinia enterocolitica O:9 Ab [Titer] in Serum",
+      "reasoning": "Yersinia enterocolitica O:9 Ab bcs yer9ab in s-yer9ab ; [Titer] bcs UNIT titre, values 40-1280, and reference_ranges AF[,160] ; in Serum bcs s- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3487,
+      "omop_concept_id": "3028504",
+      "omop_concept_name": "Yersinia enterocolitica O:9 Ab [Titer] in Serum",
+      "reasoning": "Yersinia enterocolitica O:9 Ab bcs yer9ab in s-yer9ab ; [Titer] bcs pos_neg_p BELOW 99% (censored titers) and reference_ranges AF[,160] AM[,160] ; in Serum bcs s- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3488,
+      "omop_concept_id": "3040926",
+      "omop_concept_name": "Yersinia pseudotuberculosis 1 Ab [Titer] in Serum",
+      "reasoning": "Yersinia pseudotuberculosis 1 Ab bcs yerp1ab in s-yerp1ab ; [Titer] bcs UNIT titre, values 40-80, and reference_ranges AF[,160] AM[,160] ; in Serum bcs s- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3489,
+      "omop_concept_id": "3040926",
+      "omop_concept_name": "Yersinia pseudotuberculosis 1 Ab [Titer] in Serum",
+      "reasoning": "Yersinia pseudotuberculosis 1 Ab bcs yerp1ab in s-yerp1ab ; [Titer] bcs pos_neg_p BELOW 99% (censored titers) and reference_ranges AF[,160] AM[,160] ; in Serum bcs s- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3490,
+      "omop_concept_id": "3040944",
+      "omop_concept_name": "Yersinia pseudotuberculosis 3 Ab [Titer] in Serum",
+      "reasoning": "Yersinia pseudotuberculosis 3 Ab bcs yerp3ab in s-yerp3ab ; [Titer] bcs pos_neg_p BELOW 99% (censored titers) and reference_ranges AF[,160] AM[,160] ; in Serum bcs s- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3491,
+      "omop_concept_id": "3042033",
+      "omop_concept_name": "Yersinia sp Ab [Presence] in Serum",
+      "reasoning": "Yersinia sp Ab bcs yersa in s-yersabl without IgG/IgM/IgA class specified ; [Presence] bcs bl (immunoblot) qualitative result and 100% missing numeric values ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033701",
+          "reason": "Immunoblot concept exists for IgG (3033701), IgM (3052065), and IgA (3034960), but s-yersabl does not specify an immunoglobulin class and no unclassed Yersinia sp Ab [Presence] in Serum by Immunoblot candidate is present"
+        }
+      ]
+    },
+    {
+      "row_id": 3492,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "seerumi names only the specimen (serum) with no identifiable analyte",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3493,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "seerumi10 names only serum (seerumi) with a numeric suffix and no identifiable analyte",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3494,
+      "omop_concept_id": "3018418",
+      "omop_concept_name": "pH of Serum or Plasma",
+      "reasoning": "pH bcs ph in seeruminph and values 7.34-7.45 (UNIT 1) ; of Serum or Plasma bcs seerumin (serum) in seeruminph",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3495,
+      "omop_concept_id": "3018418",
+      "omop_concept_name": "pH of Serum or Plasma",
+      "reasoning": "pH bcs ph in seeruminph and values 7.34-7.46 ; of Serum or Plasma bcs seerumin (serum) in seeruminph",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3496,
+      "omop_concept_id": "35976969",
+      "omop_concept_name": "EGFR gene amplification measurement",
+      "reasoning": "EGFR gene amplification measurement bcs egfrish in ts-egfrish tests EGFR gene amplification by in situ hybridization in tissue; chosen despite in_target=FALSE because no in_target candidate covers EGFR amplification (only ERBB2 amplification, EGFR protein Ag, or EGFR mutations)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Concept 35976969 has in_target=FALSE (OMOP Genomic) and omits Tissue specimen and ISH method"
+        }
+      ]
+    }
+  ],
+  "reflection": "Group 78 consists primarily of eGFR codes (`p-gfr*`, `pt-gfr*`, `b-egfr-pt`), Yersinia serology (`s-yer*`), stem cell apheresis measurements (`afer-*`), ceramides (`s-cer*`), serum pH (`seeruminph`), and a few heterogeneous functional/specimen codes. **Mapped cleanly:** All eGFR codes (CKD-EPI, Creatinine+Cystatin C CKD-EPI, Cystatin C, and generic eGFR where no specific formula was stated), `s-yer3ab`/`s-yer9ab`/`s-yerp1ab`/`s-yerp3ab` (both `titre` rows and `BELOW 98-99%` censored-titer rows), `seeruminph`, `b-verab-o`, `-ervr`, and most `afer-*` codes (`afer-cd34`, `afer-hkr`, `afer-leuk`, `afer-mns`, `afer-mnst`). **Important unit/naming findings:** On `s-cer1/3` and `s-cer2/3`, the `UNIT` was erroneously recorded as `umol/l`, but the deciles (`0.072-0.127` and `0.022-0.053`) match the exact molar ratios of `s-cer1/s-cer3` and `s-cer2/s-cer3`, allowing confident mapping to `1002011` and `1001574` (`N-Palmitoylsphingosine/N-Lignoceroylsphingosine` and `N-Stearoylsphingosine/N-Lignoceroylsphingosine`). Note that LOINC names these ceramides as `N-*sphingosine`, so the earlier guesses using `Ceramide (d18:1/...)` retrieved unrelated fatty acids/acylcarnitines (`Palmitate`, `Octadecanoate`, `Palmitoylcarnitine`) and missed the single ceramide concentrations (`s-cer1`, `s-cer2`, `s-cer3`, `s-cer4`) and `s-cer4/3`. **Gaps in the candidate list / unmapped rows:** `afer-leukt` (lacks `Leukocytes [#] in Blood product unit`), `afer-trom` (lacks `Platelets [#/volume] in Blood product unit`), `s-cer1`/`s-cer2`/`s-cer3`/`s-cer4`/`s-cer4/3`, `cerad` (non-lab cognitive battery), `pt-ar-r` (unclear abbreviation `ar`), and serum-specimen-only codes (`s-seer.tip`, `s-seerumi`, `s-seerumn`, `s-seerutip`, `seerumi`, `seerumi10`) were left unmapped. Finally, `ts-egfrish` required an `in_target=FALSE` OMOP Genomic concept (`35976969`) because no `in_target` concept represents EGFR gene amplification."
+}

@@ -1,0 +1,426 @@
+{
+  "rows": [
+    {
+      "row_id": 1075,
+      "omop_concept_id": "3029984",
+      "omop_concept_name": "BRCA1+BRCA2 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "BRCA1+BRCA2 gene targeted mutation analysis bcs brcamut ; nominal/qualitative molecular analysis bcs value_missing_p 100 and N[30] ; in Blood or Tissue bcs prefix b- (Blood) ; by Molecular genetics method bcs mut (mutation analysis)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36660362",
+          "reason": "Could be right if b-brcamut performs full sequencing plus deletion/duplication analysis rather than targeted mutation analysis."
+        },
+        {
+          "omop_concept_id": "40762134",
+          "reason": "Could be right if the code reports the nominal list of mutations tested for rather than the analysis result."
+        }
+      ]
+    },
+    {
+      "row_id": 1076,
+      "omop_concept_id": "1616323",
+      "omop_concept_name": "Hereditary breast and gynecologic cancer multigene analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "Hereditary breast and gynecologic cancer multigene analysis bcs brovmut (breast and ovarian cancer mutations) ; multigene analysis bcs mut panel in germline Blood ; in Blood or Tissue bcs prefix b- (Blood) ; by Molecular genetics method bcs mut",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1616537",
+          "reason": "Could be right if the panel covers broader hereditary cancer syndromes beyond breast and gynecologic cancers."
+        }
+      ]
+    },
+    {
+      "row_id": 1077,
+      "omop_concept_id": "3033236",
+      "omop_concept_name": "Creatine kinase.MB [Mass/volume] in Blood",
+      "reasoning": "Creatine kinase.MB bcs ckmbm ; [Mass/volume] bcs m (mass) and deciles 1.1-4.5 with BELOW 34% matching ug/L ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1078,
+      "omop_concept_id": "1092197",
+      "omop_concept_name": "Hereditary nonpolyposis colorectal cancer multigene analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "Hereditary nonpolyposis colorectal cancer multigene analysis bcs crcmut in Blood (colorectal cancer germline panel) ; in Blood or Tissue bcs prefix b- (Blood) ; by Molecular genetics method bcs mut",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1616537",
+          "reason": "Could be right if b-crcmut includes polyposis or other hereditary cancer genes beyond nonpolyposis colorectal cancer."
+        },
+        {
+          "omop_concept_id": "645830",
+          "reason": "Out-of-target concept covering hereditary gastrointestinal cancer multigene analysis more broadly."
+        }
+      ]
+    },
+    {
+      "row_id": 1079,
+      "omop_concept_id": "3010375",
+      "omop_concept_name": "cycloSPORINE [Mass/volume] in Blood",
+      "reasoning": "cycloSPORINE bcs cya ; [Mass/volume] bcs UNIT ug/l and deciles 88-337 ; in Blood bcs prefix b- ; no method bcs mit meaning is ambiguous (measurement or immunoassay)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013480",
+          "reason": "Could be right if -mit denotes an immunoassay method (such as EMIT) rather than generic measurement."
+        },
+        {
+          "omop_concept_id": "3020219",
+          "reason": "Could be right if -mit indicates an assay measuring cyclosporine plus metabolites, consistent with higher deciles."
+        }
+      ]
+    },
+    {
+      "row_id": 1080,
+      "omop_concept_id": "40758926",
+      "omop_concept_name": "cycloSPORINE [Mass/volume] in Blood by LC/MS/MS",
+      "reasoning": "cycloSPORINE bcs cya ; [Mass/volume] bcs UNIT ug/l and deciles 59-270 ; in Blood bcs prefix b- ; by LC/MS/MS bcs suffix -ms",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1081,
+      "omop_concept_id": "40758926",
+      "omop_concept_name": "cycloSPORINE [Mass/volume] in Blood by LC/MS/MS",
+      "reasoning": "cycloSPORINE bcs cya ; [Mass/volume] bcs BELOW 85% confirms quantitative reporting and ug/L is standard in Finnish labs ; in Blood bcs prefix b- ; by LC/MS/MS bcs suffix -ms",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or numeric deciles are present on this row to directly confirm mass concentration over molar concentration."
+        }
+      ]
+    },
+    {
+      "row_id": 1082,
+      "omop_concept_id": "3027924",
+      "omop_concept_name": "HLA-A+B+C (class I) [Type]",
+      "reasoning": "HLA-A+B+C (class I) bcs hla1 ; [Type] bcs HLA typing ; no specimen in LOINC concept name while prefix b- indicates Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3007245",
+          "reason": "Could be right if the kidney transplant HLA class I typing (mun) only covers HLA-A and HLA-B without HLA-C."
+        }
+      ]
+    },
+    {
+      "row_id": 1083,
+      "omop_concept_id": "43533999",
+      "omop_concept_name": "Cancer related multigene analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "Cancer related multigene analysis bcs myelmut (myeloid neoplasm mutation panel) ; in Blood or Tissue bcs prefix b- (Blood) ; by Molecular genetics method bcs mut",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1989047",
+          "reason": "Specifies myeloproliferative neoplasm, which is narrower than myeloid neoplasms overall."
+        },
+        {
+          "omop_concept_id": "1091097",
+          "reason": "Specifies acute myeloid leukemia, which is narrower than myeloid neoplasms overall."
+        }
+      ]
+    },
+    {
+      "row_id": 1084,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "bm-mrdmut is a minimal residual disease (MRD) gene mutation analysis in bone marrow, but no candidate covers MRD mutation analysis in bone marrow (1552090 is a CPT4 code for cell-free DNA and 43533999 lacks MRD specificity and Bone marrow specimen)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1085,
+      "omop_concept_id": "43533999",
+      "omop_concept_name": "Cancer related multigene analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "Cancer related multigene analysis bcs myelmut (myeloid neoplasm mutation panel) ; in Blood or Tissue bcs prefix bm- (Bone marrow, closest available specimen) ; by Molecular genetics method bcs mut",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1989047",
+          "reason": "Specifies myeloproliferative neoplasm, which is narrower than myeloid neoplasms overall."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidates specify Blood or Tissue rather than Bone marrow specifically."
+        }
+      ]
+    },
+    {
+      "row_id": 1086,
+      "omop_concept_id": "3029581",
+      "omop_concept_name": "Direct antiglobulin test.unspecified reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.unspecified reagent bcs coombs,suora (direct Coombs with no reagent stated) ; [Presence] bcs POS 8%, NEG 75% (83%) ; on Red Blood Cells bcs inherent system of direct Coombs (no prefix stated)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022907",
+          "reason": "Could be right if routine direct Coombs screening is performed with polyspecific reagent."
+        }
+      ]
+    },
+    {
+      "row_id": 1087,
+      "omop_concept_id": "40759592",
+      "omop_concept_name": "Direct antiglobulin test.complement C3c specific reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.complement C3c specific reagent bcs cmbc3c ; [Presence] bcs NEG 99% ; on Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1088,
+      "omop_concept_id": "40758895",
+      "omop_concept_name": "Direct antiglobulin test.complement C3d specific reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.complement C3d specific reagent bcs cmbc3d ; [Presence] bcs POS 2%, NEG 96% (98%) ; on Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1089,
+      "omop_concept_id": "40758896",
+      "omop_concept_name": "Direct antiglobulin test.IgA specific reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.IgA specific reagent bcs cmbiga ; [Presence] bcs NEG 98% ; on Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1090,
+      "omop_concept_id": "40758897",
+      "omop_concept_name": "Direct antiglobulin test.IgG specific reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.IgG specific reagent bcs cmbigg ; [Presence] bcs POS 9%, NEG 88% (97%) ; on Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1091,
+      "omop_concept_id": "40758898",
+      "omop_concept_name": "Direct antiglobulin test.IgM specific reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.IgM specific reagent bcs cmbigm ; [Presence] bcs NEG 98% ; on Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1092,
+      "omop_concept_id": "3029581",
+      "omop_concept_name": "Direct antiglobulin test.unspecified reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.unspecified reagent bcs coombs,suora (no reagent stated) ; [Presence] bcs (kval) and POS 19%, NEG 52% ; on Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022907",
+          "reason": "Could be right if qualitative direct Coombs screening uses polyspecific reagent."
+        }
+      ]
+    },
+    {
+      "row_id": 1093,
+      "omop_concept_id": "40758895",
+      "omop_concept_name": "Direct antiglobulin test.complement C3d specific reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.complement C3d specific reagent bcs coombs-c3d ; [Presence] bcs POS 12% and qualitative test ; on Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1094,
+      "omop_concept_id": "40758897",
+      "omop_concept_name": "Direct antiglobulin test.IgG specific reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.IgG specific reagent bcs coombs-igg ; [Presence] bcs POS 20% and qualitative test ; on Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1095,
+      "omop_concept_id": "3029581",
+      "omop_concept_name": "Direct antiglobulin test.unspecified reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.unspecified reagent bcs coombso (no specific reagent stated) ; [Presence] bcs suffix o and POS 14%, NEG 81% (95%) ; on Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022907",
+          "reason": "Could be right if routine qualitative direct Coombs uses polyspecific reagent."
+        }
+      ]
+    },
+    {
+      "row_id": 1096,
+      "omop_concept_id": "40758895",
+      "omop_concept_name": "Direct antiglobulin test.complement C3d specific reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.complement C3d specific reagent bcs coomc3d ; [Presence] bcs POS 11%, NEG 15% and qualitative test ; on Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1097,
+      "omop_concept_id": "40758897",
+      "omop_concept_name": "Direct antiglobulin test.IgG specific reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.IgG specific reagent bcs coomigg ; [Presence] bcs POS 32%, NEG 6% and qualitative/ordinal DAT ; on Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021888",
+          "reason": "Could be right if the non-POS/NEG records are narrative interpretations rather than agglutination presence/grades."
+        }
+      ]
+    },
+    {
+      "row_id": 1098,
+      "omop_concept_id": "3029581",
+      "omop_concept_name": "Direct antiglobulin test.unspecified reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.unspecified reagent bcs coomspr (Coombs test at SPR/unspecified reagent) ; [Presence] bcs NEG 59% ; on Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022907",
+          "reason": "Could be right if the test uses polyspecific reagent."
+        }
+      ]
+    },
+    {
+      "row_id": 1099,
+      "omop_concept_id": "3011372",
+      "omop_concept_name": "Choriogonadotropin.beta subunit free [Multiple of the median] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin.beta subunit free bcs hcgbv (hCG beta vapaa/free) ; [Multiple of the median] bcs mom, UNIT ratio, and deciles 0.48-2.19 ; in Serum or Plasma bcs prenatal serum screening analyte (no prefix in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010164",
+          "reason": "Includes adjusted (matching k in kmom) and has higher usage, though omits free from beta subunit."
+        }
+      ]
+    },
+    {
+      "row_id": 1100,
+      "omop_concept_id": "3048559",
+      "omop_concept_name": "Fetal Nuchal fold [Multiple of the median] Thickness US",
+      "reasoning": "Fetal Nuchal fold Thickness US bcs nt (nuchal translucency) ; [Multiple of the median] bcs mom, UNIT ratio, and deciles 0.67-1.35 ; no maternal-weight-only adjustment stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40763531",
+          "reason": "Includes adjusted (matching k in kmom), though specifies adjusted for maternal weight while NT MoM is primarily gestational-age/CRL adjusted."
+        }
+      ]
+    },
+    {
+      "row_id": 1101,
+      "omop_concept_id": "3005785",
+      "omop_concept_name": "Creatine kinase.MB [Mass/volume] in Serum or Plasma",
+      "reasoning": "Creatine kinase.MB bcs ckmbm ; [Mass/volume] bcs m (mass), UNIT ug/l, and deciles 1-9 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1102,
+      "omop_concept_id": "3015040",
+      "omop_concept_name": "Creatine kinase.BB/Creatine kinase.total in Serum or Plasma",
+      "reasoning": "Creatine kinase.BB/Creatine kinase.total bcs ck-bb with BELOW 89% indicating quantitative reporting and % fraction as standard methodless LOINC property ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008994",
+          "reason": "Could be right if s-ck-bb is reported as enzymatic activity in U/L by electrophoresis rather than %."
+        },
+        {
+          "omop_concept_id": "3027227",
+          "reason": "Could be right if reported in % and electrophoresis method is intended."
+        }
+      ]
+    },
+    {
+      "row_id": 1103,
+      "omop_concept_id": "3008558",
+      "omop_concept_name": "Creatine kinase.MM/Creatine kinase.total in Serum or Plasma",
+      "reasoning": "Creatine kinase.MM/Creatine kinase.total bcs ck-mm, UNIT %, and deciles 91-100 ; in Serum or Plasma bcs prefix s- (Serum) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1104,
+      "omop_concept_id": "3016913",
+      "omop_concept_name": "Creatine kinase.MM [Enzymatic activity/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Creatine kinase.MM bcs ck-mm ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 56-641 ; in Serum or Plasma bcs prefix s- (Serum) ; by Electrophoresis bcs only Serum or Plasma [Enzymatic activity/volume] candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Electrophoresis method is not stated in the code s-ck-mm, though no methodless enzymatic activity candidate is available."
+        }
+      ]
+    },
+    {
+      "row_id": 1105,
+      "omop_concept_id": "3004376",
+      "omop_concept_name": "Choriogonadotropin [Multiple of the median] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin bcs hcgx ; [Multiple of the median] bcs mom, UNIT mom, and deciles 0.45-2.16 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008714",
+          "reason": "Could be right if x in hcgxmom denotes an adjusted MoM."
+        }
+      ]
+    },
+    {
+      "row_id": 1106,
+      "omop_concept_id": "3048559",
+      "omop_concept_name": "Fetal Nuchal fold [Multiple of the median] Thickness US",
+      "reasoning": "Fetal Nuchal fold Thickness US bcs nt (nuchal translucency) ; [Multiple of the median] bcs mom, UNIT mom, and deciles 0.8-1.45 ; prefix s- reflects serum-screening panel grouping rather than specimen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1107,
+      "omop_concept_id": "3029984",
+      "omop_concept_name": "BRCA1+BRCA2 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "BRCA1+BRCA2 gene targeted mutation analysis bcs brcamut ; in Blood or Tissue bcs prefix ts- (Tissue) ; by Molecular genetics method bcs mut",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36660362",
+          "reason": "Could be right if ts-brcamut performs full sequencing plus deletion/duplication analysis."
+        },
+        {
+          "omop_concept_id": "40762134",
+          "reason": "Could be right if the code reports the nominal list of tested mutations."
+        }
+      ]
+    },
+    {
+      "row_id": 1108,
+      "omop_concept_id": "43533999",
+      "omop_concept_name": "Cancer related multigene analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "Cancer related multigene analysis bcs ca1mut (cancer gene mutation panel 1) ; in Blood or Tissue bcs prefix ts- (Tissue) ; by Molecular genetics method bcs mut",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3049172",
+          "reason": "Could be right if ca1mut is mapped generically as a sequence variation panel."
+        }
+      ]
+    },
+    {
+      "row_id": 1109,
+      "omop_concept_id": "43533999",
+      "omop_concept_name": "Cancer related multigene analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "Cancer related multigene analysis bcs hs1mut (solid tumor hotspot mutation panel 1) ; in Blood or Tissue bcs prefix ts- (Tissue) ; by Molecular genetics method bcs mut",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3049172",
+          "reason": "Could be right if a generic sequence variation panel is preferred over inferring cancer from hs1mut."
+        }
+      ]
+    },
+    {
+      "row_id": 1110,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "vt-hcvkomb is a point-of-care combination test for both HCV antibodies and antigen; 43055007 only covers Ab (dropping Ag) and 21494565 is restricted to Serum without Rapid immunoassay and states core Ab+Ag",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Mapped 34 of 36 rows in group 23, with high certainty on the cyclosporine mass-spec (`b-cya-ms`), CK-MB mass (`b-ckmbmv`, `p-ckmbm`), `s-ck-mm` (`%`), `s-ntmom`, and reagent-specific direct Coombs (`e-cmb*`, `e-coom*`) tests. Two rows could not be mapped: `bm-mrdmut` (1084), because the candidate list only contained a CPT4 cell-free DNA MRD concept (`1552090`) rather than a bone marrow LOINC MRD concept, and `vt-hcvkomb` (1110), because no candidate combined HCV Ab+Ag with Blood/POC Rapid immunoassay (`43055007` dropped Ag and `21494565` was Serum-only without rapid method). Candidate gaps also affected `hcgbvkmom` (no `free` + `adjusted` combination concept), `s-ck-mm` in U/L (only `by Electrophoresis` was present), and `b-myelmut`/`bm-myelmut` (only broad `Cancer related multigene analysis` or narrower AML/MPN panels were retrieved). For `coombs,suora`, `e-coombs,suora(kval)`, `e-coombso`, and `e-coomspr`, the unspecified-reagent concept (`3029581`) was chosen over the polyspecific guess (`3022907`) where the code itself did not name polyspecific reagent."
+}

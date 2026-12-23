@@ -1,0 +1,73 @@
+{
+  "rows": [
+    {
+      "row_id": 10619,
+      "loinc_name_guess": "Nerve conduction study"
+    },
+    {
+      "row_id": 10620,
+      "loinc_name_guess": "Electromyography and nerve conduction study of Extremity"
+    },
+    {
+      "row_id": 10621,
+      "loinc_name_guess": "Electromyography and nerve conduction study of Wrist"
+    },
+    {
+      "row_id": 10622,
+      "loinc_name_guess": "Electroencephalogram study"
+    },
+    {
+      "row_id": 10623,
+      "loinc_name_guess": "Electroencephalogram study"
+    },
+    {
+      "row_id": 10624,
+      "loinc_name_guess": "Electroencephalogram study --awake"
+    },
+    {
+      "row_id": 10625,
+      "loinc_name_guess": "Electroencephalogram study --sleep deprived"
+    },
+    {
+      "row_id": 10626,
+      "loinc_name_guess": "Electroencephalogram study --sleep deprived"
+    },
+    {
+      "row_id": 10627,
+      "loinc_name_guess": "Electroencephalogram study --sleep deprived"
+    },
+    {
+      "row_id": 10628,
+      "loinc_name_guess": "Nerve conduction study"
+    },
+    {
+      "row_id": 10629,
+      "loinc_name_guess": "Nerve conduction study"
+    },
+    {
+      "row_id": 10630,
+      "loinc_name_guess": "Nerve conduction study"
+    },
+    {
+      "row_id": 10631,
+      "loinc_name_guess": "Electromyography and nerve conduction study"
+    },
+    {
+      "row_id": 10632,
+      "loinc_name_guess": "Electromyography and nerve conduction study of Extremity"
+    },
+    {
+      "row_id": 10633,
+      "loinc_name_guess": "Electromyography and nerve conduction study"
+    },
+    {
+      "row_id": 10634,
+      "loinc_name_guess": "Electromyography and nerve conduction study"
+    },
+    {
+      "row_id": 10635,
+      "loinc_name_guess": "Repetitive nerve stimulation study"
+    }
+  ],
+  "reflection": "This group consists entirely of clinical neurophysiology procedures (EEG, ENG, and ENMG) with `Pt-` (Patient) prefixes rather than laboratory specimen analytes. The main ambiguity is that Finnish neurophysiology codes differentiate studies by clinical complexity or billing tier (`vaativa`, `erittäin vaativa`, `yhden ongelman tutkimus`, `usean ongelman tutkimus`, `1-4 lihaksen tai hermosegmentin tutkimus`, `pikatestaus`), whereas LOINC generally does not encode difficulty or problem-count tiers in separate Long Common Names, causing multiple Finnish codes to collapse onto the same LOINC concept. Additionally, row 10621 (`elektroneuromyografia,rannekanava`) has numeric values between 2 and 27 with no unit (`A[100]` flags), making it unclear whether it represents a single measured parameter (such as median nerve latency or conduction velocity) or a coded interpretation/score reported under the study name. Finally, `suffix_meaning` misread `-et` in `pt-enmg-et` as a suffix (`Special technique`), which happens to match `erikoistekniikka`, though `Pt-` clinical procedures follow LOINC document/study naming rather than the `<Component> [<Property>] in <System>` lab template."
+}

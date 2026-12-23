@@ -1,0 +1,97 @@
+{
+  "rows": [
+    {
+      "row_id": 4828,
+      "loinc_name_guess": "F5 gene.c.1601G>A [Presence] in Blood or Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 4829,
+      "loinc_name_guess": "F5 gene.c.1601G>A [Presence] in Blood or Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 4830,
+      "loinc_name_guess": "F5 gene.c.1601G>A [Presence] in Blood or Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 4831,
+      "loinc_name_guess": "F5 gene.c.1601G>A [Presence] in Blood or Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 4832,
+      "loinc_name_guess": "Coagulation factor IX activity actual/normal in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 4833,
+      "loinc_name_guess": "Coagulation factor V activity actual/normal in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 4834,
+      "loinc_name_guess": "Coagulation factor V activity actual/normal in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 4835,
+      "loinc_name_guess": "Coagulation factor VII activity actual/normal in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 4836,
+      "loinc_name_guess": "Coagulation factor VII activity actual/normal in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 4837,
+      "loinc_name_guess": "Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 4838,
+      "loinc_name_guess": "Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 4839,
+      "loinc_name_guess": "Coagulation factor VIII activity actual/normal in Platelet poor plasma by Chromogenic method"
+    },
+    {
+      "row_id": 4840,
+      "loinc_name_guess": "Coagulation factor X activity actual/normal in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 4841,
+      "loinc_name_guess": "Coagulation factor X activity actual/normal in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 4842,
+      "loinc_name_guess": "Coagulation factor XI activity actual/normal in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 4843,
+      "loinc_name_guess": "Coagulation factor XI activity actual/normal in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 4844,
+      "loinc_name_guess": "Coagulation factor XII activity actual/normal in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 4845,
+      "loinc_name_guess": "Coagulation factor XII activity actual/normal in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 4846,
+      "loinc_name_guess": "Coagulation factor XIII activity actual/normal in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 4847,
+      "loinc_name_guess": "Coagulation factor XIII activity actual/normal in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 4848,
+      "loinc_name_guess": "Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 4849,
+      "loinc_name_guess": "Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 4850,
+      "loinc_name_guess": "Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay"
+    }
+  ],
+  "reflection": "This group consists of Factor V gene (Leiden) DNA tests and plasma coagulation factor activity assays (V, VII, VIII, IX, X, XI, XII, XIII). Key ambiguities: (1) `b-fv-d` (row 4828) carries the non-quantitative placeholder unit `form`, which reflects text/coded genetic reporting rather than a distinct quantitative analyte; (2) `p-fviiire` (`P-Hyytymistekijä VIII, rekombinantti`, row 4839) is tailored to recombinant Factor VIII monitoring (typically chromogenic), whereas LOINC generally distinguishes assay method (`Coagulation assay` vs `Chromogenic method`) rather than recombinant calibration; (3) `p-fxiii` and `p-fviii` may use either one-stage clotting or chromogenic methods in practice without the Finnish code distinguishing them; (4) `p-hyytymistekijäviii(t)` (row 4849) has an unclear `(t)` suffix and no deciles, though its `%` unit aligns with routine Factor VIII activity. Several codes (`p-fv`, `p-fvii`, `p-fviii`, `p-fx`, `p-fxi`, `p-fxii`, `p-fxiii`) also appear with missing units despite reference ranges and deciles matching `%` activity."
+}

@@ -13,9 +13,13 @@ an interactive table with one row per pair.
 - `DATA/2_Harmonisation/unitFix.tsv` — only to count the fixes (its rows).
 - `DATA/settings.yaml` — the no-value thresholds (section `1_Input`) and the KS thresholds (section
   `5_EvaluateHarmonisedData`), for the Harmonised Values table; `github_url` (section `7_BuildDashboard`),
-  the repository the Change Log column links to.
-- `DATA/6_TrackChanges/TestCodeUnitChanges.tsv` — the commits that changed each pair, for the Change Log
-  column. The step stops if a `TEST_NAME` + `MEASUREMENT_UNIT` is repeated in it.
+  the repository of the commits (not used by the hover, which lists them as text).
+- `DATA/6_TrackChanges/TestCodeUnitChanges.tsv` — the commits that changed each pair (changelog) and, for a
+  corrected pair, `correction_source`, `correction_reason`, `correction_reason_confidence` and `number_of_iterations`, for the hover
+  of Mapping Notes. The step stops if a `TEST_NAME` + `MEASUREMENT_UNIT` is repeated in it.
+- `DATA/2_Harmonisation/mapping.tsv` — only its columns `group_id`, `confidence`, `reason` and `alternative_mapping`
+  (written there from `Batch_AgentMapping`), for the Mapping Notes column, joined on `TEST_NAME` + `UNIT`; empty
+  when the table has no such columns.
 - `DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv` and `range_test_warning.tsv` — the KS and range
   warnings, for the `Warnings(total)` of the Harmonised Values table.
 - `DATA/3_Target/4_BuildTargetTable/targetTable.tsv`, `DATA/3_Target/1_GetMeasurementOmopData/measurementOmopData.tsv`
@@ -79,7 +83,16 @@ In `DATA/7_BuildDashboard/`:
       concept id), and `Group Name`.
     - `OMOP Concept` (id) with `(<n>/<index>)` below it: the number of `MAPPED` pairs mapped to that
       concept and the index of the pair among them (in the order of the table, largest `N records` first),
-      `OMOP Name` (with ` (panel)` added when the concept is a panel), `Harm. Unit` (the target unit of the
+      `OMOP Name` (with ` (panel)` added when the concept is a panel), `Mapping Notes` (the `group_id` of the
+      `Batch_AgentMapping` call, and below it a confidence in a box: green `high`, yellow `medium`, red `low`; it is
+      the `correction_reason_confidence` when the pair has a correction, else the `confidence` of the batch;
+      a grey `ⓘ see notes` box below shows there is more on hover (when any of the four sections has text); hover for four sections, always shown, empty when there is no text: `Initial reason`, with the batch
+      confidence on the line below (`reason` of the batch, which a correction never changes), `Alternative mapping`,
+      `Corrected mapping`, with the correction confidence and the `correction_source` each on a line below (the
+      `correction_reason` and its number of iterations) and `Changelog` (the commits, oldest first, each a link to the
+      commit on GitHub, `github_url` of `DATA/settings.yaml`, and `#<issue>` a link to the issue; a click on the box pins
+      the hover so its links can be clicked, a click anywhere else closes it); empty for a
+      pair with no batch row and no change; sorted by confidence; the filter takes group ids, exact, `|` between several), `Harm. Unit` (the target unit of the
       concept, `target_unit` of the harmonisation table: `harmonisedUnitOverwrite.tsv` or `targetTable.tsv`;
       empty for a qualitative concept or a panel) and the quantity (`has_property`).
     - Grey: `Unit change` (`MEASUREMENT_UNIT->UNIT`, only when the two differ and the pair is mapped),
@@ -101,8 +114,9 @@ In `DATA/7_BuildDashboard/`:
       `AF[117,155](8)`), one demographic bin per line, and `Range match` (`range_match`, green from
       `range_match_pass` of `settings.yaml` on, red under it, with `range_match_n_records` below it; the
       filter and the sort are those of `range_match`).
-    - Grey: the warning messages and the Change Log (the commits that changed the pair, from
-      `TestCodeUnitChanges.tsv`, each a link to the commit on GitHub, and `#<issue>` a link to the issue).
+    - Grey: `Warnings`: the number of warning messages of the pair (`mapping_warning_messages`, separated by ` | `)
+      and a grey `ⓘ see warnings` box; hover for the messages, one paragraph each; sorted by the number; the filter
+      searches the text of the messages. (The changelog is in the Mapping Notes hover, there is no Change Log column.)
 
     The columns have fixed, narrow widths. Click a header to sort; every column has a filter: text matches
     anywhere (case insensitive), numeric columns take `>0.5`, `<=2`, `=0.3` or a range `0.2..0.5`, and the

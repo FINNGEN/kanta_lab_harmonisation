@@ -1,0 +1,121 @@
+{
+  "rows": [
+    {
+      "row_id": 3113,
+      "loinc_name_guess": "Human bocavirus DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3114,
+      "loinc_name_guess": "Bordetella parapertussis DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3115,
+      "loinc_name_guess": "Bordetella pertussis DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3116,
+      "loinc_name_guess": "Bordetella pertussis and Bordetella parapertussis DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3117,
+      "loinc_name_guess": "Bordetella parapertussis DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3118,
+      "loinc_name_guess": "Epidermophyton floccosum DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3119,
+      "loinc_name_guess": "Epidermophyton floccosum DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3120,
+      "loinc_name_guess": "Pneumocystis jirovecii DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3121,
+      "loinc_name_guess": "Staphylococcus aureus Panton-Valentine leukocidin gene [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3122,
+      "loinc_name_guess": "Ureaplasma parvum DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3123,
+      "loinc_name_guess": "Klebsiella pneumoniae DNA [Presence] in Blood by NAA with probe detection"
+    },
+    {
+      "row_id": 3124,
+      "loinc_name_guess": "Bordetella parapertussis DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3125,
+      "loinc_name_guess": "Escherichia coli enteroaggregative DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 3126,
+      "loinc_name_guess": "Entamoeba histolytica DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 3127,
+      "loinc_name_guess": "Entamoeba histolytica DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 3128,
+      "loinc_name_guess": "Entamoeba histolytica DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 3129,
+      "loinc_name_guess": "Escherichia coli enteropathogenic DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 3130,
+      "loinc_name_guess": "Vibrio parahaemolyticus DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 3131,
+      "loinc_name_guess": "Vibrio vulnificus DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 3132,
+      "loinc_name_guess": "Vibrio vulnificus DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 3133,
+      "loinc_name_guess": "Coronavirus 229E RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3134,
+      "loinc_name_guess": "Coronavirus HKU1 RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3135,
+      "loinc_name_guess": "Coronavirus NL63 RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3136,
+      "loinc_name_guess": "Coronavirus OC43 RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3137,
+      "loinc_name_guess": "Streptococcus pneumoniae DNA [Presence] in Cerebral spinal fluid by NAA with probe detection"
+    },
+    {
+      "row_id": 3138,
+      "loinc_name_guess": "Shigella and Escherichia coli enteroinvasive DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3139,
+      "loinc_name_guess": "Sexually transmitted infection panel - Urine by NAA with probe detection"
+    },
+    {
+      "row_id": 3140,
+      "loinc_name_guess": "Ureaplasma parvum DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3141,
+      "loinc_name_guess": ""
+    }
+  ],
+  "reflection": "This group consists almost entirely of qualitative nucleic acid amplification tests (`-NhO` suffix) that were grouped together by their shared ending, with `LongName`, `analyte_meaning`, and `suffix_meaning` completely empty across all 29 rows. Key systematic issues and ambiguities observed: (1) The `suffix_meaning` parser failed to decode `nho` (`-NhO`) when written without a hyphen, and `prefix_meaning` failed when the leading hyphen was present without a specimen code (e.g., `-bocanho`) or dropped altogether (`kv229enho`, `bparanho`, `sh/eiecnho`); fixing the parser to recognise `nho` regardless of hyphenation would help immediately. (2) Several codes are local or legacy variants of the same target — e.g. `-bopanho`, `-bparnho`, and `bparanho` all represent *Bordetella parapertussis*; `-eflonho` and `-epflnho` both represent *Epidermophyton floccosum*; `f-ehisnho`, `f-ehistnho`, and `f-entanho` represent *Entamoeba histolytica*; and `f-vvulho` is a typo for `f-vvulnho` (*Vibrio vulnificus*). (3) Codes lacking a specimen prefix (such as `kv229enho`/`kvhku1nho`/`kvnl63nho`/`kvoc43nho` from respiratory panels or `sh/eiecnho` from GI panels) force choosing `Specimen` instead of `Respiratory specimen` or `Stool`, which may or may not match the specific LOINC system used by multiplex panel targets. (4) `u-gensenho` appears to be a genital STI screening panel (`GenSe` = genitaaliseulonta), while `yliannos` (Finnish for 'overdose') is a non-analyte clinical/administrative label with no measurable component."
+}

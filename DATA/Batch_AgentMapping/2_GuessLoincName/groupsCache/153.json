@@ -1,0 +1,113 @@
+{
+  "rows": [
+    {
+      "row_id": 6870,
+      "loinc_name_guess": "Beta 2 glycoprotein 1 Ab.IgG [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6871,
+      "loinc_name_guess": "Beta 2 glycoprotein 1 Ab.IgG [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6872,
+      "loinc_name_guess": "Beta 2 glycoprotein 1 Ab.IgM [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6873,
+      "loinc_name_guess": "Beta 2 glycoprotein 1 Ab.IgG [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6874,
+      "loinc_name_guess": "Beta 2 glycoprotein 1 Ab.IgG [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6875,
+      "loinc_name_guess": "Beta 2 glycoprotein 1 Ab.IgM [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6876,
+      "loinc_name_guess": "Beta 2 glycoprotein 1 Ab.IgM [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6877,
+      "loinc_name_guess": "Beta 2 glycoprotein 1 Ab.IgG [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6878,
+      "loinc_name_guess": "Beta 2 glycoprotein 1 Ab.IgG [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6879,
+      "loinc_name_guess": "Ribonucleoprotein extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6880,
+      "loinc_name_guess": "Beta 2 glycoprotein 1 Ab.IgG [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6881,
+      "loinc_name_guess": "Beta 2 glycoprotein 1 Ab.IgG [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6882,
+      "loinc_name_guess": "Beta 2 glycoprotein 1 Ab.IgM [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6883,
+      "loinc_name_guess": "Beta 2 glycoprotein 1 Ab.IgM [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6884,
+      "loinc_name_guess": "Ribonucleoprotein 70 kD Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6885,
+      "loinc_name_guess": "Ribonucleoprotein 70 kD Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6886,
+      "loinc_name_guess": "Ribonucleoprotein 70 kD Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6887,
+      "loinc_name_guess": "Ribonucleoprotein 70 kD Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6888,
+      "loinc_name_guess": "Ribonucleoprotein 70 kD Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6889,
+      "loinc_name_guess": "Ribonucleoprotein extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6890,
+      "loinc_name_guess": "Ribonucleoprotein extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6891,
+      "loinc_name_guess": "Ribonucleoprotein extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6892,
+      "loinc_name_guess": "Ribonucleoprotein extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6893,
+      "loinc_name_guess": "Ribosomal P protein Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 6894,
+      "loinc_name_guess": "Ribonucleoprotein 70 kD Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6895,
+      "loinc_name_guess": "Ribonucleoprotein extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6896,
+      "loinc_name_guess": "Ribonucleoprotein extractable nuclear Ab [Units/volume] in Serum"
+    }
+  ],
+  "reflection": "This group contains autoimmune antibody assays (beta-2-glycoprotein 1 IgG/IgM, nuclear RNP/U1-RNP, RNP 70 kDa, and ribosomal P protein). A systematic data issue here is that rows with censoring (`BELOW 65%`-`96%` in `pos_neg_p`, e.g., rows 6871, 6872, 6876, 6878, 6881, 6883, 6886) lose their `MEASUREMENT_UNIT` and numeric values in the extract (`value_missing_p` 97-100%), even though they are clearly quantitative `U/ml` assays whose results mostly fall below the assay's lower limit. Another quirk is local spelling variation and truncation: `s-ribonukeliiniproteiini70,vasta-aineet` (typo for ribonukleoproteiini), `vasta-ain`/`vasta-ainee` (truncations), and `s-ribosomip-proteiini,vasta-aineet,immunoblott` (misleadingly grouped by string similarity with RNP tests, and uniquely qualitative with `NEG 100%`). Finally, the same autoantibody appears under both `P-` and `S-` prefixes across Finnish hospital districts; in LOINC, some autoantibody terms use `in Serum` while newer/harmonized ones use `in Serum or Plasma`, so candidate selection should treat `Serum` and `Serum or Plasma` flexibly for these `P-`/`S-` pairs."
+}

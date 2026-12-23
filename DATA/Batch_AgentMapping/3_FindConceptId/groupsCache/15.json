@@ -1,0 +1,383 @@
+{
+  "rows": [
+    {
+      "row_id": 675,
+      "omop_concept_id": "3022761",
+      "omop_concept_name": "Ku Ab [Presence] in Serum",
+      "reasoning": "Ku Ab bcs ku72/86 in TEST_NAME ; [Presence] bcs pos_neg_p POS 2% NEG 98% ; in Serum bcs no specimen stated in truncated code so standard Serum chosen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768023",
+          "reason": "Serum or Plasma is equally possible since the specimen prefix is truncated in -ku72/86"
+        }
+      ]
+    },
+    {
+      "row_id": 676,
+      "omop_concept_id": "1002050",
+      "omop_concept_name": "NUDT15 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal",
+      "reasoning": "NUDT15 gene mutations found bcs -nudt15 in TEST_NAME ; [Identifier] Nominal bcs genetic variant test ; in Blood or Tissue bcs no specimen stated in truncated code ; by Molecular genetics method bcs genetic test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The exact concept NUDT15 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method was not in the candidate list, and value_deciles [16, 16, ...] may reflect a numeric genotype code"
+        }
+      ]
+    },
+    {
+      "row_id": 677,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs -tupa15 (truncated Ts-Tupa15 surgical pathology tissue study) in TEST_NAME ; no LOINC candidate covers the full study",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045178",
+          "reason": "LOINC Pathology report final diagnosis if the code reports only the diagnostic conclusion rather than the whole study"
+        }
+      ]
+    },
+    {
+      "row_id": 678,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "audit with unit form and deciles 0-9 is the 10-item AUDIT score (Total score [AUDIT]), which is missing from the Measurement candidate list (likely in Observation/Survey domain); SNOMED Alcohol Use Disorders Identification Test for Primary Care score is a different 5-item instrument",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 679,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "audit with deciles 0-8 is the 10-item AUDIT score (Total score [AUDIT]), which is missing from the Measurement candidate list (likely in Observation/Survey domain); SNOMED Alcohol Use Disorders Identification Test for Primary Care score is a different 5-item instrument",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 680,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "audit-c with deciles 1-5 is the 3-item AUDIT-C consumption score (Total score [AUDIT-C]), which is missing from the Measurement candidate list (likely in Observation/Survey domain)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 681,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "auditkysely with unit form and deciles 0-7 is the AUDIT questionnaire score (Total score [AUDIT]), which is missing from the Measurement candidate list (likely in Observation/Survey domain)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 682,
+      "omop_concept_id": "3007463",
+      "omop_concept_name": "Buprenorphine [Presence] in Urine",
+      "reasoning": "Buprenorphine bcs bup in TEST_NAME ; [Presence] bcs pos_neg_p NEG 33% and value_missing_p 100 ; in Urine bcs no specimen stated in code, standard specimen for buprenorphine drug screen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42529510",
+          "reason": "in Specimen avoids assuming Urine, though it adds an unstated Screen method"
+        },
+        {
+          "omop_concept_id": "1001926",
+          "reason": "by Screen method if bup represents a screening immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 683,
+      "omop_concept_id": "3007463",
+      "omop_concept_name": "Buprenorphine [Presence] in Urine",
+      "reasoning": "Buprenorphine bcs bup in bup10 ; [Presence] bcs qualitative drug test with value_missing_p 100 ; in Urine bcs no specimen stated in code, 10 ng/ml is standard urine cutoff",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1001926",
+          "reason": "10 in bup10 likely denotes the 10 ng/ml urine immunoassay screen cutoff"
+        }
+      ]
+    },
+    {
+      "row_id": 684,
+      "omop_concept_id": "3022761",
+      "omop_concept_name": "Ku Ab [Presence] in Serum",
+      "reasoning": "Ku Ab bcs ku72/86 in TEST_NAME ; [Presence] bcs pos_neg_p POS <1% NEG 90% ; in Serum bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768023",
+          "reason": "Serum or Plasma is equally possible since no specimen prefix is present in ku72/86"
+        }
+      ]
+    },
+    {
+      "row_id": 685,
+      "omop_concept_id": "4071702",
+      "omop_concept_name": "Audiometric test",
+      "reasoning": "Audiometric test bcs pt-aud-koj (Patient audiometry) in TEST_NAME ; no plain LOINC audiometry panel in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1617160",
+          "reason": "LOINC Diagnostic audiology results panel, though -koj may refer to hearing aid (koje) audiometry"
+        }
+      ]
+    },
+    {
+      "row_id": 686,
+      "omop_concept_id": "4071702",
+      "omop_concept_name": "Audiometric test",
+      "reasoning": "Audiometric test bcs pt-audio (Patient audiometry) in TEST_NAME ; no plain LOINC audiometry panel in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36305393",
+          "reason": "LOINC Pure tone threshold audiometry panel if Pt-Audio is specifically pure tone audiometry"
+        },
+        {
+          "omop_concept_id": "1617160",
+          "reason": "LOINC Diagnostic audiology results panel as the closest general LOINC panel"
+        }
+      ]
+    },
+    {
+      "row_id": 687,
+      "omop_concept_id": "4071702",
+      "omop_concept_name": "Audiometric test",
+      "reasoning": "Audiometric test bcs pt-audio, (Patient audiometry) in TEST_NAME ; no plain LOINC audiometry panel in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36305393",
+          "reason": "LOINC Pure tone threshold audiometry panel if Pt-Audio is specifically pure tone audiometry"
+        },
+        {
+          "omop_concept_id": "1617160",
+          "reason": "LOINC Diagnostic audiology results panel as the closest general LOINC panel"
+        }
+      ]
+    },
+    {
+      "row_id": 688,
+      "omop_concept_id": "4071702",
+      "omop_concept_name": "Audiometric test",
+      "reasoning": "Audiometric test bcs pt-audio,tk (Patient audiometry, local suffix tk) in TEST_NAME ; no plain LOINC audiometry panel in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36305393",
+          "reason": "LOINC Pure tone threshold audiometry panel if tk stands for taajuuskynnys (pure tone threshold) rather than primary care (terveyskeskus)"
+        }
+      ]
+    },
+    {
+      "row_id": 689,
+      "omop_concept_id": "4071702",
+      "omop_concept_name": "Audiometric test",
+      "reasoning": "Audiometric test bcs pt-audio-1 (Patient audiometry) in TEST_NAME ; no plain LOINC audiometry panel in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36305393",
+          "reason": "LOINC Pure tone threshold audiometry panel if Pt-Audio-1 is pure tone audiometry"
+        },
+        {
+          "omop_concept_id": "1617160",
+          "reason": "LOINC Diagnostic audiology results panel as the closest general LOINC panel"
+        }
+      ]
+    },
+    {
+      "row_id": 690,
+      "omop_concept_id": "4071702",
+      "omop_concept_name": "Audiometric test",
+      "reasoning": "Audiometric test bcs pt-audio/i (Patient audiometry) in TEST_NAME ; deciles [1,1,...,1] indicate a status/completion flag",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36305393",
+          "reason": "LOINC Pure tone threshold audiometry panel if Pt-Audio/i represents pure tone audiometry"
+        }
+      ]
+    },
+    {
+      "row_id": 691,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-audit with deciles 0-8 is the AUDIT score (Total score [AUDIT]), which is missing from the Measurement candidate list (likely in Observation/Survey domain)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 692,
+      "omop_concept_id": "4058764",
+      "omop_concept_name": "HLA tissue typing",
+      "reasoning": "HLA tissue typing bcs pt-kudsop (kudossopivuus, histocompatibility) in TEST_NAME ; no LOINC histocompatibility study concept in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4217958",
+          "reason": "Histocompatibility crossmatch if Pt-Kudsop is a crossmatch rather than tissue typing"
+        },
+        {
+          "omop_concept_id": "4094296",
+          "reason": "Human leukocyte antigen genotype determination if molecular HLA typing is performed"
+        }
+      ]
+    },
+    {
+      "row_id": 693,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-uvb is therapeutic UVB phototherapy (a procedure, ~19 visits per subject), not a laboratory or diagnostic measurement, and no UVB phototherapy concept is in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 694,
+      "omop_concept_id": "3008401",
+      "omop_concept_name": "Mugwort IgE Ab [Units/volume] in Serum",
+      "reasoning": "Mugwort IgE Ab bcs pujo (Artemisia vulgaris) and allergen-specific IgE values/unit ; [Units/volume] bcs UNIT u/ml and deciles 0.05-7.4 ; in Serum bcs no specimen stated in code, standard for specific IgE",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 695,
+      "omop_concept_id": "3008401",
+      "omop_concept_name": "Mugwort IgE Ab [Units/volume] in Serum",
+      "reasoning": "Mugwort IgE Ab bcs pujo (Artemisia vulgaris) and reference_ranges [,0.35] ; [Units/volume] bcs pos_neg_p BELOW 82% and reference range [,0.35] matching kU/l ; in Serum bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 696,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-kb-lop specifies Serum (s-), but kb-lop is an opaque local abbreviation that cannot be reliably decoded to any analyte, and no matching concept is in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 697,
+      "omop_concept_id": "3022761",
+      "omop_concept_name": "Ku Ab [Presence] in Serum",
+      "reasoning": "Ku Ab bcs kuab in s-kuab-o ; [Presence] bcs -o suffix and pos_neg_p POS 1% NEG 98% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 698,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-kudosab is the Finnish rodent-tissue immunofluorescence autoantibody screen (AMA, SMA, PCA, LKM); the candidate list only contains Tissue transglutaminase Ab panel and Connective tissue autoimmune Ab panel, neither of which is the right analyte",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 699,
+      "omop_concept_id": "3008401",
+      "omop_concept_name": "Mugwort IgE Ab [Units/volume] in Serum",
+      "reasoning": "Mugwort IgE Ab bcs pujospe (mugwort specific IgE) in s-pujospe ; [Units/volume] bcs UNIT u/ml and deciles 0.01-2.28 ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 700,
+      "omop_concept_id": "3008401",
+      "omop_concept_name": "Mugwort IgE Ab [Units/volume] in Serum",
+      "reasoning": "Mugwort IgE Ab bcs pujospe (mugwort specific IgE) in s-pujospe ; [Units/volume] bcs pos_neg_p BELOW 78% indicating censored quantitative kU/l ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 701,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs ts-tupa15 (Tissue surgical pathology study) and UNIT form ; no LOINC candidate covers the full surgical pathology study",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045178",
+          "reason": "LOINC Pathology report final diagnosis if the form unit captures only the final diagnosis"
+        }
+      ]
+    },
+    {
+      "row_id": 702,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs ts-tupa15 (Tissue surgical pathology study) ; no LOINC candidate covers the full surgical pathology study",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045178",
+          "reason": "LOINC Pathology report final diagnosis as the closest LOINC concept"
+        }
+      ]
+    },
+    {
+      "row_id": 703,
+      "omop_concept_id": "3007463",
+      "omop_concept_name": "Buprenorphine [Presence] in Urine",
+      "reasoning": "Buprenorphine bcs bup in u-bup ; [Presence] bcs drug test with no unit/values ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 704,
+      "omop_concept_id": "3007463",
+      "omop_concept_name": "Buprenorphine [Presence] in Urine",
+      "reasoning": "Buprenorphine bcs bupre in u-bupre-0 ; [Presence] bcs -0 (-O) suffix and pos_neg_p POS 1% NEG 97% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 705,
+      "omop_concept_id": "1091888",
+      "omop_concept_name": "Epithelial cells.renal [#/area] in Urine sediment",
+      "reasoning": "Epithelial cells.renal bcs tub.ep (tubulusepiteelisolut) in u-tub.ep ; [#/area] bcs UNIT u/field and deciles [0,...,0] ; in Urine sediment bcs u- prefix and field unit ; no method stated in code",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015023",
+          "reason": "by Microscopy high power field has 3.2M records and matches the /[HPF] target unit if manual HPF microscopy is assumed"
+        }
+      ]
+    },
+    {
+      "row_id": 706,
+      "omop_concept_id": "1091888",
+      "omop_concept_name": "Epithelial cells.renal [#/area] in Urine sediment",
+      "reasoning": "Epithelial cells.renal bcs tub.ep (tubulusepiteelisolut) in u-tub.ep ; [#/area] bcs standard Finnish urine sediment field count ; in Urine sediment bcs u- prefix ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020297",
+          "reason": "[#/volume] in Urine sediment if reported per liter by an automated urine sediment analyzer"
+        },
+        {
+          "omop_concept_id": "3015023",
+          "reason": "by Microscopy high power field if manual HPF microscopy is standard"
+        }
+      ]
+    },
+    {
+      "row_id": 707,
+      "omop_concept_id": "1091888",
+      "omop_concept_name": "Epithelial cells.renal [#/area] in Urine sediment",
+      "reasoning": "Epithelial cells.renal bcs tubulep (tubulusepiteelisolut) in u-tubulep ; [#/area] bcs UNIT u/field and deciles 0-2 ; in Urine sediment bcs u- prefix and field unit ; no method stated in code",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015023",
+          "reason": "by Microscopy high power field has 3.2M records and matches the /[HPF] target unit if manual HPF microscopy is assumed"
+        }
+      ]
+    }
+  ],
+  "reflection": "In group 15, 24 of 33 rows were mapped (`-ku72/86`, `ku72/86`, `s-kuab-o`, `-nudt15`, `-tupa15`, `ts-tupa15`, `bup`, `bup10`, `u-bup`, `u-bupre-0`, `pt-aud-koj`, `pt-audio*`, `pt-kudsop`, `pujo`, `s-pujospe`, `u-tub.ep`, `u-tubulep`) and 9 were left unmapped. Three clear vocabulary/domain gaps appeared in the candidate list: (1) all five `audit` / `audit-c` / `auditkysely` / `pt-audit` rows could not be mapped because `Total score [AUDIT]` and `Total score [AUDIT-C]` were absent from the Measurement-domain candidates (likely residing in Observation/Survey); (2) `s-kudosab` (Finnish rodent-tissue immunofluorescence autoantibody screen for AMA/SMA/PCA/LKM) had a misleading guess (`Tissue Ab panel - Serum`) that retrieved `Tissue transglutaminase Ab panel` and `Connective tissue autoimmune Ab panel` instead; and (3) `-nudt15` lacked `NUDT15 gene targeted mutation analysis` (only `TPMT+NUDT15` or `NUDT15 gene mutations found [Identifier]` were offered). Additionally, `pt-uvb` is a therapeutic phototherapy procedure rather than a lab measurement, and `s-kb-lop` is an opaque local code. For `pt-audio*`, `pt-kudsop`, and `ts-tupa15`, SNOMED test concepts were chosen because LOINC candidates were either overly narrow (`Pure tone threshold audiometry panel`) or only report sections (`Pathology report final diagnosis`)."
+}

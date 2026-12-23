@@ -1,0 +1,214 @@
+{
+  "rows": [
+    {
+      "row_id": 9310,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs rdw and analyte_meaning Punasolujen kokojakauma ; [DistWidth] in % bcs UNIT is % and values 12-14 with ref ranges 0-15 ; in Red Blood Cells bcs erythrocyte measurement though TEST_NAME uses b- prefix for Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME has b- (Blood) prefix whereas the chosen concept specifies Red Blood Cells; no Blood-specimen RDW concept is in candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 9311,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs e-kokojakauma with ref ranges 0-15 ; [DistWidth] in % bcs UNIT is % and values 12.5-16.8 ; in Red Blood Cells bcs e- prefix for Erythrocyte",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9312,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs punasolujenkokojakaum ; [DistWidth] in % bcs UNIT is % and values 12.2-15.7 ; in Red Blood Cells bcs e- prefix and punasolujen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9313,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs punasolujenkokojakauma ; [DistWidth] in % bcs UNIT is % and values 12-17 ; in Red Blood Cells bcs e- prefix and punasolujen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9314,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs punasolujenkokojakauma ; [DistWidth] in % bcs values 15-20 and ref ranges 0-15 fit percentage RDW-CV rather than fL ; in Red Blood Cells bcs e- prefix and punasolujen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9315,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs e-rdw and LongName E -Punasolujen kokojakauma ; [DistWidth] in % bcs UNIT is % and values 12.6-17 ; in Red Blood Cells bcs e- prefix and Punasolujen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9316,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs e-rdw and LongName E -Punasolujen kokojakauma ; [DistWidth] in % bcs reference_ranges 0-15 and 0-14 indicate percentage though UNIT and values are missing ; in Red Blood Cells bcs e- prefix and Punasolujen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "evidence_level is name only without UNIT or numeric values, though reference ranges 0-15 strongly support %"
+        }
+      ]
+    },
+    {
+      "row_id": 9317,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs e-rdw,kokojakauma ; [DistWidth] in % bcs UNIT is % and values 12-14 ; in Red Blood Cells bcs e- prefix for Erythrocyte",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9318,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs e-rdw,punasolujenkokojakauma ; [DistWidth] in % bcs UNIT is % and values 12-17 ; in Red Blood Cells bcs e- prefix and punasolujen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9319,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs e-rdw,punasolujenkokojakauma ; [DistWidth] in % bcs standard Finnish E-RDW reporting though no UNIT, values, or reference ranges are present ; in Red Blood Cells bcs e- prefix and punasolujen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002888",
+          "reason": "With no unit, values, or reference ranges, Entitic volume (RDW-SD in fL) cannot be strictly excluded"
+        }
+      ]
+    },
+    {
+      "row_id": 9320,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs e-rdw-vt and LongName Punasolujen kokojakauma ; [DistWidth] in % bcs UNIT is % and values 12-15.3 ; in Red Blood Cells bcs e- prefix and Punasolujen ; no POCT method in concept though -vt and vieritutkimus state point-of-care test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies -vt (vieritutkimus / point-of-care test), which is not represented in the candidate concept"
+        }
+      ]
+    },
+    {
+      "row_id": 9321,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs punasolojenkokojakauma ; [DistWidth] in % bcs UNIT is % and values 12-14 ; in Red Blood Cells bcs punasolo- (erythrocyte) in name",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9322,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs punasolujenjakaumaleveys(rdw) ; [DistWidth] in % bcs UNIT is % and values 12-14 ; in Red Blood Cells bcs punasolujen in name",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9323,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs punasolujenkokojakauma ; [DistWidth] in % bcs UNIT is % and values 12-17 ; in Red Blood Cells bcs punasolujen in name",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9324,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs punasolujenkokojakauma ; [DistWidth] in % bcs reference_ranges 0-15 and 0-14 indicate percentage though UNIT and values are absent ; in Red Blood Cells bcs punasolujen in name",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "evidence_level is name only without UNIT or numeric values, though reference ranges 0-15 strongly support %"
+        }
+      ]
+    },
+    {
+      "row_id": 9325,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs punasolujenkokojakauma,cv ; [DistWidth] in % bcs cv (coefficient of variation), UNIT is %, and values 12.5-17.9 ; in Red Blood Cells bcs punasolujen in name",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9326,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs punasolujenkokojakautuma ; [DistWidth] in % bcs UNIT is % and values 13-15 ; in Red Blood Cells bcs punasolujen in name",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9327,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs punasolujenkokojaukauma ; [DistWidth] in % bcs UNIT is % and values 12-14 ; in Red Blood Cells bcs punasolujen in name",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9328,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs punasolujenkoonvaihtelu ; [DistWidth] in % bcs UNIT is % and values 12.5-16 ; in Red Blood Cells bcs punasolujen in name",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9329,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs punasolut,kokojakauma ; [DistWidth] in % bcs UNIT is % and values 13-15 ; in Red Blood Cells bcs punasolut in name",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9330,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs rdw and analyte_meaning Punasolujen kokojakauma ; [DistWidth] in % bcs UNIT is % and values 12-15 ; in Red Blood Cells bcs analyte_meaning Punasolujen (no specimen prefix in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9331,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs rdw and analyte_meaning Punasolujen kokojakauma ; [DistWidth] in % bcs values 13-14 match percentage RDW-CV rather than fL ; in Red Blood Cells bcs analyte_meaning Punasolujen (no specimen prefix in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9332,
+      "omop_concept_id": "46235831",
+      "omop_concept_name": "Pregnancy associated plasma protein A [Multiple of the median] adjusted in Serum or Plasma",
+      "reasoning": "Pregnancy associated plasma protein A bcs pap in s-papmom ; [Multiple of the median] bcs mom in code, UNIT mom, and values 0.49-2.16 around 1.02 ; adjusted bcs korjattumom in TEST_NAME ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 23 rows in group 210 were mapped. Rows 9310-9331 represent RDW (`Erythrocyte [DistWidth] in Red Blood Cells`, 3002385), with strong agreement across Finnish variants, `%` units, 12-20 value deciles, and 0-15 reference ranges; only rows lacking units/values (9316, 9319, 9324), the `b-` Blood-prefixed code (9310), and the point-of-care `-vt` code (9320) had lowered certainty. For row 9332 (`s-papmom,korjattumom`), the earlier pass guessed the unadjusted PAPP-A MoM concept (`3014064`), missing the explicit `korjattumom` qualifier in the code; the pooled candidate list contained the more accurate adjusted concept (`46235831`)."
+}

@@ -1,0 +1,655 @@
+{
+  "rows": [
+    {
+      "row_id": 5341,
+      "omop_concept_id": "3005296",
+      "omop_concept_name": "Entamoeba histolytica [Presence] in Stool by Trichrome stain",
+      "reasoning": "Entamoeba histolytica bcs LongName -Ameeba (trofozoiitit) ; [Presence] bcs value_missing_p 100 and test_outcome N/A ; in Stool by Trichrome stain bcs closest staining candidate to varjays though specimen prefix - is unspecified",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Exact concept Entamoeba histolytica trophozoites [Presence] in Specimen by Light microscopy is absent from candidates; code -amebvr does not specify stool or specifically trichrome stain."
+        }
+      ]
+    },
+    {
+      "row_id": 5342,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate has Amniotic fluid as the specimen for Erythropoietin (all EPO candidates are in Serum, Plasma, or Dose).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5343,
+      "omop_concept_id": "3000515",
+      "omop_concept_name": "Antithrombin actual/normal in Platelet poor plasma by Chromogenic method",
+      "reasoning": "Antithrombin bcs antitrombiiniiii ; actual/normal bcs UNIT % and reference_ranges 85-125 ; in Platelet poor plasma bcs standard coagulation plasma specimen though not in TEST_NAME ; by Chromogenic method bcs only actual/normal candidate available though unstated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code antitrombiiniiii,hus does not state plasma specimen or chromogenic method explicitly."
+        }
+      ]
+    },
+    {
+      "row_id": 5344,
+      "omop_concept_id": "40769111",
+      "omop_concept_name": "Beta hydroxybutyrate [Moles/volume] in Blood by Test strip",
+      "reasoning": "Beta hydroxybutyrate bcs beeta-hydroksibutyraatti ; [Moles/volume] bcs UNIT mmol/l and values 0.1-3.4 ; in Blood bcs b- prefix and veresta ; by Test strip bcs pikatutkimus (rapid/POC test)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5345,
+      "omop_concept_id": "3026470",
+      "omop_concept_name": "Cobalt [Mass/volume] in Blood",
+      "reasoning": "Cobalt bcs b-co and LongName B -Koboltti ; [Mass/volume] bcs UNIT ug/l and ref range 0.5-3.9 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5346,
+      "omop_concept_id": "3026470",
+      "omop_concept_name": "Cobalt [Mass/volume] in Blood",
+      "reasoning": "Cobalt bcs b-co and LongName B -Koboltti ; [Mass/volume] bcs value_deciles 0.9-6 and ref range 0.5-3.9 matching ug/l ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5347,
+      "omop_concept_id": "3001490",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
+      "reasoning": "Nucleated erythrocytes bcs erytroblasti ; [#/volume] bcs UNIT e9/l and ref range [,0.02] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5348,
+      "omop_concept_id": "3001490",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
+      "reasoning": "Nucleated erythrocytes bcs erytroblastit ; [#/volume] bcs UNIT e9/l and ref range [,0.02] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5349,
+      "omop_concept_id": "3001490",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
+      "reasoning": "Nucleated erythrocytes bcs erytroblastit ; [#/volume] bcs reference_ranges [,0.02] matching 10*9/L rather than ratio ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5350,
+      "omop_concept_id": "3026470",
+      "omop_concept_name": "Cobalt [Mass/volume] in Blood",
+      "reasoning": "Cobalt bcs b-koboltti ; [Mass/volume] bcs UNIT ug/l and values 0.5-10 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5351,
+      "omop_concept_id": "40765089",
+      "omop_concept_name": "Chromosome analysis panel - Blood by G-banded",
+      "reasoning": "Chromosome analysis panel bcs LongName B -Kromosomitutkimus, hematologinen ; in Blood bcs b- prefix ; by G-banded bcs standard cytogenetic karyotyping for KromHem though G-banding not literally written",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40765098",
+          "reason": "Qualitative overall interpretation concept without specified specimen or G-banding method."
+        },
+        {
+          "omop_concept_id": "46236024",
+          "reason": "Cytogenetics panel covering Blood or Tissue without specifying G-banded."
+        }
+      ]
+    },
+    {
+      "row_id": 5352,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no Chromium and cobalt panel in Blood (only Synovial fluid 36032319 and broader Heavy metals panel - Blood 3018148).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5353,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no Chromium, cobalt and titanium panel in Blood (only Synovial fluid Cr+Co panel and broader Heavy metals panel - Blood).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5354,
+      "omop_concept_id": "1092084",
+      "omop_concept_name": "Beta hydroxybutyrate [Moles/volume] in Blood",
+      "reasoning": "Beta hydroxybutyrate bcs LongName B -Beeta-hydroksibutyraatti ; [Moles/volume] bcs UNIT mmol/l and values 0.1-4.1 ; in Blood bcs b- prefix ; no method bcs code does not state test strip",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40769111",
+          "reason": "Blood beta-hydroxybutyrate is frequently measured by POC test strip, though b-ohbutyr does not state pikatutkimus."
+        }
+      ]
+    },
+    {
+      "row_id": 5355,
+      "omop_concept_id": "3034599",
+      "omop_concept_name": "Y chromosome deletion [Identifier] in Blood or Tissue Nominal",
+      "reasoning": "Y chromosome deletion bcs LongName B -Y-kromosomin poikkeavuuksia and b-ykrom-d ; [Identifier] bcs qualitative DNA test ; in Blood or Tissue bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Suffix -D indicates molecular genetics DNA method which is not explicitly stated in 3034599."
+        }
+      ]
+    },
+    {
+      "row_id": 5356,
+      "omop_concept_id": "21494434",
+      "omop_concept_name": "Karyotype in Bone marrow",
+      "reasoning": "Karyotype bcs analyte_meaning Kromosomitutkimus, hematologinen ; in Bone marrow bcs bm- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5357,
+      "omop_concept_id": "3010156",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method",
+      "reasoning": "C reactive protein bcs crp ; [Mass/volume] bcs UNIT mg/l and values 0.44-12.13 ; in Serum or Plasma bcs routine chemistry specimen though no prefix in code ; by High sensitivity method bcs herkka and sub-1 mg/l deciles",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870365",
+          "reason": "Could be whole blood hs-CRP since TEST_NAME crp,herkka carries no specimen prefix."
+        }
+      ]
+    },
+    {
+      "row_id": 5358,
+      "omop_concept_id": "3009461",
+      "omop_concept_name": "5-Hydroxyindoleacetate [Moles/time] in 24 hour Urine",
+      "reasoning": "5-Hydroxyindoleacetate bcs LongName dU-Hydroksi-indolyyliasetaatti (5-) ; [Moles/time] bcs values 15-52 and ref range 10-42 matching umol/24h despite abbreviated UNIT umol ; in 24 hour Urine bcs du- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5359,
+      "omop_concept_id": "3009461",
+      "omop_concept_name": "5-Hydroxyindoleacetate [Moles/time] in 24 hour Urine",
+      "reasoning": "5-Hydroxyindoleacetate bcs LongName dU-Hydroksi-indolyyliasetaatti (5-) ; [Moles/time] bcs UNIT umol/24h and ref range [,47] ; in 24 hour Urine bcs du- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5360,
+      "omop_concept_id": "3009461",
+      "omop_concept_name": "5-Hydroxyindoleacetate [Moles/time] in 24 hour Urine",
+      "reasoning": "5-Hydroxyindoleacetate bcs LongName dU-Hydroksi-indolyyliasetaatti (5-) ; [Moles/time] bcs standard Finnish 24h urine reporting in umol/24h though unit missing here ; in 24 hour Urine bcs du- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010801",
+          "reason": "Could be concentration [Moles/volume] in 24h urine if reported per liter instead of per 24h, as UNIT is missing."
+        }
+      ]
+    },
+    {
+      "row_id": 5361,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/generic specimen label (erikois-na = special sample) with no identifiable laboratory analyte.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5362,
+      "omop_concept_id": "3001490",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
+      "reasoning": "Nucleated erythrocytes bcs erytroblastit ; [#/volume] bcs UNIT e9/l and ref range [,0.02] ; in Blood bcs routine hematology blood count range though no b- prefix in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028129",
+          "reason": "No specimen prefix in erytroblastit, though ref range [,0.02] e9/l fits blood."
+        }
+      ]
+    },
+    {
+      "row_id": 5363,
+      "omop_concept_id": "3001490",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
+      "reasoning": "Nucleated erythrocytes bcs erytroblastit ; [#/volume] bcs ref range [,0.02] matching 10*9/L and BELOW 7% quantitative censoring ; in Blood bcs adult blood NRBC reference range though no prefix in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix or explicit unit in row, inferred from reference range [,0.02]."
+        }
+      ]
+    },
+    {
+      "row_id": 5364,
+      "omop_concept_id": "3024172",
+      "omop_concept_name": "Erythropoietin (EPO) [Units/volume] in Serum or Plasma",
+      "reasoning": "Erythropoietin (EPO) bcs erytropoietiini ; [Units/volume] bcs UNIT iu/l and values 5.1-27.8 ; in Serum or Plasma bcs standard clinical specimen for EPO though no prefix in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not stated in TEST_NAME erytropoietiini."
+        }
+      ]
+    },
+    {
+      "row_id": 5365,
+      "omop_concept_id": "3000067",
+      "omop_concept_name": "Parathyrin.intact [Mass/volume] in Serum or Plasma",
+      "reasoning": "Parathyrin.intact bcs parathormoni(intakti) ; [Mass/volume] bcs UNIT ng/l and values 30.9-175 ; in Serum or Plasma bcs fp- prefix (fasting plasma, no --fasting candidate exists so plain concept chosen)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5366,
+      "omop_concept_id": "3000067",
+      "omop_concept_name": "Parathyrin.intact [Mass/volume] in Serum or Plasma",
+      "reasoning": "Parathyrin.intact bcs parathormoni,intakti ; [Mass/volume] bcs UNIT ng/l and values 41-193 ; in Serum or Plasma bcs fp- prefix (no --fasting candidate exists)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5367,
+      "omop_concept_id": "3010566",
+      "omop_concept_name": "Parathyrin.intact [Moles/volume] in Serum or Plasma",
+      "reasoning": "Parathyrin.intact bcs parathormoni,intakti ; [Moles/volume] bcs UNIT pmol/l and values 5.3-58.8 ; in Serum or Plasma bcs fp- prefix (no --fasting candidate exists)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5368,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test (kroon.inf. = chronic infection, clinical indication/administrative code with no analyte).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5369,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test (kroonineninfektio/y = chronic infection, clinical indication/administrative code with no analyte).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5370,
+      "omop_concept_id": "3034708",
+      "omop_concept_name": "Nucleated erythrocytes/Leukocytes [Ratio] in Blood",
+      "reasoning": "Nucleated erythrocytes/Leukocytes bcs l-erytroblastit (L- prefix = per 100 leukocytes) ; [Ratio] bcs UNIT u/100le ; in Blood bcs standard hematology blood smear/count ratio",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5371,
+      "omop_concept_id": "3034708",
+      "omop_concept_name": "Nucleated erythrocytes/Leukocytes [Ratio] in Blood",
+      "reasoning": "Nucleated erythrocytes/Leukocytes bcs l-erytroblastit ; [Ratio] bcs UNIT u/100leuk and values 1-5 ; in Blood bcs standard hematology blood ratio",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5372,
+      "omop_concept_id": "3000515",
+      "omop_concept_name": "Antithrombin actual/normal in Platelet poor plasma by Chromogenic method",
+      "reasoning": "Antithrombin bcs p-antitrombiiniiii ; actual/normal bcs UNIT % and values 74-127 ; in Platelet poor plasma bcs p- prefix ; by Chromogenic method bcs only actual/normal candidate though method unstated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Chromogenic method is not explicitly stated in TEST_NAME p-antitrombiiniiii."
+        }
+      ]
+    },
+    {
+      "row_id": 5373,
+      "omop_concept_id": "3000515",
+      "omop_concept_name": "Antithrombin actual/normal in Platelet poor plasma by Chromogenic method",
+      "reasoning": "Antithrombin bcs p-at3 and LongName P -Antitrombiini III ; actual/normal bcs UNIT % and ref range 85-125 ; in Platelet poor plasma bcs p- prefix ; by Chromogenic method bcs only actual/normal candidate though method unstated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Chromogenic method is not explicitly stated in code p-at3."
+        }
+      ]
+    },
+    {
+      "row_id": 5374,
+      "omop_concept_id": "3000515",
+      "omop_concept_name": "Antithrombin actual/normal in Platelet poor plasma by Chromogenic method",
+      "reasoning": "Antithrombin bcs p-at3 and LongName P -Antitrombiini III ; actual/normal bcs values 78-120 and ref range 87-111 fitting % ; in Platelet poor plasma bcs p- prefix ; by Chromogenic method bcs only actual/normal candidate though unstated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is missing and chromogenic method is not explicitly stated in p-at3."
+        }
+      ]
+    },
+    {
+      "row_id": 5375,
+      "omop_concept_id": "3005353",
+      "omop_concept_name": "Prothrombin activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Prothrombin activity bcs LongName P -Protrombiini (p-fii) ; actual/normal bcs UNIT % and ref range 80-110 ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs only Prothrombin/FII activity candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specific Coagulation factor II activity actual/normal concept is not in candidates; 3005353 Prothrombin activity can also represent Quick PT% in some systems."
+        }
+      ]
+    },
+    {
+      "row_id": 5376,
+      "omop_concept_id": "3005353",
+      "omop_concept_name": "Prothrombin activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Prothrombin activity bcs LongName P -Protrombiini (p-fii) ; actual/normal bcs values 77-112 and ref range 80-110 fitting % ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs only Prothrombin/FII activity candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is missing and Coagulation factor II activity concept is absent from candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 5377,
+      "omop_concept_id": "3003985",
+      "omop_concept_name": "Beta hydroxybutyrate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Beta hydroxybutyrate bcs LongName P -Beeta-hydroksibutyraatti ; [Moles/volume] bcs UNIT mmol/l and ref range 0-0.3 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5378,
+      "omop_concept_id": "3003985",
+      "omop_concept_name": "Beta hydroxybutyrate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Beta hydroxybutyrate bcs LongName P -Beeta-hydroksibutyraatti ; [Moles/volume] bcs ref range 0-0.3 matching mmol/l and BELOW 87% censoring ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5379,
+      "omop_concept_id": "3036489",
+      "omop_concept_name": "Thrombin time",
+      "reasoning": "Thrombin time bcs LongName P -Trombiiniaika ; target_unit s bcs UNIT s and ref range 17-25 ; plain concept chosen bcs Thrombin time in Platelet poor plasma candidate is missing from list (3005080 is Control plasma)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Exact LOINC Thrombin time in Platelet poor plasma by Coagulation assay is missing from candidates; 3036489 omits the specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 5380,
+      "omop_concept_id": "3036489",
+      "omop_concept_name": "Thrombin time",
+      "reasoning": "Thrombin time bcs LongName P -Trombiiniaika ; target_unit s bcs values 16-24 and ref range 17-25 ; plain concept chosen bcs Thrombin time in Platelet poor plasma candidate is missing from list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is missing and candidate 3036489 omits Platelet poor plasma specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 5381,
+      "omop_concept_id": "3036489",
+      "omop_concept_name": "Thrombin time",
+      "reasoning": "Thrombin time bcs p-trombiiniaika ; target_unit s bcs UNIT s and ref range 16-19 ; plain concept chosen bcs Thrombin time in Platelet poor plasma candidate is missing from list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate 3036489 omits Platelet poor plasma specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 5382,
+      "omop_concept_id": "36306105",
+      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method",
+      "reasoning": "Troponin I.cardiac bcs troponiinii ; [Mass/volume] bcs UNIT ng/l and values 1-48 ; in Serum or Plasma bcs p- prefix ; by High sensitivity method bcs herkka and ng/l low values",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5383,
+      "omop_concept_id": "3036489",
+      "omop_concept_name": "Thrombin time",
+      "reasoning": "Thrombin time bcs p.-trombai ; target_unit s bcs UNIT s and ref range 17-25 ; plain concept chosen bcs Thrombin time in Platelet poor plasma candidate is missing from list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate 3036489 omits Platelet poor plasma specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 5384,
+      "omop_concept_id": "3036489",
+      "omop_concept_name": "Thrombin time",
+      "reasoning": "Thrombin time bcs p.-trombai ; target_unit s bcs values 16-21 and ref range 17-25 ; plain concept chosen bcs Thrombin time in Platelet poor plasma candidate is missing from list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is missing and candidate 3036489 omits Platelet poor plasma specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 5385,
+      "omop_concept_id": "3023530",
+      "omop_concept_name": "17-Hydroxyprogesterone [Moles/volume] in Serum or Plasma",
+      "reasoning": "17-Hydroxyprogesterone bcs LongName S -Hydroksiprogesteroni (17-) ; [Moles/volume] bcs UNIT nmol/l and values 0.6-81 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5386,
+      "omop_concept_id": "3022725",
+      "omop_concept_name": "Serotonin [Moles/volume] in Serum",
+      "reasoning": "Serotonin bcs s-5-ht and LongName S -Hydroksitryptamiini (5-) ; [Moles/volume] bcs UNIT nmol/l and ref range 227-1135 ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5387,
+      "omop_concept_id": "3030136",
+      "omop_concept_name": "5-Hydroxyindoleacetate [Moles/volume] in Serum or Plasma",
+      "reasoning": "5-Hydroxyindoleacetate bcs LongName S-Hydroksi-indolyyliasetaatti (5-) ; [Moles/volume] bcs UNIT nmol/l and ref range 0-123 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5388,
+      "omop_concept_id": "3030136",
+      "omop_concept_name": "5-Hydroxyindoleacetate [Moles/volume] in Serum or Plasma",
+      "reasoning": "5-Hydroxyindoleacetate bcs LongName S-Hydroksi-indolyyliasetaatti (5-) ; [Moles/volume] bcs ref range [,123] matching nmol/l and BELOW 19% ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5389,
+      "omop_concept_id": "3044532",
+      "omop_concept_name": "9-Hydroxyrisperidone [Moles/volume] in Serum or Plasma",
+      "reasoning": "9-Hydroxyrisperidone bcs s-9-hydroksirisperidoni ; [Moles/volume] bcs UNIT nmol/l and values 24-118 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5390,
+      "omop_concept_id": "3010156",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method",
+      "reasoning": "C reactive protein bcs s-crp ; [Mass/volume] bcs UNIT mg/l and values 0.4-5.6 ; in Serum or Plasma bcs s- prefix ; by High sensitivity method bcs herkka and sub-1 mg/l values",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5391,
+      "omop_concept_id": "3010156",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method",
+      "reasoning": "C reactive protein bcs s-crp ; [Mass/volume] bcs ref range [,5] matching mg/l and BELOW 83% quantitative censoring ; in Serum or Plasma bcs s- prefix ; by High sensitivity method bcs herkka",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5392,
+      "omop_concept_id": "3027880",
+      "omop_concept_name": "Dehydroepiandrosterone (DHEA) [Moles/volume] in Serum or Plasma",
+      "reasoning": "Dehydroepiandrosterone (DHEA) bcs LongName S -Dehydroepiandrosteroni ; [Moles/volume] bcs UNIT nmol/l and ref range 9-29.5 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5393,
+      "omop_concept_id": "3016616",
+      "omop_concept_name": "Dehydroepiandrosterone sulfate (DHEA-S) [Moles/volume] in Serum or Plasma",
+      "reasoning": "Dehydroepiandrosterone sulfate (DHEA-S) bcs LongName S -Dehydroepiandrosteroni, sulfaatti ; [Moles/volume] bcs UNIT umol/l and ref range 1.7-11.6 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5394,
+      "omop_concept_id": "3016616",
+      "omop_concept_name": "Dehydroepiandrosterone sulfate (DHEA-S) [Moles/volume] in Serum or Plasma",
+      "reasoning": "Dehydroepiandrosterone sulfate (DHEA-S) bcs LongName S -Dehydroepiandrosteroni, sulfaatti ; [Moles/volume] bcs values 1.3-9.5 and ref range 1.7-11 matching umol/l ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5395,
+      "omop_concept_id": "3024172",
+      "omop_concept_name": "Erythropoietin (EPO) [Units/volume] in Serum or Plasma",
+      "reasoning": "Erythropoietin (EPO) bcs LongName S -Erytropoietiini ; [Units/volume] bcs UNIT iu/l and ref range 4.3-29 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5396,
+      "omop_concept_id": "3024172",
+      "omop_concept_name": "Erythropoietin (EPO) [Units/volume] in Serum or Plasma",
+      "reasoning": "Erythropoietin (EPO) bcs LongName S -Erytropoietiini ; [Units/volume] bcs UNIT u/l and ref range 5.4-21.8 matching IU/L ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5397,
+      "omop_concept_id": "3024172",
+      "omop_concept_name": "Erythropoietin (EPO) [Units/volume] in Serum or Plasma",
+      "reasoning": "Erythropoietin (EPO) bcs LongName S -Erytropoietiini ; [Units/volume] bcs ref range 4.3-29 / 5.4-21.8 matching IU/L and ABOVE/BELOW censoring ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5398,
+      "omop_concept_id": "3024172",
+      "omop_concept_name": "Erythropoietin (EPO) [Units/volume] in Serum or Plasma",
+      "reasoning": "Erythropoietin (EPO) bcs s-erytropoietiini ; [Units/volume] bcs UNIT iu/l and values 3.1-30 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5399,
+      "omop_concept_id": "3024172",
+      "omop_concept_name": "Erythropoietin (EPO) [Units/volume] in Serum or Plasma",
+      "reasoning": "Erythropoietin (EPO) bcs s-erytropoietiini ; [Units/volume] bcs UNIT u/l and ref range 5.4-21.8 matching IU/L ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5400,
+      "omop_concept_id": "3030136",
+      "omop_concept_name": "5-Hydroxyindoleacetate [Moles/volume] in Serum or Plasma",
+      "reasoning": "5-Hydroxyindoleacetate bcs hydroksi-indolyyliasetaatti(5-) ; [Moles/volume] bcs UNIT nmol/l ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5401,
+      "omop_concept_id": "40758672",
+      "omop_concept_name": "Hydroxychloroquine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Hydroxychloroquine bcs LongName S -Hydroksiklorokiini ; [Moles/volume] bcs UNIT umol/l and values 0.32-1.42 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5402,
+      "omop_concept_id": "3038864",
+      "omop_concept_name": "risperiDONE [Moles/volume] in Serum or Plasma",
+      "reasoning": "risperiDONE bcs LongName S -Risperidoni ; [Moles/volume] bcs UNIT nmol/l and lower values 2.9-68.3 consistent with parent drug ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5403,
+      "omop_concept_id": "3038864",
+      "omop_concept_name": "risperiDONE [Moles/volume] in Serum or Plasma",
+      "reasoning": "risperiDONE bcs LongName S -Risperidoni ; [Moles/volume] bcs values 3.9-56.1 matching nmol/l and BELOW 50% ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5404,
+      "omop_concept_id": "3036489",
+      "omop_concept_name": "Thrombin time",
+      "reasoning": "Thrombin time bcs trombiiniaika,hus ; target_unit s bcs UNIT s and ref range 16-19 ; plain concept chosen bcs Thrombin time in Platelet poor plasma candidate is missing from list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is unstated in code and candidate 3036489 omits Platelet poor plasma."
+        }
+      ]
+    },
+    {
+      "row_id": 5405,
+      "omop_concept_id": "40765098",
+      "omop_concept_name": "Chromosome analysis overall interpretation Qualitative",
+      "reasoning": "Chromosome analysis overall interpretation Qualitative bcs LongName Ts-Kromosomitutkimus, hematologinen and test_outcome N[17] ; no Tissue karyotype candidate exists in list",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "46236024",
+          "reason": "Includes Blood or Tissue specimen and Cytogenetics method, though it represents the basic associated observations panel rather than the karyotype interpretation."
+        }
+      ]
+    },
+    {
+      "row_id": 5406,
+      "omop_concept_id": "3044336",
+      "omop_concept_name": "Cobalt [Moles/volume] in Urine",
+      "reasoning": "Cobalt bcs LongName U -Koboltti ; [Moles/volume] bcs UNIT nmol/l and ref range [,25] ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5407,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/study project specimen code (u-proj.na = urine project sample) with no identifiable laboratory analyte.",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Most rows in Group 118 mapped cleanly (60 of 67 rows), including quantitative chemistry, coagulation, therapeutic drug monitoring, and hematology codes. Seven rows were left unmapped: four non-analyte administrative/clinical codes (`erikois-na`, `kroon.inf.`, `kroonineninfektio/y`, `u-proj.na`) and three tests whose specific LOINC concepts were missing from the candidate list (`am-epo` in Amniotic fluid, `b-kromijakoboltti` Cr+Co panel in Blood, and `b-kromikobolttititaani` Cr+Co+Ti panel in Blood). Candidate gaps also lowered certainty on several mapped rows: `Thrombin time in Platelet poor plasma by Coagulation assay` was absent (forcing fallback to methodless/systemless `3036489 Thrombin time` across 6 rows), `Coagulation factor II activity actual/normal` was absent for `p-fii`, `--fasting` PTH was absent for `fp-parathormoni`, `Entamoeba histolytica trophozoites [Presence] in Specimen by Light microscopy` was absent for `-amebvr`, and `Karyotype in Tissue` / `in Blood` were absent for `ts-kromhem` and `b-kromhem`."
+}

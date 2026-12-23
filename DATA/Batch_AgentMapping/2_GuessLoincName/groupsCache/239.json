@@ -1,0 +1,73 @@
+{
+  "rows": [
+    {
+      "row_id": 10293,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Rapid immunoassay"
+    },
+    {
+      "row_id": 10294,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Rapid immunoassay"
+    },
+    {
+      "row_id": 10295,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Rapid immunoassay"
+    },
+    {
+      "row_id": 10296,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Rapid immunoassay"
+    },
+    {
+      "row_id": 10297,
+      "loinc_name_guess": "Klebsiella aerogenes [Presence] in Blood"
+    },
+    {
+      "row_id": 10298,
+      "loinc_name_guess": "Klebsiella oxytoca [Presence] in Blood"
+    },
+    {
+      "row_id": 10299,
+      "loinc_name_guess": "Klebsiella pneumoniae group [Presence] in Blood"
+    },
+    {
+      "row_id": 10300,
+      "loinc_name_guess": "MERS coronavirus RNA [Presence] in Respiratory specimen"
+    },
+    {
+      "row_id": 10301,
+      "loinc_name_guess": "MERS coronavirus RNA [Presence] in Respiratory specimen"
+    },
+    {
+      "row_id": 10302,
+      "loinc_name_guess": "MERS coronavirus RNA [Presence] in Respiratory specimen"
+    },
+    {
+      "row_id": 10303,
+      "loinc_name_guess": "EKG study"
+    },
+    {
+      "row_id": 10304,
+      "loinc_name_guess": "EKG study"
+    },
+    {
+      "row_id": 10305,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 10306,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 10307,
+      "loinc_name_guess": "Crossmatch [Interpretation]"
+    },
+    {
+      "row_id": 10308,
+      "loinc_name_guess": "Leukocytes.large [#/volume] in Blood"
+    },
+    {
+      "row_id": 10309,
+      "loinc_name_guess": "Mid-range cells/100 leukocytes in Blood"
+    }
+  ],
+  "reflection": "This group contains several distinct non-standard or locally named code clusters: brand-specific COVID-19 rapid antigen tests (`-cv19ag0/1/4/5`) where the specimen is unspecified but assumed upper respiratory; blood organism targets (`b-klebsiella*`) likely representing multiplex PCR or blood culture panel subcomponents without an explicit method; truncated MERS-CoV names (`middleeastrespiratorysyndro*`) lacking specimen and analyte form (RNA vs. antigen); bedside monitor ECG screening codes (`pt-ekg,eteisvärinänseulonta...`) where LOINC clinical study/panel granularity is ambiguous; purely administrative/billing addendum codes (`pt-lisälausuntoilmanlaboratoriotyötä`, `toinenlisälausuntoilmanlaboratoriotyötä`) with no analyte or test family that were left empty; and 3-part hematology analyzer WBC subpopulation parameters (`wbc-largecellcount`, `wbc-middlecellratio`) whose exact LOINC component phrasing depends on whether they map to mid-range/large cell concepts or standard granulocyte/monocyte groups. Having instrument/panel source metadata or sample text values for `b-klebsiella*` and `pt-ekg*` would make method and specimen disambiguation much cleaner."
+}

@@ -4,8 +4,10 @@ Hecate (https://hecate.pantheon-hds.com) is a semantic search engine for the OHD
 2-3 of the skill when `targetTable.tsv` alone does not give a good candidate concept: it ranks concepts by
 similarity of their names, and gives how much each one is used in the OHDSI network.
 
-Read this only when looking for a concept. Searching `targetTable.tsv` (`scripts/findConcepts.py`) is still the
-first step: it holds what can be mapped, with the axes, the Groups and the target units.
+Read this only when looking for a concept. Hecate is the last source, after the repo: first the concepts the batch
+mapping already got from Hecate for the pair's guessed LOINC name (`scripts/showGroup.py <pairs> --candidates`),
+then `targetTable.tsv` (`scripts/findConcepts.py`), which holds what can be mapped, with the axes, the Groups and
+the target units. Call Hecate only for a query the batch did not search.
 
 ## The script
 

@@ -1,0 +1,153 @@
+{
+  "rows": [
+    {
+      "row_id": 3142,
+      "loinc_name_guess": "EKG study"
+    },
+    {
+      "row_id": 3143,
+      "loinc_name_guess": "EKG study"
+    },
+    {
+      "row_id": 3144,
+      "loinc_name_guess": "EKG study"
+    },
+    {
+      "row_id": 3145,
+      "loinc_name_guess": "EKG study"
+    },
+    {
+      "row_id": 3146,
+      "loinc_name_guess": "X-ray Angiography"
+    },
+    {
+      "row_id": 3147,
+      "loinc_name_guess": "EEG study"
+    },
+    {
+      "row_id": 3148,
+      "loinc_name_guess": "EEG study"
+    },
+    {
+      "row_id": 3149,
+      "loinc_name_guess": "EKG study"
+    },
+    {
+      "row_id": 3150,
+      "loinc_name_guess": "12 lead EKG with rhythm strip"
+    },
+    {
+      "row_id": 3151,
+      "loinc_name_guess": "EKG study"
+    },
+    {
+      "row_id": 3152,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 3153,
+      "loinc_name_guess": "15 lead EKG panel"
+    },
+    {
+      "row_id": 3154,
+      "loinc_name_guess": "Ambulatory 24 hour EKG study"
+    },
+    {
+      "row_id": 3155,
+      "loinc_name_guess": "Ambulatory 24 hour EKG study"
+    },
+    {
+      "row_id": 3156,
+      "loinc_name_guess": "Ambulatory 48 hour EKG study"
+    },
+    {
+      "row_id": 3157,
+      "loinc_name_guess": "6 lead EKG panel"
+    },
+    {
+      "row_id": 3158,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 3159,
+      "loinc_name_guess": "EKG study"
+    },
+    {
+      "row_id": 3160,
+      "loinc_name_guess": "EKG study"
+    },
+    {
+      "row_id": 3161,
+      "loinc_name_guess": "Continuous EKG monitoring study"
+    },
+    {
+      "row_id": 3162,
+      "loinc_name_guess": "EKG study"
+    },
+    {
+      "row_id": 3163,
+      "loinc_name_guess": "EKG study"
+    },
+    {
+      "row_id": 3164,
+      "loinc_name_guess": "EKG study"
+    },
+    {
+      "row_id": 3165,
+      "loinc_name_guess": "Ambulatory EKG study"
+    },
+    {
+      "row_id": 3166,
+      "loinc_name_guess": "Ambulatory 24 hour EKG study"
+    },
+    {
+      "row_id": 3167,
+      "loinc_name_guess": "Exercise stress EKG study"
+    },
+    {
+      "row_id": 3168,
+      "loinc_name_guess": "EKG study"
+    },
+    {
+      "row_id": 3169,
+      "loinc_name_guess": "EKG study"
+    },
+    {
+      "row_id": 3170,
+      "loinc_name_guess": "EKG study"
+    },
+    {
+      "row_id": 3171,
+      "loinc_name_guess": "EKG study"
+    },
+    {
+      "row_id": 3172,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 3173,
+      "loinc_name_guess": "15 lead EKG panel"
+    },
+    {
+      "row_id": 3174,
+      "loinc_name_guess": "EKG study"
+    },
+    {
+      "row_id": 3175,
+      "loinc_name_guess": "EKG [Interpretation]"
+    },
+    {
+      "row_id": 3176,
+      "loinc_name_guess": "EKG study"
+    },
+    {
+      "row_id": 3177,
+      "loinc_name_guess": "Electromyography and nerve conduction study"
+    },
+    {
+      "row_id": 3178,
+      "loinc_name_guess": "Fetal EKG study"
+    }
+  ],
+  "reflection": "Group 70 consists almost entirely of clinical physiology and electrophysiology order/study codes (`Pt-EKG` variants, `Pt-EEG`, `Pt-ENMG`, `Pt-Sik`), plus one radiology code (`pt-angirtg`). Many local suffixes encode administrative or workflow context rather than distinct physiological measurements—such as `oma`/`omalab` (own lab), `tk` (health center), `os` (ward), `/päi`/`/päiv` (emergency), `kipu` (pain), and `mak`—so they collapse to generic `EKG study` or `12 lead EKG panel` concepts. Ambiguities remain for cryptic local suffixes like `pt-ekg-fal`, `pt-ekg-fas`, `pt-ekg-te`, and `pt-ekg-6tk` (6-lead vs. 6-channel vs. health center), as well as whether numeric artifacts in `ekg` (`4062000`–`27110000`, resembling DDMMYYYY dates) and binary `0`/`1` flags in `pt-ekg-12`/`pt-ekg-oma` should be filtered out upstream as non-measurement values. Providing `LongName` or local Finnish descriptions for non-standard `Pt-EKG-*` suffixes would help distinguish administrative variants from truly distinct modalities (e.g., Holter, telemetry, or stress tests)."
+}

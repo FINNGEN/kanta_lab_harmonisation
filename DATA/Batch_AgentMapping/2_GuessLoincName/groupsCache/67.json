@@ -1,0 +1,65 @@
+{
+  "rows": [
+    {
+      "row_id": 3060,
+      "loinc_name_guess": "Haemophilus influenzae DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3061,
+      "loinc_name_guess": "Haemophilus influenzae DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3062,
+      "loinc_name_guess": "Influenza virus A and B RNA panel - Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3063,
+      "loinc_name_guess": "Influenza virus A RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3064,
+      "loinc_name_guess": "Influenza virus A RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3065,
+      "loinc_name_guess": "Influenza virus B RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3066,
+      "loinc_name_guess": "Influenza virus B RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3067,
+      "loinc_name_guess": "Parainfluenza virus RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3068,
+      "loinc_name_guess": "Trichophyton interdigitale DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3069,
+      "loinc_name_guess": "Haemophilus influenzae DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3070,
+      "loinc_name_guess": "Influenza virus A RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3071,
+      "loinc_name_guess": "Influenza virus B RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3072,
+      "loinc_name_guess": "Influenza virus RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3073,
+      "loinc_name_guess": "Haemophilus influenzae DNA [Presence] in Cerebral spinal fluid by NAA with probe detection"
+    },
+    {
+      "row_id": 3074,
+      "loinc_name_guess": "Haemophilus influenzae DNA [Presence] in Cerebral spinal fluid by NAA with probe detection"
+    }
+  ],
+  "reflection": "This group consists entirely of qualitative nucleic acid detection (`-NhO`) codes, mostly lacking a specimen prefix (leading `-` or omitted altogether, mapped to `Specimen`), and none had `LongName`, `analyte_meaning`, or `suffix_meaning` populated because of missing prefixes or suffix duplication (`-nhoho` in `-inabnhoho`, `-inanhoho`, `-inbnhoho`). Several ambiguities stood out: (1) `-hinnho` and `li-hainnho` appear to be local variants of *Haemophilus influenzae* (`-HinfNhO`, `HinflNhO`, `Li-HinfNhO`) based on string similarity and matching 5-8% positivity rates, though `-hinnho` without `LongName` could conceivably represent another respiratory pathogen; (2) `-tintnho` (4% POS, 93% NEG) is likely *Trichophyton interdigitale* DNA, though without a skin/nail prefix (`Sk-`) or `LongName` that identification is uncertain; (3) `infnho` lacks A/B differentiation and has no `pos_neg_p` breakdown, so it could be either a single Influenza A/B qualitative concept or a panel order. Stripping duplicated `-ho` suffixes before matching `suffix_meaning` and `analyte_meaning`, and surfacing sample-type metadata when the specimen prefix is `-`, would disambiguate these codes substantially."
+}

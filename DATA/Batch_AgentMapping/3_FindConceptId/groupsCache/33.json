@@ -1,0 +1,311 @@
+{
+  "rows": [
+    {
+      "row_id": 1528,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in -crp-pika ; [Mass/volume] bcs UNIT mg/l and value_deciles 8-125 ; in Serum, Plasma or Blood bcs no specimen stated in -crp-pika ; by Rapid immunoassay bcs pika in -crp-pika",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1529,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in -crp-pika ; [Mass/volume] bcs pos_neg_p ABOVE 4%, BELOW 94% indicates quantitative reporting and Finnish CRP is reported in mg/l ; in Serum, Plasma or Blood bcs no specimen stated in -crp-pika ; by Rapid immunoassay bcs pika in -crp-pika",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and numeric values are missing in this extract, though ABOVE/BELOW censoring confirms quantitative mg/l reporting"
+        }
+      ]
+    },
+    {
+      "row_id": 1530,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in -crppika ; [Mass/volume] bcs UNIT mg/l and value_deciles 4.1-65 ; in Serum, Plasma or Blood bcs no specimen stated in -crppika ; by Rapid immunoassay bcs pika in -crppika",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1531,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in -crppika ; [Mass/volume] bcs pos_neg_p BELOW 84% indicates quantitative reporting and Finnish CRP is reported in mg/l ; in Serum, Plasma or Blood bcs no specimen stated in -crppika ; by Rapid immunoassay bcs pika in -crppika",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is missing in this extract, though BELOW 84% censoring confirms quantitative mg/l reporting"
+        }
+      ]
+    },
+    {
+      "row_id": 1532,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in b-crp-pik ; [Mass/volume] bcs UNIT mg/l, value_deciles 7-100 and reference_ranges [0,10] ; in Serum, Plasma or Blood bcs b- prefix (Blood) covered by Serum, Plasma or Blood ; by Rapid immunoassay bcs -pik (truncated pika) in b-crp-pik",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1533,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in b-crp-pik ; [Mass/volume] bcs reference_ranges [0,10] and pos_neg_p ABOVE 2%, BELOW 96% indicating quantitative mg/l reporting ; in Serum, Plasma or Blood bcs b- prefix (Blood) covered by Serum, Plasma or Blood ; by Rapid immunoassay bcs -pik (truncated pika) in b-crp-pik",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is missing in this row, though reference_ranges [0,10] and ABOVE/BELOW censoring confirm mg/l"
+        }
+      ]
+    },
+    {
+      "row_id": 1534,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in b-crp-pika ; [Mass/volume] bcs UNIT mg/l, value_deciles 6-102 and reference_ranges [0,10] ; in Serum, Plasma or Blood bcs b- prefix (Blood) covered by Serum, Plasma or Blood ; by Rapid immunoassay bcs pika in b-crp-pika",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1535,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in b-crp-pika ; [Mass/volume] bcs value_deciles 6-94, reference_ranges [0,10] and pos_neg_p ABOVE 2%, BELOW 64% fitting mg/l ; in Serum, Plasma or Blood bcs b- prefix (Blood) covered by Serum, Plasma or Blood ; by Rapid immunoassay bcs pika in b-crp-pika",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1536,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized bcs ca-ion in ca-ionpika ; [Moles/volume] bcs UNIT mmol/l, value_deciles 1.1-1.27 and reference_ranges [1.16,1.3] ; in Serum or Plasma bcs no specimen prefix stated in ca-ionpika so routine chemistry default applies",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021119",
+          "reason": "pika indicates a point-of-care test, which for ionized calcium is frequently performed on whole blood"
+        },
+        {
+          "omop_concept_id": "3035279",
+          "reason": "Point-of-care ionized calcium can also be measured on capillary blood"
+        }
+      ]
+    },
+    {
+      "row_id": 1537,
+      "omop_concept_id": "3051593",
+      "omop_concept_name": "INR in Capillary blood by Coagulation assay",
+      "reasoning": "INR bcs tt-inr in cb-tt-inrpika and value_deciles 1.8-3.5 ; in Capillary blood bcs cb- prefix in cb-tt-inrpika ; by Coagulation assay bcs INR is measured by coagulation assay and pika indicates POC coagulation test",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1538,
+      "omop_concept_id": "3015235",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Capillary blood",
+      "reasoning": "Bicarbonate bcs hco3 in cbhco3pika ; [Moles/volume] bcs UNIT mmol/l, value_deciles 21-35 and reference_ranges [21,28] ; in Capillary blood bcs cb prefix in cbhco3pika",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1539,
+      "omop_concept_id": "3023024",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Capillary blood",
+      "reasoning": "Carbon dioxide bcs co2 in cbpco2pika ; [Partial pressure] bcs p in pco2, UNIT kpa, value_deciles 4.4-7.4 and reference_ranges [4.5,6] ; in Capillary blood bcs cb prefix in cbpco2pika",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1540,
+      "omop_concept_id": "3028626",
+      "omop_concept_name": "Oxygen [Partial pressure] in Capillary blood",
+      "reasoning": "Oxygen bcs o2 in cbpo2pika ; [Partial pressure] bcs p in po2, UNIT kpa, value_deciles 6-10 and reference_ranges [9,14] ; in Capillary blood bcs cb prefix in cbpo2pika",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1541,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in crp-pika ; [Mass/volume] bcs UNIT mg/l, value_deciles 6-104 and reference_ranges [0,10] ; in Serum, Plasma or Blood bcs no specimen stated in crp-pika ; by Rapid immunoassay bcs pika in crp-pika",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1542,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in crp-pika ; [Mass/volume] bcs reference_ranges [0,10]/[0,20] and pos_neg_p ABOVE 3%, BELOW 89% indicating quantitative mg/l reporting ; in Serum, Plasma or Blood bcs no specimen stated in crp-pika ; by Rapid immunoassay bcs pika in crp-pika",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is missing in this row, though reference_ranges and ABOVE/BELOW censoring confirm mg/l"
+        }
+      ]
+    },
+    {
+      "row_id": 1543,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "crphbpika orders a combined C-reactive protein and hemoglobin rapid test panel (crp + hb + pika), and the candidate list contains no CRP and Hemoglobin panel concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1544,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in crppika ; [Mass/volume] bcs UNIT mg/l, value_deciles 6-89 and reference_ranges [0,10] ; in Serum, Plasma or Blood bcs no specimen stated in crppika ; by Rapid immunoassay bcs pika in crppika",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1545,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in crppika ; [Mass/volume] bcs value_deciles 5-121, reference_ranges [0,10] and pos_neg_p ABOVE 2%, BELOW 55% fitting mg/l ; in Serum, Plasma or Blood bcs no specimen stated in crppika ; by Rapid immunoassay bcs pika in crppika",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1546,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs krea in krea-pika ; [Moles/volume] bcs UNIT umol/l and value_deciles 56-129 ; in Serum or Plasma bcs no specimen prefix stated in krea-pika so routine chemistry default applies",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235076",
+          "reason": "No specimen is stated in krea-pika and POC creatinine (pika) can be run on whole blood, plasma, or serum"
+        },
+        {
+          "omop_concept_id": "40762887",
+          "reason": "POC creatinine (pika) is often performed on whole blood"
+        }
+      ]
+    },
+    {
+      "row_id": 1547,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs krea in kreapika ; [Moles/volume] bcs UNIT umol/l, value_deciles 54-135 and reference_ranges AF[,90] AM[,100] ; in Serum or Plasma bcs no specimen prefix stated in kreapika so routine chemistry default applies",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235076",
+          "reason": "No specimen is stated in kreapika and POC creatinine (pika) can be run on whole blood, plasma, or serum"
+        },
+        {
+          "omop_concept_id": "40762887",
+          "reason": "POC creatinine (pika) is often performed on whole blood"
+        }
+      ]
+    },
+    {
+      "row_id": 1548,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in p-crp/pik ; [Mass/volume] bcs UNIT mg/l, value_deciles 6-88 and reference_ranges [0,10] ; in Serum, Plasma or Blood bcs p- prefix (Plasma) covered by Serum, Plasma or Blood ; by Rapid immunoassay bcs pik (truncated pika) in p-crp/pik",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1549,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in p-crp/pik ; [Mass/volume] bcs reference_ranges [0,10] and pos_neg_p ABOVE 3%, BELOW 91% indicating quantitative mg/l reporting ; in Serum, Plasma or Blood bcs p- prefix (Plasma) covered by Serum, Plasma or Blood ; by Rapid immunoassay bcs pik (truncated pika) in p-crp/pik",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is missing in this row, though reference_ranges [0,10] and ABOVE/BELOW censoring confirm mg/l"
+        }
+      ]
+    },
+    {
+      "row_id": 1550,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in p-crp/pika ; [Mass/volume] bcs UNIT mg/l, value_deciles 6-91 and reference_ranges [0,10] ; in Serum, Plasma or Blood bcs p- prefix (Plasma) covered by Serum, Plasma or Blood ; by Rapid immunoassay bcs pika in p-crp/pika",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1551,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in p-crp/pika ; [Mass/volume] bcs reference_ranges [0,10] and pos_neg_p ABOVE 2%, BELOW 95% indicating quantitative mg/l reporting ; in Serum, Plasma or Blood bcs p- prefix (Plasma) covered by Serum, Plasma or Blood ; by Rapid immunoassay bcs pika in p-crp/pika",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is missing in this row, though reference_ranges [0,10] and ABOVE/BELOW censoring confirm mg/l"
+        }
+      ]
+    },
+    {
+      "row_id": 1552,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in p-crppika ; [Mass/volume] bcs UNIT mg/l, value_deciles 7-90 and reference_ranges [,8] ; in Serum, Plasma or Blood bcs p- prefix (Plasma) covered by Serum, Plasma or Blood ; by Rapid immunoassay bcs pika in p-crppika",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1553,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in p-crppika ; [Mass/volume] bcs value_deciles 6-118, reference_ranges [0,10]/[,8] and pos_neg_p ABOVE <1%, BELOW 59% fitting mg/l ; in Serum, Plasma or Blood bcs p- prefix (Plasma) covered by Serum, Plasma or Blood ; by Rapid immunoassay bcs pika in p-crppika",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1554,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs krea in p-kreapik ; [Moles/volume] bcs UNIT umol/l and value_deciles 56-128 ; in Serum or Plasma bcs p- prefix (Plasma) in p-kreapik",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1555,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "tropopika denotes a cardiac troponin rapid test (tropo + pika) with BELOW 73% quantitative limit-censored results, but the code does not distinguish Troponin T from Troponin I, no values or reference ranges are present to disambiguate, and no generic cardiac troponin candidate exists in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1556,
+      "omop_concept_id": "3020779",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma",
+      "reasoning": "Urea bcs urea in ureapika ; [Moles/volume] bcs UNIT mmol/l and value_deciles 3-9.5 ; in Serum or Plasma bcs no specimen prefix stated in ureapika so routine chemistry default applies",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235781",
+          "reason": "No specimen is stated in ureapika and POC urea (pika) can be run on whole blood, plasma, or serum"
+        },
+        {
+          "omop_concept_id": "43534077",
+          "reason": "POC urea (pika) is often performed on whole blood"
+        }
+      ]
+    },
+    {
+      "row_id": 1557,
+      "omop_concept_id": "3021447",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Venous blood",
+      "reasoning": "Carbon dioxide bcs co2 in vbpco2pika ; [Partial pressure] bcs p in pco2, UNIT kpa and value_deciles 4.4-7 ; in Venous blood bcs vb prefix in vbpco2pika",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Group 33 consists of 30 point-of-care (`pika`/`pik`) rows. Twenty-eight rows were mapped: all 18 CRP rapid-test rows (`-crp-pika`, `-crppika`, `b-crp-pik`, `b-crp-pika`, `crp-pika`, `crppika`, `p-crp/pik`, `p-crp/pika`, `p-crppika`) matched `1469985` (`C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay`), which captures both the `pika` rapid-test method and the varying or omitted specimen prefixes (`B-`, `P-`, or unprefixed). Notably, the earlier guesses for all CRP rows omitted `by Rapid immunoassay` and missed `1469985`, which was retrieved by similarity. Capillary and venous blood-gas/INR rows (`cb-tt-inrpika`, `cbhco3pika`, `cbpco2pika`, `cbpo2pika`, `vbpco2pika`) and `p-kreapik` mapped cleanly with high certainty. Unprefixed chemistry rapid tests (`ca-ionpika`, `krea-pika`, `kreapika`, `ureapika`) were mapped to `Serum or Plasma` with medium certainty and `Blood` / `Serum, Plasma or Blood` listed as alternatives, since point-of-care analyzers often use whole blood when no specimen prefix is recorded. Two rows could not be mapped: `1543` (`crphbpika`), a combined CRP + Hemoglobin rapid panel for which no matching panel concept exists in the candidate list, and `1555` (`tropopika`), which does not specify Troponin T vs Troponin I and lacks values or a generic cardiac troponin candidate."
+}

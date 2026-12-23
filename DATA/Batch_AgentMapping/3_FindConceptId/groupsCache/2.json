@@ -1,138 +1,591 @@
 {
   "rows": [
     {
-      "row_id": 22,
-      "omop_concept_id": "3002173",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial blood",
-      "reasoning": "Hemoglobin bcs kokonaishemoglobiini ; [Mass/volume] bcs g/l ; in Arterial blood bcs ab- prefix",
-      "certainty": "high"
-    },
-    {
-      "row_id": 23,
+      "row_id": 54,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "Erythroblasts (nucleated RBC) absolute automated count in blood; the closest candidate Nucleated erythrocytes 3007238 is a possible match but erytroblastit naming is not certain; values all 0. Leaving unmapped.",
-      "certainty": ""
+      "reasoning": "TEST_NAME 10081 is an opaque numeric code with no LongName, no value_deciles, and no reference_ranges; mmol/l alone cannot identify the analyte and no candidate matches",
+      "certainty": "",
+      "alternatives": []
     },
     {
-      "row_id": 24,
-      "omop_concept_id": "40771922",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
-      "reasoning": "eGFR bcs glomerulussuodosnopeus,estimoitu ; [Volume Rate/Area] bcs ml/min/173m2 ; serum/plasma/blood ; no formula stated in name so generic concept",
-      "certainty": "medium"
+      "row_id": 55,
+      "omop_concept_id": "3021119",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Blood",
+      "reasoning": "Calcium.ionized bcs value_deciles 1.14-1.35 (median 1.25) and reference_ranges 1.2-1.33 uniquely fit ionized calcium ; [Moles/volume] bcs UNIT mmol/l ; in Blood bcs no specific blood or serum/plasma specimen is stated in numeric code 10299",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021347",
+          "reason": "numeric code 10299 does not specify whole blood vs serum or plasma"
+        },
+        {
+          "omop_concept_id": "3044331",
+          "reason": "numeric code 10299 could represent arterial blood ionized calcium"
+        },
+        {
+          "omop_concept_id": "3048816",
+          "reason": "ionized calcium is often reported adjusted to pH 7.4, which cannot be ruled out from code 10299"
+        }
+      ]
     },
     {
-      "row_id": 25,
-      "omop_concept_id": "40771922",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
-      "reasoning": "eGFR bcs name ; unit ml/min/173m2 ; no formula stated so generic concept",
-      "certainty": "medium"
+      "row_id": 56,
+      "omop_concept_id": "3021119",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Blood",
+      "reasoning": "Calcium.ionized bcs reference_ranges AF[1.2,1.33] AM[1.2,1.33] uniquely fit ionized calcium ; [Moles/volume] bcs reference range 1.2-1.33 is in mmol/l scale (UNIT missing) ; in Blood bcs no specific specimen is stated in numeric code 10299",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021347",
+          "reason": "numeric code 10299 does not specify whole blood vs serum or plasma"
+        },
+        {
+          "omop_concept_id": "3044331",
+          "reason": "numeric code 10299 could represent arterial blood ionized calcium"
+        }
+      ]
     },
     {
-      "row_id": 26,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "eGFR bcs name ; CKD-EPI bcs ckd-epi-kaava ; unit ml/min/173m2",
-      "certainty": "high"
-    },
-    {
-      "row_id": 27,
+      "row_id": 57,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "HDL/lipids ratio in mmol/l values 1-2 is really HDL concentration; name says 'lipidit' ambiguous. Ratio candidate HDL/total chol would be fractions <1; values contradict. Concentration candidate possible but uncertain; left unmapped.",
-      "certainty": ""
+      "reasoning": "TEST_NAME 10503 is an opaque numeric code with no LongName or reference_ranges; mmol/l with deciles 2.4-14.2 could be multiple analytes (e.g. glucose, urea, urine electrolytes) and none of the group candidates match",
+      "certainty": "",
+      "alternatives": []
     },
     {
-      "row_id": 28,
-      "omop_concept_id": "3023602",
-      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "HDL cholesterol bcs kolesteroli,highdensitylipoprotein ; [Moles/volume] bcs mmol/l ; plasma bcs plasmasta (Serum or Plasma)",
-      "certainty": "high"
+      "row_id": 58,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 10900 is an opaque numeric code with no LongName, no UNIT, no value_deciles, and no reference_ranges",
+      "certainty": "",
+      "alternatives": []
     },
     {
-      "row_id": 29,
-      "omop_concept_id": "3001308",
-      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "LDL cholesterol bcs ldl ; [Moles/volume] bcs mmol/l with values 2-4 (not a ratio) ; Serum or Plasma default",
-      "certainty": "medium"
+      "row_id": 59,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs deciles 12.4-17 (median 13.4) and upper reference_ranges AF[,15] AM[,14] with UNIT % uniquely match RDW-CV ; in Red Blood Cells bcs RDW is an erythrocyte index",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME 11086 is an opaque numeric code without LongName, though unit, deciles, and reference ranges uniquely identify RDW-CV"
+        }
+      ]
     },
     {
-      "row_id": 30,
-      "omop_concept_id": "3019900",
-      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
-      "reasoning": "Total cholesterol bcs kolesteroli ; [Moles/volume] bcs mmol/l ; plasma bcs plasmasta",
-      "certainty": "high"
+      "row_id": 60,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 11090 is an opaque numeric code with no LongName, no UNIT, no value_deciles, and no reference_ranges",
+      "certainty": "",
+      "alternatives": []
     },
     {
-      "row_id": 31,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "eGFR bcs name ; CKD-EPI bcs ckd-epi-kaav ; unit ml/min/173m2",
-      "certainty": "high"
+      "row_id": 61,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 11092 is an opaque numeric code with no LongName, no UNIT, no value_deciles, and no reference_ranges",
+      "certainty": "",
+      "alternatives": []
     },
     {
-      "row_id": 32,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "eGFR bcs name ; CKD-EPI bcs ckd-epi-kaava ; unit ml/min/173m2",
-      "certainty": "high"
+      "row_id": 62,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 11253 is an opaque numeric code with no LongName, no UNIT, no value_deciles, and no reference_ranges",
+      "certainty": "",
+      "alternatives": []
     },
     {
-      "row_id": 33,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "eGFR CKD-EPI bcs name; no unit or values but name settles analyte and eGFR has a single unit form",
-      "certainty": "medium"
+      "row_id": 63,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 11308 is an opaque numeric code with no LongName or reference_ranges; nmol/l with deciles 0.1-0.3 cannot identify the analyte and no candidate in the group uses nmol/l",
+      "certainty": "",
+      "alternatives": []
     },
     {
-      "row_id": 34,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "eGFR CKD-EPI bcs name ; unit ml/min/173m2",
-      "certainty": "high"
+      "row_id": 64,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 11505 is an opaque numeric code with no LongName, no UNIT, and no values (only NEG 3%); analyte cannot be identified",
+      "certainty": "",
+      "alternatives": []
     },
     {
-      "row_id": 35,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "eGFR CKD-EPI bcs name ; unit ml/min/173m2",
-      "certainty": "high"
+      "row_id": 65,
+      "omop_concept_id": "3010421",
+      "omop_concept_name": "pH of Blood",
+      "reasoning": "pH bcs value_deciles 7.36-7.48 (median 7.42) with n=25524 uniquely match physiological blood pH ; of Blood bcs no specific arterial, venous, or capillary specimen is stated in numeric code 11554",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019977",
+          "reason": "median 7.42 fits arterial blood pH, which cannot be confirmed from numeric code 11554"
+        },
+        {
+          "omop_concept_id": "3012544",
+          "reason": "numeric code 11554 could represent venous blood pH"
+        },
+        {
+          "omop_concept_id": "3030091",
+          "reason": "temperature-adjusted blood pH cannot be excluded from numeric code 11554"
+        }
+      ]
     },
     {
-      "row_id": 36,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "eGFR CKD-EPI bcs name (misspelled suodus) ; unit ml/min/173m2",
-      "certainty": "high"
+      "row_id": 66,
+      "omop_concept_id": "3021119",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Blood",
+      "reasoning": "Calcium.ionized bcs value_deciles 1.12-1.35 (median 1.24) uniquely match ionized calcium ; [Moles/volume] bcs UNIT mmol/l ; in Blood bcs no specific specimen is stated in numeric code 11564",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044331",
+          "reason": "numeric code 11564 could represent arterial blood ionized calcium"
+        },
+        {
+          "omop_concept_id": "3033705",
+          "reason": "numeric code 11564 could represent venous blood ionized calcium"
+        },
+        {
+          "omop_concept_id": "3021347",
+          "reason": "numeric code 11564 could represent serum or plasma ionized calcium"
+        }
+      ]
     },
     {
-      "row_id": 37,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "eGFR CKD-EPI bcs name ; unit ml/min/173m2",
-      "certainty": "high"
+      "row_id": 67,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 11564 is an opaque numeric code with no LongName, no UNIT, no value_deciles, and no reference_ranges on this row (cannot borrow from sibling row 66)",
+      "certainty": "",
+      "alternatives": []
     },
     {
-      "row_id": 38,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "eGFR CKD-EPI bcs garbled name (cjd-epi) ; unit ml/min/173m2",
-      "certainty": "medium"
+      "row_id": 68,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 11615 is an opaque numeric code with no LongName or reference_ranges; ug/l with deciles 61-248.5 cannot identify the analyte and no candidate fits",
+      "certainty": "",
+      "alternatives": []
     },
     {
-      "row_id": 39,
-      "omop_concept_id": "3025839",
-      "omop_concept_name": "Triglyceride [Moles/volume] in Serum or Plasma",
-      "reasoning": "Triglyceride bcs triglyseridit ; [Moles/volume] bcs mmol/l ; plasma bcs plasmasta; fasting is not specimen",
-      "certainty": "high"
+      "row_id": 69,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 11616 is an opaque numeric code with no LongName or reference_ranges; ug/l with deciles 5.2-12.6 cannot identify the analyte and no candidate fits",
+      "certainty": "",
+      "alternatives": []
     },
     {
-      "row_id": 40,
-      "omop_concept_id": "3004119",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Venous blood",
-      "reasoning": "Hemoglobin bcs kokonaishemoglobiini ; [Mass/volume] bcs g/l ; Venous blood bcs vb- prefix",
-      "certainty": "high"
+      "row_id": 70,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 11624 is an opaque numeric code with no LongName, no UNIT, no value_deciles, and no reference_ranges",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 71,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 11659 is an opaque numeric code with no LongName or reference_ranges; ug/l with deciles 0.1-9.43 cannot identify the analyte and no candidate fits",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 72,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 11663 is an opaque numeric code with no LongName or reference_ranges; umol/l with deciles 0.05-1.54 cannot identify the analyte and no candidate fits",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 73,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 11663 is an opaque numeric code with no LongName, no UNIT, no value_deciles, and no reference_ranges (only BELOW 97%)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 74,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 11664 is an opaque numeric code with no LongName, no UNIT, no value_deciles, and no reference_ranges",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 75,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 11751 is an opaque numeric code with no LongName, no UNIT, no value_deciles, and no reference_ranges",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 76,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 11752 is an opaque numeric code with no LongName, no UNIT, no value_deciles, and no reference_ranges",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 77,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 11753 is an opaque numeric code with no LongName, no UNIT, no value_deciles, and no reference_ranges",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 78,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 11784 is an opaque numeric code with no LongName or reference_ranges; nmol/l with deciles 0.2-3 cannot identify the analyte and no candidate uses nmol/l",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 79,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 14021 is an opaque numeric code with no LongName, no UNIT, no value_deciles, and no reference_ranges",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 80,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 14025 is an opaque numeric code with no LongName, no value_deciles, and no reference_ranges; mg/l alone cannot identify the analyte",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 81,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 14078 is an opaque numeric code with no LongName, no value_deciles, and no reference_ranges; ug/l alone cannot identify the analyte",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 82,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 14125 is an opaque numeric code with no LongName or reference_ranges; e9/l with deciles 2.22-59.88 (median 19.37) does not match any cell count candidate in the table (e.g. could be reticulocytes or abnormal WBC)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 83,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 14175 is an opaque numeric code with no LongName, no value_deciles, and no reference_ranges; ug/l alone cannot identify the analyte",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 84,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 14228 is an opaque numeric code with no LongName, no UNIT, no value_deciles, and no reference_ranges",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 85,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs value_deciles 1.08-8.02 (median 3.24) and reference_ranges AF[1.5,6.7] AM[1.5,6.7] uniquely match blood neutrophils ; [#/volume] bcs UNIT e9/l ; in Blood bcs routine neutrophil count with 84724 records, no method stated in numeric code 14272",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 86,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs reference_ranges AF[1.5,6.7] AM[1.5,6.7] uniquely match Finnish blood neutrophil count ; [#/volume] bcs reference range 1.5-6.7 is in 10^9/L scale (UNIT missing) ; in Blood bcs standard blood count specimen, no method stated in numeric code 14272",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and value_deciles are missing on this row; relies on reference_ranges 1.5-6.7 alone"
+        }
+      ]
+    },
+    {
+      "row_id": 87,
+      "omop_concept_id": "3013115",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood",
+      "reasoning": "Eosinophils bcs value_deciles 0.07-0.66 (median 0.22) fit eosinophil concentration ; [#/volume] bcs UNIT e9/l ; in Blood bcs standard leukocyte differential specimen, no method stated in numeric code 14273",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME 14273 has no LongName or reference_ranges; 0.07-0.66 e9/l fits eosinophils best but is inferred from distribution alone"
+        }
+      ]
+    },
+    {
+      "row_id": 88,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 14286 is an opaque numeric code with no LongName or reference_ranges; ng/l with deciles 3823-12390 cannot identify the analyte and no candidate fits",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 89,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 14288 is an opaque numeric code with no LongName, no UNIT, no value_deciles, and no reference_ranges",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 90,
+      "omop_concept_id": "3028286",
+      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Albumin bcs value_deciles 35.3-47.5 (median 42.6) and reference_ranges AF[41.9,53.5] AM[41.9,53.5] match serum albumin electrophoresis fraction ; [Mass/volume] bcs UNIT g/l ; in Serum or Plasma by Electrophoresis bcs reference range 41.9-53.5 g/l is characteristic of electrophoresis rather than bromocresol purple albumin (no text in numeric code 14346)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024561",
+          "reason": "numeric code 14346 does not explicitly state Electrophoresis in its text"
+        }
+      ]
+    },
+    {
+      "row_id": 91,
+      "omop_concept_id": "3015322",
+      "omop_concept_name": "Alpha 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Alpha 1 globulin bcs value_deciles 1.3-2.5 (median 1.7) and reference_ranges AF[1,2.1] AM[1,2.1] match alpha-1 globulin fraction ; [Mass/volume] bcs UNIT g/l ; in Serum or Plasma by Electrophoresis bcs standard protein electrophoresis fraction (specimen and method not explicit in numeric code 14347)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091762",
+          "reason": "numeric code 14347 does not explicitly state Electrophoresis in its text"
+        }
+      ]
+    },
+    {
+      "row_id": 92,
+      "omop_concept_id": "3005229",
+      "omop_concept_name": "Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Alpha 2 globulin bcs value_deciles 5.5-8.7 (median 6.8) and reference_ranges AF[5.1,8.1] AM[5.1,8.1] match alpha-2 globulin fraction ; [Mass/volume] bcs UNIT g/l ; in Serum or Plasma by Electrophoresis bcs standard protein electrophoresis fraction (specimen and method not explicit in numeric code 14348)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092292",
+          "reason": "numeric code 14348 does not explicitly state Electrophoresis in its text"
+        }
+      ]
+    },
+    {
+      "row_id": 93,
+      "omop_concept_id": "3043723",
+      "omop_concept_name": "Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Beta 1 globulin bcs value_deciles 3.6-5.3 (median 4.4) and reference_ranges AF[3.8,5.8] AM[3.8,5.8] match beta-1 globulin fraction ; [Mass/volume] bcs UNIT g/l ; in Serum or Plasma by Electrophoresis bcs standard protein electrophoresis fraction (specimen and method not explicit in numeric code 14349)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "numeric code 14349 has no LongName explicitly naming specimen or electrophoresis"
+        }
+      ]
+    },
+    {
+      "row_id": 94,
+      "omop_concept_id": "3043747",
+      "omop_concept_name": "Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Beta 2 globulin bcs value_deciles 1.8-4.8 (median 2.6) and reference_ranges AF[0.9,3.4] AM[0.9,3.4] match beta-2 globulin fraction ; [Mass/volume] bcs UNIT g/l ; in Serum or Plasma by Electrophoresis bcs standard protein electrophoresis fraction (specimen and method not explicit in numeric code 14350)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "numeric code 14350 has no LongName explicitly naming specimen or electrophoresis"
+        }
+      ]
+    },
+    {
+      "row_id": 95,
+      "omop_concept_id": "3023465",
+      "omop_concept_name": "Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Gamma globulin bcs value_deciles 3.5-16.5 (median 8.0) and reference_ranges AF[4.7,12.2] AM[4.7,12.2] match gamma globulin fraction ; [Mass/volume] bcs UNIT g/l ; in Serum or Plasma by Electrophoresis bcs standard protein electrophoresis fraction (specimen and method not explicit in numeric code 14351)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091526",
+          "reason": "numeric code 14351 does not explicitly state Electrophoresis in its text"
+        }
+      ]
+    },
+    {
+      "row_id": 96,
+      "omop_concept_id": "3046299",
+      "omop_concept_name": "Protein.monoclonal [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Protein.monoclonal bcs zero-inflated deciles [0,0,0,0,0,1.9,4.3,7.7,14.5] and reference_ranges AF[,0] AM[,0] match M-protein ; [Mass/volume] bcs UNIT g/l ; in Serum or Plasma by Electrophoresis bcs standard serum M-protein quantitation (specimen and method not explicit in numeric code 14352)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "numeric code 14352 has no LongName explicitly naming specimen or electrophoresis"
+        }
+      ]
+    },
+    {
+      "row_id": 97,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 14353 is an opaque numeric code with no LongName, no reference_ranges, and all-zero deciles [0..0] in g/l; analyte cannot be confirmed without borrowing from row 96, and no M-protein band 2 candidate is in the table",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 98,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 14354 is an opaque numeric code with no LongName, no reference_ranges, and all-zero deciles [0..0] in g/l; analyte cannot be confirmed without borrowing from row 96, and no M-protein band 3 candidate is in the table",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 99,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 14355 is an opaque numeric code with no LongName, no reference_ranges, and all-zero deciles [0..0] in g/l; analyte cannot be confirmed on this row alone without borrowing from row 96",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 100,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 14401 is an opaque numeric code with no LongName, no value_deciles, and no reference_ranges; ug/l alone cannot identify the analyte",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 101,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 14416 is an opaque numeric code with no LongName, no UNIT, no value_deciles, and no reference_ranges",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 102,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 14584 is an opaque numeric code with no LongName, no UNIT, no value_deciles, and no reference_ranges",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 103,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 14585 is an opaque numeric code with no LongName, no UNIT, no value_deciles, and no reference_ranges",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 104,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 14586 is an opaque numeric code with no LongName, no UNIT, no value_deciles, and no reference_ranges",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 105,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 14587 is an opaque numeric code with no LongName, no UNIT, no value_deciles, and no reference_ranges",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 106,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 14588 is an opaque numeric code with no LongName, no UNIT, no value_deciles, and no reference_ranges",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 107,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 14589 is an opaque numeric code with no LongName, no UNIT, no value_deciles, and no reference_ranges",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 108,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 14590 is an opaque numeric code with no LongName, no UNIT, no value_deciles, and no reference_ranges",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 109,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 14591 is an opaque numeric code with no LongName, no UNIT, no value_deciles, and no reference_ranges",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 110,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 14592 is an opaque numeric code with no LongName, no UNIT, no value_deciles, and no reference_ranges",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 111,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 14593 is an opaque numeric code with no LongName, no UNIT, and no reference_ranges; deciles [11,11,11,11,15,137,1415,1515,1520] alone cannot identify the analyte and no candidate fits",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 112,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 14594 is an opaque numeric code with no LongName, no UNIT, no value_deciles, and no reference_ranges",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 113,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 14595 is an opaque numeric code with no LongName, no UNIT, no value_deciles, and no reference_ranges",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 114,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 30431 is an opaque numeric code with no LongName, no UNIT, no value_deciles, and no reference_ranges (only NEG 10%)",
+      "certainty": "",
+      "alternatives": []
     }
   ],
-  "reflection": "Most rows were mapped. The eGFR and lipid rows were straightforward. I left row 23 (erythroblasts) unmapped because the candidates had no exact erythroblast concept. I also left row 27 (HDL/lipids) unmapped. Its mmol/l values look like a concentration, but the name could mean a ratio, so I couldn't settle it. The guesses for rows 29 and 27 proposed ratios, and that was wrong for LDL because the values are concentrations. The guesses for the eGFR rows included 'predicted', which doesn't exist in the candidate names."
+  "reflection": "All 61 rows in group 2 had purely numeric `TEST_NAME` codes (5-digit Kuntaliitto numbers) with completely empty `LongName`, `analyte_meaning`, `prefix_meaning`, and `suffix_meaning`. I could map 16 rows (55, 56, 59, 65, 66, 85, 86, 87, 90, 91, 92, 93, 94, 95, 96) where the row's own `UNIT`, `value_deciles`, and `reference_ranges` clearly identified ionized calcium, RDW, blood pH, neutrophils, eosinophils, and the seven serum protein electrophoresis fractions (albumin through M-protein). The remaining 45 rows could not be mapped because opaque numeric codes without `LongName` or distinguishing reference ranges give no basis to identify the analyte (including row 67 with no unit/values/ref-ranges and rows 97-99 which appear adjacent to M-protein 14352 and have all-zero deciles, while band 2/3 candidates were also absent). Joining the national Kuntaliitto numeric code table to populate `LongName` before this step is essential so 5-digit codes do not arrive without names."
 }

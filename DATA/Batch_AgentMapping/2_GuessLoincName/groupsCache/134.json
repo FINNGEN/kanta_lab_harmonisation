@@ -1,0 +1,149 @@
+{
+  "rows": [
+    {
+      "row_id": 6125,
+      "loinc_name_guess": "Urinalysis macro (dipstick) panel - Urine"
+    },
+    {
+      "row_id": 6126,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6127,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6128,
+      "loinc_name_guess": "Glucose [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 6129,
+      "loinc_name_guess": "Erythrocytes [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 6130,
+      "loinc_name_guess": "Glucose [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 6131,
+      "loinc_name_guess": "Urinalysis macro (dipstick) panel - Urine"
+    },
+    {
+      "row_id": 6132,
+      "loinc_name_guess": "Ketones [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 6133,
+      "loinc_name_guess": "Leukocytes [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 6134,
+      "loinc_name_guess": "Nitrite [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 6135,
+      "loinc_name_guess": "pH of Urine by Test strip"
+    },
+    {
+      "row_id": 6136,
+      "loinc_name_guess": "Protein [Presence] in Urine"
+    },
+    {
+      "row_id": 6137,
+      "loinc_name_guess": "Specific gravity of Urine by Test strip"
+    },
+    {
+      "row_id": 6138,
+      "loinc_name_guess": "Hearing screen [Interpretation]"
+    },
+    {
+      "row_id": 6139,
+      "loinc_name_guess": "Donor infectious disease screening panel - Serum or Plasma"
+    },
+    {
+      "row_id": 6140,
+      "loinc_name_guess": "Visual acuity"
+    },
+    {
+      "row_id": 6141,
+      "loinc_name_guess": "D Ag [Presence] in Blood"
+    },
+    {
+      "row_id": 6142,
+      "loinc_name_guess": "Desvenlafaxine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6143,
+      "loinc_name_guess": "Extractable nuclear Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 6144,
+      "loinc_name_guess": "Infectious disease screening panel - Serum"
+    },
+    {
+      "row_id": 6145,
+      "loinc_name_guess": "First trimester maternal screen panel - Serum"
+    },
+    {
+      "row_id": 6146,
+      "loinc_name_guess": "Yersinia pseudotuberculosis 1a Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 6147,
+      "loinc_name_guess": "Prenatal infectious disease screening panel - Serum"
+    },
+    {
+      "row_id": 6148,
+      "loinc_name_guess": "Prenatal infectious disease screening panel - Serum"
+    },
+    {
+      "row_id": 6149,
+      "loinc_name_guess": "Prenatal infectious disease screening panel - Serum"
+    },
+    {
+      "row_id": 6150,
+      "loinc_name_guess": "Drugs of abuse screen panel - Urine"
+    },
+    {
+      "row_id": 6151,
+      "loinc_name_guess": "Urinalysis complete panel - Urine"
+    },
+    {
+      "row_id": 6152,
+      "loinc_name_guess": "Base excess [Moles/volume] in Venous blood"
+    },
+    {
+      "row_id": 6153,
+      "loinc_name_guess": "Base excess [Moles/volume] in Extracellular fluid"
+    },
+    {
+      "row_id": 6154,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Venous blood"
+    },
+    {
+      "row_id": 6155,
+      "loinc_name_guess": "Bicarbonate [Moles/volume] in Venous blood"
+    },
+    {
+      "row_id": 6156,
+      "loinc_name_guess": "Potassium [Moles/volume] in Venous blood"
+    },
+    {
+      "row_id": 6157,
+      "loinc_name_guess": "Sodium [Moles/volume] in Venous blood"
+    },
+    {
+      "row_id": 6158,
+      "loinc_name_guess": "Carbon dioxide [Partial pressure] in Venous blood"
+    },
+    {
+      "row_id": 6159,
+      "loinc_name_guess": "pH of Venous blood"
+    },
+    {
+      "row_id": 6160,
+      "loinc_name_guess": "Prenatal infectious disease screening panel - Serum"
+    }
+  ],
+  "reflection": "This group contains several local Finnish primary-care and screening codes without entries in `LongName` or `analyte_meaning`, as well as a Swedish term (`hörsel`, row 6138) and non-laboratory screening observations (`näköseula`, row 6140). Key ambiguities include: (1) local nurse point-of-care tests (`hoitajiencrp`, `hoitajienglukoosi`) where the exact specimen (capillary/whole blood vs. plasma-calibrated POCT) is unstated; (2) generic Finnish screening bundles (`luov.seul.`, `s-ivfseul`, `s-trseul`, `s-äitseul`, `rhdnegseul`) whose exact constituent analytes vary by regional lab/clinic and would benefit from seeing sample text results or Kuntaliitto/local order descriptions; and (3) a false-positive `suffix_meaning` on `vb-he-tase,vb-na` (row 6157), where `-na` (Sodium) was misparsed as `Native preparation`. Additionally, the `vb-he-tase,vb-...` rows demonstrate panel-plus-component concatenation where each row actually represents an individual blood-gas analyte rather than the panel itself."
+}

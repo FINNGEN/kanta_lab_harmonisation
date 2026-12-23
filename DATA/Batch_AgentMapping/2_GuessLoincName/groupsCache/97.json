@@ -1,0 +1,141 @@
+{
+  "rows": [
+    {
+      "row_id": 4399,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) and Influenza virus A and B and Respiratory syncytial virus RNA panel - Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4400,
+      "loinc_name_guess": "Influenza virus A and B and Respiratory syncytial virus RNA panel - Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4401,
+      "loinc_name_guess": "Influenza virus A and B RNA panel - Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4402,
+      "loinc_name_guess": "Influenza virus A H3 RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4403,
+      "loinc_name_guess": "Influenza virus A H1 2009 pandemic RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4404,
+      "loinc_name_guess": "Influenza virus A H1 RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4405,
+      "loinc_name_guess": "Influenza virus A H3 RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4406,
+      "loinc_name_guess": "Influenza virus A [Presence] in Respiratory specimen"
+    },
+    {
+      "row_id": 4407,
+      "loinc_name_guess": "Influenza virus B [Presence] in Respiratory specimen"
+    },
+    {
+      "row_id": 4408,
+      "loinc_name_guess": "Influenza virus A [Presence] in Respiratory specimen"
+    },
+    {
+      "row_id": 4409,
+      "loinc_name_guess": "Influenza virus B [Presence] in Respiratory specimen"
+    },
+    {
+      "row_id": 4410,
+      "loinc_name_guess": "Influenza virus A and B and Respiratory syncytial virus panel - Respiratory specimen"
+    },
+    {
+      "row_id": 4411,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4412,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4413,
+      "loinc_name_guess": "Parainfluenza virus 1 Ag [Presence] in Respiratory specimen"
+    },
+    {
+      "row_id": 4414,
+      "loinc_name_guess": "Parainfluenza virus 2 Ag [Presence] in Respiratory specimen"
+    },
+    {
+      "row_id": 4415,
+      "loinc_name_guess": "Parainfluenza virus 3 Ag [Presence] in Respiratory specimen"
+    },
+    {
+      "row_id": 4416,
+      "loinc_name_guess": "Inflammation [Presence] in Bile"
+    },
+    {
+      "row_id": 4417,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) and Influenza virus A and B and Respiratory syncytial virus RNA panel - Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4418,
+      "loinc_name_guess": "Influenza virus A and B and Respiratory syncytial virus panel - Nose"
+    },
+    {
+      "row_id": 4419,
+      "loinc_name_guess": "Influenza virus A and B and Respiratory syncytial virus Ag panel - Nose by Immunoassay"
+    },
+    {
+      "row_id": 4420,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4421,
+      "loinc_name_guess": "Infliximab [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4422,
+      "loinc_name_guess": "Infliximab Ab in Serum or Plasma"
+    },
+    {
+      "row_id": 4423,
+      "loinc_name_guess": "Influenza virus A Ab [Titer] in Serum by Complement fixation"
+    },
+    {
+      "row_id": 4424,
+      "loinc_name_guess": "Influenza virus A Ab [Titer] in Serum by Complement fixation"
+    },
+    {
+      "row_id": 4425,
+      "loinc_name_guess": "Influenza virus B Ab [Titer] in Serum by Complement fixation"
+    },
+    {
+      "row_id": 4426,
+      "loinc_name_guess": "Influenza virus B Ab [Titer] in Serum by Complement fixation"
+    },
+    {
+      "row_id": 4427,
+      "loinc_name_guess": "Infliximab [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4428,
+      "loinc_name_guess": "Infliximab [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4429,
+      "loinc_name_guess": "Infliximab and Infliximab Ab panel - Serum or Plasma"
+    },
+    {
+      "row_id": 4430,
+      "loinc_name_guess": "Parainfluenza virus Ab [Titer] in Serum by Complement fixation"
+    },
+    {
+      "row_id": 4431,
+      "loinc_name_guess": "Parainfluenza virus Ab [Titer] in Serum by Complement fixation"
+    },
+    {
+      "row_id": 4432,
+      "loinc_name_guess": "Urinalysis panel - Urine"
+    }
+  ],
+  "reflection": "This group mixes three very distinct domains because of string similarity around `inf`/`in`: respiratory viral panels and assays (`-coinrsv`, `-inabrsv`, `-infah09`, `-pinf1ag`, `ns-infab/rsv/maripoc`, `s-infacf`, `s-pincf`), infliximab therapeutic drug monitoring (`s-ifx`, `s-ifx-ab`, `s-infliks`, `s-inflipa`), and non-analyte or ambiguous codes (`-ivf-bl`, `-ivf-et`, `pt-ivfal`, `bi-inflamm`, `u-inf`). Several ambiguities stand out: (1) Many respiratory codes lack a specimen prefix (starting with `-`) and have no `LongName` or `pos_neg_p` details, making it uncertain whether `-inabrsv`, `-infavt`/`-infbvt`, or `-infl.a`/`-infl.b` are nucleic acid tests or antigen/rapid tests, and whether `-infah03` is a typo for H3 or a 2003 strain variant. (2) For `s-infacf`, `s-infbcf`, and `s-pincf`, the un-united rows have high `BELOW` percentages (75% to 91%) representing censored low titers (`<8`), which confirms they represent the same `[Titer]` tests as the `titre`-united rows rather than qualitative tests. (3) `s-ifx-ab` has `ABOVE <1%, BELOW 27%` without a unit or numeric deciles, so the property (`[Units/volume]` vs `[Mass/volume]`) cannot be determined from this row alone. (4) `u-inf` (n=51,643) and `bi-inflamm` have no `LongName` or units; knowing the originating organization or linked child component codes in the same encounter would resolve whether `u-inf` is a UTI screening panel and whether `bi-` in `bi-inflamm` is truly Bile or a truncated Biopsy prefix. Finally, `-ivf-bl`, `-ivf-et`, and `pt-ivfal` appear to be fertility clinic procedure/tracking codes (`blastocyst`, `embryo transfer`, `IVF start`) with no laboratory analyte, so they were left empty."
+}

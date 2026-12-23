@@ -1,0 +1,351 @@
+{
+  "rows": [
+    {
+      "row_id": 6752,
+      "omop_concept_id": "3027300",
+      "omop_concept_name": "Silver Birch IgE Ab [Units/volume] in Serum",
+      "reasoning": "Silver Birch IgE Ab bcs analyte_meaning states Koivun siitepoly (t3), IgE-vasta-aineet ; [Units/volume] bcs UNIT is u/ml and reference_ranges are [0,0.35] ; in Serum bcs no specimen stated in TEST_NAME koivue, Serum is standard for allergen IgE",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6753,
+      "omop_concept_id": "3008401",
+      "omop_concept_name": "Mugwort IgE Ab [Units/volume] in Serum",
+      "reasoning": "Mugwort IgE Ab bcs analyte_meaning states Pujon siitepoly (w6), IgE-vasta-aineet ; [Units/volume] bcs UNIT is u/ml and reference_ranges are [0,0.35] ; in Serum bcs no specimen stated in TEST_NAME pujoe, Serum is standard for allergen IgE",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6754,
+      "omop_concept_id": "3008401",
+      "omop_concept_name": "Mugwort IgE Ab [Units/volume] in Serum",
+      "reasoning": "Mugwort IgE Ab bcs analyte_meaning states Pujon siitepoly (w6), IgE-vasta-aineet ; [Units/volume] bcs UNIT is empty but pos_neg_p BELOW 65% and reference_ranges [0,0.35] show censored quantitative units ; in Serum bcs no specimen stated in TEST_NAME pujoe, Serum is standard for allergen IgE",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6755,
+      "omop_concept_id": "3010726",
+      "omop_concept_name": "Horse dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Horse dander IgE Ab bcs LongName states Hevosen hilse (e3), IgE-vasta-aineet ; [Units/volume] bcs UNIT is u/ml and reference_ranges are [,0.35] ; in Serum bcs prefix s- in s-hevohie and LongName S -",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6756,
+      "omop_concept_id": "3010726",
+      "omop_concept_name": "Horse dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Horse dander IgE Ab bcs LongName states Hevosen hilse (e3), IgE-vasta-aineet ; [Units/volume] bcs value_deciles [0..9.53], reference_ranges [,0.35] and pos_neg_p BELOW 89% ; in Serum bcs prefix s- in s-hevohie and LongName S -",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6757,
+      "omop_concept_id": "3010726",
+      "omop_concept_name": "Horse dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Horse dander IgE Ab bcs TEST_NAME states hevosenhilse(e3),ige-vasta-aineet ; [Units/volume] bcs UNIT is u/ml and value_deciles are [0..0.91] ; in Serum bcs prefix s- in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6758,
+      "omop_concept_id": "3010726",
+      "omop_concept_name": "Horse dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Horse dander IgE Ab bcs TEST_NAME states hevosenhilse(e3),igevasta-aineet ; [Units/volume] bcs UNIT is u/ml and reference_ranges are [,0.35] ; in Serum bcs prefix s- in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6759,
+      "omop_concept_id": "3010726",
+      "omop_concept_name": "Horse dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Horse dander IgE Ab bcs TEST_NAME states hevosenhilse(e3),igevasta-aineet ; [Units/volume] bcs UNIT is empty but pos_neg_p BELOW 89% confirms censored quantitative results ; in Serum bcs prefix s- in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6760,
+      "omop_concept_id": "3010726",
+      "omop_concept_name": "Horse dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Horse dander IgE Ab bcs TEST_NAME states hevosenhilse,igevasta-aineet ; [Units/volume] bcs UNIT is u/ml and reference_ranges are [0,0.35] ; in Serum bcs prefix s- in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6761,
+      "omop_concept_id": "3010726",
+      "omop_concept_name": "Horse dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Horse dander IgE Ab bcs TEST_NAME states hevosenhilse,igevasta-aineet ; [Units/volume] bcs UNIT is empty but pos_neg_p BELOW 60% and reference_ranges [0,0.35] confirm quantitative results ; in Serum bcs prefix s- in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6762,
+      "omop_concept_id": "3023430",
+      "omop_concept_name": "Cat dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cat dander IgE Ab bcs TEST_NAME states kissanhilse(e1),ige-vasta-aineet ; [Units/volume] bcs UNIT is u/ml and reference_ranges are [,0.35] ; in Serum bcs prefix s- in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6763,
+      "omop_concept_id": "3023430",
+      "omop_concept_name": "Cat dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cat dander IgE Ab bcs TEST_NAME states kissanhilse,igevasta-aineet ; [Units/volume] bcs UNIT is u/ml and reference_ranges are [0,0.35] ; in Serum bcs prefix s- in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6764,
+      "omop_concept_id": "3023430",
+      "omop_concept_name": "Cat dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cat dander IgE Ab bcs TEST_NAME states kissanhilse,igevasta-aineet ; [Units/volume] bcs UNIT is empty but pos_neg_p BELOW 52% and reference_ranges [0,0.35] confirm quantitative results ; in Serum bcs prefix s- in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6765,
+      "omop_concept_id": "3023430",
+      "omop_concept_name": "Cat dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cat dander IgE Ab bcs LongName states Kissan hilse (e1), IgE-vasta-aineet ; [Units/volume] bcs UNIT is u/ml and reference_ranges are [,0.35] ; in Serum bcs prefix s- in s-kisshie and LongName S -",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6766,
+      "omop_concept_id": "3023430",
+      "omop_concept_name": "Cat dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cat dander IgE Ab bcs LongName states Kissan hilse (e1), IgE-vasta-aineet ; [Units/volume] bcs value_deciles [0..16.9], reference_ranges [,0.35] and pos_neg_p BELOW 78% ; in Serum bcs prefix s- in s-kisshie and LongName S -",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6767,
+      "omop_concept_id": "3014133",
+      "omop_concept_name": "Dog dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Dog dander IgE Ab bcs TEST_NAME states koiranhilse(e5),ige-vasta-aineet ; [Units/volume] bcs UNIT is u/ml and reference_ranges are [,0.35] ; in Serum bcs prefix s- in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6768,
+      "omop_concept_id": "3014133",
+      "omop_concept_name": "Dog dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Dog dander IgE Ab bcs TEST_NAME states koiranhilse,igevasta-aineet ; [Units/volume] bcs UNIT is u/ml and reference_ranges are [0,0.35] ; in Serum bcs prefix s- in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6769,
+      "omop_concept_id": "3014133",
+      "omop_concept_name": "Dog dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Dog dander IgE Ab bcs TEST_NAME states koiranhilse,igevasta-aineet ; [Units/volume] bcs UNIT is empty but pos_neg_p BELOW 50% and reference_ranges [0,0.35] confirm quantitative results ; in Serum bcs prefix s- in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6770,
+      "omop_concept_id": "3014133",
+      "omop_concept_name": "Dog dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Dog dander IgE Ab bcs LongName states Koiran hilse (e5), IgE-vasta-aineet ; [Units/volume] bcs UNIT is u/ml and reference_ranges are [,0.35] ; in Serum bcs prefix s- in s-koirhie and LongName S-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6771,
+      "omop_concept_id": "3014133",
+      "omop_concept_name": "Dog dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Dog dander IgE Ab bcs LongName states Koiran hilse (e5), IgE-vasta-aineet ; [Units/volume] bcs value_deciles [0.02..8.42], reference_ranges [,0.35] and pos_neg_p BELOW 77% ; in Serum bcs prefix s- in s-koirhie and LongName S-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6772,
+      "omop_concept_id": "3027300",
+      "omop_concept_name": "Silver Birch IgE Ab [Units/volume] in Serum",
+      "reasoning": "Silver Birch IgE Ab bcs LongName states Koivun siitepoly (t3), IgE-vasta-aineet ; [Units/volume] bcs UNIT is u/ml and reference_ranges are [,0.35] ; in Serum bcs prefix s- in s-koivue and LongName S -",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6773,
+      "omop_concept_id": "3027300",
+      "omop_concept_name": "Silver Birch IgE Ab [Units/volume] in Serum",
+      "reasoning": "Silver Birch IgE Ab bcs LongName states Koivun siitepoly (t3), IgE-vasta-aineet ; [Units/volume] bcs value_deciles [0.01..34.3], reference_ranges [,0.35] and pos_neg_p BELOW 67% ; in Serum bcs prefix s- in s-koivue and LongName S -",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6774,
+      "omop_concept_id": "3027300",
+      "omop_concept_name": "Silver Birch IgE Ab [Units/volume] in Serum",
+      "reasoning": "Silver Birch IgE Ab bcs TEST_NAME states koivunsiitepoly(t3),igevasta-aineet ; [Units/volume] bcs UNIT is u/ml and reference_ranges are [,0.35] ; in Serum bcs prefix s- in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6775,
+      "omop_concept_id": "3027300",
+      "omop_concept_name": "Silver Birch IgE Ab [Units/volume] in Serum",
+      "reasoning": "Silver Birch IgE Ab bcs TEST_NAME states koivunsiitepoly,igevasta-aineet (t3 is standard birch allergen in Finland) ; [Units/volume] bcs UNIT is u/ml and reference_ranges are [0,0.35] ; in Serum bcs prefix s- in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6776,
+      "omop_concept_id": "3027300",
+      "omop_concept_name": "Silver Birch IgE Ab [Units/volume] in Serum",
+      "reasoning": "Silver Birch IgE Ab bcs TEST_NAME states koivunsiitepoly,igevasta-aineet ; [Units/volume] bcs UNIT is empty, reference_ranges [0,0.35] and pos_neg_p BELOW 43% indicate quantitative IgE units ; in Serum bcs prefix s- in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6777,
+      "omop_concept_id": "3028136",
+      "omop_concept_name": "Grey Alder IgE Ab [Units/volume] in Serum",
+      "reasoning": "Grey Alder IgE Ab bcs LongName states Lepan siitepoly (t2), IgE-vasta-aineet where t2 is Grey Alder (Alnus incana) ; [Units/volume] bcs UNIT is u/ml and reference_ranges are [0,0.35] ; in Serum bcs prefix s- in s-leppae and LongName S -",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6778,
+      "omop_concept_id": "3028136",
+      "omop_concept_name": "Grey Alder IgE Ab [Units/volume] in Serum",
+      "reasoning": "Grey Alder IgE Ab bcs LongName states Lepan siitepoly (t2), IgE-vasta-aineet where t2 is Grey Alder (Alnus incana) ; [Units/volume] bcs UNIT is empty but pos_neg_p ABOVE 4%, BELOW 75% confirms quantitative units ; in Serum bcs prefix s- in s-leppae and LongName S -",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6779,
+      "omop_concept_id": "3008401",
+      "omop_concept_name": "Mugwort IgE Ab [Units/volume] in Serum",
+      "reasoning": "Mugwort IgE Ab bcs LongName states Pujon siitepoly (w6), IgE-vasta-aineet ; [Units/volume] bcs UNIT is u/ml and reference_ranges are [,0.35] ; in Serum bcs prefix s- in s-pujoe and LongName S -",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6780,
+      "omop_concept_id": "3008401",
+      "omop_concept_name": "Mugwort IgE Ab [Units/volume] in Serum",
+      "reasoning": "Mugwort IgE Ab bcs LongName states Pujon siitepoly (w6), IgE-vasta-aineet ; [Units/volume] bcs quantitative numeric values though UNIT ucor and value_deciles [2094..2963] do not match U/ml ; in Serum bcs prefix s- in s-pujoe and LongName S -",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT ucor (4% share) and value_deciles 2094-2963 contradict U/ml (10*3.[iU]/L) where typical values are <0.35-2; may be raw or arbitrary assay units"
+        }
+      ]
+    },
+    {
+      "row_id": 6781,
+      "omop_concept_id": "3008401",
+      "omop_concept_name": "Mugwort IgE Ab [Units/volume] in Serum",
+      "reasoning": "Mugwort IgE Ab bcs LongName states Pujon siitepoly (w6), IgE-vasta-aineet ; [Units/volume] bcs value_deciles [0..2.87], reference_ranges [,0.35] and pos_neg_p BELOW 79% ; in Serum bcs prefix s- in s-pujoe and LongName S -",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6782,
+      "omop_concept_id": "3008401",
+      "omop_concept_name": "Mugwort IgE Ab [Units/volume] in Serum",
+      "reasoning": "Mugwort IgE Ab bcs TEST_NAME states pujonsiitepoly(w6),ige-vasta-aineet ; [Units/volume] bcs UNIT is u/ml and value_deciles are [0..1.7] ; in Serum bcs prefix s- in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6783,
+      "omop_concept_id": "3008401",
+      "omop_concept_name": "Mugwort IgE Ab [Units/volume] in Serum",
+      "reasoning": "Mugwort IgE Ab bcs TEST_NAME states pujonsiitepoly,igevasta-aineet ; [Units/volume] bcs UNIT is u/ml and reference_ranges are [0,0.35] ; in Serum bcs prefix s- in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6784,
+      "omop_concept_id": "3008401",
+      "omop_concept_name": "Mugwort IgE Ab [Units/volume] in Serum",
+      "reasoning": "Mugwort IgE Ab bcs TEST_NAME states pujonsiitepoly,igevasta-aineet ; [Units/volume] bcs UNIT is empty but pos_neg_p BELOW 55% and reference_ranges [0,0.35] confirm quantitative results ; in Serum bcs prefix s- in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6785,
+      "omop_concept_id": "3010054",
+      "omop_concept_name": "Hazelnut Pollen IgE Ab [Units/volume] in Serum",
+      "reasoning": "Hazelnut Pollen IgE Ab bcs LongName states Pahkinapensaan siitepoly (t4), IgE-vasta-aineet (hazel tree pollen t4, distinct from hazelnut food f17) ; [Units/volume] bcs UNIT is u/ml and reference_ranges are [,0.35] ; in Serum bcs prefix s- in s-pahpene and LongName S -",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6786,
+      "omop_concept_id": "3022350",
+      "omop_concept_name": "Ox-eye daisy IgE Ab [Units/volume] in Serum",
+      "reasoning": "Ox-eye daisy IgE Ab bcs LongName states Paivankakkaran siitepoly (w7), IgE-vasta-aineet ; [Units/volume] bcs quantitative numeric values though UNIT ucarr and value_deciles [310..537] do not match U/ml ; in Serum bcs prefix s- in s-paivke and LongName S -",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT ucarr and value_deciles 310-537 contradict U/ml (10*3.[iU]/L) where typical values are <0.35-2; may be raw or arbitrary assay units"
+        }
+      ]
+    },
+    {
+      "row_id": 6787,
+      "omop_concept_id": "3003888",
+      "omop_concept_name": "Timothy IgE Ab [Units/volume] in Serum",
+      "reasoning": "Timothy IgE Ab bcs LongName states Timotein siitepoly (g6), IgE-vasta-aineet ; [Units/volume] bcs UNIT is u/ml and reference_ranges are [,0.35] ; in Serum bcs prefix s- in s-timotee and LongName S -",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6788,
+      "omop_concept_id": "3003888",
+      "omop_concept_name": "Timothy IgE Ab [Units/volume] in Serum",
+      "reasoning": "Timothy IgE Ab bcs LongName states Timotein siitepoly (g6), IgE-vasta-aineet ; [Units/volume] bcs value_deciles [0.02..16.5], reference_ranges [,0.35] and pos_neg_p BELOW 71% ; in Serum bcs prefix s- in s-timotee and LongName S -",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6789,
+      "omop_concept_id": "3003888",
+      "omop_concept_name": "Timothy IgE Ab [Units/volume] in Serum",
+      "reasoning": "Timothy IgE Ab bcs TEST_NAME states timoteinsiitepoly(g6),igevasta-aineet ; [Units/volume] bcs UNIT is u/ml and reference_ranges are [,0.35] ; in Serum bcs prefix s- in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6790,
+      "omop_concept_id": "3003888",
+      "omop_concept_name": "Timothy IgE Ab [Units/volume] in Serum",
+      "reasoning": "Timothy IgE Ab bcs TEST_NAME states timoteinsiitepoly,igevasta-aineet ; [Units/volume] bcs UNIT is u/ml and reference_ranges are [0,0.35] ; in Serum bcs prefix s- in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6791,
+      "omop_concept_id": "3003888",
+      "omop_concept_name": "Timothy IgE Ab [Units/volume] in Serum",
+      "reasoning": "Timothy IgE Ab bcs TEST_NAME states timoteinsiitepoly,igevasta-aineet ; [Units/volume] bcs UNIT is empty, reference_ranges [0,0.35] and pos_neg_p BELOW 40% indicate quantitative IgE units ; in Serum bcs prefix s- in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6792,
+      "omop_concept_id": "3003888",
+      "omop_concept_name": "Timothy IgE Ab [Units/volume] in Serum",
+      "reasoning": "Timothy IgE Ab bcs analyte_meaning states Timotein siitepoly (g6), IgE-vasta-aineet ; [Units/volume] bcs UNIT is u/ml and reference_ranges are [0,0.35] ; in Serum bcs no specimen stated in TEST_NAME timotee, Serum is standard for allergen IgE",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6793,
+      "omop_concept_id": "3003888",
+      "omop_concept_name": "Timothy IgE Ab [Units/volume] in Serum",
+      "reasoning": "Timothy IgE Ab bcs analyte_meaning states Timotein siitepoly (g6), IgE-vasta-aineet ; [Units/volume] bcs UNIT is empty, reference_ranges [0,0.35] and pos_neg_p BELOW 49% indicate quantitative IgE units ; in Serum bcs no specimen stated in TEST_NAME timotee, Serum is standard for allergen IgE",
+      "certainty": "medium",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 42 rows in group 149 are allergen-specific IgE antibody tests (cat dander e1, dog dander e5, horse dander e3, silver birch t3, grey alder t2, hazel pollen t4, timothy g6, mugwort w6, ox-eye daisy w7) and all 42 could be mapped to `in_target=TRUE` LOINC `[Units/volume] in Serum` concepts. Key improvements over the earlier pass guesses: (1) row 6785 (`s-pähpene`, `S -Pähkinäpensaan siitepöly (t4)`) was guessed as `Hazel IgE Ab`, which scored food `Hazelnut IgE Ab` (`3012932`) higher than the correct `Hazelnut Pollen IgE Ab` (`3010054`); (2) rows 6777–6778 (`s-leppäe`, `t2`) were guessed as generic `Alder IgE Ab`, whereas allergen code `t2` specifically identifies `Grey Alder IgE Ab` (`3028136`, record_count 68,390); and (3) rows 6752, 6772–6776 (`t3`) correspond specifically to `Silver Birch IgE Ab` (`3027300`). Two anomalous rows—6780 (`s-pujoe`, `ucor`, deciles 2094–2963) and 6786 (`s-päivke`, `ucarr`, deciles 310–537), both sharing `n=507, n_subjects=407`—have unexplained units and magnitudes incompatible with `u/ml` (`10*3.[iU]/L`) and were mapped with `low` certainty and flagged for unit/scale review."
+}

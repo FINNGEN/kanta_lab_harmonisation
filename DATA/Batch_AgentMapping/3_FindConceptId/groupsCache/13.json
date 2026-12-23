@@ -1,0 +1,373 @@
+{
+  "rows": [
+    {
+      "row_id": 584,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-nohuume is a patient-level specimen collection / administrative procedure code (pt = Patient, no = naytteenotto / sample collection, huume = drugs of abuse) and no candidate represents specimen collection.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 585,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs huum-10 denotes a 10-drug abuse bundle (cf. sub-codes u-huum-10,*) ; in Urine bcs u- prefix and prefix_meaning=Urine ; by Screen method inferred from multi-drug urine panel with pH validity check, as no exact 10-panel or methodless panel concept is in the candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The specific LOINC concept Drugs of abuse 10 panel - Urine is absent from the candidate list."
+        },
+        {
+          "omop_concept_id": "4192939",
+          "reason": "SNOMED Drugs of abuse urine screening test if the code is used as a single screening order without panel structure."
+        }
+      ]
+    },
+    {
+      "row_id": 586,
+      "omop_concept_id": "1091049",
+      "omop_concept_name": "Amphetamine [Presence] in Urine",
+      "reasoning": "Amphetamine bcs ,amp suffix in a panel that separates met and mdma ; [Presence] bcs qualitative drug panel analyte with value_missing_p=100 ; in Urine bcs u- prefix and prefix_meaning=Urine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027944",
+          "reason": "Amphetamines [Presence] in Urine has a high OHDSI record_count (9,018,420 vs 0) if amp represents the amphetamines class rather than amphetamine specifically."
+        }
+      ]
+    },
+    {
+      "row_id": 587,
+      "omop_concept_id": "3007463",
+      "omop_concept_name": "Buprenorphine [Presence] in Urine",
+      "reasoning": "Buprenorphine bcs ,bup component ; [Presence] bcs qualitative drug screen component with value_missing_p=100 ; in Urine bcs u- prefix and prefix_meaning=Urine",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 588,
+      "omop_concept_id": "3000764",
+      "omop_concept_name": "Benzodiazepines [Presence] in Urine",
+      "reasoning": "Benzodiazepines bcs ,bzd component ; [Presence] bcs qualitative drug screen component supported by pos_neg_p NEG 64% ; in Urine bcs u- prefix and prefix_meaning=Urine",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 589,
+      "omop_concept_id": "3016879",
+      "omop_concept_name": "Cocaine [Presence] in Urine",
+      "reasoning": "Cocaine bcs ,coc component ; [Presence] bcs qualitative drug screen component with value_missing_p=100 ; in Urine bcs u- prefix and prefix_meaning=Urine",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 590,
+      "omop_concept_id": "3022551",
+      "omop_concept_name": "Methylenedioxymethamphetamine [Presence] in Urine",
+      "reasoning": "Methylenedioxymethamphetamine bcs ,mdma component ; [Presence] bcs qualitative drug screen component with value_missing_p=100 ; in Urine bcs u- prefix and prefix_meaning=Urine",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 591,
+      "omop_concept_id": "3014814",
+      "omop_concept_name": "Methamphetamine [Presence] in Urine",
+      "reasoning": "Methamphetamine bcs ,met component in a panel where methadone is separately coded as mtd ; [Presence] bcs qualitative drug screen component with value_missing_p=100 ; in Urine bcs u- prefix and prefix_meaning=Urine",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 592,
+      "omop_concept_id": "3036180",
+      "omop_concept_name": "Methadone [Presence] in Urine",
+      "reasoning": "Methadone bcs ,mtd component ; [Presence] bcs qualitative drug screen component with value_missing_p=100 ; in Urine bcs u- prefix and prefix_meaning=Urine",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 593,
+      "omop_concept_id": "3027008",
+      "omop_concept_name": "Opiates [Presence] in Urine",
+      "reasoning": "Opiates bcs ,opi component ; [Presence] bcs qualitative drug screen component with value_missing_p=100 ; in Urine bcs u- prefix and prefix_meaning=Urine",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 594,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs ,ph component and numeric values present (value_missing_p=2.54) ; in Urine bcs u- prefix and prefix_meaning=Urine ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 595,
+      "omop_concept_id": "3028064",
+      "omop_concept_name": "Tetrahydrocannabinol [Presence] in Urine",
+      "reasoning": "Tetrahydrocannabinol bcs ,thc component ; [Presence] bcs qualitative drug screen component with value_missing_p=100 ; in Urine bcs u- prefix and prefix_meaning=Urine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028300",
+          "reason": "Cannabinoids [Presence] in Urine if the assay targets cannabinoid metabolites broadly rather than THC specifically."
+        }
+      ]
+    },
+    {
+      "row_id": 596,
+      "omop_concept_id": "3045284",
+      "omop_concept_name": "traMADol [Presence] in Urine",
+      "reasoning": "traMADol bcs ,tml component ; [Presence] bcs qualitative drug screen component with value_missing_p=100 ; in Urine bcs u- prefix and prefix_meaning=Urine",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 597,
+      "omop_concept_id": "1091049",
+      "omop_concept_name": "Amphetamine [Presence] in Urine",
+      "reasoning": "Amphetamine bcs ,amp component in a panel with ,met separate ; [Presence] bcs qualitative drug screen component with value_missing_p=100 ; in Urine bcs u- prefix and prefix_meaning=Urine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027944",
+          "reason": "Amphetamines [Presence] in Urine has a high OHDSI record_count (9,018,420 vs 0) if amp represents the amphetamines class."
+        }
+      ]
+    },
+    {
+      "row_id": 598,
+      "omop_concept_id": "3007463",
+      "omop_concept_name": "Buprenorphine [Presence] in Urine",
+      "reasoning": "Buprenorphine bcs ,bup component ; [Presence] bcs qualitative drug screen component with value_missing_p=100 ; in Urine bcs u- prefix and prefix_meaning=Urine",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 599,
+      "omop_concept_id": "3000764",
+      "omop_concept_name": "Benzodiazepines [Presence] in Urine",
+      "reasoning": "Benzodiazepines bcs ,bzd component ; [Presence] bcs qualitative drug screen component with value_missing_p=100 ; in Urine bcs u- prefix and prefix_meaning=Urine",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 600,
+      "omop_concept_id": "3016879",
+      "omop_concept_name": "Cocaine [Presence] in Urine",
+      "reasoning": "Cocaine bcs ,coc component ; [Presence] bcs pos_neg_p=NEG 100% ; in Urine bcs u- prefix and prefix_meaning=Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 601,
+      "omop_concept_id": "3014814",
+      "omop_concept_name": "Methamphetamine [Presence] in Urine",
+      "reasoning": "Methamphetamine bcs ,met component ; [Presence] bcs qualitative drug screen component with value_missing_p=100 ; in Urine bcs u- prefix and prefix_meaning=Urine",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 602,
+      "omop_concept_id": "3027008",
+      "omop_concept_name": "Opiates [Presence] in Urine",
+      "reasoning": "Opiates bcs ,opi component ; [Presence] bcs qualitative drug screen component with value_missing_p=100 ; in Urine bcs u- prefix and prefix_meaning=Urine",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 603,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs ,ph component and numeric values present (value_missing_p=3.08) ; in Urine bcs u- prefix and prefix_meaning=Urine ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 604,
+      "omop_concept_id": "3028064",
+      "omop_concept_name": "Tetrahydrocannabinol [Presence] in Urine",
+      "reasoning": "Tetrahydrocannabinol bcs ,thc component ; [Presence] bcs qualitative drug screen component with value_missing_p=100 ; in Urine bcs u- prefix and prefix_meaning=Urine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028300",
+          "reason": "Cannabinoids [Presence] in Urine if the assay targets cannabinoid metabolites broadly rather than THC specifically."
+        }
+      ]
+    },
+    {
+      "row_id": 605,
+      "omop_concept_id": "3042009",
+      "omop_concept_name": "Drugs identified in Urine by Confirmatory method",
+      "reasoning": "Drugs identified bcs huum (drugs of abuse) ; in Urine bcs u- prefix and prefix_meaning=Urine ; by Confirmatory method bcs -ct suffix and suffix_meaning=Confirmation, confirmatory test",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 606,
+      "omop_concept_id": "4192939",
+      "omop_concept_name": "Drugs of abuse urine screening test",
+      "reasoning": "Drugs of abuse screening test bcs huum and -op likely representing qualitative rapid test (osoitus pikatesti), and LOINC lacks a non-panel Drugs of abuse [Presence] in Urine concept ; in urine bcs u- prefix and prefix_meaning=Urine",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870589",
+          "reason": "Drugs of abuse panel - Urine by Screen method if u-huum-op is a panel order rather than a single qualitative result."
+        },
+        {
+          "omop_concept_id": "3027008",
+          "reason": "Opiates [Presence] in Urine if -op stands for opiates rather than osoitus pikatesti."
+        }
+      ]
+    },
+    {
+      "row_id": 607,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs huum (drugs of abuse) and test_outcome=N[15] with empty pos_neg_p ; in Urine bcs u- prefix and prefix_meaning=Urine ; by Screen method bcs -ps suffix and suffix_meaning=Basic screening",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4192939",
+          "reason": "Drugs of abuse urine screening test if reported as a single qualitative screen result rather than a multi-analyte panel."
+        }
+      ]
+    },
+    {
+      "row_id": 608,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs huum (drugs of abuse) with empty pos_neg_p and test_outcome=N[381] ; in Urine bcs u- prefix and prefix_meaning=Urine ; by Screen method bcs -su suffix (seulonta = screening)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4192939",
+          "reason": "Drugs of abuse urine screening test if reported as a single qualitative screen result rather than a panel."
+        }
+      ]
+    },
+    {
+      "row_id": 609,
+      "omop_concept_id": "4192939",
+      "omop_concept_name": "Drugs of abuse urine screening test",
+      "reasoning": "Drugs of abuse screening test bcs huum4a is reported as a single qualitative result (pos_neg_p=NEG 92%) and LOINC has no single Drugs of abuse [Presence] in Urine concept ; in urine bcs u- prefix and prefix_meaning=Urine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870589",
+          "reason": "Drugs of abuse panel - Urine by Screen method if u-huum4a represents a 4-drug screening panel."
+        }
+      ]
+    },
+    {
+      "row_id": 610,
+      "omop_concept_id": "4192939",
+      "omop_concept_name": "Drugs of abuse urine screening test",
+      "reasoning": "Drugs of abuse screening test bcs huum5b is reported as a single qualitative result (pos_neg_p=NEG 90%) and LOINC has no single Drugs of abuse [Presence] in Urine concept ; in urine bcs u- prefix and prefix_meaning=Urine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768439",
+          "reason": "Drugs of abuse 5 panel - Urine by Screen method if u-huum5b represents a 5-drug screening panel."
+        }
+      ]
+    },
+    {
+      "row_id": 611,
+      "omop_concept_id": "4192939",
+      "omop_concept_name": "Drugs of abuse urine screening test",
+      "reasoning": "Drugs of abuse screening test bcs huum6a is reported as a single qualitative result (pos_neg_p=NEG 97%) and LOINC has no single Drugs of abuse [Presence] in Urine concept ; in urine bcs u- prefix and prefix_meaning=Urine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870589",
+          "reason": "Drugs of abuse panel - Urine by Screen method if u-huum6a represents a 6-drug screening panel."
+        }
+      ]
+    },
+    {
+      "row_id": 612,
+      "omop_concept_id": "4192939",
+      "omop_concept_name": "Drugs of abuse urine screening test",
+      "reasoning": "Drugs of abuse screening test bcs huume-5b is reported as a single qualitative result (pos_neg_p=NEG 95%) and LOINC has no single Drugs of abuse [Presence] in Urine concept ; in urine bcs u- prefix and prefix_meaning=Urine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768439",
+          "reason": "Drugs of abuse 5 panel - Urine by Screen method if u-huume-5b represents a 5-drug screening panel."
+        }
+      ]
+    },
+    {
+      "row_id": 613,
+      "omop_concept_id": "4192939",
+      "omop_concept_name": "Drugs of abuse urine screening test",
+      "reasoning": "Drugs of abuse screening test bcs huume-6a is reported as a single qualitative result (pos_neg_p=NEG 90%) and LOINC has no single Drugs of abuse [Presence] in Urine concept ; in urine bcs u- prefix and prefix_meaning=Urine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870589",
+          "reason": "Drugs of abuse panel - Urine by Screen method if u-huume-6a represents a 6-drug screening panel."
+        }
+      ]
+    },
+    {
+      "row_id": 614,
+      "omop_concept_id": "4192939",
+      "omop_concept_name": "Drugs of abuse urine screening test",
+      "reasoning": "Drugs of abuse screening test bcs huume and -o suffix (Qualitative test) with test_outcome=A[259], and LOINC lacks a non-panel Drugs of abuse [Presence] in Urine concept ; in urine bcs u- prefix and prefix_meaning=Urine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870589",
+          "reason": "Drugs of abuse panel - Urine by Screen method if u-huume-o is ordered as a qualitative screening panel."
+        },
+        {
+          "omop_concept_id": "3011288",
+          "reason": "Drugs identified in Urine by Screen method Nominal if u-huume-o reports names of detected drugs."
+        }
+      ]
+    },
+    {
+      "row_id": 615,
+      "omop_concept_id": "3042009",
+      "omop_concept_name": "Drugs identified in Urine by Confirmatory method",
+      "reasoning": "Drugs identified bcs huume (drugs of abuse) ; in Urine bcs u- prefix and prefix_meaning=Urine ; by Confirmatory method bcs -vt suffix (varmistustutkimus = confirmatory test)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 616,
+      "omop_concept_id": "36305828",
+      "omop_concept_name": "Drugs of abuse screen W Reflex confirm panel - Urine",
+      "reasoning": "Drugs of abuse screen W Reflex confirm panel bcs huumoct combines huum (drugs of abuse), o (qualitative screen), and ct (confirmatory test) ; in Urine bcs u- prefix and prefix_meaning=Urine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870589",
+          "reason": "Drugs of abuse panel - Urine by Screen method has higher OHDSI usage (71,900 vs 0) if reflex confirmation is not separately tracked."
+        }
+      ]
+    },
+    {
+      "row_id": 617,
+      "omop_concept_id": "3040711",
+      "omop_concept_name": "Drugs identified in Urine",
+      "reasoning": "Drugs identified bcs huumtof is a broad TOF-MS drug identification test (pos_neg_p=NEG 23%) ; in Urine bcs u- prefix and prefix_meaning=Urine ; no mass spectrometry method variant in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011288",
+          "reason": "Drugs identified in Urine by Screen method Nominal if TOF-MS is treated as a broad screening method."
+        },
+        {
+          "omop_concept_id": "3042009",
+          "reason": "Drugs identified in Urine by Confirmatory method if TOF-MS is treated as a confirmatory mass spectrometry method."
+        }
+      ]
+    }
+  ],
+  "reflection": "### Group 13 Summary\n\n- **Mapped (33/34 rows):**\n  - Rows `586-596` (`u-huum-10,*`) and `597-604` (`u-huum-7,*`) mapped cleanly to individual LOINC `[Presence] in Urine` concepts and `pH of Urine` (`3015736`). One notable ambiguity is `,amp` (`586`, `597`), which mapped to `Amphetamine [Presence] in Urine` (`1091049`, `record_count=0`) because `,met` and `,mdma` are separated in the panel, though `Amphetamines [Presence] in Urine` (`3027944`) is a heavily used alternative.\n  - Confirmatory tests `u-huum-ct` (`605`) and `u-huume-vt` (`615`) mapped to `Drugs identified in Urine by Confirmatory method` (`3042009`), screening panels `u-huum-ps` (`607`) and `u-huum-su` (`608`) to `Drugs of abuse panel - Urine by Screen method` (`42870589`), `u-huumoct` (`616`) to `Drugs of abuse screen W Reflex confirm panel - Urine` (`36305828`), and `u-huumtof` (`617`) to `Drugs identified in Urine` (`3040711`).\n  - Rows `609-614` (`u-huum4a`, `u-huum5b`, `u-huum6a`, `u-huume-5b`, `u-huume-6a`, `u-huume-o`) and `606` (`u-huum-op`) were mapped to SNOMED `Drugs of abuse urine screening test` (`4192939`) because `pos_neg_p` (`NEG 90-97%` on `609-613`) and the `-o` suffix (`614`) indicate single qualitative screening results rather than multi-row panels, and LOINC has no single `Drugs of abuse [Presence] in Urine` concept.\n- **Unmapped (1/34 rows):**\n  - `pt-nohuume` (`584`) is a patient-level specimen collection procedure (`näytteenotto`) for drug testing; no collection/procedure concept was present in the Measurement candidate list.\n- **Candidate gaps & process notes:**\n  - `Drugs of abuse 10 panel - Urine` (for `u-huum-10`, `585`) and a mass-spectrometry variant of `Drugs identified in Urine` (for `u-huumtof`, `617`) were missing from the candidates.\n  - None of the 34 rows had `LongName` populated, and `u-huum-op` (`606`) had an undecoded `-op` suffix, leaving ambiguity between rapid qualitative screen and opiates."
+}

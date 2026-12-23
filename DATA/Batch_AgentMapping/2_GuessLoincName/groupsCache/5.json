@@ -1,0 +1,65 @@
+{
+  "rows": [
+    {
+      "row_id": 203,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --baseline"
+    },
+    {
+      "row_id": 204,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose"
+    },
+    {
+      "row_id": 205,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --30 minutes post dose glucose"
+    },
+    {
+      "row_id": 206,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose"
+    },
+    {
+      "row_id": 207,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --baseline"
+    },
+    {
+      "row_id": 208,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose"
+    },
+    {
+      "row_id": 209,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose"
+    },
+    {
+      "row_id": 210,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose"
+    },
+    {
+      "row_id": 211,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --baseline"
+    },
+    {
+      "row_id": 212,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose"
+    },
+    {
+      "row_id": 213,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose"
+    },
+    {
+      "row_id": 214,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --baseline"
+    },
+    {
+      "row_id": 215,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --baseline"
+    },
+    {
+      "row_id": 216,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose"
+    },
+    {
+      "row_id": 217,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose"
+    }
+  ],
+  "reflection": "All 15 rows in this group represent oral glucose tolerance test (OGTT) time points (0, 30, 60, and 120 minutes) with value deciles around 4.3-14.7 clearly indicating mmol/l (`[Moles/volume]`), even though 14 of the 15 rows lack a recorded unit. Two ambiguities arise here: first, rows 203-210 omit a specimen prefix (`gluk...`, `glukoosi...`), so while their distributions match plasma/serum OGTT glucose, it is impossible to rule out whole blood or capillary specimens without specimen metadata; second, row 214 (`p-gluk-vt-0min`) contains an unexplained local modifier `vt` and shows a remarkably low 90th percentile (5.3 mmol/l), which could reflect a specific sub-protocol (such as normal-only gestational diabetes screening results or a distinct challenge context) that cannot be decoded from the abbreviation alone. Additionally, in Finnish national coding, `0min` in an OGTT may map either to `--baseline` or `--fasting` (or a challenge-specific baseline) depending on the exact LOINC term, and spelling variations like `p-gluk.-0min` vs `p-gluk-0min` plus missing `LongName`/`analyte_meaning` fields for local challenge codes highlight the need to normalize punctuation and time suffixes before matching."
+}

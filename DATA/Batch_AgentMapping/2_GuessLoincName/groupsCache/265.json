@@ -1,0 +1,45 @@
+{
+  "rows": [
+    {
+      "row_id": 11440,
+      "loinc_name_guess": "Nucleated erythrocytes/100 leukocytes [Ratio] in Blood by Manual count"
+    },
+    {
+      "row_id": 11441,
+      "loinc_name_guess": "Blasts/100 leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 11442,
+      "loinc_name_guess": "Basophils/100 leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 11443,
+      "loinc_name_guess": "Eosinophils/100 leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 11444,
+      "loinc_name_guess": "Lymphocytes/100 leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 11445,
+      "loinc_name_guess": "Metamyelocytes/100 leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 11446,
+      "loinc_name_guess": "Monocytes/100 leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 11447,
+      "loinc_name_guess": "Myelocytes/100 leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 11448,
+      "loinc_name_guess": "Neutrophils/100 leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 11449,
+      "loinc_name_guess": "Promyelocytes/100 leukocytes in Blood by Manual count"
+    }
+  ],
+  "reflection": "All rows in group 265 are manual peripheral blood smear differential counts marked by `,mikroskopointi` (mapped to LOINC's `by Manual count`). A notable gotcha is the Finnish `l-` prefix (decoded as `Leukocyte`): in Finnish nomenclature this represents a leukocyte differential percentage (`.../100 leukocytes in Blood`) rather than a pure leukocyte specimen. Similarly, in row 11440 (`b-erytrosyytit,normoblastit,mikroskopointi`), the local unit `u/100l` stands for cells per 100 leukocytes rather than volume (`ul`). Although `LongName` and `analyte_meaning` were empty across the entire group, the comma-separated descriptive Finnish names together with the `%` units and reference ranges made the mappings unambiguous."
+}

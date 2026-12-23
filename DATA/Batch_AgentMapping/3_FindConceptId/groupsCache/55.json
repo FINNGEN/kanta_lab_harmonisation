@@ -1,0 +1,376 @@
+{
+  "rows": [
+    {
+      "row_id": 2541,
+      "omop_concept_id": "3033740",
+      "omop_concept_name": "Microorganism or agent identified in Specimen",
+      "reasoning": "Microorganism or agent identified bcs mikr in -mikrx ; in Specimen bcs no specimen prefix and trailing x indicates unspecified specimen ; no method bcs no -Vi culture suffix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024461",
+          "reason": "if -mikrx is used for culture-based microbiology reporting despite lacking -Vi"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "no LongName, unit, or values to confirm whether mikr means microorganism identification or microscopy"
+        }
+      ]
+    },
+    {
+      "row_id": 2542,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "code -mirc is too truncated and possibly garbled to identify the analyte without LongName, unit, or values (could be a typo for micr or an unrelated abbreviation)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2543,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "unidentifiable local package or panel code (b-pakk-e) with no LongName, unit, or values and no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2544,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "unidentifiable local code (f-pakkasl) with no LongName, unit, or values and no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2545,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "unidentifiable local panel/package code (fs-pak-1) with no LongName, unit, or values and no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2546,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "unidentifiable local panel/package code (fs-pak-3) with no LongName, unit, or values and no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2547,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "unidentifiable local panel/package code (fs-pak-4) with no LongName, unit, or values and no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2548,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "unidentifiable local panel/package code (fs-pak-8) with no LongName, unit, or values and no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2549,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "unidentifiable local panel/package code (fs-pak7) with no LongName, unit, or values and no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2550,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "unidentifiable local occupational-health package/panel code (fs-ttpak11) with no LongName, unit, or values and no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2551,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "unidentifiable local occupational-health package/panel code (fs-ttpaka) with no LongName, unit, or values and no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2552,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "unidentifiable local occupational-health package/panel code (fs-ttpakmu) with no LongName, unit, or values and no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2553,
+      "omop_concept_id": "4057441",
+      "omop_concept_name": "Identification of microorganisms in CSF",
+      "reasoning": "microorganisms bcs mikrobx in li-mikrobx ; in CSF bcs li- prefix (likvori) ; SNOMED chosen bcs no LOINC candidate has generic Microorganism in CSF without inventing Culture or Bacteria",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033740",
+          "reason": "LOINC concept with matching component and no invented method, though system is generic Specimen rather than CSF"
+        },
+        {
+          "omop_concept_id": "3016914",
+          "reason": "LOINC CSF concept if li-mikrobx specifically reports bacterial culture results"
+        }
+      ]
+    },
+    {
+      "row_id": 2554,
+      "omop_concept_id": "3035062",
+      "omop_concept_name": "Alkaline phosphatase.liver 1 [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.liver 1 bcs maksa-1-is (maksa = liver, -is = isoenzymes) and AF/AM ref ranges [,68]/[,67] ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [35..158] ; in Serum or Plasma bcs no specimen stated in code, Serum or Plasma is standard for AFOS isoenzymes",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2555,
+      "omop_concept_id": "3036185",
+      "omop_concept_name": "Alkaline phosphatase.liver 2 [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.liver 2 bcs maksa-2-is (maksa = liver, -is = isoenzymes) and AF/AM ref ranges [,12]/[,12] ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [4..56] ; in Serum or Plasma bcs no specimen stated in code, Serum or Plasma is standard for AFOS isoenzymes",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2556,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "unidentifiable local code (p-pakk-si) with no LongName, unit, or values and no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2557,
+      "omop_concept_id": "3013094",
+      "omop_concept_name": "Hepatic function 2000 panel - Serum or Plasma",
+      "reasoning": "Hepatic function panel bcs maksa = liver and 100% missing values with no unit fit a panel order ; in Serum or Plasma bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4098135",
+          "reason": "SNOMED Hepatic function panel avoids specifying the US 2000 CPT panel definition, though it lacks specimen and is non-LOINC"
+        },
+        {
+          "omop_concept_id": "3026863",
+          "reason": "older 1996 hepatic function panel definition in LOINC"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "s-maksa lacks pak/p suffix and could be a single liver-related order rather than a full hepatic panel"
+        }
+      ]
+    },
+    {
+      "row_id": 2558,
+      "omop_concept_id": "3035062",
+      "omop_concept_name": "Alkaline phosphatase.liver 1 [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.liver 1 bcs maksa-1 in s-maksa-1 ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [30.2..100.3] ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2559,
+      "omop_concept_id": "3036185",
+      "omop_concept_name": "Alkaline phosphatase.liver 2 [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.liver 2 bcs maksa-2 in s-maksa-2 ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [4..18.2] ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2560,
+      "omop_concept_id": "3035062",
+      "omop_concept_name": "Alkaline phosphatase.liver 1 [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.liver 1 bcs maksa1 in s-maksa1 ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [35..154] ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2561,
+      "omop_concept_id": "3036185",
+      "omop_concept_name": "Alkaline phosphatase.liver 2 [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.liver 2 bcs maksa2 in s-maksa2 ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [4..46] ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2562,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-maksaab indicates generic liver antibodies (maksa = liver, ab = antibodies) in serum, but no generic Liver Ab concept is in the candidates (only specific antigens: liver cytosol, soluble liver, LKM)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2563,
+      "omop_concept_id": "3013094",
+      "omop_concept_name": "Hepatic function 2000 panel - Serum or Plasma",
+      "reasoning": "Hepatic function panel bcs maksap = maksapaketti (liver panel) and no unit/values ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4098135",
+          "reason": "SNOMED Hepatic function panel does not assume the 2000 CPT panel composition"
+        },
+        {
+          "omop_concept_id": "3026863",
+          "reason": "alternative LOINC hepatic function panel (1996 definition)"
+        }
+      ]
+    },
+    {
+      "row_id": 2564,
+      "omop_concept_id": "3013094",
+      "omop_concept_name": "Hepatic function 2000 panel - Serum or Plasma",
+      "reasoning": "Hepatic function panel bcs makspak = maksapaketti (liver panel) and no unit/values ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4098135",
+          "reason": "SNOMED Hepatic function panel does not assume the 2000 CPT panel composition"
+        },
+        {
+          "omop_concept_id": "3026863",
+          "reason": "alternative LOINC hepatic function panel (1996 definition)"
+        }
+      ]
+    },
+    {
+      "row_id": 2565,
+      "omop_concept_id": "3033740",
+      "omop_concept_name": "Microorganism or agent identified in Specimen",
+      "reasoning": "Microorganism or agent identified bcs mikrobx in s-mikrobx ; in Specimen bcs no Serum-specific Microorganism identified concept in candidates ; no method bcs no culture suffix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024461",
+          "reason": "if s-mikrobx represents a serum/blood culture result"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "no Microorganism identified in Serum concept exists in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 2566,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "unidentifiable local code (s-pakkas) with no LongName, unit, or values and no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2567,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "unidentifiable local code (s-pakkase) with no LongName, unit, or values and no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2568,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "unidentifiable local code (s-pakkask) with no LongName, unit, or values and no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2569,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "unidentifiable local code (s-pakkasl) with no LongName, unit, or values and no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2570,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "unidentifiable local code (s-pakkasn) with no LongName, unit, or values and no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2571,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "unidentifiable local code (s-pakkasv) with no LongName, unit, or values and no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2572,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "unidentifiable local occupational-health package/panel code (s-ttpaka) with no LongName, unit, or values and no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2573,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "unidentifiable local code (sp-pakd) with no LongName, unit, or values and no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2574,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "tupakka = tobacco with UNIT u/24h and deciles [0..10] indicates cigarettes smoked per day, but the candidate list lacks a cigarettes/day concept (only lifetime pack-years, PhenX protocols, and panels were returned)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2575,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "tupakka = tobacco without unit or values likely represents smoking status or cigarettes/day, but neither Tobacco smoking status nor Cigarettes smoked per day is in the candidate list (only PhenX protocols and Tobacco use panel)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2576,
+      "omop_concept_id": "43055190",
+      "omop_concept_name": "Macrophages [#/area] in Urine sediment by Microscopy high power field",
+      "reasoning": "Macrophages bcs makrof in u-makrof ; [#/area] bcs UNIT u/field and deciles [0..2] ; in Urine sediment bcs u- prefix with field count ; by Microscopy high power field bcs u/field in urine sediment and no plain Urine sediment candidate without HPF exists",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2577,
+      "omop_concept_id": "43055190",
+      "omop_concept_name": "Macrophages [#/area] in Urine sediment by Microscopy high power field",
+      "reasoning": "Macrophages bcs makrof in u-makrof. ; [#/area] bcs UNIT u/field and deciles [0..1] ; in Urine sediment bcs u- prefix with field count ; by Microscopy high power field bcs u/field in urine sediment and no plain Urine sediment candidate without HPF exists",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2578,
+      "omop_concept_id": "43055190",
+      "omop_concept_name": "Macrophages [#/area] in Urine sediment by Microscopy high power field",
+      "reasoning": "Macrophages bcs makrof in u-makrof. ; [#/area] and by Microscopy high power field bcs standard quantitative urine sediment microscopy reporting in Finnish labs and no Macrophages [Presence] in Urine sediment candidate exists ; in Urine sediment bcs u- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3040478",
+          "reason": "if u-makrof. without unit is reported qualitatively as Presence (Histiocytes is a near-synonym for tissue macrophages, though not exact)"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "no unit or numeric values in this row and no Macrophages [Presence] in Urine sediment candidate in the list"
+        }
+      ]
+    }
+  ],
+  "reflection": "In group 55, 16 of 38 rows were mapped: the liver alkaline phosphatase isoenzymes (`maksa-1-is`, `maksa-2-is`, `s-maksa-1`, `s-maksa-2`, `s-maksa1`, `s-maksa2`), the liver panel orders (`s-maksa`, `s-maksap`, `s-makspak`), the microorganism identification codes (`-mikrx`, `li-mikrobx`, `s-mikrobx`), and the urine macrophage codes (`u-makrof`, `u-makrof.`). The 18 `pak`/`pakkas`/`ttpak` codes had no `LongName`, units, values, or guesses and appear to be unidentifiable local package/panel codes. Four identifiable codes could not be mapped because the right concept was absent from the candidate list: `tupakka` (rows 2574–2575, where the search returned PhenX smoking protocols, pack-years, and nicotine measurements instead of cigarettes per day or standard tobacco smoking status), `s-maksaab` (row 2562, generic liver antibodies without a specific antigen like LKM/SLA/LC1), and `-mirc` (row 2542, too garbled/ambiguous). For `li-mikrobx` (row 2553), no LOINC concept existed for generic `Microorganism identified in CSF`, requiring fallback to SNOMED `4057441`; for `u-makrof.` without unit (row 2578), no `Macrophages [Presence] in Urine sediment` candidate was retrieved."
+}

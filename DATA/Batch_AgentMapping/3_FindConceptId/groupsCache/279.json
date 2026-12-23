@@ -1,0 +1,224 @@
+{
+  "rows": [
+    {
+      "row_id": 12010,
+      "omop_concept_id": "3033745",
+      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Blood",
+      "reasoning": "Troponin I.cardiac bcs tni and Troponiini I in LongName ; [Mass/volume] bcs BELOW 93% indicates quantitative results censored at detection limit ; in Blood bcs b- prefix and Blood in LongName",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469723",
+          "reason": "vieritutkimus and -vt denote point-of-care testing which in troponin assays is typically a rapid immunoassay, though -vt does not literally state rapid"
+        }
+      ]
+    },
+    {
+      "row_id": 12011,
+      "omop_concept_id": "3048529",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Blood",
+      "reasoning": "Troponin T.cardiac bcs tnt and Troponiini T in LongName ; [Mass/volume] bcs ng/l unit, deciles 42-235, and reference range AF[,50] AM[,50] ; in Blood bcs b- prefix and Blood in LongName",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469858",
+          "reason": "vieritutkimus and -vt indicate point-of-care testing and the 40-50 ng/l floor/cutoff matches a rapid immunoassay, though the code specifies Blood rather than Serum, Plasma or Blood"
+        }
+      ]
+    },
+    {
+      "row_id": 12012,
+      "omop_concept_id": "3048529",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Blood",
+      "reasoning": "Troponin T.cardiac bcs tnt and Troponiini T in LongName ; [Mass/volume] bcs deciles 41-172 and BELOW 45% matching ng/l mass concentration ; in Blood bcs b- prefix and Blood in LongName",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469858",
+          "reason": "vieritutkimus and -vt indicate point-of-care testing and the ~40 floor matches a rapid immunoassay, though the code specifies Blood"
+        }
+      ]
+    },
+    {
+      "row_id": 12013,
+      "omop_concept_id": "3048529",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Blood",
+      "reasoning": "Troponin T.cardiac bcs troponiinit in TEST_NAME ; [Mass/volume] bcs BELOW 100% shows numeric results cut at a detection limit despite osoitus in name ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469858",
+          "reason": "Troponin T osoitus in primary care blood is commonly a POC rapid immunoassay"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or numeric values are present, and osoitus literally means detection though BELOW 100% indicates censored quantitative reporting"
+        }
+      ]
+    },
+    {
+      "row_id": 12014,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs tnt and Troponiini T in analyte_meaning ; [Mass/volume] bcs ng/l unit, deciles 43-233, and AF[0,50] AM[0,50] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469858",
+          "reason": "vieritutkimus and -vt denote point-of-care testing and the 40-50 ng/l cutoff matches a rapid immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 12015,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs tnt and Troponiini T in analyte_meaning ; [Mass/volume] bcs BELOW 98% and reference range AF[0,50] AM[0,50] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469858",
+          "reason": "vieritutkimus and -vt denote point-of-care testing and the [0,50] cutoff matches a rapid immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 12016,
+      "omop_concept_id": "1469858",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "Troponin T.cardiac bcs troponiinit in TEST_NAME ; [Mass/volume] bcs ng/l unit, deciles 43-236, and AF[,50] AM[,50] ; in Serum, Plasma or Blood bcs p- prefix falls within Serum, Plasma or Blood ; by Rapid immunoassay bcs pikatutkimus (rapid test) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019800",
+          "reason": "Matches the Plasma specimen (p-) more specifically without method and is heavily used in OHDSI, whereas 1469858 has 0 records"
+        }
+      ]
+    },
+    {
+      "row_id": 12017,
+      "omop_concept_id": "1469858",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "Troponin T.cardiac bcs troponiinit in TEST_NAME ; [Mass/volume] bcs BELOW 99% and reference range AF[,50] AM[,50] ; in Serum, Plasma or Blood bcs p- prefix falls within Serum, Plasma or Blood ; by Rapid immunoassay bcs pikatutkimus (rapid test) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019800",
+          "reason": "Matches the Plasma specimen (p-) more specifically without method and has high OHDSI usage"
+        }
+      ]
+    },
+    {
+      "row_id": 12018,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs troponiinit in TEST_NAME ; [Mass/volume] bcs ng/l unit and deciles 41-202 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469858",
+          "reason": "vieritesti indicates point-of-care testing and the ~40 ng/l floor matches a rapid immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 12019,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs troponiinit in TEST_NAME ; [Mass/volume] bcs BELOW 100% shows numeric results cut at a detection limit ; in Serum or Plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469858",
+          "reason": "vieritesti indicates point-of-care testing which is typically a rapid immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 12020,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs troponiinit in TEST_NAME ; [Mass/volume] bcs BELOW 94% and reference range AF[0,50] AM[0,50] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469858",
+          "reason": "vieritutkimus indicates point-of-care testing and the [0,50] cutoff matches a rapid immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 12021,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs troponiinit in TEST_NAME ; [Mass/volume] bcs BELOW 88% shows numeric results cut at a detection limit ; in Serum or Plasma bcs p- prefix and plasmasta in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469858",
+          "reason": "vieritutkimus indicates point-of-care testing which is typically a rapid immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 12022,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs troponiinit in TEST_NAME ; [Mass/volume] bcs BELOW 98% and reference range AF[0,40] AM[0,40] show quantitative reporting cut at 40 despite osoituskoe in name ; in Serum or Plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469858",
+          "reason": "The [0,40] cutoff and BELOW 98% are characteristic of the Cobas h 232 POC rapid immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 12023,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code troponiinimaaritys,tk:ntekema states only troponin without specifying isoform I or T and states no specimen; the candidate list contains only Troponin I.cardiac and Troponin T.cardiac concepts and lacks a generic Troponin.cardiac concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 12024,
+      "omop_concept_id": "1469858",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "Troponin T.cardiac bcs troponiinit in TEST_NAME ; [Mass/volume] bcs standard Finnish reporting for quantitative troponin T (no unit or values present) ; in Serum, Plasma or Blood bcs no specimen stated in TEST_NAME ; by Rapid immunoassay bcs pikatutkimus (rapid test) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019800",
+          "reason": "Default Serum or Plasma concept without method if pikatutkimus is not mapped to Rapid immunoassay"
+        },
+        {
+          "omop_concept_id": "3048529",
+          "reason": "If this unprefixed rapid test was performed on whole blood"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No unit, values, or pos_neg_p are available to verify quantitative vs qualitative reporting"
+        }
+      ]
+    },
+    {
+      "row_id": 12025,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs troponiinit in TEST_NAME ; [Mass/volume] bcs BELOW 93% shows numeric results cut at a detection limit ; in Serum or Plasma bcs no specimen stated in TEST_NAME, using standard Serum or Plasma chemistry default",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469858",
+          "reason": "Covers Serum, Plasma or Blood when specimen is unstated and reflects POC rapid immunoassay (vieritutkimus)"
+        },
+        {
+          "omop_concept_id": "3048529",
+          "reason": "POC Troponin T (vieritutkimus) without specimen prefix may be performed on whole blood"
+        }
+      ]
+    }
+  ],
+  "reflection": "In group 279, 15 of 16 rows could be mapped to cardiac Troponin I or Troponin T [Mass/volume] concepts. Rows with `pikatutkimus` (12016, 12017, 12024) were mapped to `1469858` (`by Rapid immunoassay`), while rows with `vieritutkimus`/`vieritesti`/`-vt` and a clear specimen prefix (`b-` or `p-`) were mapped to the plainer specimen-exact concepts (`3033745`, `3048529`, `3019800`) with `1469858`/`1469723` noted as alternatives because POC troponin assays in Finland (as confirmed by the 40-50 ng/l reporting floor and `BELOW` percentages) are rapid immunoassays. Row 12023 (`troponiinimaaritys,tk:ntekema`) could not be mapped because the code does not specify Troponin I versus Troponin T and the candidate pool lacked any generic `Troponin.cardiac` concept despite the earlier pass guessing `Troponin.cardiac [Mass/volume] in Serum or Plasma`. Notably, all `p-` and `b-` POC Troponin T rows share identical ~40 ng/l detection limits and `[0,50]`/`[0,40]` reference ranges, suggesting Finnish labs often label whole-blood POC troponin T as `P-` even when performed on whole blood."
+}

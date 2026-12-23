@@ -1,0 +1,809 @@
+{
+  "rows": [
+    {
+      "row_id": 864,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Alcoholic liver disease risk score (-aldrc) has no matching candidate in the candidate table; available liver scores are for NAFLD, MELD, Child-Pugh, ELF, or AUDIT-PC",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 865,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Chronic kidney disease risk score (-ckdrc) has no generic CKD risk score in the candidate table; available candidates are the UK-specific QKidney calculator or KFRE kidney failure risk scores",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 866,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Chronic obstructive pulmonary disease risk score (-copdrc) has no matching risk score candidate; available COPD candidates are assessment scales or screening/staging tools",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 867,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Cardiovascular disease risk score (-cvdrc) does not specify a named algorithm, and candidates only include specific algorithms (QRISK, Framingham, SCORE) or ASCVD-only risk",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 868,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Lung cancer risk score (-lcrc) does not specify a named calculator, and candidates only include specific calculators (QCancer, PLCOm2012) or pulmonary nodule malignancy scores",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 869,
+      "omop_concept_id": "43055688",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel bcs ctgc in -omactgc and DNA panel without unstated NAA probe method ; in Specimen bcs no specimen prefix (oma indicates self-collected specimen)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766734",
+          "reason": "rRNA panel - Specimen by NAA with probe detection if the assay targets rRNA (e.g. Aptima) by NAA"
+        },
+        {
+          "omop_concept_id": "3036736",
+          "reason": "Single combined [Presence] result rather than a panel if ct and gc are not reported separately"
+        }
+      ]
+    },
+    {
+      "row_id": 870,
+      "omop_concept_id": "36031861",
+      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV RNA panel bcs abrc (A, B, RSV, COVID-19) and sibling subcodes -cv19nho/-infanho ; in Respiratory system specimen bcs no specimen prefix in -pocabrc (closest 4-plex panel) ; by NAA with probe detection bcs poc and sibling -nho nucleic acid codes",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 871,
+      "omop_concept_id": "706170",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs -cv19nho ; [Presence] bcs -o qualitative suffix and N[193] flags ; in Specimen bcs no specimen prefix in -pocabrc,-cv19nho ; by NAA with probe detection bcs nh (nucleic acid) in POC panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "706163",
+          "reason": "In Respiratory system specimen if respiratory sampling is assumed for POC respiratory panel"
+        },
+        {
+          "omop_concept_id": "1092311",
+          "reason": "Methodless SARS-CoV-2 RNA [Presence] in Specimen if probe detection should not be assumed"
+        }
+      ]
+    },
+    {
+      "row_id": 872,
+      "omop_concept_id": "3044938",
+      "omop_concept_name": "Influenza virus A RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A RNA bcs -infanho ; [Presence] bcs -o qualitative suffix and N[54] flags ; in Specimen bcs no specimen prefix in -pocabrc,-infanho ; by NAA with probe detection bcs nh (nucleic acid) in POC panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36203321",
+          "reason": "In Upper respiratory specimen if upper respiratory sampling is assumed"
+        }
+      ]
+    },
+    {
+      "row_id": 873,
+      "omop_concept_id": "36659912",
+      "omop_concept_name": "Diabetes risk [Score] Calculated",
+      "reasoning": "Diabetes risk [Score] Calculated bcs -t2drc (type 2 diabetes risk score/calculator) without specifying a named external algorithm ; no specimen stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40481009",
+          "reason": "Finnish diabetes risk score (FINDRISC) if -t2drc represents the FINDRISC score specifically"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "36659912 does not specify Type 2 diabetes and -t2drc appears alongside five other unmapped risk scores (n=147)"
+        }
+      ]
+    },
+    {
+      "row_id": 874,
+      "omop_concept_id": "3021583",
+      "omop_concept_name": "Cardiolipin Ab [Presence] in Serum",
+      "reasoning": "Cardiolipin Ab bcs acl in 7-acl ; [Presence] bcs no unit or numeric values and no quantitative Cardiolipin Ab LOINC candidate ; in Serum bcs standard antibody specimen (no specimen stated in code)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit, values, or specimen prefix (7- is local), so quantitative vs qualitative and antibody isotype are unconfirmed"
+        }
+      ]
+    },
+    {
+      "row_id": 875,
+      "omop_concept_id": "3014218",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Arterial blood",
+      "reasoning": "Bicarbonate standard bcs sbc in ab-sbc ; [Moles/volume] bcs UNIT mmol/l and deciles [22.5..29.5] ; in Arterial blood bcs prefix ab-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 876,
+      "omop_concept_id": "40762365",
+      "omop_concept_name": "Oxygen content in Arterial blood by calculation",
+      "reasoning": "Oxygen content bcs to2c in ab-to2c ; [Volume Fraction] (target_unit %) bcs UNIT ml/dl (vol%), deciles [11.3..17.4], and AM[15.8,25] ; in Arterial blood bcs prefix ab- ; by calculation bcs blood gas tO2c volume fraction is calculated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 877,
+      "omop_concept_id": "3021583",
+      "omop_concept_name": "Cardiolipin Ab [Presence] in Serum",
+      "reasoning": "Cardiolipin Ab bcs acl ; [Presence] bcs no unit or numeric values and no quantitative Cardiolipin Ab LOINC candidate ; in Serum bcs standard antibody specimen (no specimen stated in code)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit, values, or specimen prefix, so quantitative vs qualitative and antibody isotype are unconfirmed"
+        }
+      ]
+    },
+    {
+      "row_id": 878,
+      "omop_concept_id": "42869858",
+      "omop_concept_name": "Acute and chronic leukemia fusion transcript panel - Blood or Tissue by Molecular genetics method",
+      "reasoning": "Acute and chronic leukemia fusion transcript panel bcs blapcr in b-blapcr (acute blast leukemia fusion PCR panel) ; in Blood or Tissue bcs prefix b- ; by Molecular genetics method bcs pcr",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "43054875",
+          "reason": "Per control transcript panel if b-blapcr reports quantitative fusion transcript ratios"
+        }
+      ]
+    },
+    {
+      "row_id": 879,
+      "omop_concept_id": "3013321",
+      "omop_concept_name": "t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript [Presence] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript bcs cmlpcr in b-cmlpcr (CML BCR-ABL1 PCR) ; [Presence] bcs no unit or numeric values ; in Blood or Tissue bcs prefix b- ; by Molecular genetics method bcs pcr",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3041524",
+          "reason": "Transcript detection panel if b-cmlpcr orders a panel of multiple BCR-ABL1 breakpoints"
+        }
+      ]
+    },
+    {
+      "row_id": 880,
+      "omop_concept_id": "3034708",
+      "omop_concept_name": "Nucleated erythrocytes/Leukocytes [Ratio] in Blood",
+      "reasoning": "Nucleated erythrocytes/Leukocytes [Ratio] bcs nrbc in b-nrbc, UNIT /100leuk, and deciles [0..1] ; in Blood bcs prefix b- ; no method stated in b-nrbc",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 881,
+      "omop_concept_id": "1616714",
+      "omop_concept_name": "Lymphocyte T-cell and B-cell and Natural killer subsets panel - Lower respiratory specimen by Flow cytometry (FC)",
+      "reasoning": "Lymphocyte subsets panel bcs balfc in bl-balfc with no unit or values (order panel) ; in Lower respiratory specimen bcs prefix bl- (Bronchoalveolar lavage) and bal ; by Flow cytometry (FC) bcs fc",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 882,
+      "omop_concept_id": "42869858",
+      "omop_concept_name": "Acute and chronic leukemia fusion transcript panel - Blood or Tissue by Molecular genetics method",
+      "reasoning": "Acute and chronic leukemia fusion transcript panel bcs blapcr in bm-blapcr (acute blast leukemia fusion PCR panel) ; in Blood or Tissue bcs prefix bm- (Bone marrow) ; by Molecular genetics method bcs pcr",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "43054875",
+          "reason": "Per control transcript panel if bm-blapcr reports quantitative fusion transcript ratios"
+        }
+      ]
+    },
+    {
+      "row_id": 883,
+      "omop_concept_id": "1259483",
+      "omop_concept_name": "Plasma cell myeloma multigene analysis in Bone marrow by Molecular genetics method",
+      "reasoning": "Plasma cell myeloma multigene analysis bcs mm in bm-mmpcr (multiple myeloma) ; in Bone marrow bcs prefix bm- ; by Molecular genetics method bcs pcr",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1001970",
+          "reason": "Monotypic plasma cell identification and risk stratification panel if bm-mmpcr is specifically for risk stratification"
+        }
+      ]
+    },
+    {
+      "row_id": 884,
+      "omop_concept_id": "3046294",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab.classic [Titer] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab.classic bcs c-anca and analyte_meaning ; [Titer] bcs pos_neg_p BELOW 87% (censored numeric titer cutoff) ; in Serum bcs standard ANCA specimen (no specimen prefix in c-anca) ; no method stated in c-anca",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004383",
+          "reason": "By Immunofluorescence if c-anca is performed by IIF (higher record count)"
+        },
+        {
+          "omop_concept_id": "3036073",
+          "reason": "[Presence] if BELOW 87% reflects qualitative negative reporting rather than titer limit"
+        }
+      ]
+    },
+    {
+      "row_id": 885,
+      "omop_concept_id": "3004490",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Capillary blood",
+      "reasoning": "Bicarbonate standard bcs sbc in cb-sbc ; [Moles/volume] bcs UNIT mmol/l and deciles [17.9..26.3] ; in Capillary blood bcs prefix cb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 886,
+      "omop_concept_id": "40767503",
+      "omop_concept_name": "Oxygen content in Capillary blood by calculation",
+      "reasoning": "Oxygen content bcs to2c in cb-to2c ; [Volume Fraction] (target_unit %) bcs UNIT % (vol%) and deciles [11.8..20] ; in Capillary blood bcs prefix cb- ; by calculation bcs blood gas tO2c volume fraction is calculated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 887,
+      "omop_concept_id": "40767503",
+      "omop_concept_name": "Oxygen content in Capillary blood by calculation",
+      "reasoning": "Oxygen content bcs to2c in cb-to2c ; [Volume Fraction] (target_unit %) bcs UNIT ml/dl (vol%) and deciles [12..20.2] ; in Capillary blood bcs prefix cb- ; by calculation bcs blood gas tO2c volume fraction is calculated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 888,
+      "omop_concept_id": "40767503",
+      "omop_concept_name": "Oxygen content in Capillary blood by calculation",
+      "reasoning": "Oxygen content bcs to2c in cb-to2c ; [Volume Fraction] (target_unit %) bcs blood gas tO2c is typically calculated in vol% (ml/dl) in Finland ; in Capillary blood bcs prefix cb-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004097",
+          "reason": "Oxygen content in Capillary blood (target_unit mol/L) if reported in molar concentration mmol/L without specified calculation method"
+        }
+      ]
+    },
+    {
+      "row_id": 889,
+      "omop_concept_id": "3020489",
+      "omop_concept_name": "Escherichia coli shiga-like toxin [Presence] in Stool by Immunoassay",
+      "reasoning": "Escherichia coli shiga-like toxin bcs ehecvtx in f-ehecvtx (EHEC verotoxin) ; [Presence] bcs POS 6%, NEG 8%, N[8];A[82], and no numeric values ; in Stool bcs prefix f- (Feces) ; by Immunoassay bcs toxin detection (no methodless candidate)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469822",
+          "reason": "Escherichia coli shiga-like toxin DNA [Presence] in Stool by NAA with probe detection if detected by PCR"
+        },
+        {
+          "omop_concept_id": "1092438",
+          "reason": "Escherichia coli shiga-like toxin 1 and 2 [Identifier] in Stool if toxin 1/2 are typed without immunoassay method"
+        }
+      ]
+    },
+    {
+      "row_id": 890,
+      "omop_concept_id": "3041449",
+      "omop_concept_name": "Collagen crosslinked C-telopeptide [Mass/volume] in Serum or Plasma",
+      "reasoning": "Collagen crosslinked C-telopeptide bcs ctx in fp-ctx ; [Mass/volume] bcs UNIT ug/l, deciles [0.09..0.82], and AF[,0.57] ; in Serum or Plasma bcs prefix fp- (Fasting plasma, no LOINC fasting candidate)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37173121",
+          "reason": "SNOMED Fasting beta-carboxy-terminal telopeptide of type I collagen mass concentration in plasma explicitly captures fasting and plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 891,
+      "omop_concept_id": "3041449",
+      "omop_concept_name": "Collagen crosslinked C-telopeptide [Mass/volume] in Serum or Plasma",
+      "reasoning": "Collagen crosslinked C-telopeptide bcs ctx in fp-ctx ; [Mass/volume] bcs deciles [0.11..1.5] and AF[0.15,1] AM[,0.84] matching ug/L ; in Serum or Plasma bcs prefix fp- (Fasting plasma, no LOINC fasting candidate)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37173121",
+          "reason": "SNOMED Fasting beta-carboxy-terminal telopeptide of type I collagen mass concentration in plasma explicitly captures fasting and plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 892,
+      "omop_concept_id": "3009542",
+      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by calculation",
+      "reasoning": "Hematocrit bcs hct ; [Volume Fraction] bcs UNIT %, deciles [0.34..0.46], and AF[0.35,0.46] AM[0.39,0.5] ; of Blood bcs standard HCT specimen (no methodless LOINC candidate)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 893,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "hpvpapctgc combines HPV, Pap (cervical cytology), and Chlamydia trachomatis + Neisseria gonorrhoeae; no candidate panel covers both HPV/cytology and Ct/Gc",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 894,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "hpvrefctgc combines HPV (with reflex) and Chlamydia trachomatis + Neisseria gonorrhoeae; no candidate panel covers both HPV and Ct/Gc",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 895,
+      "omop_concept_id": "3009401",
+      "omop_concept_name": "levoFLOXacin [Susceptibility]",
+      "reasoning": "levoFLOXacin bcs levofloxac ; [Susceptibility] bcs value_missing_p 100 and N[421] flags without specimen or drug-level units ; no method stated in levofloxac",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 896,
+      "omop_concept_id": "37393256",
+      "omop_concept_name": "Drug screening test",
+      "reasoning": "Drug screening test bcs mediscrn (medication/drug screen) ; no specimen stated in mediscrn (LOINC candidates all hardcode Urine or Blood)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870589",
+          "reason": "Drugs of abuse panel - Urine by Screen method if mediscrn is a urine drug screen"
+        },
+        {
+          "omop_concept_id": "43533384",
+          "reason": "Drugs of abuse panel - Blood by Screen method if mediscrn is a blood drug screen"
+        }
+      ]
+    },
+    {
+      "row_id": 897,
+      "omop_concept_id": "3007534",
+      "omop_concept_name": "oxyCODONE [Presence] in Specimen",
+      "reasoning": "oxyCODONE bcs oxy ; [Presence] bcs no unit or numeric values ; in Specimen bcs no specimen prefix in oxy",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000068",
+          "reason": "oxyCODONE [Presence] in Urine if urine screening"
+        },
+        {
+          "omop_concept_id": "3024741",
+          "reason": "oxyCODONE [Mass/volume] in Urine if quantitative urine measurement"
+        },
+        {
+          "omop_concept_id": "3012868",
+          "reason": "oxyCODONE [Presence] in Serum or Plasma if blood/serum screening"
+        }
+      ]
+    },
+    {
+      "row_id": 898,
+      "omop_concept_id": "3007534",
+      "omop_concept_name": "oxyCODONE [Presence] in Specimen",
+      "reasoning": "oxyCODONE bcs oxy in oxy100 ; [Presence] bcs 100 cutoff qualifier and no numeric values ; in Specimen bcs no specimen prefix in oxy100",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000068",
+          "reason": "oxyCODONE [Presence] in Urine (100 ng/mL cutoff is typically used for urine drug screening)"
+        },
+        {
+          "omop_concept_id": "3021016",
+          "reason": "oxyCODONE [Presence] in Urine by Screen method if urine immunoassay screen"
+        }
+      ]
+    },
+    {
+      "row_id": 899,
+      "omop_concept_id": "36031861",
+      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV RNA panel bcs abrc (A, B, RSV, COVID-19) in pocabrc ; in Respiratory system specimen bcs no specimen prefix in pocabrc (closest 4-plex panel) ; by NAA with probe detection bcs poc respiratory multiplex PCR",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 900,
+      "omop_concept_id": "4064918",
+      "omop_concept_name": "Diabetes mellitus screening",
+      "reasoning": "Diabetes mellitus screening bcs diascr in pt-diascr and prefix pt- (Patient)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40758528",
+          "reason": "Diabetes tracking panel (LOINC) if a LOINC tracking panel is preferred over SNOMED screening"
+        }
+      ]
+    },
+    {
+      "row_id": 901,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-dopatrg is a brain dopamine transporter nuclear imaging study (DaTscan / SPECT), and no imaging or dopamine transporter candidate exists in the candidate table (only urine/blood dopamine assays and infusion tests)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 902,
+      "omop_concept_id": "3029511",
+      "omop_concept_name": "Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus DNA bcs hpv in pt-hpvlbc ; [Presence] bcs no unit or values ; in Specimen bcs prefix pt- and lbc (liquid-based cytology) without explicit Cervix ; by NAA with probe detection bcs standard HPV molecular testing",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36031337",
+          "reason": "Human papilloma virus high-risk genotypes panel - Cervix by NAA with probe detection if pt-hpvlbc is specifically a high-risk HPV panel from cervical LBC"
+        },
+        {
+          "omop_concept_id": "3045887",
+          "reason": "Human papilloma virus DNA [Presence] in Cervix by Probe if Cervix specimen is inferred without NAA"
+        }
+      ]
+    },
+    {
+      "row_id": 903,
+      "omop_concept_id": "3018006",
+      "omop_concept_name": "Microscopic observation [Identifier] in Cervix by Cyto stain.thin prep",
+      "reasoning": "Microscopic observation [Identifier] in Cervix bcs papa in pt-papalbc ; by Cyto stain.thin prep bcs lbc (liquid-based cytology)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3007405",
+          "reason": "General categories [Interpretation] of Cervical or vaginal smear or scraping by Cyto stain if reporting Bethesda general category"
+        },
+        {
+          "omop_concept_id": "3043090",
+          "reason": "Cervical AndOr vaginal cytology study if pt-papalbc represents the overall cytology study order"
+        }
+      ]
+    },
+    {
+      "row_id": 904,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-vitascr (patient vitamin screening) has no matching candidate; candidates only cover dietary vitamin intake panel, serum vitamin measurement, vitamin B profile, or B12 deficiency screening",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 905,
+      "omop_concept_id": "4237318",
+      "omop_concept_name": "Vision screening",
+      "reasoning": "Vision screening bcs vscr in pt-vscr and prefix pt- (Patient)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Short abbreviation vscr is not in the national code table, so vision screening is inferred by code pattern alongside pt-diascr"
+        }
+      ]
+    },
+    {
+      "row_id": 906,
+      "omop_concept_id": "3032077",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab [Presence] in Serum by Immunofluorescence",
+      "reasoning": "Neutrophil cytoplasmic Ab bcs anc in s-ancif ; [Presence] bcs no values, no pos_neg_p BELOW/ABOVE, and N[271] flags ; in Serum bcs prefix s- ; by Immunofluorescence bcs if in s-ancif",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3040147",
+          "reason": "Neutrophil cytoplasmic Ab [Titer] in Serum by Immunofluorescence if reported as titer"
+        },
+        {
+          "omop_concept_id": "36305433",
+          "reason": "Neutrophil cytoplasmic Ab panel - Serum by Immunofluorescence if s-ancif is an order panel for c-ANCA and p-ANCA"
+        }
+      ]
+    },
+    {
+      "row_id": 907,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Analyte abbreviation biofmc in s-biofmc is unidentifiable without LongName, and no candidate in the table corresponds to it",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 908,
+      "omop_concept_id": "3046294",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab.classic [Titer] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab.classic bcs c-anca in s-c-anca ; [Titer] bcs UNIT titre, deciles [20..320], and AF[0,20] AM[0,20] ; in Serum bcs prefix s- ; no method stated in s-c-anca",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 909,
+      "omop_concept_id": "3046294",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab.classic [Titer] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab.classic bcs c-anca in s-c-anca ; [Titer] bcs ref ranges AF[0,20] AM[0,20] MF[0,20] and BELOW 38% ; in Serum bcs prefix s- ; no method stated in s-c-anca",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036073",
+          "reason": "[Presence] if some laboratories report s-c-anca qualitatively (NEG 16%)"
+        },
+        {
+          "omop_concept_id": "3004383",
+          "reason": "By Immunofluorescence if performed by IIF"
+        }
+      ]
+    },
+    {
+      "row_id": 910,
+      "omop_concept_id": "3036073",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab.classic [Presence] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab.classic bcs c-ancab in s-c-ancab ; [Presence] bcs NEG 67%, value_missing_p 100, and no ref ranges ; in Serum bcs prefix s- ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3046294",
+          "reason": "[Titer] if antibody results are titered"
+        }
+      ]
+    },
+    {
+      "row_id": 911,
+      "omop_concept_id": "3004383",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab.classic [Titer] in Serum by Immunofluorescence",
+      "reasoning": "Neutrophil cytoplasmic Ab.classic bcs c-anc in s-c-ancif ; [Titer] bcs UNIT titre, deciles [20..1280], and AF[,20] AM[,20] ; in Serum bcs prefix s- ; by Immunofluorescence bcs if in s-c-ancif",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 912,
+      "omop_concept_id": "3004383",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab.classic [Titer] in Serum by Immunofluorescence",
+      "reasoning": "Neutrophil cytoplasmic Ab.classic bcs c-anc in s-c-ancif ; [Titer] bcs BELOW 99% and ref ranges [,20] ; in Serum bcs prefix s- ; by Immunofluorescence bcs if in s-c-ancif",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 913,
+      "omop_concept_id": "42868728",
+      "omop_concept_name": "Nuclear IgG Ab [Ratio] in Serum by Immunoassay",
+      "reasoning": "Nuclear IgG Ab bcs ctdscr in s-ctdscr (CTD screen immunoassay functions as ANA IgG screen) ; [Ratio] bcs deciles [0.1..1.2] and H[15] ; in Serum bcs prefix s- ; by Immunoassay bcs ratio cutoff format",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36303714",
+          "reason": "Connective tissue autoimmune Ab panel - Serum if treated as a panel (though row reports numeric ratio values)"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No CTD-specific autoantibody [Ratio] concept in candidates; 42868728 specifies Nuclear IgG Ab only"
+        }
+      ]
+    },
+    {
+      "row_id": 914,
+      "omop_concept_id": "3027318",
+      "omop_concept_name": "Ethylene glycol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Ethylene glycol bcs etgly in s-etglygc ; [Moles/volume] bcs Finnish SI reporting convention (mmol/L) for serum glycols (no unit or values) ; in Serum or Plasma bcs prefix s- ; no GC LOINC candidate",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020475",
+          "reason": "Ethylene glycol [Mass/volume] in Serum, Plasma or Blood if reported in mg/L"
+        },
+        {
+          "omop_concept_id": "3034172",
+          "reason": "Ethylene glycol [Presence] in Serum or Plasma if reported qualitatively"
+        }
+      ]
+    },
+    {
+      "row_id": 915,
+      "omop_concept_id": "3008518",
+      "omop_concept_name": "Immunoglobulin light chains [Presence] in Serum",
+      "reasoning": "Immunoglobulin light chains bcs iglc in s-iglcvex ; [Presence] bcs no unit or values (vex meaning uncertain) ; in Serum bcs prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760888",
+          "reason": "Immunoglobulin light chains.free panel - Serum if v in vex stands for free (vapaa)"
+        },
+        {
+          "omop_concept_id": "3046795",
+          "reason": "Immunoglobulin light chains panel [Mass/volume] - Serum if quantitative total light chains panel"
+        }
+      ]
+    },
+    {
+      "row_id": 916,
+      "omop_concept_id": "3025059",
+      "omop_concept_name": "Transferrin.carbohydrate deficient [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin.carbohydrate deficient bcs osacdt in s-osacdt ; [Mass/volume] bcs UNIT mg/l and deciles [29.3..59.2] ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 917,
+      "omop_concept_id": "3025059",
+      "omop_concept_name": "Transferrin.carbohydrate deficient [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin.carbohydrate deficient bcs osacdt in s-osacdt ; [Mass/volume] bcs deciles [27.2..61.7] matching mg/L ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 918,
+      "omop_concept_id": "3004789",
+      "omop_concept_name": "Transferrin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin bcs osacdtr in s-osacdtr (total transferrin paired with osacdt) ; [Mass/volume] bcs UNIT g/l and deciles [2.03..3.16] ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 919,
+      "omop_concept_id": "3004789",
+      "omop_concept_name": "Transferrin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin bcs osacdtr in s-osacdtr (total transferrin paired with osacdt) ; [Mass/volume] bcs deciles [1.93..3.21] matching g/L ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 920,
+      "omop_concept_id": "3043453",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab.perinuclear [Titer] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab.perinuclear bcs p-anca in s-p-anca ; [Titer] bcs UNIT titre, deciles [40..640], and AF[0,20] AM[0,20] ; in Serum bcs prefix s- ; no method stated in s-p-anca",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 921,
+      "omop_concept_id": "3043453",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab.perinuclear [Titer] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab.perinuclear bcs p-anca in s-p-anca ; [Titer] bcs ref ranges AF[0,20] AM[0,20] and BELOW 36% ; in Serum bcs prefix s- ; no method stated in s-p-anca",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036588",
+          "reason": "[Presence] if some laboratories report s-p-anca qualitatively (NEG 15%)"
+        },
+        {
+          "omop_concept_id": "3003284",
+          "reason": "By Immunofluorescence if performed by IIF"
+        }
+      ]
+    },
+    {
+      "row_id": 922,
+      "omop_concept_id": "3036588",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab.perinuclear [Presence] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab.perinuclear bcs p-ancab in s-p-ancab ; [Presence] bcs POS 11%, NEG 46%, value_missing_p 100, and no ref ranges ; in Serum bcs prefix s- ; no method stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3043453",
+          "reason": "[Titer] if BELOW 39% represents censored numeric titer values"
+        },
+        {
+          "omop_concept_id": "3018030",
+          "reason": "[Units/volume] if BELOW 39% represents censored arbitrary units"
+        }
+      ]
+    },
+    {
+      "row_id": 923,
+      "omop_concept_id": "3003284",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab.perinuclear [Titer] in Serum by Immunofluorescence",
+      "reasoning": "Neutrophil cytoplasmic Ab.perinuclear bcs p-anc in s-p-ancif ; [Titer] bcs UNIT titre, deciles [20..320], and ref ranges [,20] ; in Serum bcs prefix s- ; by Immunofluorescence bcs if in s-p-ancif",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 924,
+      "omop_concept_id": "3003284",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab.perinuclear [Titer] in Serum by Immunofluorescence",
+      "reasoning": "Neutrophil cytoplasmic Ab.perinuclear bcs p-anc in s-p-ancif ; [Titer] bcs ABOVE 2%, BELOW 97% and ref ranges [,20] ; in Serum bcs prefix s- ; by Immunofluorescence bcs if in s-p-ancif",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 925,
+      "omop_concept_id": "3032265",
+      "omop_concept_name": "Toxoplasma gondii Ab [Titer] in Serum",
+      "reasoning": "Toxoplasma gondii Ab bcs toxab in s-toxabcf ; [Titer] bcs cf (complement fixation assays report titers) ; in Serum bcs prefix s- ; no complement fixation method candidate available",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Exact by Complement fixation method is missing from candidates, and no unit/values confirm titer vs presence"
+        }
+      ]
+    },
+    {
+      "row_id": 926,
+      "omop_concept_id": "3032265",
+      "omop_concept_name": "Toxoplasma gondii Ab [Titer] in Serum",
+      "reasoning": "Toxoplasma gondii Ab bcs toxo in s-toxocf ; [Titer] bcs UNIT titre and deciles [8..32] ; in Serum bcs prefix s- ; no complement fixation method candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Exact by Complement fixation method is missing from the candidate table"
+        }
+      ]
+    },
+    {
+      "row_id": 927,
+      "omop_concept_id": "3032265",
+      "omop_concept_name": "Toxoplasma gondii Ab [Titer] in Serum",
+      "reasoning": "Toxoplasma gondii Ab bcs toxo in s-toxocf ; [Titer] bcs BELOW 97% (censored titer cutoff) and cf ; in Serum bcs prefix s- ; no complement fixation method candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Exact by Complement fixation method is missing from the candidate table"
+        }
+      ]
+    },
+    {
+      "row_id": 928,
+      "omop_concept_id": "42868635",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae panel bcs ctgc in u-omactgc (no DNA panel - Urine candidate available) ; in Urine bcs prefix u- ; by NAA with probe detection bcs standard Ct/Gc NAT testing",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045281",
+          "reason": "Chlamydia trachomatis+Neisseria gonorrhoeae DNA [Presence] in Urine by NAA with probe detection if reported as a single combined result rather than a panel"
+        }
+      ]
+    },
+    {
+      "row_id": 929,
+      "omop_concept_id": "3024741",
+      "omop_concept_name": "oxyCODONE [Mass/volume] in Urine",
+      "reasoning": "oxyCODONE bcs oxy in u-oxy ; [Mass/volume] bcs no -o qualitative suffix (unlike u-oxy-o) and no pos_neg_p ; in Urine bcs prefix u-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000068",
+          "reason": "oxyCODONE [Presence] in Urine if u-oxy is reported qualitatively without -o suffix"
+        }
+      ]
+    },
+    {
+      "row_id": 930,
+      "omop_concept_id": "3000068",
+      "omop_concept_name": "oxyCODONE [Presence] in Urine",
+      "reasoning": "oxyCODONE bcs oxy in u-oxy-o ; [Presence] bcs suffix -o and pos_neg_p POS 7%, NEG 90% ; in Urine bcs prefix u- ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 931,
+      "omop_concept_id": "3034976",
+      "omop_concept_name": "Hematocrit [Volume Fraction] of Venous blood by calculation",
+      "reasoning": "Hematocrit bcs hct in v-hct ; [Volume Fraction] bcs deciles [0.33..0.49] ; of Venous blood bcs prefix v- ; by calculation bcs standard HCT LOINC concept (no methodless LOINC candidate)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42869584",
+          "reason": "Hematocrit [Pure volume fraction] of Venous blood by calculation matches 0-1 decimal scale without % target_unit"
+        }
+      ]
+    },
+    {
+      "row_id": 932,
+      "omop_concept_id": "40763791",
+      "omop_concept_name": "Oxygen content in Venous blood by calculation",
+      "reasoning": "Oxygen content bcs to2c in vb-to2c ; [Volume Fraction] (target_unit %) bcs UNIT ml/dl (vol%) and deciles [8.1..16.4] ; in Venous blood bcs prefix vb- ; by calculation bcs blood gas tO2c volume fraction is calculated",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Mapped 59 of 69 rows in group 19 and left 10 unmapped. Unmapped rows fell into four clear gaps: (1) five generic disease risk scores (`-aldrc`, `-ckdrc`, `-copdrc`, `-cvdrc`, `-lcrc`, all `n=147`) lacked generic LOINC/SNOMED concepts in the candidate pool, which only offered specific named tools like QKidney, QRISK, Framingham, or QCancer; (2) two multi-target sexual health/cervical panels (`hpvpapctgc`, `hpvrefctgc`) combined HPV, cytology, and Ct/Gc, for which no combined candidate existed; (3) `pt-dopatrg` (brain dopamine transporter SPECT) had only urine/blood dopamine assays retrieved; (4) `pt-vitascr` lacked a general vitamin screening candidate, and `s-biofmc` was an unidentifiable abbreviation with no `LongName`. Key candidate gaps also affected mapped rows: `Toxoplasma gondii Ab` by complement fixation (`s-toxabcf`, `s-toxocf`), `Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Urine by NAA with probe detection` (`u-omactgc`) and `- Specimen` (`-omactgc`), LOINC `--fasting` CTX (`fp-ctx`), and `Connective tissue disease autoantibodies [Ratio]` (`s-ctdscr`) were absent from the pool. Notably, `target_unit` was crucial for `ab-to2c`, `cb-to2c`, and `vb-to2c` (`ml/dl` and `%` vol% values `[8..20]` matched `Oxygen content ... by calculation` with `target_unit = %`, whereas the higher-scoring plain `Oxygen content` concepts had `target_unit = mol/L`). Similarly, `pos_neg_p` (`BELOW 87%–99%`) decisively separated titer-based ANCA and Toxoplasma rows from `[Presence]` rows even when `UNIT` was absent."
+}

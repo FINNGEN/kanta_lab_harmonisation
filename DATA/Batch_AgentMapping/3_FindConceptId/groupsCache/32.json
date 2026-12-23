@@ -1,0 +1,435 @@
+{
+  "rows": [
+    {
+      "row_id": 1484,
+      "omop_concept_id": "3023081",
+      "omop_concept_name": "Carboxyhemoglobin/Hemoglobin.total in Blood",
+      "reasoning": "Carboxyhemoglobin/Hemoglobin.total bcs hb-co in TEST_NAME and deciles 1-2.9 ; [ratio/percent] bcs UNIT % ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1485,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in TEST_NAME ; [Mass/volume] bcs value_deciles 104-149 matching g/L ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1486,
+      "omop_concept_id": "3007930",
+      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Blood",
+      "reasoning": "Methemoglobin/Hemoglobin.total bcs hb-met in TEST_NAME and deciles 0.6-1.6 ; [ratio/percent] bcs UNIT % ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1487,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in TEST_NAME ; [Mass/volume] bcs value_deciles 109-145 matching g/L ; in Blood bcs b- prefix ; no POC method concept among candidates",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1488,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in TEST_NAME ; [Mass/volume] bcs UNIT g/l and value_deciles 100-155 and reference_ranges AF[117,155] AM[134,167] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1489,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in TEST_NAME ; [Mass/volume] bcs value_deciles 102-161 and reference_ranges AF[117,155] AM[134,167] matching g/L ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1490,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in TEST_NAME ; [Mass/volume] bcs UNIT g/l and value_deciles 92-148 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1491,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in TEST_NAME ; [Mass/volume] bcs UNIT g/l and value_deciles 98-159 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1492,
+      "omop_concept_id": "3049862",
+      "omop_concept_name": "Hemoglobin pattern [Interpretation] in Blood by HPLC",
+      "reasoning": "Hemoglobin pattern bcs hbhplc in TEST_NAME ; [Interpretation] bcs value_missing_p 100 and test_outcome N[75] ; in Blood bcs b- prefix ; by HPLC bcs hplc in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032260",
+          "reason": "Report may be stored as narrative text rather than coded interpretation"
+        }
+      ]
+    },
+    {
+      "row_id": 1493,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in TEST_NAME ; [Mass/volume] bcs UNIT g/l and value_deciles 122-158 and reference_ranges AF[117,155] AM[134,167] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1494,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in TEST_NAME ; [Mass/volume] bcs UNIT g/l and value_deciles 98-147 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1495,
+      "omop_concept_id": "3006184",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Capillary blood",
+      "reasoning": "Hemoglobin bcs hb in TEST_NAME ; [Mass/volume] bcs UNIT g/l and value_deciles 99-153 ; in Capillary blood bcs cb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1496,
+      "omop_concept_id": "3006184",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Capillary blood",
+      "reasoning": "Hemoglobin bcs hb in TEST_NAME (suffix_meaning Free or unconjugated contradicted by values) ; [Mass/volume] bcs value_deciles 96-153 matching total Hb in g/L ; in Capillary blood bcs cb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1497,
+      "omop_concept_id": "3012471",
+      "omop_concept_name": "Hemoglobin.gastrointestinal.lower [Presence] in Stool by Immunoassay",
+      "reasoning": "Hemoglobin.gastrointestinal.lower bcs hb-hum (human hemoglobin) in TEST_NAME ; [Presence] bcs value_missing_p 100 and pos_neg_p NEG 55% ; in Stool bcs f- prefix ; by Immunoassay bcs hum indicating immunochemical human-globin assay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016251",
+          "reason": "If generic stool hemoglobin presence without immunoassay/lower qualifier is preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 1498,
+      "omop_concept_id": "3024622",
+      "omop_concept_name": "Hemoglobin.gastrointestinal [Presence] in Stool --2nd specimen",
+      "reasoning": "Hemoglobin.gastrointestinal bcs hb in TEST_NAME ; [Presence] bcs -o suffix and pos_neg_p POS 18%, NEG 82% ; in Stool bcs f- prefix ; --2nd specimen bcs 2 in -o2",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016251",
+          "reason": "If the 2 in f-hb-o2 were a local version number rather than 2nd specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 1499,
+      "omop_concept_id": "3011473",
+      "omop_concept_name": "Hemoglobin.gastrointestinal [Presence] in Stool --3rd specimen",
+      "reasoning": "Hemoglobin.gastrointestinal bcs hb in TEST_NAME ; [Presence] bcs -o suffix and value_missing_p 100 and pos_neg_p NEG 73% ; in Stool bcs f- prefix ; --3rd specimen bcs 3 in -o3",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016251",
+          "reason": "If the 3 in f-hb-o3 were a local version number rather than 3rd specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 1500,
+      "omop_concept_id": "40761014",
+      "omop_concept_name": "Hemoglobin.gastrointestinal.lower [Presence] in Stool by Immunoassay --1st specimen",
+      "reasoning": "Hemoglobin.gastrointestinal.lower bcs hhb (human hemoglobin) in TEST_NAME ; [Presence] bcs value_missing_p 100 and pos_neg_p POS 11%, NEG 62% ; in Stool bcs f- prefix ; by Immunoassay bcs hhb immunochemical human hemoglobin ; --1st specimen bcs -1 suffix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024098",
+          "reason": "If immunoassay/lower qualifier is not assumed from hhb"
+        }
+      ]
+    },
+    {
+      "row_id": 1501,
+      "omop_concept_id": "40759611",
+      "omop_concept_name": "Hemoglobin.gastrointestinal.lower [Presence] in Stool by Immunoassay --2nd specimen",
+      "reasoning": "Hemoglobin.gastrointestinal.lower bcs hhb (human hemoglobin) in TEST_NAME ; [Presence] bcs value_missing_p 100 and pos_neg_p POS 12%, NEG 58% ; in Stool bcs f- prefix ; by Immunoassay bcs hhb immunochemical human hemoglobin ; --2nd specimen bcs -2 suffix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024622",
+          "reason": "If immunoassay/lower qualifier is not assumed from hhb"
+        }
+      ]
+    },
+    {
+      "row_id": 1502,
+      "omop_concept_id": "40759612",
+      "omop_concept_name": "Hemoglobin.gastrointestinal.lower [Presence] in Stool by Immunoassay --3rd specimen",
+      "reasoning": "Hemoglobin.gastrointestinal.lower bcs hhb (human hemoglobin) in TEST_NAME ; [Presence] bcs -o in -ox3 and value_missing_p 100 ; in Stool bcs f- prefix ; by Immunoassay bcs hhb immunochemical human hemoglobin ; --3rd specimen bcs 3 in -ox3",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3012471",
+          "reason": "If ox3 denotes a single summary result for three samples rather than the 3rd specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 1503,
+      "omop_concept_id": "3025817",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Mixed venous blood",
+      "reasoning": "Bicarbonate bcs ahco3 (actual bicarbonate) in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and value_deciles 20.5-27.7 and reference_ranges 22-27 ; in Mixed venous blood bcs mb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1504,
+      "omop_concept_id": "3025817",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Mixed venous blood",
+      "reasoning": "Bicarbonate bcs ahco3 (actual bicarbonate) in TEST_NAME ; [Moles/volume] bcs reference_ranges AF[22,27] AM[22,27] matching mmol/L ; in Mixed venous blood bcs mb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1505,
+      "omop_concept_id": "3023001",
+      "omop_concept_name": "Base excess in Mixed venous blood by calculation",
+      "reasoning": "Base excess bcs be in TEST_NAME and analyte_meaning emäsylimäärä ; [Moles/volume] bcs UNIT mmol/l and value_deciles -4.6 to 3.6 ; in Mixed venous blood bcs mb- prefix ; by calculation bcs standard LOINC representation for calculated BE",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1506,
+      "omop_concept_id": "3023001",
+      "omop_concept_name": "Base excess in Mixed venous blood by calculation",
+      "reasoning": "Base excess bcs be in TEST_NAME and analyte_meaning emäsylimäärä ; [Moles/volume] bcs value_deciles -5.1 to -0.4 matching mmol/L ; in Mixed venous blood bcs mb- prefix ; by calculation bcs standard LOINC representation for calculated BE",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1507,
+      "omop_concept_id": "1761323",
+      "omop_concept_name": "Chloride [Moles/volume] in Mixed venous blood",
+      "reasoning": "Chloride bcs cl in TEST_NAME and analyte_meaning Kloridi (suffix_meaning Clearance is a mis-decoding) ; [Moles/volume] bcs UNIT mmol/l ; in Mixed venous blood bcs mb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1508,
+      "omop_concept_id": "1761323",
+      "omop_concept_name": "Chloride [Moles/volume] in Mixed venous blood",
+      "reasoning": "Chloride bcs cl in TEST_NAME and analyte_meaning Kloridi ; [Moles/volume] bcs Finnish electrolyte convention (mmol/L) ; in Mixed venous blood bcs mb- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1509,
+      "omop_concept_id": "3007302",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Mixed venous blood",
+      "reasoning": "Hemoglobin bcs hb in TEST_NAME and analyte_meaning Hemoglobiini ; [Mass/volume] bcs UNIT g/l and value_deciles 90-127 ; in Mixed venous blood bcs mb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1510,
+      "omop_concept_id": "3007302",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Mixed venous blood",
+      "reasoning": "Hemoglobin bcs hb in TEST_NAME and analyte_meaning Hemoglobiini ; [Mass/volume] bcs Finnish hemoglobin reporting convention in g/L ; in Mixed venous blood bcs mb- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092194",
+          "reason": "No unit or values in this row, though mmol/L is not used for Hb in Finland"
+        }
+      ]
+    },
+    {
+      "row_id": 1511,
+      "omop_concept_id": "3034030",
+      "omop_concept_name": "Carboxyhemoglobin/Hemoglobin.total in Mixed venous blood",
+      "reasoning": "Carboxyhemoglobin/Hemoglobin.total bcs hb-co in TEST_NAME and analyte_meaning Hemoglobiini, hiilimonoksidi ; [ratio/percent] bcs UNIT % and deciles 0.8-1.8 ; in Mixed venous blood bcs mb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1512,
+      "omop_concept_id": "3031282",
+      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Mixed venous blood",
+      "reasoning": "Methemoglobin/Hemoglobin.total bcs hb-met in TEST_NAME and analyte_meaning Methemoglobiini ; [ratio/percent] bcs UNIT % and deciles 0.5-1.3 ; in Mixed venous blood bcs mb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1513,
+      "omop_concept_id": "3032663",
+      "omop_concept_name": "Fractional oxyhemoglobin in Mixed venous blood",
+      "reasoning": "Fractional oxyhemoglobin bcs hbo2 in TEST_NAME and analyte_meaning Oksihemoglobiini ; [ratio/percent] bcs UNIT % and deciles 52.5-75.6 ; in Mixed venous blood bcs mb- prefix",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "42869592",
+          "reason": "Pure mass fraction representation of Oxyhemoglobin/Hemoglobin.total, though target_unit is empty and record_count is 0"
+        },
+        {
+          "omop_concept_id": "3018465",
+          "reason": "If hbo2 were used to report oxygen saturation (sO2) rather than fractional oxyhemoglobin (FO2Hb)"
+        }
+      ]
+    },
+    {
+      "row_id": 1514,
+      "omop_concept_id": "3021513",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Mixed venous blood",
+      "reasoning": "Carbon dioxide bcs pco2 in TEST_NAME and analyte_meaning Hiilidioksidiosapaine ; [Partial pressure] bcs UNIT kpa and deciles 4.7-6.74 ; in Mixed venous blood bcs mb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1515,
+      "omop_concept_id": "3021513",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Mixed venous blood",
+      "reasoning": "Carbon dioxide bcs pco2 in TEST_NAME and analyte_meaning Hiilidioksidiosapaine ; [Partial pressure] bcs pCO2 partial pressure quantity ; in Mixed venous blood bcs mb- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1516,
+      "omop_concept_id": "3012388",
+      "omop_concept_name": "pH of Mixed venous blood",
+      "reasoning": "pH bcs ph in TEST_NAME and analyte_meaning Happamuusaste ; [pH] bcs UNIT ph and deciles 7.29-7.437 ; in Mixed venous blood bcs mb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1517,
+      "omop_concept_id": "3012388",
+      "omop_concept_name": "pH of Mixed venous blood",
+      "reasoning": "pH bcs ph in TEST_NAME and analyte_meaning Happamuusaste ; [pH] bcs Finnish acid-base reporting convention ; in Mixed venous blood bcs mb- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1518,
+      "omop_concept_id": "3039402",
+      "omop_concept_name": "Gas panel - Mixed venous blood",
+      "reasoning": "Gas panel bcs phhco3 in TEST_NAME (Finnish pH-HCO3 blood gas panel code) and value_missing_p 100 ; in Mixed venous blood bcs mb- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40492414",
+          "reason": "SNOMED concept for mixed venous blood gas measurement with 225,280 records, though LOINC panel is preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 1519,
+      "omop_concept_id": "3038071",
+      "omop_concept_name": "Oxygen [Partial pressure] in Mixed venous blood",
+      "reasoning": "Oxygen bcs po2 in TEST_NAME and analyte_meaning Happiosapaine ; [Partial pressure] bcs UNIT kpa and deciles 4.4-13.8 ; in Mixed venous blood bcs mb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1520,
+      "omop_concept_id": "3038071",
+      "omop_concept_name": "Oxygen [Partial pressure] in Mixed venous blood",
+      "reasoning": "Oxygen bcs po2 in TEST_NAME and analyte_meaning Happiosapaine ; [Partial pressure] bcs pO2 partial pressure quantity ; in Mixed venous blood bcs mb- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1521,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "p-hae is a Finnish hereditary angioedema (HAE) investigation panel bundling C1 esterase inhibitor concentration, functional activity, and C4; no HAE or C1 esterase inhibitor panel concept is present in the candidate list, and mapping to a single component would drop the others.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1522,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-hae is a Finnish hereditary angioedema (HAE) investigation panel bundling C1 esterase inhibitor concentration, functional activity, and C4; no HAE or C1 esterase inhibitor panel concept is present in the candidate list, and mapping to a single component would drop the others.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1523,
+      "omop_concept_id": "3027974",
+      "omop_concept_name": "Hepatitis B virus e Ag [Presence] in Serum",
+      "reasoning": "Hepatitis B virus e Ag bcs hbe in TEST_NAME (shorthand typically for HBeAg, though -Ag/-Ab not explicit) ; [Presence] bcs value_missing_p 100 and test_outcome N[80] ; in Serum bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013945",
+          "reason": "s-hbe does not state -Ag or -Ab and could represent HBe antibody in some local catalogs"
+        }
+      ]
+    },
+    {
+      "row_id": 1524,
+      "omop_concept_id": "21493988",
+      "omop_concept_name": "Microsatellite instability marker panel - Cancer specimen",
+      "reasoning": "Microsatellite instability marker panel bcs hnpcc in TEST_NAME (Lynch syndrome tumor testing without -ih suffix) and value_missing_p 100 ; in Cancer specimen bcs ts- (Tissue) prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1617420",
+          "reason": "If ts-hnpcc denotes MMR immunohistochemistry without an -ih suffix"
+        },
+        {
+          "omop_concept_id": "45773613",
+          "reason": "SNOMED genetic test for MMR/MSI if molecular testing is intended"
+        }
+      ]
+    },
+    {
+      "row_id": 1525,
+      "omop_concept_id": "1617420",
+      "omop_concept_name": "DNA mismatch repair in Cancer specimen by Immune stain Narrative",
+      "reasoning": "DNA mismatch repair bcs hnpcc in TEST_NAME ; Narrative bcs value_missing_p 100 and test_outcome N[84];A[25];AA[641] ; in Cancer specimen bcs ts- (Tissue) prefix ; by Immune stain bcs ih (immunohistochemistry) suffix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40765594",
+          "reason": "Alternative LOINC concept for MSI/MMR presence in Tissue by Immune stain"
+        }
+      ]
+    },
+    {
+      "row_id": 1526,
+      "omop_concept_id": "3002719",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Urine",
+      "reasoning": "Hemoglobin bcs hb in TEST_NAME ; [Mass/volume] bcs value_missing_p 0 and numeric value_deciles 1035-1914 (though unit and -dec scale are unclear) ; in Urine bcs u- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Value deciles 1035-1914 are unusually high for mg/L urine hemoglobin and may reflect ug/L or a lab-specific numeric encoding from -dec"
+        }
+      ]
+    },
+    {
+      "row_id": 1527,
+      "omop_concept_id": "3003344",
+      "omop_concept_name": "Hemoglobin [Presence] in Urine",
+      "reasoning": "Hemoglobin bcs hb in TEST_NAME ; [Presence] bcs -o suffix and pos_neg_p POS 32%, NEG 67% ; in Urine bcs u- prefix ; no test strip method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Group 32 contained 44 rows spanning blood and capillary hemoglobin variants (`b-hb*`, `cb-hb*`), fecal hemoglobin (`f-hb*`, `f-hhb*`), mixed venous blood gas analytes (`mb-*`), hereditary angioedema (`p-hae`, `s-hae`), HBe (`s-hbe`), tissue HNPCC/MMR (`ts-hnpcc*`), and urine hemoglobin (`u-hb*`). 42 of 44 rows could be mapped, while `p-hae` (1521) and `s-hae` (1522) had to be left unmapped because they represent a hereditary angioedema panel (C1-Inh mass, C1-Inh function, C4) for which no panel concept exists in the candidate list. Two auto-decoded fields were misleading and overruled by row evidence: `cb-hb-v` (1496) had `suffix_meaning` = `Free or unconjugated` but deciles 96-153 g/L showing total hemoglobin, and `mb-cl` (1507-1508) had `suffix_meaning` = `Clearance` despite `analyte_meaning` = `Kloridi` and unit `mmol/l`. For `ts-hnpcc` (1524) and `ts-hnpccih` (1525), LOINC MMR panel concepts were missing from the candidates, leaving `21493988` and `1617420` as the closest matches. Finally, `u-hb-dec` (1526) has numeric deciles 1035-1914 with no unit, which warrants downstream review to confirm the underlying unit or encoding of `-dec`."
+}

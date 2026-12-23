@@ -1,0 +1,476 @@
+{
+  "rows": [
+    {
+      "row_id": 4780,
+      "omop_concept_id": "3038882",
+      "omop_concept_name": "Thiopurine methyltransferase [Enzymatic activity/volume] in Blood",
+      "reasoning": "Thiopurine methyltransferase bcs tpmt in -tpmt ; [Enzymatic activity/volume] bcs standard TPMT assay property without unit or values ; in Blood bcs no specimen prefix in -tpmt, Blood is standard in-target LOINC system",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "646191",
+          "reason": "Thiopurine methyltransferase [Measurement] in Red Blood Cells fits if the assay is erythrocyte-specific, though it is out of target and lacks property specificity"
+        }
+      ]
+    },
+    {
+      "row_id": 4781,
+      "omop_concept_id": "3008838",
+      "omop_concept_name": "Granulocytes/Leukocytes in Peritoneal fluid",
+      "reasoning": "Granulocytes/Leukocytes bcs pmn (polymorphonuclear leukocytes) in as-pmn and UNIT % with deciles 4 to 57 ; in Peritoneal fluid bcs prefix as- (ascitic fluid)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004995",
+          "reason": "Neutrophils/Leukocytes in Peritoneal fluid is used when laboratories equate PMN with neutrophils rather than all granulocytes"
+        }
+      ]
+    },
+    {
+      "row_id": 4782,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-mxd in % represents Mid-range cells/100 leukocytes in Blood (3-part hematology analyzer monocytes+eosinophils+basophils), but the candidate list contains no Mid-range cells concept (Other cells, Large unstained cells, and Mononuclear cells are distinct analytes)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4783,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-mxd in e9/l represents Mid-range cells [#/volume] in Blood, but the candidate list contains no Mid-range cells [#/volume] concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4784,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-mxdp in % represents Mid-range cells/100 leukocytes in Blood (deciles 5 to 14%), but the candidate list contains no Mid-range cells concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4785,
+      "omop_concept_id": "40758359",
+      "omop_concept_name": "Immunophenotyping study",
+      "reasoning": "Immunophenotyping study bcs ift in bm-mm-ift (bone marrow multiple myeloma immunophenotyping) ; no Bone marrow multiple myeloma panel without an unstated minimal residual disease qualifier is in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "37020002",
+          "reason": "Multiple myeloma minimal residual disease panel - Bone marrow by Flow cytometry (FC) captures bm (Bone marrow), mm (Multiple myeloma), and ift (flow cytometry), if the code is used specifically for MRD"
+        }
+      ]
+    },
+    {
+      "row_id": 4786,
+      "omop_concept_id": "3038553",
+      "omop_concept_name": "Body mass index (BMI) [Ratio]",
+      "reasoning": "Body mass index (BMI) bcs bmind ; [Ratio] bcs UNIT kg/m2, deciles 22.3 to 37.4, and reference_ranges AF[19,25] AM[19,25]",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4787,
+      "omop_concept_id": "3003327",
+      "omop_concept_name": "Ova and parasites identified in Stool by Light microscopy",
+      "reasoning": "Ova and parasites identified bcs mm-o in f-mm-o (madonmunat / helminth ova, qualitative -o) ; in Stool bcs prefix f- (feces) ; by Light microscopy bcs minimal method among available Stool candidates (no methodless Stool concept present)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020389",
+          "reason": "Ova and parasites identified in Stool by Concentration fits if routine formalin-ethyl acetate concentration is performed, and has higher record_count"
+        }
+      ]
+    },
+    {
+      "row_id": 4788,
+      "omop_concept_id": "3032376",
+      "omop_concept_name": "Amino acids panel [Moles/volume] - Serum or Plasma",
+      "reasoning": "Amino acids panel bcs aminohh in fp-aminohh ; [Moles/volume] bcs standard Finnish SI reporting for plasma amino acids (no unit or values in row) ; Serum or Plasma bcs prefix fp- (fasting plasma, no fasting variant in candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No fasting amino acids panel candidate is available in the candidate table"
+        }
+      ]
+    },
+    {
+      "row_id": 4789,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "immi is a short, truncated local code with no LongName, specimen prefix, unit, or values; it cannot be reliably identified between immunohistochemistry tier I, immunofluorescence, or other immunological procedures",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4790,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "immii is a short, truncated local code with no LongName, specimen prefix, unit, or values; it cannot be reliably identified between immunohistochemistry tier II or other immunological procedures",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4791,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "immuno is an ambiguous local code with no LongName, specimen prefix, unit, or values; it could denote immunohistochemistry, immunophenotyping, immunofluorescence, or immunoassay",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4792,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "l-mid in % represents Mid-range cells/100 leukocytes in Blood (deciles 4 to 11%), but the candidate list contains no Mid-range cells concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4793,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "l-mxd in % represents Mid-range cells/100 leukocytes in Blood (reference_ranges AF[1,18] AM[1,18]), but the candidate list contains no Mid-range cells concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4794,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "l-mxd in e9/l represents Mid-range cells [#/volume] in Blood (deciles 0.4 to 1.1), but the candidate list contains no Mid-range cells [#/volume] concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4795,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "mes is a 3-letter code with no LongName, specimen prefix, unit, or values; it cannot be reliably disambiguated between soluble mesothelin in serum/plasma, mesothelin immune stain in tissue, or mesothelial cell count",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4796,
+      "omop_concept_id": "4169175",
+      "omop_concept_name": "Mini-mental state examination",
+      "reasoning": "Mini-mental state examination bcs mmse ; SNOMED chosen bcs no LOINC MMSE concept is present in the candidate table",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "LOINC Total score [MMSE] is missing from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 4797,
+      "omop_concept_id": "3033861",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Body fluid",
+      "reasoning": "Mononuclear cells/Leukocytes bcs mns and UNIT % with deciles 28 to 74 ; in Body fluid bcs no specimen prefix in mns and mononuclear percentage is commonly reported on body fluids without committing to a single fluid",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031004",
+          "reason": "Mononuclear cells/Leukocytes in Blood by Manual count if mns comes from blood smears"
+        },
+        {
+          "omop_concept_id": "3020707",
+          "reason": "Mononuclear cells/Leukocytes in Body fluid by Manual count if performed manually"
+        }
+      ]
+    },
+    {
+      "row_id": 4798,
+      "omop_concept_id": "3002482",
+      "omop_concept_name": "Mycoplasma pneumoniae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Mycoplasma pneumoniae DNA bcs mpd ; [Presence] bcs pos_neg_p NEG 89% ; in Specimen bcs no specimen stated in mpd ; by NAA with probe detection bcs molecular DNA amplification assay",
+      "certainty": "low",
+      "alternatives": []
+    },
+    {
+      "row_id": 4799,
+      "omop_concept_id": "3051385",
+      "omop_concept_name": "Mycobacterium tuberculosis complex rRNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Mycobacterium tuberculosis complex rRNA bcs mtd (Amplified M. tuberculosis Direct assay) ; [Presence] bcs pos_neg_p NEG 82% ; in Specimen bcs no specimen stated in mtd ; by NAA with probe detection bcs TMA amplification with probe detection",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048086",
+          "reason": "Mycobacterium tuberculosis complex DNA [Presence] in Specimen by NAA with probe detection if mtd refers to a DNA PCR test rather than rRNA TMA"
+        },
+        {
+          "omop_concept_id": "3014162",
+          "reason": "Mycobacterium tuberculosis DNA [Presence] in Specimen by NAA with probe detection if mtd refers to species-level DNA PCR"
+        }
+      ]
+    },
+    {
+      "row_id": 4800,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "mxd in % represents Mid-range cells/100 leukocytes in Blood (reference_ranges AF[1,18] AM[1,18], deciles 6.7 to 16.7%), but the candidate list contains no Mid-range cells concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4801,
+      "omop_concept_id": "3032376",
+      "omop_concept_name": "Amino acids panel [Moles/volume] - Serum or Plasma",
+      "reasoning": "Amino acids panel bcs LongName P -Aminohapot and p-aminoh ; [Moles/volume] bcs standard Finnish SI reporting for plasma amino acids (no unit or values in row) ; Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4802,
+      "omop_concept_id": "3026051",
+      "omop_concept_name": "Granulocytes/Leukocytes in Pleural fluid",
+      "reasoning": "Granulocytes/Leukocytes bcs pmn in pf-pmn and UNIT % with deciles 2 to 64 ; in Pleural fluid bcs prefix pf- (Pleural fluid)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000919",
+          "reason": "Neutrophils/Leukocytes in Pleural fluid is used when laboratories equate PMN with neutrophils rather than all granulocytes"
+        }
+      ]
+    },
+    {
+      "row_id": 4803,
+      "omop_concept_id": "3038553",
+      "omop_concept_name": "Body mass index (BMI) [Ratio]",
+      "reasoning": "Body mass index (BMI) bcs bmi in pt-bmi ; [Ratio] bcs UNIT kg/m2 and deciles 22.1 to 35.9",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4804,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-imutieg is Finnish Pt-ImuTieG (lymphoscintigraphy / nuclear medicine scan of lymphatic pathways), and no nuclear medicine or lymphoscintigraphy concept is present in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4805,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-miesl is an opaque Pt- code with no LongName, unit, or values and no matching candidate in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4806,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-miesp is an opaque Pt- code with no LongName, unit, or values and no matching candidate in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4807,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-miestp is an opaque Pt- code with no LongName, unit, or values and no matching candidate in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4808,
+      "omop_concept_id": "3041082",
+      "omop_concept_name": "Glomerular basement membrane Ab [Titer] in Serum by Immunofluorescence",
+      "reasoning": "Glomerular basement membrane Ab bcs gbm in s-gbmif ; [Titer] bcs reference_ranges AM[,10] and pos_neg_p BELOW 98% ; in Serum bcs prefix s- ; by Immunofluorescence bcs if in s-gbmif",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4809,
+      "omop_concept_id": "647280",
+      "omop_concept_name": "Myositis specific Ab panel - Serum or Plasma",
+      "reasoning": "Myositis specific Ab panel bcs pmdm (polymyositis and dermatomyositis) in s-pmdm-t ; Serum or Plasma bcs prefix s- (Serum) ; chosen despite in_target=FALSE because no in_target candidate covers polymyositis/dermatomyositis antibodies as well",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36303714",
+          "reason": "Connective tissue autoimmune Ab panel - Serum is in_target=TRUE if a broader connective tissue panel is acceptable"
+        },
+        {
+          "omop_concept_id": "1616512",
+          "reason": "Necrotizing myopathy autoimmune Ab panel - Serum is in_target=TRUE but narrower than polymyositis/dermatomyositis"
+        }
+      ]
+    },
+    {
+      "row_id": 4810,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-timospe (u/ml) is Timothy grass (Phleum pratense) specific IgE Ab in Serum, but the candidate list contains only other grass species (Sweet Vernal, Perennial rye, Meadow Fescue, etc.) and lacks Phleum pratense / Timothy grass",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4811,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-timospe (no unit) is Timothy grass (Phleum pratense) specific IgE Ab in Serum, but the candidate list lacks any Phleum pratense / Timothy grass IgE concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4812,
+      "omop_concept_id": "3006571",
+      "omop_concept_name": "Granulocytes/Leukocytes in Synovial fluid",
+      "reasoning": "Granulocytes/Leukocytes bcs pmn in sy-pmn and UNIT % with deciles 8 to 92 ; in Synovial fluid bcs prefix sy- (Synovial fluid)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013166",
+          "reason": "Neutrophils/Leukocytes in Synovial fluid is used when laboratories equate PMN with neutrophils rather than all granulocytes"
+        }
+      ]
+    },
+    {
+      "row_id": 4813,
+      "omop_concept_id": "3006571",
+      "omop_concept_name": "Granulocytes/Leukocytes in Synovial fluid",
+      "reasoning": "Granulocytes/Leukocytes bcs pmn in sy-pmn and deciles 5 to 93 (percentage scale despite empty unit) ; in Synovial fluid bcs prefix sy- (Synovial fluid)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013166",
+          "reason": "Neutrophils/Leukocytes in Synovial fluid is used when laboratories equate PMN with neutrophils rather than all granulocytes"
+        }
+      ]
+    },
+    {
+      "row_id": 4814,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "timotei (u/ml) is Timothy grass (Phleum pratense) specific IgE Ab, but the candidate list contains only other grass species and lacks Phleum pratense / Timothy grass",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4815,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "timotei (no unit, reference_ranges AF[,0.35] AM[,0.35]) is Timothy grass (Phleum pratense) specific IgE Ab, but the candidate list lacks any Phleum pratense / Timothy grass IgE concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4816,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "toimitusdg (toimitusdiagnoosi) is an administrative/clinical referral diagnosis field, not a laboratory measurement",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4817,
+      "omop_concept_id": "40763307",
+      "omop_concept_name": "MGMT gene methylation [Presence] in Tissue by Molecular genetics method",
+      "reasoning": "MGMT gene methylation bcs mgmtmet in ts-mgmtmet ; [Presence] bcs value_missing_p 100 and test_outcome N[84] ; in Tissue bcs prefix ts- ; by Molecular genetics method bcs only Tissue LOINC presence candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766799",
+          "reason": "MGMT gene methylation score in Tissue by Molecular genetics method if numeric scores were not carried through in this extract"
+        }
+      ]
+    },
+    {
+      "row_id": 4818,
+      "omop_concept_id": "3032641",
+      "omop_concept_name": "Amino acids panel - Urine",
+      "reasoning": "Amino acids panel bcs LongName U -Aminohapot and aminoh in u-aminoh ; Urine bcs prefix u- (Urine) ; plain panel chosen bcs no unit or values fix concentration vs molar ratio",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4819,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs ominaispaino in u-huum-10,ominaispaino ; of Urine bcs prefix u- ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4820,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs ominaispaino in u-huum-7,ominaispaino ; of Urine bcs prefix u- ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4821,
+      "omop_concept_id": "3026478",
+      "omop_concept_name": "Mycobacterium tuberculosis DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Mycobacterium tuberculosis DNA bcs mtd in u-mtd (only M. tuberculosis in Urine candidate, though MTD assay targets rRNA) ; [Presence] bcs pos_neg_p NEG 100% ; in Urine bcs prefix u- ; by NAA with probe detection bcs molecular amplification assay",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No Mycobacterium tuberculosis rRNA in Urine candidate is present in the candidate table"
+        }
+      ]
+    },
+    {
+      "row_id": 4822,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs omin.p in u-omin.p- and deciles 1.01 to 1.025 ; of Urine bcs prefix u- ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4823,
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs omin.p in u-omin.p-pika and deciles 1.01 to 1.025 (0.005 steps) ; of Urine bcs prefix u- ; by Test strip bcs -pika (rapid test)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4824,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs ominaisp in u-ominaisp and deciles 1.01 to 1.025 ; of Urine bcs prefix u- ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4825,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs ominaispaino in u-ominaispaino and deciles 1.01 to 1.025 ; of Urine bcs prefix u- ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4826,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs ominaispaino in u-ominaispainovv65 and deciles 1.01 to 1.025 ; of Urine bcs prefix u- ; no standard method stated by vv65",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4827,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs ominp in u-ominp-h and deciles 1.005 to 1.026 ; of Urine bcs prefix u- ; -h does not unambiguously name a method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019150",
+          "reason": "Specific gravity of Urine by Refractometry if 0.001-step deciles (1.007, 1.012, 1.017, 1.022, 1.026) and -h reflect refractometry/hydrometry"
+        }
+      ]
+    }
+  ],
+  "reflection": "In group 106, 26 of 48 rows could be mapped (including BMI, body fluid PMN/mononuclear percentages, urine specific gravity variants, amino acid panels, GBM Ab titer, MGMT methylation, TPMT, MMSE, Mycoplasma/MTB nucleic acid tests, and PM/DM myositis panel). Three major candidate-list gaps blocked 11 identifiable lab rows: (1) all seven Mid-range cells rows (`b-mxd`, `b-mxdp`, `l-mid`, `l-mxd`, `mxd`) lacked any `Mid-range cells` LOINC candidate in the table; (2) all four Timothy grass IgE rows (`s-timospe`, `timotei`) returned other grass species (`Sweet Vernal`, `Perennial rye`, `Meadow Fescue`, etc.) because the guess used the Latin `Phleum pratense` rather than `Timothy` and missed the target concept; and (3) `pt-imutieg` (lymphoscintigraphy) had no nuclear medicine concepts retrieved. Additionally, `s-pmdm-t` required choosing an out-of-target LOINC concept (`647280`), `mmse` required a SNOMED fallback (`4169175`) because LOINC `Total score [MMSE]` was absent, and `u-mtd` lacked an rRNA-in-Urine candidate. Finally, seven rows (`immi`, `immii`, `immuno`, `mes`, `pt-miesl`, `pt-miesp`, `pt-miestp`) were too truncated/opaque without `LongName` or values to map safely, and `toimitusdg` is an administrative diagnosis field."
+}

@@ -1,0 +1,203 @@
+{
+  "rows": [
+    {
+      "row_id": 6273,
+      "omop_concept_id": "3013023",
+      "omop_concept_name": "Jo-1 extractable nuclear Ab [Presence] in Serum",
+      "reasoning": "Jo-1 extractable nuclear Ab bcs -jo-1,vasta-aineet ; [Presence] bcs no unit or numeric values and no IgG specified ; in Serum bcs no specimen stated in the code, Serum is standard for autoantibodies ; no method bcs none stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3047171",
+          "reason": "Evidence level is name with empty pos_neg_p, so quantitative Jo-1 IgG Ab [Units/volume] cannot be ruled out, though it adds IgG not stated in code."
+        }
+      ]
+    },
+    {
+      "row_id": 6274,
+      "omop_concept_id": "3046519",
+      "omop_concept_name": "Ej Ab [Presence] in Serum",
+      "reasoning": "Ej Ab bcs ej-ab,vasta-aine ; [Presence] bcs no unit or numeric values and qualitative is standard for this autoantibody ; in Serum bcs no specimen stated in code, Serum is standard ; no method bcs none stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091391",
+          "reason": "Evidence level is name with empty pos_neg_p, so quantitative [Units/volume] is a minor possibility."
+        }
+      ]
+    },
+    {
+      "row_id": 6275,
+      "omop_concept_id": "3013023",
+      "omop_concept_name": "Jo-1 extractable nuclear Ab [Presence] in Serum",
+      "reasoning": "Jo-1 extractable nuclear Ab bcs jo-1,vasta-aine ; [Presence] bcs pos_neg_p is NEG 97% ; in Serum bcs no specimen stated in code, Serum is standard ; no method bcs none stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6276,
+      "omop_concept_id": "3022761",
+      "omop_concept_name": "Ku Ab [Presence] in Serum",
+      "reasoning": "Ku Ab bcs ku72/86,vasta-aine ; [Presence] bcs pos_neg_p is NEG 96% ; in Serum bcs no specimen stated in code, preferred over Serum or Plasma by higher record_count ; no method bcs none stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768023",
+          "reason": "Ku Ab [Presence] in Serum or Plasma fits equally well when no specimen is stated in the code, though it has a lower record_count."
+        }
+      ]
+    },
+    {
+      "row_id": 6277,
+      "omop_concept_id": "646597",
+      "omop_concept_name": "MDA5 Ab [Presence] in Serum or Plasma",
+      "reasoning": "MDA5 Ab bcs mda5,vasta-aine ; [Presence] bcs no unit or numeric values and qualitative is standard ; in Serum or Plasma bcs no specimen stated in code ; no method bcs none stated in code ; chosen despite in_target=FALSE because no in_target concept lacks an unstated method (target gap)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "42529582",
+          "reason": "In-target concept MDA5 Ab [Presence] in Serum by Line blot if the methodless out-of-target concept cannot be used, though Line blot is not stated in TEST_NAME."
+        },
+        {
+          "omop_concept_id": "1091126",
+          "reason": "In-target methodless MDA5 Ab [Units/volume] in Serum, though evidence_level is name with empty pos_neg_p and no units."
+        }
+      ]
+    },
+    {
+      "row_id": 6278,
+      "omop_concept_id": "42529125",
+      "omop_concept_name": "Mi-2 alpha IgG Ab [Presence] in Serum by Line blot",
+      "reasoning": "Mi-2 alpha IgG Ab bcs mi-2a,vasta-aine specifies Mi-2 alpha (IgG is unstated, no non-IgG Mi-2 alpha Presence candidate exists) ; [Presence] bcs no unit or numeric values ; in Serum bcs no specimen stated in code ; by Line blot bcs no methodless Mi-2 alpha candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013637",
+          "reason": "Mi-2 Ab [Presence] in Serum avoids unstated IgG and Line blot qualifiers, at the cost of losing the alpha isoform distinction."
+        },
+        {
+          "omop_concept_id": "36304323",
+          "reason": "Mi-2 alpha Ab [Units/volume] in Serum by Line blot avoids IgG, if quantitative units were used despite missing values and empty pos_neg_p."
+        }
+      ]
+    },
+    {
+      "row_id": 6279,
+      "omop_concept_id": "42529124",
+      "omop_concept_name": "Mi-2 beta IgG Ab [Presence] in Serum by Line blot",
+      "reasoning": "Mi-2 beta IgG Ab bcs mi-2b,vasta-aine specifies Mi-2 beta (IgG is unstated, no non-IgG Mi-2 beta Presence candidate exists) ; [Presence] bcs pos_neg_p is NEG 97% ; in Serum bcs no specimen stated in code ; by Line blot bcs no methodless Mi-2 beta candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013637",
+          "reason": "Mi-2 Ab [Presence] in Serum avoids unstated IgG and Line blot qualifiers, at the cost of losing the beta isoform distinction."
+        }
+      ]
+    },
+    {
+      "row_id": 6280,
+      "omop_concept_id": "648947",
+      "omop_concept_name": "NXP-2 Ab [Presence] in Serum or Plasma",
+      "reasoning": "NXP-2 Ab bcs nxp2,vasta-aine ; [Presence] bcs no unit or numeric values ; in Serum or Plasma bcs no specimen stated in code ; no method bcs none stated ; chosen despite in_target=FALSE as the only NXP-2 candidate (target gap)",
+      "certainty": "low",
+      "alternatives": []
+    },
+    {
+      "row_id": 6281,
+      "omop_concept_id": "3046209",
+      "omop_concept_name": "OJ Ab [Presence] in Serum",
+      "reasoning": "OJ Ab bcs oj-ab,vasta-aine ; [Presence] bcs no unit or numeric values and qualitative is standard for OJ Ab ; in Serum bcs no specimen stated in code ; no method bcs none stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091390",
+          "reason": "Evidence level is name with empty pos_neg_p, so quantitative [Units/volume] cannot be completely excluded."
+        }
+      ]
+    },
+    {
+      "row_id": 6282,
+      "omop_concept_id": "3030939",
+      "omop_concept_name": "PL-12 Ab [Presence] in Serum",
+      "reasoning": "PL-12 Ab bcs pl-12,vasta-aine ; [Presence] bcs pos_neg_p is NEG 97% ; in Serum bcs no specimen stated in code (prefix_meaning Placenta is a false parse of PL-12) ; no method bcs none stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6283,
+      "omop_concept_id": "3030635",
+      "omop_concept_name": "PL-7 Ab [Presence] in Serum",
+      "reasoning": "PL-7 Ab bcs pl-7,vasta-aine ; [Presence] bcs pos_neg_p is NEG 96% ; in Serum bcs no specimen stated in code (prefix_meaning Placenta is a false parse of PL-7) ; no method bcs none stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6284,
+      "omop_concept_id": "21494114",
+      "omop_concept_name": "PM-SCL-100 Ab [Presence] in Serum by Line blot",
+      "reasoning": "PM-SCL-100 Ab bcs pm-sc1100,vasta-aine (OCR/typo for pm-scl100) ; [Presence] bcs pos_neg_p is NEG 98% ; in Serum bcs no specimen stated in code ; by Line blot bcs no methodless PM-SCL-100 candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003810",
+          "reason": "PM-SCL extractable nuclear Ab [Presence] in Serum avoids unstated Line blot method, at the cost of losing the 100kD subunit specificity."
+        }
+      ]
+    },
+    {
+      "row_id": 6285,
+      "omop_concept_id": "21494115",
+      "omop_concept_name": "PM-SCL-75 Ab [Presence] in Serum by Line blot",
+      "reasoning": "PM-SCL-75 Ab bcs pm-sc175,vasta-aine (OCR/typo for pm-scl75) ; [Presence] bcs pos_neg_p is NEG 95% ; in Serum bcs no specimen stated in code ; by Line blot bcs no methodless non-IgG PM-SCL-75 candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003810",
+          "reason": "PM-SCL extractable nuclear Ab [Presence] in Serum avoids unstated Line blot method, at the cost of losing the 75kD subunit specificity."
+        },
+        {
+          "omop_concept_id": "43055558",
+          "reason": "PM-SCL-75 IgG Ab [Presence] in Serum or Plasma by Immunoassay if immunoassay was used, though it adds unstated IgG."
+        }
+      ]
+    },
+    {
+      "row_id": 6286,
+      "omop_concept_id": "3039348",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear 52kD Ab [Presence] in Serum",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear 52kD Ab bcs ro52(ssa),vasta-aine ; [Presence] bcs pos_neg_p is NEG 87% ; in Serum bcs no specimen stated in code ; no method bcs none stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6287,
+      "omop_concept_id": "648992",
+      "omop_concept_name": "SAE-1 Ab [Presence] in Serum or Plasma",
+      "reasoning": "SAE-1 Ab bcs sae1,vasta-aine ; [Presence] bcs no unit or numeric values ; in Serum or Plasma bcs no specimen stated in code ; no method bcs none stated ; chosen despite in_target=FALSE as the only SAE-1 candidate (target gap)",
+      "certainty": "low",
+      "alternatives": []
+    },
+    {
+      "row_id": 6288,
+      "omop_concept_id": "3033229",
+      "omop_concept_name": "Signal Recognition Particle (SRP) Ab [Presence] in Serum or Plasma",
+      "reasoning": "Signal Recognition Particle (SRP) Ab bcs srp,vasta-aine ; [Presence] bcs no unit or numeric values and qualitative is standard for SRP Ab ; in Serum or Plasma bcs no specimen stated in code ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6289,
+      "omop_concept_id": "648729",
+      "omop_concept_name": "TIF1-gamma Ab [Presence] in Serum or Plasma",
+      "reasoning": "TIF1-gamma Ab bcs tif1y,vasta-aine ; [Presence] bcs pos_neg_p is NEG 97% ; in Serum or Plasma bcs no specimen stated in code ; no method bcs none stated ; chosen despite in_target=FALSE because no in_target candidate lacks an unstated method (target gap)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "42528593",
+          "reason": "In-target concept TIF1-gamma Ab [Presence] in Serum by Line blot if the methodless out-of-target concept cannot be used, though Line blot is not stated in TEST_NAME."
+        }
+      ]
+    }
+  ],
+  "reflection": "All 17 rows in group 137 represent myositis-related autoantibodies (local Finnish codes ending in `,vasta-aine` or `,vasta-aineet`, all with `evidence_level = name`, 100% missing numeric values, and no stated specimen or method), and all 17 could be mapped. Several systematic issues appeared in this group: (1) Four newer 6-digit LOINC concepts (`646597` MDA5, `648729` TIF1-gamma, `648947` NXP-2, `648992` SAE-1 `[Presence] in Serum or Plasma`) have `in_target = FALSE`; for NXP-2 and SAE-1 there are no `in_target` alternatives at all, while for MDA5 and TIF1-gamma the only `in_target` `[Presence]` concepts require `by Line blot`, which is not stated in `TEST_NAME`—these four represent clear gaps in the target list. (2) For subunit/isoform-specific codes (`mi-2a`, `mi-2b`, `pm-sc1100`, `pm-sc175`), LOINC/OMOP candidates only provide specific concepts with `by Line blot` (and `IgG` for Mi-2 alpha/beta), whereas the methodless concepts (`Mi-2 Ab`, `PM-SCL Ab`) drop the isoform/subunit specificity. (3) The `prefix_meaning` parser falsely decoded `pl-` in `pl-12` and `pl-7` as `Placenta`, and `pm-sc1100`/`pm-sc175` contain `1` for `l` OCR/typo variants of `PM-Scl100`/`PM-Scl75`."
+}

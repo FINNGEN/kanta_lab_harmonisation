@@ -1,0 +1,485 @@
+{
+  "rows": [
+    {
+      "row_id": 2045,
+      "omop_concept_id": "3032321",
+      "omop_concept_name": "Pathology report addendum in Specimen Narrative",
+      "reasoning": "Pathology report addendum bcs patlis in -patlis2 ; in Specimen bcs no specimen stated in code (generic specimen) ; Narrative bcs value_missing_p 100 and report code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027805",
+          "reason": "Pathology report supplemental reports Narrative is far more widely used (8.9M records) and does not specify Specimen"
+        },
+        {
+          "omop_concept_id": "4098214",
+          "reason": "patlis2 could represent an additional histopathology test (lisatutkimus) rather than an addendum report (lisalausunto)"
+        }
+      ]
+    },
+    {
+      "row_id": 2046,
+      "omop_concept_id": "3042234",
+      "omop_concept_name": "Platelet aggregation ADP induced [Units/volume] in Blood",
+      "reasoning": "Platelet aggregation ADP induced bcs mpadp (Multiplate ADP) in b-mpadp ; [Units/volume] bcs UNIT u and deciles 15-80 ; in Blood bcs b- prefix (Blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2047,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs pad1 (patologisanatominen diagnoosi level 1) ; no specimen stated in code ; no LOINC general surgical pathology study concept in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025891",
+          "reason": "If the code records only the final narrative diagnosis rather than the overall histopathology examination"
+        }
+      ]
+    },
+    {
+      "row_id": 2048,
+      "omop_concept_id": "3032321",
+      "omop_concept_name": "Pathology report addendum in Specimen Narrative",
+      "reasoning": "Pathology report addendum bcs patlislaus (patologian lisalausunto) ; in Specimen bcs no specimen stated in code ; Narrative bcs laus (lausunto) and value_missing_p 100",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027805",
+          "reason": "Pathology report supplemental reports Narrative has 8.9M records and avoids assuming a specific Specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 2049,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs pad in ts-pad-0 (patologisanatominen diagnoosi) ; tissue specimen implied by ts- prefix ; no LOINC general surgical pathology study concept in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025891",
+          "reason": "LOINC narrative final pathology diagnosis if used strictly for the report text"
+        }
+      ]
+    },
+    {
+      "row_id": 2050,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs pad in ts-pad-0-u ; tissue specimen implied by ts- prefix ; no LOINC general surgical pathology study concept in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025891",
+          "reason": "LOINC narrative final pathology diagnosis if used strictly for the report text"
+        }
+      ]
+    },
+    {
+      "row_id": 2051,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs pad in ts-pad-1co ; tissue specimen implied by ts- prefix ; no LOINC general surgical pathology study concept in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025891",
+          "reason": "LOINC narrative final pathology diagnosis if used strictly for a consultation report"
+        }
+      ]
+    },
+    {
+      "row_id": 2052,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs pad in ts-pad-1tk ; tissue specimen implied by ts- prefix ; no LOINC general surgical pathology study concept in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025891",
+          "reason": "LOINC narrative final pathology diagnosis if used strictly for the report text"
+        }
+      ]
+    },
+    {
+      "row_id": 2053,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs pad in ts-pad-1tu ; tissue specimen implied by ts- prefix ; no LOINC general surgical pathology study concept in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025891",
+          "reason": "LOINC narrative final pathology diagnosis if used strictly for the report text"
+        }
+      ]
+    },
+    {
+      "row_id": 2054,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs pad in ts-pad-1x2 ; tissue specimen implied by ts- prefix ; no LOINC general surgical pathology study concept in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025891",
+          "reason": "LOINC narrative final pathology diagnosis if used strictly for the report text"
+        }
+      ]
+    },
+    {
+      "row_id": 2055,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs pad in ts-pad-1x3 ; tissue specimen implied by ts- prefix ; no LOINC general surgical pathology study concept in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025891",
+          "reason": "LOINC narrative final pathology diagnosis if used strictly for the report text"
+        }
+      ]
+    },
+    {
+      "row_id": 2056,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs pad in ts-pad-2tu ; tissue specimen implied by ts- prefix ; no LOINC general surgical pathology study concept in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025891",
+          "reason": "LOINC narrative final pathology diagnosis if used strictly for the report text"
+        }
+      ]
+    },
+    {
+      "row_id": 2057,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs pad in ts-pad-3co ; tissue specimen implied by ts- prefix ; no LOINC general surgical pathology study concept in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025891",
+          "reason": "LOINC narrative final pathology diagnosis if used strictly for a consultation report"
+        }
+      ]
+    },
+    {
+      "row_id": 2058,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs pad in ts-pad-3tu ; tissue specimen implied by ts- prefix ; no LOINC general surgical pathology study concept in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025891",
+          "reason": "LOINC narrative final pathology diagnosis if used strictly for the report text"
+        }
+      ]
+    },
+    {
+      "row_id": 2059,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs pad in ts-pad-4tu ; tissue specimen implied by ts- prefix ; no LOINC general surgical pathology study concept in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025891",
+          "reason": "LOINC narrative final pathology diagnosis if used strictly for the report text"
+        }
+      ]
+    },
+    {
+      "row_id": 2060,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs pad in ts-pad-5tu ; tissue specimen implied by ts- prefix ; no LOINC general surgical pathology study concept in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025891",
+          "reason": "LOINC narrative final pathology diagnosis if used strictly for the report text"
+        }
+      ]
+    },
+    {
+      "row_id": 2061,
+      "omop_concept_id": "40768804",
+      "omop_concept_name": "Tissue Pathology biopsy report",
+      "reasoning": "Tissue bcs ts- prefix ; Pathology bcs pad ; biopsy report bcs bio in ts-pad-bio",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4098214",
+          "reason": "Histopathology test if mapped as a general pathology procedure rather than specifically a biopsy report"
+        },
+        {
+          "omop_concept_id": "3011173",
+          "reason": "If ts-pad-bio denotes routine H&E microscopic observation in tissue, though stain is not stated"
+        }
+      ]
+    },
+    {
+      "row_id": 2062,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs pad in ts-pad-ev ; tissue specimen implied by ts- prefix ; ev qualifier ambiguous without LongName",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021269",
+          "reason": "If ev stands for erikoisvarjays (special stain), Microscopic observation [Identifier] in Tissue by Other stain would fit"
+        }
+      ]
+    },
+    {
+      "row_id": 2063,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "ts-pad-ih2 denotes tissue pathology immunohistochemistry (ih2), but the candidate list contains no LOINC or SNOMED concept for immunohistochemistry or Microscopic observation [Identifier] in Tissue by Immune stain",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2064,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "ts-pad-ihu denotes tissue pathology immunohistochemistry (ihu), but the candidate list contains no concept for immunohistochemistry or Microscopic observation [Identifier] in Tissue by Immune stain",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2065,
+      "omop_concept_id": "3025891",
+      "omop_concept_name": "Pathology report final diagnosis Narrative",
+      "reasoning": "Pathology report final diagnosis bcs pad-lau (patologian lausunto) ; Narrative bcs lau (lausunto) and value_missing_p 100 ; tissue specimen from ts- not separately specified in this LOINC name",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045178",
+          "reason": "Pathology report final diagnosis without Narrative qualifier"
+        },
+        {
+          "omop_concept_id": "4098214",
+          "reason": "Histopathology test if ts-pad-lau represents the test order/result bundle rather than the narrative report"
+        }
+      ]
+    },
+    {
+      "row_id": 2066,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs pad in ts-pad-pol ; tissue specimen implied by ts- prefix ; pol (poliklinikka or polyp) does not map to a specific candidate qualifier",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "If pol indicates a polyp biopsy, Tissue Pathology biopsy report could fit"
+        }
+      ]
+    },
+    {
+      "row_id": 2067,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs pad in ts-pad-tk ; tissue specimen implied by ts- prefix ; no LOINC general surgical pathology study concept in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025891",
+          "reason": "LOINC narrative final pathology diagnosis if used strictly for the report text"
+        }
+      ]
+    },
+    {
+      "row_id": 2068,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs pad in ts-pad-y ; tissue specimen implied by ts- prefix ; no LOINC general surgical pathology study concept in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025891",
+          "reason": "LOINC narrative final pathology diagnosis if used strictly for the report text"
+        }
+      ]
+    },
+    {
+      "row_id": 2069,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs pad1 in ts-pad1 ; tissue specimen implied by ts- prefix ; no LOINC general surgical pathology study concept in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025891",
+          "reason": "LOINC narrative final pathology diagnosis if used strictly for the report text"
+        }
+      ]
+    },
+    {
+      "row_id": 2070,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs pad2 in ts-pad2 ; tissue specimen implied by ts- prefix ; no LOINC general surgical pathology study concept in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025891",
+          "reason": "LOINC narrative final pathology diagnosis if used strictly for the report text"
+        }
+      ]
+    },
+    {
+      "row_id": 2071,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "ts-padfish denotes tissue pathology by FISH (fluorescence in situ hybridization), but no FISH or in situ hybridization concept is present in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2072,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs pad in ts-padgas ; tissue specimen implied by ts- prefix ; stomach site (gas) not represented in any Tissue/Stomach candidate",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "Tissue Pathology biopsy report if gastric specimens are predominantly biopsies"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidates lack a LOINC concept for microscopic/histopathology observation in Stomach tissue"
+        }
+      ]
+    },
+    {
+      "row_id": 2073,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs pad in ts-padgas2 ; tissue specimen implied by ts- prefix ; stomach site (gas2) not represented in any Tissue/Stomach candidate",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "Tissue Pathology biopsy report if gastric specimens are predominantly biopsies"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidates lack a LOINC concept for microscopic/histopathology observation in Stomach tissue"
+        }
+      ]
+    },
+    {
+      "row_id": 2074,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs pad in ts-padgyn ; tissue specimen implied by ts- prefix ; gynecological qualifier (gyn) not represented in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025891",
+          "reason": "Pathology report final diagnosis Narrative if only the final report is recorded"
+        }
+      ]
+    },
+    {
+      "row_id": 2075,
+      "omop_concept_id": "3032321",
+      "omop_concept_name": "Pathology report addendum in Specimen Narrative",
+      "reasoning": "Pathology report addendum bcs padlis1 (lisalausunto 1) in ts-padlis1 ; in Specimen bcs ts- (Tissue) ; Narrative bcs value_missing_p 100",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027805",
+          "reason": "Pathology report supplemental reports Narrative is much more widely used (8.9M records)"
+        }
+      ]
+    },
+    {
+      "row_id": 2076,
+      "omop_concept_id": "3007597",
+      "omop_concept_name": "Pathology report gross observation Narrative",
+      "reasoning": "Pathology report gross observation bcs padmakr (makroskooppinen) in ts-padmakr ; Narrative bcs value_missing_p 100 ; tissue specimen from ts- not separately specified in this LOINC name",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002256",
+          "reason": "Pathology report gross observation without Narrative qualifier"
+        }
+      ]
+    },
+    {
+      "row_id": 2077,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs pad in ts-padpak2 ; tissue specimen implied by ts- prefix ; frozen section qualifier (pak = pakasteleike) not in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "42529483",
+          "reason": "If pakasteleike is recorded strictly as an intraoperative consultation observation, though that candidate lacks histopathology test specificity"
+        }
+      ]
+    },
+    {
+      "row_id": 2078,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs pad in ts-padpak3 ; tissue specimen implied by ts- prefix ; frozen section qualifier (pak = pakasteleike) not in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "42529483",
+          "reason": "If pakasteleike is recorded strictly as an intraoperative consultation observation, though that candidate lacks histopathology test specificity"
+        }
+      ]
+    },
+    {
+      "row_id": 2079,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs pad in ts-padsuu ; tissue specimen implied by ts- prefix ; oral/mouth site (suu) not represented in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "Tissue Pathology biopsy report if oral specimens are biopsies"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidates lack a LOINC concept for microscopic/histopathology observation in Mouth tissue"
+        }
+      ]
+    },
+    {
+      "row_id": 2080,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs pad in ts-padtuor ; tissue specimen implied by ts- prefix ; fresh specimen qualifier (tuor = tuore) not represented in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025891",
+          "reason": "Pathology report final diagnosis Narrative if only the final report is recorded"
+        }
+      ]
+    },
+    {
+      "row_id": 2081,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "ts-patlask appears to be a local administrative or billing code (lask = laskutus) rather than a distinct laboratory measurement, and its clinical meaning cannot be confirmed without LongName",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Group 45 consists of one platelet aggregation assay (`b-mpadp`, cleanly mapped with high certainty to `3042234`) and 36 pathology/PAD codes (`pad1`, `ts-pad*`, `patlis*`). The pathology rows suffered from major gaps in the candidate list: although the earlier guesses pointed to `Surgical pathology study`, `by Immune stain`, `by FISH`, `in Stomach`, and `in Mouth`, the semantic search returned neither a general LOINC surgical pathology study concept (such as `Pathology study`), nor immunohistochemistry (`by Immune stain`), nor FISH, nor stomach/oral tissue histology concepts—instead flooding the list with 25 irrelevant specific stains (Trichrome, Steiner, Alberts, etc.). Consequently, `ts-pad-ih2`, `ts-pad-ihu`, and `ts-padfish` had to be left unmapped, `ts-patlask` was left unmapped as a likely billing/administrative code, and the general `ts-pad-*` tiers were mapped to SNOMED `4098214` (`Histopathology test`, 2.7M records) while specific report/biopsy/gross/addendum codes (`ts-pad-bio`, `ts-pad-lau`, `ts-padmakr`, `patlislaus`, `ts-padlis1`) mapped to matching LOINC concepts."
+}

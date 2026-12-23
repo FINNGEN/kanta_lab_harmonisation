@@ -1,0 +1,235 @@
+{
+  "rows": [
+    {
+      "row_id": 11111,
+      "omop_concept_id": "3003338",
+      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
+      "reasoning": "MCHC bcs hemoglobiini(massakonsentraatio) with e- prefix ; [Entitic Mass/volume] bcs UNIT g/l and deciles 314-344 and ref 320-355 ; in Red Blood Cells bcs e- prefix (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11112,
+      "omop_concept_id": "3035941",
+      "omop_concept_name": "MCH [Entitic mass]",
+      "reasoning": "MCH bcs e-hemoglobiini,keskimassa ; [Entitic mass] bcs UNIT pg and deciles 28.1-32.4 and ref 27-33 ; Red Blood Cells system implied by e- prefix (Erythrocyte) though omitted in LOINC name ; poc-tutkimus method not represented in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME specifies poc-tutkimus (point-of-care), which is not represented in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 11113,
+      "omop_concept_id": "3003338",
+      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
+      "reasoning": "MCHC bcs e-hemoglobiini,keskimassakonsentraatio ; [Entitic Mass/volume] bcs UNIT g/l and deciles 314-343 and ref 315-355 ; in Red Blood Cells bcs e- prefix (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11114,
+      "omop_concept_id": "3003338",
+      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
+      "reasoning": "MCHC bcs e-hemoglobiini,keskimassakonsentraatio ; [Entitic Mass/volume] bcs missing UNIT/values but ref 320-355 and Finnish practice fit g/l ; in Red Blood Cells bcs e- prefix (Erythrocyte)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11115,
+      "omop_concept_id": "3003338",
+      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
+      "reasoning": "MCHC bcs e-hemoglobiini,keskimassakonsentraatio ; [Entitic Mass/volume] bcs UNIT g/l and deciles 318-344 and ref 320-355 ; in Red Blood Cells bcs e- prefix (Erythrocyte) ; poc-tutkimus method not represented in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME specifies poc-tutkimus (point-of-care), which is not represented in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 11116,
+      "omop_concept_id": "3035941",
+      "omop_concept_name": "MCH [Entitic mass]",
+      "reasoning": "MCH bcs e-mch-vt and LongName Hemoglobiini, keskimassa ; [Entitic mass] bcs UNIT pg and deciles 28.9-33.4 ; Red Blood Cells system implied by e- prefix (Erythrocyte) though omitted in LOINC name ; -vt (vieritutkimus) method not represented in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME (-vt) and LongName (vieritutkimus) specify point-of-care testing, which is not represented in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 11117,
+      "omop_concept_id": "3003338",
+      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
+      "reasoning": "MCHC bcs e-mchc and LongName Hemoglobiini, keskimassakonsentraatio ; [Entitic Mass/volume] bcs deciles 186-340 fit g/l scale while UNIT e9/l (0% share) contradicts component and is distrusted ; in Red Blood Cells bcs e- prefix (Erythrocyte)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is e9/l (0% share) and lower deciles reach 186, suggesting either a mis-recorded unit on g/l MCHC values or platelet values logged under e-mchc"
+        }
+      ]
+    },
+    {
+      "row_id": 11118,
+      "omop_concept_id": "3003338",
+      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
+      "reasoning": "MCHC bcs e-mchc and LongName Hemoglobiini, keskimassakonsentraatio ; [Entitic Mass/volume] bcs UNIT g/l and deciles 314-346 and ref 310-370 ; in Red Blood Cells bcs e- prefix (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11119,
+      "omop_concept_id": "3003338",
+      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
+      "reasoning": "MCHC bcs e-mchc and LongName Hemoglobiini, keskimassakonsentraatio ; [Entitic Mass/volume] bcs missing UNIT/values but ref 320-355 and Finnish practice fit g/l ; in Red Blood Cells bcs e- prefix (Erythrocyte)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11120,
+      "omop_concept_id": "3003338",
+      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
+      "reasoning": "MCHC bcs e-mchc-vt and LongName Hemoglobiini, keskimassakonsentraatio ; [Entitic Mass/volume] bcs UNIT g/l and deciles 327-355 ; in Red Blood Cells bcs e- prefix (Erythrocyte) ; -vt (vieritutkimus) method not represented in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME (-vt) and LongName (vieritutkimus) specify point-of-care testing, which is not represented in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 11121,
+      "omop_concept_id": "3006184",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Capillary blood",
+      "reasoning": "Hemoglobin bcs hemoglobiini(totaali) ; [Mass/volume] bcs UNIT g/l and deciles 95-159 ; in Capillary blood bcs ,kapill (truncated kapillaariveri)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11122,
+      "omop_concept_id": "3006184",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Capillary blood",
+      "reasoning": "Hemoglobin bcs hemoglobiini(totaali) ; [Mass/volume] bcs missing UNIT/values but Finnish labs report hemoglobin in g/l ; in Capillary blood bcs ,kapill (truncated kapillaariveri)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11123,
+      "omop_concept_id": "3006184",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Capillary blood",
+      "reasoning": "Hemoglobin bcs hemoglobiini(totaali) ; [Mass/volume] bcs UNIT g/l and deciles 99-160 ; in Capillary blood bcs ,kapillaariveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11124,
+      "omop_concept_id": "3006184",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Capillary blood",
+      "reasoning": "Hemoglobin bcs hemoglobiini(totaali) ; [Mass/volume] bcs missing UNIT/values but Finnish labs report hemoglobin in g/l ; in Capillary blood bcs ,kapillaariveri",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11125,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hemoglobiini(totaali) ; [Mass/volume] bcs UNIT g/l ; in Blood bcs ,koneveri (extracorporeal circuit blood), no machine-blood system candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "koneveri specifies blood from an extracorporeal/heart-lung machine rather than general blood"
+        }
+      ]
+    },
+    {
+      "row_id": 11126,
+      "omop_concept_id": "3004119",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Venous blood",
+      "reasoning": "Hemoglobin bcs hemoglobiini(totaali) ; [Mass/volume] bcs UNIT g/l and deciles 106-159 and ref 134-167 ; in Venous blood bcs ,laskim (truncated laskimoveri)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11127,
+      "omop_concept_id": "3004119",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Venous blood",
+      "reasoning": "Hemoglobin bcs hemoglobiini(totaali) ; [Mass/volume] bcs UNIT g/l and deciles 97-155 and ref 117-167 ; in Venous blood bcs ,laskimoveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11128,
+      "omop_concept_id": "3004119",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Venous blood",
+      "reasoning": "Hemoglobin bcs hemoglobiini(totaali) ; [Mass/volume] bcs missing UNIT/values but ref 117-167 and Finnish practice fit g/l ; in Venous blood bcs ,laskimoveri",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11129,
+      "omop_concept_id": "3002173",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial blood",
+      "reasoning": "Hemoglobin bcs hemoglobiini(totaali) ; [Mass/volume] bcs UNIT g/l and deciles 87-154 and ref 117-167 ; in Arterial blood bcs ,valtim (truncated valtimoveri)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11130,
+      "omop_concept_id": "3002173",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial blood",
+      "reasoning": "Hemoglobin bcs hemoglobiini(totaali) ; [Mass/volume] bcs missing UNIT/values but Finnish labs report hemoglobin in g/l ; in Arterial blood bcs ,valtim (truncated valtimoveri)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11131,
+      "omop_concept_id": "3002173",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial blood",
+      "reasoning": "Hemoglobin bcs hemoglobiini(totaali) ; [Mass/volume] bcs UNIT g/l and deciles 89-153 and ref 117-167 ; in Arterial blood bcs ,valtimoveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11132,
+      "omop_concept_id": "3002173",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial blood",
+      "reasoning": "Hemoglobin bcs hemoglobiini(totaali) ; [Mass/volume] bcs missing UNIT/values but Finnish labs report hemoglobin in g/l ; in Arterial blood bcs ,valtimoveri",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11133,
+      "omop_concept_id": "3003338",
+      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
+      "reasoning": "MCHC bcs mchc and analyte_meaning Hemoglobiini, keskimassakonsentraatio ; [Entitic Mass/volume] bcs UNIT g/l and deciles 324-349 ; in Red Blood Cells bcs MCHC definition (no prefix in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11134,
+      "omop_concept_id": "3003338",
+      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
+      "reasoning": "MCHC bcs mchc and analyte_meaning Hemoglobiini, keskimassakonsentraatio ; [Entitic Mass/volume] bcs deciles 317-347 fit g/l despite missing UNIT ; in Red Blood Cells bcs MCHC definition (no prefix in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11135,
+      "omop_concept_id": "3004119",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Venous blood",
+      "reasoning": "Hemoglobin bcs vb-hemoglobiini(totaali) ; [Mass/volume] bcs UNIT g/l ; in Venous blood bcs vb- prefix and ,laskimoveri",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 25 rows in group 258 were mapped to standard in-target LOINC concepts covering MCHC (`3003338`), MCH (`3035941`), and total Hemoglobin in capillary (`3006184`), venous (`3004119`), arterial (`3002173`), and general blood (`3000963`). Several systematic gaps and data issues were observed: (1) point-of-care / bedside qualifiers (`poc-tutkimus`, `-vt` / `vieritutkimus` on rows 11112, 11115, 11116, 11120) had no POC-qualified MCH or MCHC candidates; (2) row 11125 (`hemoglobiini(totaali),koneveri`) refers to extracorporeal circuit blood, which lacks a dedicated specimen candidate and was mapped to `Hemoglobin [Mass/volume] in Blood`; (3) row 11117 (`e-mchc`) had a contradictory `e9/l` unit at 0% share with deciles 186-340, requiring low certainty; and (4) the earlier guesses wrote `MCHC [Mass/volume] in Red Blood Cells` and `MCH [Entitic mass] in Red Blood Cells` rather than the actual LOINC Long Common Names (`[Entitic Mass/volume]` and no `in Red Blood Cells` on `MCH`), though the semantic search still retrieved the exact target concepts."
+}

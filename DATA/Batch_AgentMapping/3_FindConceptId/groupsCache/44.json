@@ -1,0 +1,372 @@
+{
+  "rows": [
+    {
+      "row_id": 2010,
+      "omop_concept_id": "3047671",
+      "omop_concept_name": "Spermatozoa [#/volume] in Semen --post washing",
+      "reasoning": "Spermatozoa bcs -pes.jäl is a sperm wash subtest ; [#/volume] bcs unit e6/ml and values 0.9 to 26 ; in Semen bcs sperm washing is performed on semen ; --post washing bcs jäl (jälkeen = after washing)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2011,
+      "omop_concept_id": "3047671",
+      "omop_concept_name": "Spermatozoa [#/volume] in Semen --post washing",
+      "reasoning": "Spermatozoa bcs -pes.jäl is a sperm wash subtest ; [#/volume] bcs BELOW 50% shows quantitative results censored at a detection limit ; in Semen bcs sperm washing is performed on semen ; --post washing bcs jäl (jälkeen = after washing)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2012,
+      "omop_concept_id": "3001894",
+      "omop_concept_name": "Volume of Semen",
+      "reasoning": "Volume bcs til (tilavuus = volume) ; of Semen bcs paired with sperm washing code -pes.jäl and values 1 to 4.5 ml match native semen volume ; no pre/post qualifier stated in til",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3041348",
+          "reason": "pes.til could specifically mean pre-wash semen volume before sperm washing"
+        },
+        {
+          "omop_concept_id": "3039557",
+          "reason": "pes.til could mean post-wash volume, though 1 to 4.5 ml is higher than typical 0.3 to 0.5 ml IUI wash volumes"
+        }
+      ]
+    },
+    {
+      "row_id": 2013,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code -psvs (punasoluvasta-aineseulonta = red blood cell antibody screen) is a qualitative Blood group antibody screen [Presence] in Serum or Plasma, which is missing from the candidate list because the search returned only quantitative Erythrocyte Ab [Units/volume] in Serum (3017718) and specific blood group antigen antibodies",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2014,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code -punavs2 (punasoluvasta-aineet, seulonta 2) is a qualitative Blood group antibody screen [Presence] in Serum or Plasma, which is missing from the candidate list (only quantitative Erythrocyte Ab [Units/volume] in Serum 3017718 was returned)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2015,
+      "omop_concept_id": "3016502",
+      "omop_concept_name": "Oxygen saturation in Arterial blood",
+      "reasoning": "Oxygen saturation bcs o2s ; in Arterial blood bcs prefix ab- (Arterial blood) and vka (blood gas analysis) ; no unit or values in row",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2016,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code b-pcr-kim denotes chimerism in blood by PCR, and no candidate covers chimerism in whole blood by PCR (3964788 is a Plasma cell-free DNA panel by Sequencing)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2017,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "bpdna-os is an administrative biobank DNA sample aliquot code rather than a laboratory measurement, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2018,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "bpplasm-os is an administrative biobank plasma sample aliquot code rather than a laboratory measurement, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2019,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "bpserum-os is an administrative biobank serum sample aliquot code rather than a laboratory measurement, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2020,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in crppäiv.aikana ; [Mass/volume] bcs unit mg/l and values 4 to 126 (excluding high sensitivity) ; in Serum or Plasma bcs routine clinical CRP though specimen is not explicitly stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Code does not specify specimen and päiv.aikana (during emergency visit) could include whole blood point-of-care testing"
+        }
+      ]
+    },
+    {
+      "row_id": 2021,
+      "omop_concept_id": "36203320",
+      "omop_concept_name": "Influenza virus A and B and Respiratory syncytial virus RNA panel - Upper respiratory specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and Respiratory syncytial virus panel bcs infrsv ; Upper respiratory specimen bcs np- (nasopharynx) ; RNA by NAA bcs no ag suffix and rapid/emergency respiratory panels in Finland commonly use rapid PCR",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The p in pinfrsv could denote a rapid antigen (pikatesti) panel rather than NAA, and no Flu A+B+RSV Ag panel is in the candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 2022,
+      "omop_concept_id": "36031861",
+      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV panel bcs korsi (korona, RSV, influenssa) ; Respiratory system specimen bcs np- (nasopharynx) ; RNA by NAA bcs no ag suffix and in_target TRUE",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "646531",
+          "reason": "If p in pkorsi stands for rapid antigen test (pika-antigeeni) rather than rapid PCR, this Ag panel matches the analytes though it is out of target"
+        }
+      ]
+    },
+    {
+      "row_id": 2023,
+      "omop_concept_id": "37020181",
+      "omop_concept_name": "Influenza virus types A and B panel - Upper respiratory specimen by NAA with probe detection",
+      "reasoning": "Influenza virus types A and B panel bcs inf (influenza) ; Upper respiratory specimen bcs np- (nasopharynx) ; by NAA with probe detection bcs päiv (päivystys = emergency/stat) without ag suffix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "21492987",
+          "reason": "Emergency/stat influenza test (päivinf) could be a rapid antigen immunoassay rather than NAA"
+        },
+        {
+          "omop_concept_id": "1469891",
+          "reason": "Could be reported as a combined A+B presence result rather than a panel"
+        }
+      ]
+    },
+    {
+      "row_id": 2024,
+      "omop_concept_id": "46235794",
+      "omop_concept_name": "Respiratory syncytial virus RNA [Presence] in Nasopharynx by NAA with probe detection",
+      "reasoning": "Respiratory syncytial virus bcs rsv ; [Presence] bcs no unit or values and qualitative viral detection ; in Nasopharynx bcs np- ; by NAA bcs no ag suffix and highest record count",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "43534059",
+          "reason": "Emergency/stat RSV test (päivrsv) could be a rapid antigen immunoassay rather than NAA"
+        }
+      ]
+    },
+    {
+      "row_id": 2025,
+      "omop_concept_id": "36304167",
+      "omop_concept_name": "Respiratory pathogens panel - Nasopharynx by Immunofluorescence",
+      "reasoning": "Respiratory pathogens panel bcs respi (multiplex respiratory virus panel) ; in Nasopharynx bcs np- ; by Immunofluorescence bcs ag denotes antigen detection and no non-IF respiratory pathogens Ag panel is in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "np-respiag in Finland is typically a rapid immunoassay antigen panel (e.g. mariPOC) rather than immunofluorescence"
+        }
+      ]
+    },
+    {
+      "row_id": 2026,
+      "omop_concept_id": "36304167",
+      "omop_concept_name": "Respiratory pathogens panel - Nasopharynx by Immunofluorescence",
+      "reasoning": "Respiratory pathogens panel bcs resplaaja (broad respiratory panel) ; in Nasopharynx bcs np- ; by Immunofluorescence bcs ag denotes antigen detection and no broad respiratory + SARS-CoV-2 Ag immunoassay panel is in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36033643",
+          "reason": "Includes SARS-CoV-2 Ag by Rapid immunoassay, but drops non-influenza/non-COVID respiratory viruses included in resplaaja"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No broad respiratory virus + SARS-CoV-2 Ag immunoassay panel exists in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 2027,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs k ; [Moles/volume] bcs unit mmol/l and values 3.5 to 5.26 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The trailing -ses suffix is unexplained and could represent a specific local condition or timing"
+        }
+      ]
+    },
+    {
+      "row_id": 2028,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs na ; [Moles/volume] bcs unit mmol/l and values 134 to 144 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The trailing -ses suffix is unexplained and could represent a specific local condition or timing"
+        }
+      ]
+    },
+    {
+      "row_id": 2029,
+      "omop_concept_id": "3037297",
+      "omop_concept_name": "Penicillin G IgE Ab [Units/volume] in Serum",
+      "reasoning": "Penicillin G IgE Ab bcs penicilg allergy testing ; [Units/volume] bcs BELOW 100% indicates censored quantitative values (e.g. <0.35 kU/L) ; in Serum bcs routine serum IgE allergy test though specimen is unstated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2030,
+      "omop_concept_id": "3026029",
+      "omop_concept_name": "Penicillin V IgE Ab [Units/volume] in Serum",
+      "reasoning": "Penicillin V IgE Ab bcs penicilv allergy testing ; [Units/volume] bcs BELOW 100% indicates censored quantitative values ; in Serum bcs routine serum IgE allergy test though specimen is unstated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2031,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/total bcs psa-v/psa (-v = free) ; percentage ratio bcs unit %, values 8.8 to 32.7, and ref range AM[15,] ; in Serum or Plasma bcs standard specimen for PSA though not stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2032,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/total bcs psa-v/psa (-v = free) ; percentage ratio bcs ref range AM[15,] and L[9192] ; in Serum or Plasma bcs standard specimen for PSA though not stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2033,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/total bcs psa-v/psa-suhde (suhde = ratio) ; percentage ratio bcs unit %, values 10 to 35, and ref range AM[15,] ; in Serum or Plasma bcs standard specimen for PSA though not stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2034,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/total bcs psa-v/psa-suhde (suhde = ratio) ; percentage ratio bcs routine clinical reporting in % though no unit or values in row ; in Serum or Plasma bcs standard specimen for PSA though not stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055410",
+          "reason": "Without a unit in this row, a pure mass fraction rather than percentage cannot be ruled out"
+        }
+      ]
+    },
+    {
+      "row_id": 2035,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-pha-avs is too abbreviated/local to identify the analyte or investigation, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2036,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-pol-as is too abbreviated/local to identify the investigation, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2037,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-pol-eil is too abbreviated/local to identify the investigation, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2038,
+      "omop_concept_id": "3027018",
+      "omop_concept_name": "Heart rate",
+      "reasoning": "Heart rate bcs pt-pulssi (pulssi = pulse/heart rate), unit times/min, and values 56 to 88 ; LOINC preferred over SNOMED",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "4301868",
+          "reason": "SNOMED Pulse rate matches pulssi literally if distinguishing peripheral pulse from heart rate"
+        }
+      ]
+    },
+    {
+      "row_id": 2039,
+      "omop_concept_id": "3027018",
+      "omop_concept_name": "Heart rate",
+      "reasoning": "Heart rate bcs pulssi and values 56 to 88 (distrusting corrupted unit form) ; LOINC preferred over SNOMED",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "4301868",
+          "reason": "SNOMED Pulse rate matches pulssi literally if distinguishing peripheral pulse from heart rate"
+        }
+      ]
+    },
+    {
+      "row_id": 2040,
+      "omop_concept_id": "3027018",
+      "omop_concept_name": "Heart rate",
+      "reasoning": "Heart rate bcs pulssi ; no unit or value distribution shown in row ; LOINC preferred over SNOMED",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4301868",
+          "reason": "SNOMED Pulse rate matches pulssi literally if distinguishing peripheral pulse from heart rate"
+        }
+      ]
+    },
+    {
+      "row_id": 2041,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pvlisäm (lisämääritys = additional determination/add-on) is an administrative order code rather than a specific laboratory analyte, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2042,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-prkäsit (seerumin käsittely = serum preanalytical handling/processing) is a preanalytical/administrative code rather than a laboratory measurement, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2043,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs seul-os (seulonta = screening, os = qualitative/panel) ; in Urine bcs prefix u- (Urine) ; no automated method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029361",
+          "reason": "In practice urine dipsticks are often read by an automated test strip analyzer"
+        }
+      ]
+    },
+    {
+      "row_id": 2044,
+      "omop_concept_id": "3024928",
+      "omop_concept_name": "Oxygen saturation in Venous blood",
+      "reasoning": "Oxygen saturation bcs o2s ; in Venous blood bcs prefix vb- (Venous blood) and vka (blood gas analysis) ; no unit or values in row",
+      "certainty": "medium",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 44, 24 of 35 rows could be mapped: sperm wash concentration and semen volume (`-pes.jäl`, `-pes.til`), arterial/venous blood gas oxygen saturation (`ab-vka-o2s`, `vb-vka-o2s`), CRP (`crppäiv.aikana`), respiratory virus panels (`np-pinfrsv`, `np-pkorsi`, `np-päivinf`, `np-päivrsv`, `np-respiag`, `np-resplaajasiscv19ag`), electrolytes (`p-k-ses`, `p-na-ses`), penicillin G/V IgE (`penicilg`, `penicilv`), free/total PSA ratio (`psa-v/psa`, `psa-v/psa-suhde`), pulse/heart rate (`pt-pulssi`, `pulssi`), and urine dipstick screening (`u-seul-os`). Eleven rows were left unmapped: six were biobank, preanalytical, or administrative codes (`bpdna-os`, `bpplasm-os`, `bpserum-os`, `pvlisäm`, `s-prkäsit`), three were obscure local `pt-` patient investigation codes (`pt-pha-avs`, `pt-pol-as`, `pt-pol-eil`), and three failed due to candidate list gaps (`-psvs` and `-punavs2` needed qualitative `Blood group antibody screen [Presence]` rather than quantitative `Erythrocyte Ab [Units/volume]` because the guess used `Erythrocyte Ab`, and `b-pcr-kim` needed chimerism in whole blood by PCR rather than Plasma cell-free DNA sequencing). Additionally, the respiratory antigen codes (`np-respiag`, `np-resplaajasiscv19ag`) lacked broad respiratory antigen immunoassay panels in the candidates, and `np-pinfrsv`/`np-pkorsi`/`np-päivinf`/`np-päivrsv` required guessing between rapid NAA and rapid antigen testing since the Finnish `p`/`päiv` abbreviations are used for both."
+}

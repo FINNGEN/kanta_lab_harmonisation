@@ -1,0 +1,230 @@
+{
+  "rows": [
+    {
+      "row_id": 10293,
+      "omop_concept_id": "723477",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ag bcs TEST_NAME -cv19ag0 and LongName Panbio COVID-19 Ag Rapid Test ; [Presence] bcs pos_neg_p NEG 88% and test_outcome POS[462] NEG[3361] ; in Respiratory system specimen bcs no specific respiratory sub-site is stated in TEST_NAME or LongName ; by Rapid immunoassay bcs LongName states Rapid Test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36033641",
+          "reason": "Panbio COVID-19 Ag Rapid Test is typically performed on upper respiratory swab specimens, though the row text does not state Upper respiratory."
+        }
+      ]
+    },
+    {
+      "row_id": 10294,
+      "omop_concept_id": "723477",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ag bcs TEST_NAME -cv19ag1 and LongName Flowflex SARS-CoV-2 Antigen rapid test ; [Presence] bcs pos_neg_p POS 1%, NEG 99% ; in Respiratory system specimen bcs no specific respiratory sub-site is stated in TEST_NAME or LongName ; by Rapid immunoassay bcs LongName states rapid test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36033641",
+          "reason": "Flowflex SARS-CoV-2 Antigen rapid test uses nasal/upper respiratory specimens, though the row text does not state Upper respiratory."
+        }
+      ]
+    },
+    {
+      "row_id": 10295,
+      "omop_concept_id": "723477",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ag bcs TEST_NAME -cv19ag4 and LongName STANDARD Q COVID-19 Ag ; [Presence] bcs pos_neg_p POS 18%, NEG 81% ; in Respiratory system specimen bcs no specific respiratory sub-site is stated in TEST_NAME or LongName ; by Rapid immunoassay bcs STANDARD Q COVID-19 Ag is a lateral flow rapid antigen assay though the word Rapid is absent from LongName",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36033641",
+          "reason": "Upper respiratory specimen matches typical swab sampling for STANDARD Q COVID-19 Ag."
+        },
+        {
+          "omop_concept_id": "36032419",
+          "reason": "LongName STANDARD Q COVID-19 Ag does not explicitly contain the word Rapid, though this is Upper respiratory rather than generic Respiratory system specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 10296,
+      "omop_concept_id": "723477",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ag bcs TEST_NAME -cv19ag5 and LongName SARS-CoV-2 Antigen Rapid Test ; [Presence] bcs pos_neg_p POS 12%, NEG 87% ; in Respiratory system specimen bcs no specific respiratory sub-site is stated in TEST_NAME or LongName ; by Rapid immunoassay bcs LongName states Rapid Test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36033641",
+          "reason": "Roche SARS-CoV-2 Antigen Rapid Test uses nasopharyngeal/nasal upper respiratory swabs, though Upper respiratory is not written in the row."
+        }
+      ]
+    },
+    {
+      "row_id": 10297,
+      "omop_concept_id": "36031851",
+      "omop_concept_name": "Klebsiella aerogenes DNA [Presence] by NAA with non-probe detection in Positive blood culture",
+      "reasoning": "Klebsiella aerogenes bcs TEST_NAME klebsiellaaerogenes ; DNA [Presence] bcs only nucleic acid candidates exist in the table and no numeric values are present ; in Positive blood culture bcs prefix b- states Blood and this is the only blood-derived K. aerogenes candidate, though Positive blood culture is not explicitly stated in b- ; by NAA with non-probe detection bcs no method is stated in the code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME b-klebsiellaaerogenes states Blood rather than Positive blood culture and does not state DNA or NAA with non-probe detection, so a plain blood culture or generic presence concept may be needed."
+        }
+      ]
+    },
+    {
+      "row_id": 10298,
+      "omop_concept_id": "42868508",
+      "omop_concept_name": "Klebsiella oxytoca DNA [Presence] in Blood by NAA with probe detection",
+      "reasoning": "Klebsiella oxytoca bcs TEST_NAME klebsiellaoxytoca ; DNA [Presence] bcs pos_neg_p NEG 98% and only DNA candidates are offered ; in Blood bcs prefix b- ; by NAA with probe detection bcs method is not stated in the code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36203577",
+          "reason": "If this code comes from a multiplex positive blood culture identification panel (e.g. melt-curve NAA), Positive blood culture by NAA with non-probe detection would match."
+        },
+        {
+          "omop_concept_id": "1001702",
+          "reason": "If reported from a probe-based positive blood culture NAA assay."
+        }
+      ]
+    },
+    {
+      "row_id": 10299,
+      "omop_concept_id": "36031722",
+      "omop_concept_name": "Klebsiella pneumoniae+Klebsiella variicola+Klebsiella quasipneumoniae DNA [Presence] by NAA with non-probe detection in Positive blood culture",
+      "reasoning": "Klebsiella pneumoniae+Klebsiella variicola+Klebsiella quasipneumoniae bcs TEST_NAME klebsiellapneumoniaegroup represents the K. pneumoniae species complex ; DNA [Presence] bcs pos_neg_p NEG 92% ; in Positive blood culture bcs prefix b- states Blood and no plain Blood group candidate exists ; by NAA with non-probe detection bcs method is not stated in the code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36204423",
+          "reason": "If the local klebsiellapneumoniaegroup assay only intends K. pneumoniae sensu stricto rather than the three-species complex."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME b-klebsiellapneumoniaegroup does not state Positive blood culture or DNA/NAA method."
+        }
+      ]
+    },
+    {
+      "row_id": 10300,
+      "omop_concept_id": "706164",
+      "omop_concept_name": "Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Middle East respiratory syndrome coronavirus (MERS-CoV) bcs truncated TEST_NAME middleeastrespiratorysyndro ; RNA [Presence] bcs standard qualitative viral molecular target though no pos_neg_p is recorded ; in Respiratory system specimen bcs no specimen is stated in the code ; by NAA with probe detection bcs no method is stated in the code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "647635",
+          "reason": "Out-of-target concept in Specimen without narrowing to Respiratory system specimen, though it adds non-probe detection."
+        },
+        {
+          "omop_concept_id": "37021116",
+          "reason": "If the test is specifically restricted to Upper respiratory specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 10301,
+      "omop_concept_id": "706164",
+      "omop_concept_name": "Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Middle East respiratory syndrome coronavirus (MERS-CoV) bcs truncated TEST_NAME middleeastrespiratorysyndromecoronavirus(mers-cov ; RNA [Presence] bcs pos_neg_p NEG 2% ; in Respiratory system specimen bcs no specimen is stated in the code ; by NAA with probe detection bcs no method is stated in the code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "647635",
+          "reason": "Out-of-target concept in Specimen without specifying Respiratory system specimen, though it adds non-probe detection."
+        },
+        {
+          "omop_concept_id": "37021116",
+          "reason": "If the test is specifically restricted to Upper respiratory specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 10302,
+      "omop_concept_id": "706164",
+      "omop_concept_name": "Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Middle East respiratory syndrome coronavirus (MERS-CoV) bcs TEST_NAME middleeastrespiratorysyndromecoronavirus(mers-cov) ; RNA [Presence] bcs pos_neg_p NEG 96% ; in Respiratory system specimen bcs no specimen is stated in the code ; by NAA with probe detection bcs no method is stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "647635",
+          "reason": "Out-of-target concept in Specimen without narrowing to Respiratory system specimen."
+        },
+        {
+          "omop_concept_id": "37021116",
+          "reason": "If the test is specifically restricted to Upper respiratory specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 10303,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs TEST_NAME pt-ekg,eteisvärinänseulonta,valvontamonitori-ekg names a patient-level monitoring ECG study for atrial fibrillation screening",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010479",
+          "reason": "If valvontamonitori-ekg represents continuous ambulatory/Holter rhythm monitoring rather than a bedside monitor ECG recording."
+        }
+      ]
+    },
+    {
+      "row_id": 10304,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs TEST_NAME pt-ekg,eteisvärinänseulonta,valvontamonitori-ekg,lisätallenne names an additional monitoring ECG recording for atrial fibrillation screening",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003981",
+          "reason": "If lisätallenne records only a narrative observation/interpretation of the additional recording rather than the study itself."
+        }
+      ]
+    },
+    {
+      "row_id": 10305,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/clinical reporting code rather than a laboratory analyte: TEST_NAME pt-lisälausuntoilmanlaboratoriotyötä means additional statement without laboratory work, and no candidate matches a supplementary statement without lab work.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10306,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/clinical reporting code rather than a laboratory analyte: TEST_NAME toinenlisälausuntoilmanlaboratoriotyötä means second additional statement without laboratory work, and no candidate matches a supplementary statement without lab work.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10307,
+      "omop_concept_id": "3004592",
+      "omop_concept_name": "Major crossmatch [Interpretation]",
+      "reasoning": "Major crossmatch bcs TEST_NAME verensopivuuskoe(vainlaboratorionkäyttöön) translates to blood compatibility test / crossmatch ; [Interpretation] bcs compatibility testing is reported as a qualitative interpretation and no method is stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The Finnish name says blood compatibility test (generic Crossmatch) without explicitly specifying Major crossmatch, and generic Crossmatch [Interpretation] is not in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 10308,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no candidate for this analyte: wbc-largecellcount with UNIT e9/l is the 3-part differential automated hematology large leukocyte count (W-LCC), whereas candidates only offer total Leukocytes or Large unstained cells (LUC).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10309,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no candidate for this analyte: wbc-middlecellratio with UNIT % is the 3-part differential automated hematology mid-range leukocyte percentage (W-MCR, monocytes+eosinophils+basophils), which is not represented by Other cells/Leukocytes or Large unstained cells in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 239, 13 of 17 rows were mapped: the four SARS-CoV-2 rapid antigen rows (-cv19ag0/1/4/5) mapped cleanly to 723477 (avoiding the over-specific Upper respiratory specimen qualifier not stated in the rows), the two EKG monitoring rows mapped to 3013512, the blood crossmatch row mapped to 3004592, and the three MERS-CoV and three Blood Klebsiella rows mapped with low-to-medium certainty because specimen and NAA/DNA details were not explicitly written in the local codes. Four rows were left unmapped for two distinct reasons: 10305 and 10306 are administrative supplementary-statement codes without laboratory work (pt-lisälausuntoilmanlaboratoriotyötä, toinenlisälausuntoilmanlaboratoriotyötä), while 10308 (wbc-largecellcount) and 10309 (wbc-middlecellratio) are real 3-part differential WBC subpopulation measurements whose true LOINC concepts (such as Mid-range cells/100 leukocytes in Blood and Large cells [#/volume] in Blood) were missing from the candidate list. Additionally, for b-klebsiellaaerogenes and b-klebsiellapneumoniaegroup, only Positive blood culture DNA candidates were retrieved, whereas plain in Blood DNA or non-DNA organism presence concepts were absent."
+}

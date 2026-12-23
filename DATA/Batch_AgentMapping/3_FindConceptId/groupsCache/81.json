@@ -1,0 +1,734 @@
+{
+  "rows": [
+    {
+      "row_id": 3590,
+      "omop_concept_id": "3021253",
+      "omop_concept_name": "Trimethoprim+Sulfamethoxazole [Susceptibility]",
+      "reasoning": "Trimethoprim+Sulfamethoxazole bcs -sulfa-trimetopriimi ; [Susceptibility] bcs antibiotic name without specimen or unit indicates antimicrobial susceptibility testing",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "evidence_level is name only with no unit, values, or test_outcome"
+        }
+      ]
+    },
+    {
+      "row_id": 3591,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs -trfe-sa (transferrin iron saturation) ; [Mass Fraction] bcs UNIT % and values [7..41] with ref [15,50] ; in Serum or Plasma bcs standard routine chemistry specimen (no specimen prefix stated in -trfe-sa)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Iron saturation can also be expressed as [Molar fraction] (%) and % alone does not distinguish mass vs molar fraction"
+        }
+      ]
+    },
+    {
+      "row_id": 3592,
+      "omop_concept_id": "3001076",
+      "omop_concept_name": "Trimethoprim [Susceptibility]",
+      "reasoning": "Trimethoprim bcs -trimethopriimi ; [Susceptibility] bcs bare antimicrobial name without specimen or unit indicates susceptibility testing",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "evidence_level is name only with no unit, values, or test_outcome"
+        }
+      ]
+    },
+    {
+      "row_id": 3593,
+      "omop_concept_id": "3030703",
+      "omop_concept_name": "Everolimus [Mass/volume] in Blood",
+      "reasoning": "Everolimus bcs b-everoli and LongName B -Everolimuusi ; [Mass/volume] bcs UNIT ug/l ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3594,
+      "omop_concept_id": "3030703",
+      "omop_concept_name": "Everolimus [Mass/volume] in Blood",
+      "reasoning": "Everolimus bcs b-everolimuusi ; [Mass/volume] bcs UNIT ug/l ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3595,
+      "omop_concept_id": "3030703",
+      "omop_concept_name": "Everolimus [Mass/volume] in Blood",
+      "reasoning": "Everolimus bcs b-everoms ; [Mass/volume] bcs UNIT ug/l and values [2.7..8.3] ; in Blood bcs b- prefix ; no method bcs ms indicates LC/MS/MS but candidate without --trough is absent",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46236054",
+          "reason": "Captures the LC/MS/MS method indicated by ms, but adds --trough which is not stated in b-everoms"
+        }
+      ]
+    },
+    {
+      "row_id": 3596,
+      "omop_concept_id": "3030703",
+      "omop_concept_name": "Everolimus [Mass/volume] in Blood",
+      "reasoning": "Everolimus bcs b-everoms ; [Mass/volume] bcs BELOW 65% indicates censored numeric concentration (standardly ug/l in Finland) ; in Blood bcs b- prefix ; no method bcs LC/MS/MS without --trough is absent from candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "46236054",
+          "reason": "Has LC/MS/MS method from ms, though adds unstated --trough"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Missing unit and values and missing Everolimus [Mass/volume] in Blood by LC/MS/MS concept in candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 3597,
+      "omop_concept_id": "3021374",
+      "omop_concept_name": "Sirolimus [Mass/volume] in Blood",
+      "reasoning": "Sirolimus bcs b-sirolim and LongName B -Sirolimuusi ; [Mass/volume] bcs UNIT ug/l ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3598,
+      "omop_concept_id": "3021374",
+      "omop_concept_name": "Sirolimus [Mass/volume] in Blood",
+      "reasoning": "Sirolimus bcs b-siroms ; [Mass/volume] bcs UNIT ug/l and values [3.4..12.6] ; in Blood bcs b- prefix ; no method bcs ms indicates LC/MS/MS which is absent from candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Sirolimus [Mass/volume] in Blood by LC/MS/MS is not in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 3599,
+      "omop_concept_id": "3026250",
+      "omop_concept_name": "Tacrolimus [Mass/volume] in Blood",
+      "reasoning": "Tacrolimus bcs b-tacro and LongName B -Tacrolimus ; [Mass/volume] bcs UNIT ug/l, values [4.5..11.6], and ref [5,15] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3600,
+      "omop_concept_id": "3026250",
+      "omop_concept_name": "Tacrolimus [Mass/volume] in Blood",
+      "reasoning": "Tacrolimus bcs b-tacro and LongName B -Tacrolimus ; [Mass/volume] bcs ref [5,15] and BELOW 42% (censored numeric ug/l results) ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unit is absent, though reference range [5,15] strongly supports ug/l"
+        }
+      ]
+    },
+    {
+      "row_id": 3601,
+      "omop_concept_id": "3026250",
+      "omop_concept_name": "Tacrolimus [Mass/volume] in Blood",
+      "reasoning": "Tacrolimus bcs b-tacrolimus ; [Mass/volume] bcs UNIT ug/l, values [4.5..9.6], and ref AM[5,15] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3602,
+      "omop_concept_id": "44786754",
+      "omop_concept_name": "Tacrolimus [Mass/volume] in Blood by LC/MS/MS",
+      "reasoning": "Tacrolimus bcs b-tacroms ; [Mass/volume] bcs UNIT ug/l and values [4.5..12] ; in Blood bcs b- prefix ; by LC/MS/MS bcs ms suffix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3603,
+      "omop_concept_id": "44786754",
+      "omop_concept_name": "Tacrolimus [Mass/volume] in Blood by LC/MS/MS",
+      "reasoning": "Tacrolimus bcs b-tacroms ; [Mass/volume] bcs BELOW 67% indicates censored numeric results (ug/l standard in Finland) ; in Blood bcs b- prefix ; by LC/MS/MS bcs ms suffix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unit and numeric values are missing"
+        }
+      ]
+    },
+    {
+      "row_id": 3604,
+      "omop_concept_id": "43055222",
+      "omop_concept_name": "Platelet function.collagen + Adenosine diphosphate induced and EPINEPHrine induced panel - Blood",
+      "reasoning": "Platelet function.collagen + ADP and epinephrine panel bcs b-trfupfa (trombosyyttien funktio PFA-100 panel) and value_missing_p 100 ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4197648",
+          "reason": "Simpler SNOMED Platelet function test if only one PFA cartridge was run rather than both ADP and epinephrine"
+        }
+      ]
+    },
+    {
+      "row_id": 3605,
+      "omop_concept_id": "4055338",
+      "omop_concept_name": "Platelet aggregation test",
+      "reasoning": "Platelet aggregation test bcs b-trimatp (trombosyyttien aggregaatio impedanssi ja ATP) ; no specimen or ATP release component bcs LOINC panel for whole-blood impedance aggregation + ATP release is absent from candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4197648",
+          "reason": "SNOMED Platelet function test is broader and avoids omitting ATP release"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No candidate includes both Blood impedance platelet aggregation and ATP release panel"
+        }
+      ]
+    },
+    {
+      "row_id": 3606,
+      "omop_concept_id": "4055338",
+      "omop_concept_name": "Platelet aggregation test",
+      "reasoning": "Platelet aggregation test bcs b-trmulti (trombosyyttien aggregaatio Multiplate whole-blood aggregometry) ; no Blood LOINC panel bcs candidate LOINC aggregation panel is in Platelet rich plasma",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4197648",
+          "reason": "Broader SNOMED Platelet function test"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No LOINC whole-blood multiple-electrode platelet aggregation panel in candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 3607,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs b-trom-s ; [#/volume] bcs UNIT e9/l and values [23..256] ; in Blood bcs b- prefix (-s is citrate blood to check pseudothrombocytopenia, not stimulated; no citrate-blood concept in candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No citrate-blood platelet count concept in candidates to distinguish from standard EDTA blood"
+        }
+      ]
+    },
+    {
+      "row_id": 3608,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs b-trom-s ; [#/volume] bcs standard platelet count property (unit missing) ; in Blood bcs b- prefix (-s citrate blood not in candidates)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unit and values are missing and citrate-blood qualifier is not represented"
+        }
+      ]
+    },
+    {
+      "row_id": 3609,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs b-tromb ; [#/volume] bcs UNIT e9/l, values [164..360], and ref [150,360] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3610,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs b-tromb ; [#/volume] bcs ref [150,360] matching 10^9/l ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3611,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs b-trombos ; [#/volume] bcs UNIT e9/l, values [169..345], and ref [150,360] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3612,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs b-tromp ; [#/volume] bcs UNIT e9/l, values [173..341], and ref [150,360] ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Trailing p in b-tromp could indicate a local variant or point-of-care test rather than standard b-tromb"
+        }
+      ]
+    },
+    {
+      "row_id": 3613,
+      "omop_concept_id": "4197648",
+      "omop_concept_name": "Platelet function test",
+      "reasoning": "Platelet function test bcs b-tromto (trombosyyttien toiminta) and value_missing_p 100 ; no LOINC panel bcs generic LOINC platelet function panel in Blood is absent from candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4055338",
+          "reason": "If b-tromto orders specifically platelet aggregation rather than general platelet function"
+        }
+      ]
+    },
+    {
+      "row_id": 3614,
+      "omop_concept_id": "4040636",
+      "omop_concept_name": "Platelet aggregation with ADP test",
+      "reasoning": "Platelet aggregation with ADP bcs b-trveadp (VerifyNow ADP) and values [20..216] in pru ; SNOMED chosen bcs LOINC VerifyNow [PRU] concept is absent and LOINC 3042234 has target_unit 10*3.[arb'U]/L",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042234",
+          "reason": "LOINC Platelet aggregation ADP induced [Units/volume] in Blood, though target_unit 10*3.[arb'U]/L conflicts with pru"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "LOINC Platelet aggregation.ADP induced [PRU] in Blood by VerifyNow is missing from candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 3615,
+      "omop_concept_id": "4015594",
+      "omop_concept_name": "Platelet aggregation with arachidonate test",
+      "reasoning": "Platelet aggregation with arachidonate bcs b-trveasa (VerifyNow ASA / arachidonic acid) and values [374..567] in au ; SNOMED chosen bcs LOINC VerifyNow [ARU] concept is absent and LOINC 3039998 has target_unit 10*3.[arb'U]/L",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3039998",
+          "reason": "LOINC Platelet aggregation arachidonate induced [Units/volume] in Blood, though target_unit 10*3.[arb'U]/L conflicts with VerifyNow au/ARU"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "LOINC VerifyNow arachidonate-induced [ARU] concept is missing from candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 3616,
+      "omop_concept_id": "1091847",
+      "omop_concept_name": "Trichomonas vaginalis [Presence] in Specimen",
+      "reasoning": "Trichomonas vaginalis bcs fl-tric ; [Presence] bcs qualitative code with NEG 8% and value_missing_p 100 ; in Specimen bcs Vaginal fluid concept without a method is absent from candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035363",
+          "reason": "Matches fl- (Vaginal fluid), though adds Wet preparation which is not stated in fl-tric"
+        }
+      ]
+    },
+    {
+      "row_id": 3617,
+      "omop_concept_id": "3035363",
+      "omop_concept_name": "Trichomonas vaginalis [Presence] in Vaginal fluid by Wet preparation",
+      "reasoning": "Trichomonas vaginalis bcs fl-tric-na ; [Presence] bcs NEG 90% and value_missing_p 100 ; in Vaginal fluid bcs fl- prefix ; by Wet preparation bcs -na suffix (native preparation)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3618,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs fp-trfe-sa ; [Mass Fraction] bcs UNIT %, values [11..38], and ref [17,50] ; in Serum or Plasma bcs fp- prefix (no --fasting Iron saturation concept in candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Iron saturation [Molar fraction] (%) cannot be ruled out from % alone"
+        }
+      ]
+    },
+    {
+      "row_id": 3619,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs fp-trfe-sa ; [Mass Fraction] bcs values [5..40] matching % ; in Serum or Plasma bcs fp- prefix (no --fasting Iron saturation concept in candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Iron saturation [Molar fraction] (%) fits % values equally well"
+        }
+      ]
+    },
+    {
+      "row_id": 3620,
+      "omop_concept_id": "3048773",
+      "omop_concept_name": "Triglyceride [Moles/volume] in Serum or Plasma --fasting",
+      "reasoning": "Triglyceride bcs fp-trigl ; [Moles/volume] bcs UNIT mmol/l, values [0.76..2.55], and ref [0,2] ; in Serum or Plasma --fasting bcs fp- prefix (Fasting plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3621,
+      "omop_concept_id": "3011587",
+      "omop_concept_name": "Promyelocytes/Leukocytes in Blood by Manual count",
+      "reasoning": "Promyelocytes/Leukocytes bcs l-prom-m (l- = leukocyte differential fraction) and UNIT % with values [0..1] ; in Blood bcs standard peripheral blood leukocyte differential ; by Manual count bcs -m suffix (manuaalinen, automated Supine decoding is wrong)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3622,
+      "omop_concept_id": "3011587",
+      "omop_concept_name": "Promyelocytes/Leukocytes in Blood by Manual count",
+      "reasoning": "Promyelocytes/Leukocytes bcs l-prom-m and values [0..0] ; in Blood bcs peripheral blood leukocyte differential ; by Manual count bcs -m suffix (manuaalinen)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unit is missing and all deciles are 0"
+        }
+      ]
+    },
+    {
+      "row_id": 3623,
+      "omop_concept_id": "3021440",
+      "omop_concept_name": "Promyelocytes/Leukocytes in Blood",
+      "reasoning": "Promyelocytes/Leukocytes bcs l-promye and UNIT % with values [0..0] ; in Blood bcs peripheral blood leukocyte differential ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3624,
+      "omop_concept_id": "3021440",
+      "omop_concept_name": "Promyelocytes/Leukocytes in Blood",
+      "reasoning": "Promyelocytes/Leukocytes bcs l-promyel and UNIT %, values [0..1], ref [0,0] ; in Blood bcs peripheral blood leukocyte differential ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3625,
+      "omop_concept_id": "3021440",
+      "omop_concept_name": "Promyelocytes/Leukocytes in Blood",
+      "reasoning": "Promyelocytes/Leukocytes bcs l-promyel (l- prefix denotes leukocyte fraction in %) with values [0..0] and ref [0,0] ; in Blood bcs peripheral blood leukocyte differential ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unit is missing and 99.61% of values are missing"
+        }
+      ]
+    },
+    {
+      "row_id": 3626,
+      "omop_concept_id": "3036489",
+      "omop_concept_name": "Thrombin time",
+      "reasoning": "Thrombin time bcs p-traispr (trombiiniaika, SPR) ; target_unit s bcs UNIT s ; specimen Platelet poor plasma by Coagulation assay omitted bcs plain patient PPP concept is absent from candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Exact Platelet poor plasma by Coagulation assay concept without Control/heparinase/substitution is absent from candidates, and spr qualifier is local"
+        }
+      ]
+    },
+    {
+      "row_id": 3627,
+      "omop_concept_id": "3036489",
+      "omop_concept_name": "Thrombin time",
+      "reasoning": "Thrombin time bcs p-traispr (trombiiniaika, SPR) ; no unit or values ; specimen Platelet poor plasma omitted bcs absent from candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Missing unit and values, spr qualifier, and missing PPP Thrombin time LOINC concept"
+        }
+      ]
+    },
+    {
+      "row_id": 3628,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs p-troptkon ; [Mass/volume] bcs kon (concentration / conventional) and BELOW 26% censored numeric results ; in Serum or Plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unit and numeric values are missing"
+        }
+      ]
+    },
+    {
+      "row_id": 3629,
+      "omop_concept_id": "43055246",
+      "omop_concept_name": "Days in therapeutic INR range/Days INR result determined [Ratio]",
+      "reasoning": "Days in therapeutic INR range/Days INR result determined bcs pt-ttr+inr (INR time in therapeutic range) ; [Ratio] with target_unit % bcs UNIT % and values [36..99]",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "44810004",
+          "reason": "SNOMED INR time in therapeutic range expressed as percentage does not commit to days/days vs Rosendaal interpolation"
+        }
+      ]
+    },
+    {
+      "row_id": 3630,
+      "omop_concept_id": "43055246",
+      "omop_concept_name": "Days in therapeutic INR range/Days INR result determined [Ratio]",
+      "reasoning": "Days in therapeutic INR range/Days INR result determined bcs pt-ttr+inr ; [Ratio] (%) bcs TTR is standardly reported as a percentage (no unit or values present)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "44810004",
+          "reason": "SNOMED percentage TTR concept without days/days method assumption"
+        }
+      ]
+    },
+    {
+      "row_id": 3631,
+      "omop_concept_id": "3017903",
+      "omop_concept_name": "Francisella tularensis Ab [Presence] in Serum",
+      "reasoning": "Francisella tularensis Ab bcs s-frtuaba ; [Presence] bcs NEG 89% and value_missing_p 100 ; in Serum bcs s- prefix ; no method bcs a means agglutination but subtype (Latex vs Micro) is unstated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045254",
+          "reason": "by Microagglutination if the agglutination assay is microagglutination"
+        },
+        {
+          "omop_concept_id": "3006320",
+          "reason": "by Latex agglutination if the agglutination assay is latex agglutination"
+        }
+      ]
+    },
+    {
+      "row_id": 3632,
+      "omop_concept_id": "3003633",
+      "omop_concept_name": "Ovomucoid IgE Ab [Units/volume] in Serum",
+      "reasoning": "Ovomucoid IgE Ab bcs s-ovomuke ; [Units/volume] bcs UNIT u/ml and values [0..34.5] ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3633,
+      "omop_concept_id": "44816780",
+      "omop_concept_name": "Sterols panel [Moles/volume] - Serum or Plasma",
+      "reasoning": "Sterols panel bcs s-sterols and value_missing_p 100 ; [Moles/volume] bcs standard Finnish SI reporting for serum chemistry (no unit present) ; in Serum or Plasma bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235671",
+          "reason": "Sterols panel [Mass/volume] - Serum or Plasma if reported in mass concentration"
+        }
+      ]
+    },
+    {
+      "row_id": 3634,
+      "omop_concept_id": "3050129",
+      "omop_concept_name": "First trimester maternal screen panel - Serum or Plasma",
+      "reasoning": "First trimester maternal screen panel bcs s-tr1horm (1st trimester hormone screen) and value_missing_p 100 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No LongName to confirm exact panel components"
+        }
+      ]
+    },
+    {
+      "row_id": 3635,
+      "omop_concept_id": "3050129",
+      "omop_concept_name": "First trimester maternal screen panel - Serum or Plasma",
+      "reasoning": "First trimester maternal screen panel bcs s-tr1kem (1st trimester chemical screen) and value_missing_p 100 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No LongName to confirm exact panel components"
+        }
+      ]
+    },
+    {
+      "row_id": 3636,
+      "omop_concept_id": "3019420",
+      "omop_concept_name": "Tryptase [Mass/volume] in Serum or Plasma",
+      "reasoning": "Tryptase bcs s-trypt ; [Mass/volume] bcs UNIT ug/l, values [2.7..44.4], and ref [,13.5] ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3637,
+      "omop_concept_id": "3019420",
+      "omop_concept_name": "Tryptase [Mass/volume] in Serum or Plasma",
+      "reasoning": "Tryptase bcs s-trypt ; [Mass/volume] bcs values [2.9..16.4] and ref [,13.5] matching ug/l ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3638,
+      "omop_concept_id": "3019420",
+      "omop_concept_name": "Tryptase [Mass/volume] in Serum or Plasma",
+      "reasoning": "Tryptase bcs s-tryptaasi ; [Mass/volume] bcs UNIT ug/l, values [3..21.2], and ref [,11] ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3639,
+      "omop_concept_id": "3047204",
+      "omop_concept_name": "Trichomonas vaginalis [Presence] in Specimen by Wet preparation",
+      "reasoning": "Trichomonas vaginalis bcs trhicl-na (misspelled trich-na) ; [Presence] bcs qualitative -na suffix and value_missing_p 100 ; in Specimen bcs no specimen stated in code ; by Wet preparation bcs -na suffix (native preparation)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035363",
+          "reason": "If specimen is known locally to be vaginal fluid"
+        }
+      ]
+    },
+    {
+      "row_id": 3640,
+      "omop_concept_id": "3047204",
+      "omop_concept_name": "Trichomonas vaginalis [Presence] in Specimen by Wet preparation",
+      "reasoning": "Trichomonas vaginalis bcs trich.nat. ; [Presence] bcs qualitative native test and value_missing_p 100 ; in Specimen bcs no specimen stated in code ; by Wet preparation bcs nat. (native preparation)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035363",
+          "reason": "If specimen is vaginal fluid"
+        }
+      ]
+    },
+    {
+      "row_id": 3641,
+      "omop_concept_id": "3001076",
+      "omop_concept_name": "Trimethoprim [Susceptibility]",
+      "reasoning": "Trimethoprim bcs trim ; [Susceptibility] bcs antibiotic abbreviation with A[17] and no unit",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Very short 4-letter code trim with no LongName, unit, or values"
+        }
+      ]
+    },
+    {
+      "row_id": 3642,
+      "omop_concept_id": "3001076",
+      "omop_concept_name": "Trimethoprim [Susceptibility]",
+      "reasoning": "Trimethoprim bcs trimethop ; [Susceptibility] bcs antibiotic name with no unit or values",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "evidence_level is name only"
+        }
+      ]
+    },
+    {
+      "row_id": 3643,
+      "omop_concept_id": "3001076",
+      "omop_concept_name": "Trimethoprim [Susceptibility]",
+      "reasoning": "Trimethoprim bcs trimetop ; [Susceptibility] bcs antibiotic name with no unit or values",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "evidence_level is name only"
+        }
+      ]
+    },
+    {
+      "row_id": 3644,
+      "omop_concept_id": "3001076",
+      "omop_concept_name": "Trimethoprim [Susceptibility]",
+      "reasoning": "Trimethoprim bcs trimetopri ; [Susceptibility] bcs antibiotic name with N[931] and no unit or values",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "evidence_level is name only"
+        }
+      ]
+    },
+    {
+      "row_id": 3645,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs trop-t ; [Mass/volume] bcs BELOW 93% (censored numeric concentration) and ref [0,40] (ng/L) ; in Serum or Plasma bcs routine chemistry default (no specimen stated in trop-t)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469858",
+          "reason": "Ref [0,40] and NEG 5%, BELOW 93% match quantitative POC Troponin T rapid immunoassay (detection floor 40 ng/L)"
+        },
+        {
+          "omop_concept_id": "3048529",
+          "reason": "If specimen is whole Blood rather than Serum or Plasma"
+        },
+        {
+          "omop_concept_id": "40769783",
+          "reason": "If performed by high-sensitivity method (target_unit ng/L matches ref [0,40])"
+        }
+      ]
+    },
+    {
+      "row_id": 3646,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code tropo with POS 3%, NEG 93% indicates qualitative Troponin [Presence], but neither Troponin T vs Troponin I nor specimen is stated and no generic Troponin [Presence] concept is in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3647,
+      "omop_concept_id": "3019420",
+      "omop_concept_name": "Tryptase [Mass/volume] in Serum or Plasma",
+      "reasoning": "Tryptase bcs tryptaasi ; [Mass/volume] bcs UNIT ug/l, values [2.9..95.1], and ref [0,13.5] ; in Serum or Plasma bcs routine chemistry default matching ref [0,13.5] (no specimen prefix in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not explicitly stated in tryptaasi"
+        }
+      ]
+    },
+    {
+      "row_id": 3648,
+      "omop_concept_id": "40765098",
+      "omop_concept_name": "Chromosome analysis overall interpretation Qualitative",
+      "reasoning": "Chromosome analysis bcs tu-kromos and analyte_meaning Kromosomitutkimus ; overall interpretation Qualitative bcs value_missing_p 100 and narrative/qualitative karyotype result (no Tissue-specific chromosome analysis concept in candidates)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "46236024",
+          "reason": "Includes Tissue specimen by Cytogenetics, though it is an associated observations panel rather than the interpretation"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Chromosome analysis [Interpretation] in Tissue is missing from candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 3649,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code u-tryp2-o (Urine Trypsinogen-2 qualitative, NEG 76%) has no Urine or Trypsinogen-2 candidate in the list (all LOINC Trypsinogen candidates are in Serum or Plasma, DBS, or Stool)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3650,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs u-uricult (Uricult urine dipslide culture) ; in Urine bcs u- prefix ; by Culture bcs Uricult dipslide culture method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "evidence_level is name only with no text results shown"
+        }
+      ]
+    }
+  ],
+  "reflection": "Most rows in group 81 could be mapped cleanly, including immunosuppressants (`b-everoli`, `b-sirolim`, `b-tacro`, `b-tacroms`), platelet counts (`b-tromb`, `b-trombos`), fasting triglycerides/iron saturation (`fp-trigl`, `fp-trfe-sa`), promyelocyte fractions (`l-prom-m`, `l-promyel`), tryptase, ovomucoid IgE, and antimicrobial susceptibilities (`-trimethopriimi`, `-sulfa-trimetopriimi`). Two rows were left unmapped due to clear candidate gaps: `u-tryp2-o` (3649, Urine Trypsinogen-2 qualitative) because every LOINC trypsinogen candidate had the wrong specimen (Serum/Plasma, DBS, or Stool), and `tropo` (3646, qualitative Troponin) because no generic Troponin `[Presence]` concept was returned (only T and I). Additional candidate gaps lowered certainty on several mapped rows: missing `by LC/MS/MS` without `--trough` for `b-everoms` and `b-siroms`; missing VerifyNow `[PRU]`/`[ARU]` LOINC concepts for `b-trveadp` and `b-trveasa` (forcing fallback to SNOMED); missing whole-blood aggregation/ATP panels for `b-trimatp` and `b-trmulti`; missing `Vaginal fluid` without method for `fl-tric`; missing `Thrombin time in Platelet poor plasma by Coagulation assay` for `p-traispr`; and missing `Chromosome analysis [Interpretation] in Tissue` for `tu-kromos`. Automated suffix decoding also misfired on `l-prom-m` (`Supine` instead of manual differential) and `b-trom-s` (`Stimulation` instead of citrate blood)."
+}

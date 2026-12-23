@@ -1,0 +1,149 @@
+{
+  "rows": [
+    {
+      "row_id": 1075,
+      "loinc_name_guess": "BRCA1 and BRCA2 gene mutations tested in Blood or Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 1076,
+      "loinc_name_guess": "Hereditary breast and ovarian cancer gene panel - Blood by Molecular genetics method"
+    },
+    {
+      "row_id": 1077,
+      "loinc_name_guess": "Creatine kinase.MB [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 1078,
+      "loinc_name_guess": "Hereditary colorectal cancer gene panel - Blood by Molecular genetics method"
+    },
+    {
+      "row_id": 1079,
+      "loinc_name_guess": "Cyclosporine [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 1080,
+      "loinc_name_guess": "Cyclosporine [Mass/volume] in Blood by Tandem mass spectrometry"
+    },
+    {
+      "row_id": 1081,
+      "loinc_name_guess": "Cyclosporine [Mass/volume] in Blood by Tandem mass spectrometry"
+    },
+    {
+      "row_id": 1082,
+      "loinc_name_guess": "HLA class I [Type] in Blood"
+    },
+    {
+      "row_id": 1083,
+      "loinc_name_guess": "Myeloid neoplasm gene mutation panel - Blood by Molecular genetics method"
+    },
+    {
+      "row_id": 1084,
+      "loinc_name_guess": "Minimal residual disease gene mutation analysis in Bone marrow by Molecular genetics method"
+    },
+    {
+      "row_id": 1085,
+      "loinc_name_guess": "Myeloid neoplasm gene mutation panel - Bone marrow by Molecular genetics method"
+    },
+    {
+      "row_id": 1086,
+      "loinc_name_guess": "Direct antiglobulin test [Presence] on Red Blood Cells"
+    },
+    {
+      "row_id": 1087,
+      "loinc_name_guess": "Direct antiglobulin test.C3c specific reagent [Presence] on Red Blood Cells"
+    },
+    {
+      "row_id": 1088,
+      "loinc_name_guess": "Direct antiglobulin test.C3d specific reagent [Presence] on Red Blood Cells"
+    },
+    {
+      "row_id": 1089,
+      "loinc_name_guess": "Direct antiglobulin test.IgA specific reagent [Presence] on Red Blood Cells"
+    },
+    {
+      "row_id": 1090,
+      "loinc_name_guess": "Direct antiglobulin test.IgG specific reagent [Presence] on Red Blood Cells"
+    },
+    {
+      "row_id": 1091,
+      "loinc_name_guess": "Direct antiglobulin test.IgM specific reagent [Presence] on Red Blood Cells"
+    },
+    {
+      "row_id": 1092,
+      "loinc_name_guess": "Direct antiglobulin test.poly specific reagent [Presence] on Red Blood Cells"
+    },
+    {
+      "row_id": 1093,
+      "loinc_name_guess": "Direct antiglobulin test.C3d specific reagent [Presence] on Red Blood Cells"
+    },
+    {
+      "row_id": 1094,
+      "loinc_name_guess": "Direct antiglobulin test.IgG specific reagent [Presence] on Red Blood Cells"
+    },
+    {
+      "row_id": 1095,
+      "loinc_name_guess": "Direct antiglobulin test [Presence] on Red Blood Cells"
+    },
+    {
+      "row_id": 1096,
+      "loinc_name_guess": "Direct antiglobulin test.C3d specific reagent [Presence] on Red Blood Cells"
+    },
+    {
+      "row_id": 1097,
+      "loinc_name_guess": "Direct antiglobulin test.IgG specific reagent [Presence] on Red Blood Cells"
+    },
+    {
+      "row_id": 1098,
+      "loinc_name_guess": "Direct antiglobulin test [Presence] on Red Blood Cells"
+    },
+    {
+      "row_id": 1099,
+      "loinc_name_guess": "Choriogonadotropin.beta free [Multiple of the median] in Serum or Plasma"
+    },
+    {
+      "row_id": 1100,
+      "loinc_name_guess": "Fetal Nuchal translucency [Multiple of the median] by US"
+    },
+    {
+      "row_id": 1101,
+      "loinc_name_guess": "Creatine kinase.MB [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1102,
+      "loinc_name_guess": "Creatine kinase.BB in Serum or Plasma"
+    },
+    {
+      "row_id": 1103,
+      "loinc_name_guess": "Creatine kinase.MM/Creatine kinase.total in Serum or Plasma"
+    },
+    {
+      "row_id": 1104,
+      "loinc_name_guess": "Creatine kinase.MM [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1105,
+      "loinc_name_guess": "Choriogonadotropin [Multiple of the median] in Serum or Plasma"
+    },
+    {
+      "row_id": 1106,
+      "loinc_name_guess": "Fetal Nuchal translucency [Multiple of the median] by US"
+    },
+    {
+      "row_id": 1107,
+      "loinc_name_guess": "BRCA1 and BRCA2 gene mutations tested in Blood or Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 1108,
+      "loinc_name_guess": "Cancer gene mutation panel - Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 1109,
+      "loinc_name_guess": "Solid tumor hotspot gene mutation panel - Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 1110,
+      "loinc_name_guess": "Hepatitis C virus Ab and Ag [Presence] in Blood by Rapid immunoassay"
+    }
+  ],
+  "reflection": "This group highlights several data quirks: (1) local molecular genetics panel abbreviations (`b-brovmut`, `b-crcmut`, `b-myelmut`, `ts-ca1mut`, `ts-hs1mut`) lack `LongName` or `analyte_meaning` entries, making it harder to tell single-gene tests from multi-gene NGS panels; (2) ultrasound-derived fetal nuchal translucency MoM appears both unprefixed (`ntkmom`, manually corrected to `ratio`) and with a misleading `S-` serum prefix (`s-ntmom`, unit `mom`) from prenatal screening software; and (3) `s-ck-bb` arrives with no unit and 89% `BELOW` censored values, leaving ambiguity between `%` and `U/l` that cannot be resolved without the unit or values."
+}

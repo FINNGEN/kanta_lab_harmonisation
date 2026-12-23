@@ -1,0 +1,153 @@
+{
+  "rows": [
+    {
+      "row_id": 2656,
+      "loinc_name_guess": "Cannabinoids [Presence] in Urine"
+    },
+    {
+      "row_id": 2657,
+      "loinc_name_guess": "Cannabinoids [Presence] in Urine"
+    },
+    {
+      "row_id": 2658,
+      "loinc_name_guess": "Cannabinoids [Presence] in Urine"
+    },
+    {
+      "row_id": 2659,
+      "loinc_name_guess": "Cannabinoids [Presence] in Urine"
+    },
+    {
+      "row_id": 2660,
+      "loinc_name_guess": "Dengue virus Ab [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 2661,
+      "loinc_name_guess": "Nuclear Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 2662,
+      "loinc_name_guess": "Nuclear Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2663,
+      "loinc_name_guess": "Nuclear Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 2664,
+      "loinc_name_guess": "Nuclear Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 2665,
+      "loinc_name_guess": "Nuclear Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 2666,
+      "loinc_name_guess": "Nuclear Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 2667,
+      "loinc_name_guess": "Nuclear Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2668,
+      "loinc_name_guess": "Nuclear Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 2669,
+      "loinc_name_guess": "Neutrophil cytoplasmic Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2670,
+      "loinc_name_guess": "Neutrophil cytoplasmic Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2671,
+      "loinc_name_guess": "Neutrophil cytoplasmic Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2672,
+      "loinc_name_guess": "Neutrophil cytoplasmic Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2673,
+      "loinc_name_guess": "Neutrophil cytoplasmic Ab panel - Serum"
+    },
+    {
+      "row_id": 2674,
+      "loinc_name_guess": "Saccharomyces cerevisiae IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2675,
+      "loinc_name_guess": "Saccharomyces cerevisiae IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2676,
+      "loinc_name_guess": "Dengue virus Ag and Ab panel - Serum"
+    },
+    {
+      "row_id": 2677,
+      "loinc_name_guess": "DNA double stranded Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2678,
+      "loinc_name_guess": "DNA double stranded Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2679,
+      "loinc_name_guess": "DNA double stranded Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2680,
+      "loinc_name_guess": "DNA double stranded Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2681,
+      "loinc_name_guess": "DNA double stranded Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2682,
+      "loinc_name_guess": "DNA double stranded Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2683,
+      "loinc_name_guess": "Endomysium IgA Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2684,
+      "loinc_name_guess": "Endomysium IgA Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2685,
+      "loinc_name_guess": "Jo-1 extractable nuclear Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2686,
+      "loinc_name_guess": "SSB extractable nuclear Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2687,
+      "loinc_name_guess": "Extractable nuclear Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2688,
+      "loinc_name_guess": "Other elements [#/area] in Urine sediment by Microscopy"
+    },
+    {
+      "row_id": 2689,
+      "loinc_name_guess": "Other elements [Presence] in Urine sediment by Microscopy"
+    },
+    {
+      "row_id": 2690,
+      "loinc_name_guess": "Cannabinoids [Presence] in Urine"
+    },
+    {
+      "row_id": 2691,
+      "loinc_name_guess": "Cannabinoids [Presence] in Urine"
+    },
+    {
+      "row_id": 2692,
+      "loinc_name_guess": "Cannabinoids [Presence] in Urine"
+    }
+  ],
+  "reflection": "This group highlights several recurring ambiguities in Finnish local lab codes: 1) Unprefixed drug screens (`kannab`, `kannabis`, `kannabis(kval)`) lack an explicit specimen prefix, requiring assumption of `Urine` as the default drug-screen matrix unless `Saliva` or `Serum` is specified. 2) Local abbreviations and typos appear frequently: `p-dnegab` (likely a typo for `p-dengab`), `s-ana(ait)`, `s-ancabk`, `s-ancak`, `s-anca-t`, and `s-anaab-a` have opaque local suffixes (`ait`, `bk`, `k`, `t`, `a`) with 100% missing values, making it impossible to distinguish with certainty between qualitative screening, titers, and multi-test panels (such as IIF + MPO + PR3 for ANCA). 3) Bilingual codes (`u-annat`, Swedish for 'other' in urine sediment) are easy to misread as Finnish abbreviations unless the microscopic unit `u/field` is considered. 4) Censoring indicators (`BELOW 94%` on `s-ascaba`, `BELOW 99%` on `s-dnaab`) alongside reference ranges (`[,10]` or `[,320]`) were essential here for identifying quantitative assays even when `value_missing_p` was near 100% and `UNIT` was absent. Having `LongName` or local laboratory test descriptions for non-national codes like `s-ana(ait)` and `s-ancabk` would significantly reduce ambiguity."
+}

@@ -1,0 +1,161 @@
+{
+  "rows": [
+    {
+      "row_id": 498,
+      "loinc_name_guess": "Polymorphonuclear cells/100 leukocytes in Peritoneal fluid"
+    },
+    {
+      "row_id": 499,
+      "loinc_name_guess": "Polymorphonuclear cells/100 leukocytes in Peritoneal fluid"
+    },
+    {
+      "row_id": 500,
+      "loinc_name_guess": "Glucose [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 501,
+      "loinc_name_guess": "Neutrophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 502,
+      "loinc_name_guess": "Neutrophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 503,
+      "loinc_name_guess": "Neutrophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 504,
+      "loinc_name_guess": "Neutrophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 505,
+      "loinc_name_guess": "Neutrophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 506,
+      "loinc_name_guess": "Neutrophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 507,
+      "loinc_name_guess": "Neutrophil Ab [Presence] in Blood"
+    },
+    {
+      "row_id": 508,
+      "loinc_name_guess": "Platelets [#/volume] in Blood"
+    },
+    {
+      "row_id": 509,
+      "loinc_name_guess": "Platelets [#/volume] in Blood"
+    },
+    {
+      "row_id": 510,
+      "loinc_name_guess": "Platelets [#/volume] in Blood"
+    },
+    {
+      "row_id": 511,
+      "loinc_name_guess": "Neutrophils/100 leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 512,
+      "loinc_name_guess": "Neutrophils/100 leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 513,
+      "loinc_name_guess": "Neutrophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 514,
+      "loinc_name_guess": "Neutrophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 515,
+      "loinc_name_guess": "Neutrophils/100 leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 516,
+      "loinc_name_guess": "Neutrophils/100 leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 517,
+      "loinc_name_guess": "Neutrophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 518,
+      "loinc_name_guess": "Neutrophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 519,
+      "loinc_name_guess": "Neutrophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 520,
+      "loinc_name_guess": "Neutrophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 521,
+      "loinc_name_guess": "Neuronal Ab [Presence] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 522,
+      "loinc_name_guess": "Neuronal nuclear type 1 Ab [Presence] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 523,
+      "loinc_name_guess": "Polymorphonuclear cells/100 leukocytes in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 524,
+      "loinc_name_guess": "Polymorphonuclear cells/100 leukocytes in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 525,
+      "loinc_name_guess": "Neutrophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 526,
+      "loinc_name_guess": "Neutrophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 527,
+      "loinc_name_guess": "Neutrophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 528,
+      "loinc_name_guess": "Neutrophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 529,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 530,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 531,
+      "loinc_name_guess": "Polymorphonuclear cells/100 leukocytes in Peritoneal dialysis fluid"
+    },
+    {
+      "row_id": 532,
+      "loinc_name_guess": "Polymorphonuclear cells/100 leukocytes in Peritoneal dialysis fluid"
+    },
+    {
+      "row_id": 533,
+      "loinc_name_guess": "Neuronal Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 534,
+      "loinc_name_guess": "Neuronal nuclear type 1 Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 535,
+      "loinc_name_guess": "Polymorphonuclear cells/100 leukocytes in Synovial fluid"
+    },
+    {
+      "row_id": 536,
+      "loinc_name_guess": "Polymorphonuclear cells/100 leukocytes in Synovial fluid"
+    }
+  ],
+  "reflection": "Key gotchas in group 11: (1) False suffix decoding on `l-neut-m` (`suffix_meaning` claimed 'Supine (lying down)'), whereas the leukocyte differential values and reference ranges show `-m` stands for Manual count in contrast to `l-neut(a)` (Automated). (2) `b-pseutro` / `b-pseutrom` / `b-pseudtr` are not neutrophil codes despite clustering here; the `e9/l` values [53..263] identify them as pseudothrombocytopenia platelet counts. (3) The `*-neut+eo` codes across `as-`, `li-`, `pd-`, and `sy-` represent polymorphonuclear granulocytes (`Polymorphonuclear cells/100 leukocytes`), and `As-` maps to `Peritoneal fluid` in LOINC. (4) `p-nest-pt` and `p-nest-vt` landed in this group alphabetically and carry no readable analyte (`LongName` and `analyte_meaning` were empty across the entire group), so they had to be left empty; sample text values or local lab descriptions would help resolve opaque codes like `p-nest-pt`, `b-neuvspr`, and `li-neu`/`s-neur1`."
+}

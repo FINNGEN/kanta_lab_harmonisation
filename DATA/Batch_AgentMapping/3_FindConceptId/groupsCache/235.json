@@ -1,0 +1,124 @@
+{
+  "rows": [
+    {
+      "row_id": 10195,
+      "omop_concept_id": "3014326",
+      "omop_concept_name": "Insulin-like growth factor-I [Moles/volume] in Serum or Plasma",
+      "reasoning": "Insulin-like growth factor-I bcs TEST_NAME insuliininkaltainenkasvutekijä1 ; [Moles/volume] bcs UNIT nmol/l and value_deciles 7 to 29 ; in Serum or Plasma bcs no specimen stated in the code, standard routine chemistry system",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10196,
+      "omop_concept_id": "43533584",
+      "omop_concept_name": "Insulin-like growth factor-I [Z-score] in Serum or Plasma",
+      "reasoning": "Insulin-like growth factor-I bcs TEST_NAME insuliininkaltainenkasvutekijä1 ; [Z-score] bcs TEST_NAME sd-score and value_deciles -2.3 to 2.2 ; in Serum or Plasma bcs TEST_NAME seerumi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10197,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs TEST_NAME kemiallinenseulontapika (chemical screening rapid test, standard Finnish term for dipstick urinalysis) ; in Urine bcs implied by kemiallinen seulonta pika though no specimen stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The code kemiallinenseulontapika does not explicitly state urine, and valinnanvapauskokeilu is an administrative pilot tag with no values or units."
+        }
+      ]
+    },
+    {
+      "row_id": 10198,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: näytteenottomaksuvalinnanvapauskokeilu65v. is a local administrative/billing code for a phlebotomy/sampling fee (näytteenottomaksu).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10199,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: patologianlaskutus,päijät-häme is a local administrative billing code for pathology invoicing (laskutus).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10200,
+      "omop_concept_id": "3027805",
+      "omop_concept_name": "Pathology report supplemental reports Narrative",
+      "reasoning": "Pathology report supplemental reports bcs TEST_NAME patologianlisälausunto (pathology additional/supplemental statement) ; Narrative bcs report text with value_missing_p 100 and no units",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032321",
+          "reason": "Pathology report addendum in Specimen Narrative matches the singular addendum meaning of lisälausunto, though TEST_NAME does not specify in Specimen and record_count is much lower."
+        }
+      ]
+    },
+    {
+      "row_id": 10201,
+      "omop_concept_id": "3027805",
+      "omop_concept_name": "Pathology report supplemental reports Narrative",
+      "reasoning": "Pathology report supplemental reports bcs TEST_NAME patologianlisävastaus (pathology additional/supplemental result) ; Narrative bcs report text with value_missing_p 100 and no units",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032321",
+          "reason": "Pathology report addendum in Specimen Narrative matches the singular addendum meaning of lisävastaus, though TEST_NAME does not specify in Specimen and record_count is much lower."
+        }
+      ]
+    },
+    {
+      "row_id": 10202,
+      "omop_concept_id": "3014326",
+      "omop_concept_name": "Insulin-like growth factor-I [Moles/volume] in Serum or Plasma",
+      "reasoning": "Insulin-like growth factor-I bcs TEST_NAME igf1 and LongName Insuliinin kaltainen kasvutekijä 1 ; [Moles/volume] bcs UNIT nmol/l, value_deciles 9 to 41, and reference_ranges AF[6,30] AM[7,33] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10203,
+      "omop_concept_id": "3014326",
+      "omop_concept_name": "Insulin-like growth factor-I [Moles/volume] in Serum or Plasma",
+      "reasoning": "Insulin-like growth factor-I bcs TEST_NAME igf1 and LongName Insuliinin kaltainen kasvutekijä 1 ; [Moles/volume] bcs value_deciles 11 to 32 and reference_ranges AF[5,30] AM[9,35] matching nmol/l ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10204,
+      "omop_concept_id": "44816653",
+      "omop_concept_name": "Placental growth factor [Mass/volume] in Serum",
+      "reasoning": "Placental growth factor bcs TEST_NAME pigf and LongName Plasentaalinen kasvutekijä ; [Mass/volume] bcs UNIT ng/l and value_deciles 51 to 380 ; in Serum bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10205,
+      "omop_concept_id": "36032269",
+      "omop_concept_name": "Testosterone Free [Moles/volume] in Serum or Plasma by calculation",
+      "reasoning": "Testosterone Free bcs TEST_NAME testo,vap ; [Moles/volume] bcs UNIT pmol/l, value_deciles 11 to 329, and reference_ranges AM[220,800] ; in Serum or Plasma bcs prefix s- (Serum) ; by calculation bcs TEST_NAME lask",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10206,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs TEST_NAME kemseul,kemiallisetosoituskokeet (chemical screening/detection tests) ; in Urine bcs prefix u- (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10207,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs TEST_NAME seulonta(liuskakoe) (dipstick screening) ; in Urine bcs prefix u- (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "### Group 235 Summary\n\n- **Mapped with high certainty (8 rows):**\n  - **IGF-1:** `10195`, `10202`, and `10203` (`3014326`, `[Moles/volume] in Serum or Plasma`), and `10196` (`43533584`, `[Z-score] in Serum or Plasma`). Row `10203` lacked a unit, but its deciles (`11–32`) and reference ranges (`5–35`) unambiguously confirmed `nmol/L`.\n  - **PlGF:** `10204` (`s-pigf`) mapped cleanly to `44816653` (`Placental growth factor [Mass/volume] in Serum`), matching both the `ng/l` unit and `S-` prefix.\n  - **Calculated free testosterone:** `10205` (`s-testo,vap,laskmassasp`) mapped to `36032269` (`by calculation`), justified by `lask` in the code.\n  - **Urine dipstick panels:** `10206` (`u-kemseul,kemiallisetosoituskokeet`) and `10207` (`u-seulonta(liuskakoe)`) mapped to `3037467` (`Urinalysis macro (dipstick) panel - Urine`), avoiding the automated-strip method that was not stated.\n- **Mapped with medium certainty (3 rows):**\n  - `10197` (`kemiallinenseulontapika,valinnanvapauskokeilu`) mapped to `3037467`, as `kemiallinen seulonta pika` is standard Finnish terminology for urine dipstick screening even though urine is not explicitly named.\n  - `10200` (`patologianlisälausunto`) and `10201` (`patologianlisävastaus`) mapped to `3027805` (`Pathology report supplemental reports Narrative`), with `3032321` (`Pathology report addendum in Specimen Narrative`) noted as an alternative; `3027805` avoids adding `in Specimen` and has far broader OHDSI usage.\n- **Unmapped administrative/billing codes (2 rows):**\n  - `10198` (`näytteenottomaksuvalinnanvapauskokeilu65v.`) and `10199` (`patologianlaskutus,päijät-häme`) are billing/fee codes (`maksu`, `laskutus`) rather than clinical laboratory measurements.\n- **Process note:** Notice on `10204` (`s-pigf`) that the earlier guess added `in Serum or Plasma`, while the candidate list actually contained the exact `in Serum` concept (`44816653`) matching `S -Plasentaalinen kasvutekijä`."
+}

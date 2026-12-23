@@ -1,0 +1,461 @@
+{
+  "rows": [
+    {
+      "row_id": 5122,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "DNA isolation (-DNA, eristys in LongName) is a pre-analytical specimen preparation step; no DNA extraction/isolation concept is present in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5123,
+      "omop_concept_id": "609162",
+      "omop_concept_name": "Atherosclerotic cardiovascular disease risk assessment score",
+      "reasoning": "Atherosclerotic cardiovascular disease risk assessment score bcs kv (kardiovaskulaarinen) + riski in -kvriski and 10-year risk-like percentage deciles 0-9 ; no specimen stated in the code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768547",
+          "reason": "Specific SCORE Conroy 2003 Quick algorithm if the local implementation uses SCORE rather than FINRISKI"
+        },
+        {
+          "omop_concept_id": "40768546",
+          "reason": "Specific SCORE Conroy 2003 PC algorithm if the local implementation uses SCORE rather than FINRISKI"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code does not specify whether FINRISKI, SCORE, or ASCVD calculator is used"
+        }
+      ]
+    },
+    {
+      "row_id": 5124,
+      "omop_concept_id": "3033740",
+      "omop_concept_name": "Microorganism or agent identified in Specimen",
+      "reasoning": "Microorganism or agent identified bcs -tunnist (tunnistus = identification) ; in Specimen bcs no specimen stated in the code ; no method bcs code does not specify culture or molecular method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024461",
+          "reason": "Culture-based identification if the test is performed exclusively on cultured isolates"
+        }
+      ]
+    },
+    {
+      "row_id": 5125,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "DNA isolation in blood (-DNA, eristys in analyte_meaning and b- prefix) is a pre-analytical specimen preparation step; no DNA extraction/isolation concept is present in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5126,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "DNA isolation in blood (-DNA, eristys in analyte_meaning and b- prefix) is a pre-analytical specimen preparation step; no DNA extraction/isolation concept is present in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5127,
+      "omop_concept_id": "3001490",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
+      "reasoning": "Nucleated erythrocytes bcs erblas (erytroblastit) ; [#/volume] bcs UNIT e9/l ; in Blood bcs prefix b- ; no method bcs code states no count method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5128,
+      "omop_concept_id": "3001490",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
+      "reasoning": "Nucleated erythrocytes bcs erblas (erytroblastit) ; [#/volume] bcs standard Finnish reporting for B-ErBlast is 10*9/L (no unit in this row) ; in Blood bcs prefix b- ; no method bcs code states no count method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034708",
+          "reason": "Possible if some sites reported b-erblas as a ratio per 100 leukocytes when unit is missing"
+        }
+      ]
+    },
+    {
+      "row_id": 5129,
+      "omop_concept_id": "3001490",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
+      "reasoning": "Nucleated erythrocytes bcs erblast (erytroblastit) ; [#/volume] bcs UNIT e9/l ; in Blood bcs prefix b- ; no method bcs code states no count method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5130,
+      "omop_concept_id": "3001490",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
+      "reasoning": "Nucleated erythrocytes bcs erblast (erytroblastit) ; [#/volume] bcs BELOW 97% shows quantitative censored numeric reporting and standard Finnish B-ErBlast quantity is 10*9/L ; in Blood bcs prefix b- ; no method bcs code states no count method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034708",
+          "reason": "Possible if censored values represent per-100-leukocyte ratio rather than concentration"
+        }
+      ]
+    },
+    {
+      "row_id": 5131,
+      "omop_concept_id": "3966544",
+      "omop_concept_name": "Chronic lymphocytic leukemia gene rearrangements in Blood or Marrow by FISH",
+      "reasoning": "Chronic lymphocytic leukemia gene rearrangements bcs kll (krooninen lymfaattinen leukemia) ; in Blood or Marrow bcs prefix b- (Blood) ; by FISH bcs fish in b-kllfish",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3964665",
+          "reason": "Targeted rearrangements variant if the local CLL FISH panel uses a fixed targeted probe set"
+        }
+      ]
+    },
+    {
+      "row_id": 5132,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "DNA isolation in bone marrow (-DNA, eristys in analyte_meaning and bm- prefix) is a pre-analytical specimen preparation step; no DNA extraction/isolation concept is present in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5133,
+      "omop_concept_id": "3043238",
+      "omop_concept_name": "Trisomy 21 risk [Likelihood] in Fetus",
+      "reasoning": "Trisomy 21 risk bcs down-riski ; [Likelihood] bcs risk is expressed as a likelihood ratio/probability ; in Fetus bcs Down syndrome screening risk refers to the fetus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5134,
+      "omop_concept_id": "3043238",
+      "omop_concept_name": "Trisomy 21 risk [Likelihood] in Fetus",
+      "reasoning": "Trisomy 21 risk bcs down-riskisuhde (Down risk ratio) ; [Likelihood] bcs riskisuhde is a likelihood ratio ; in Fetus bcs prenatal Trisomy 21 screening risk refers to the fetus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5135,
+      "omop_concept_id": "3043238",
+      "omop_concept_name": "Trisomy 21 risk [Likelihood] in Fetus",
+      "reasoning": "Trisomy 21 risk bcs down-risuh (Down riskisuhde) ; [Likelihood] bcs risuh is a likelihood ratio ; in Fetus bcs prenatal Trisomy 21 screening risk refers to the fetus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5136,
+      "omop_concept_id": "3001490",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
+      "reasoning": "Nucleated erythrocytes bcs erblast (erytroblastit) ; [#/volume] bcs deciles [0..0] and BELOW 24% fit 10*9/L concentration ; in Blood bcs no specimen stated in code but routine unprefixed erythroblast counts are blood ; no method bcs code states no count method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034708",
+          "reason": "Could be per-100-leukocyte ratio if the unprefixed code was used for manual differential nucleated RBCs"
+        }
+      ]
+    },
+    {
+      "row_id": 5137,
+      "omop_concept_id": "37175373",
+      "omop_concept_name": "Fertility testing observable",
+      "reasoning": "Fertility testing observable bcs fertil.sel (fertiliteettiselvittely = fertility investigation) ; no specimen stated in the code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40757362",
+          "reason": "Semen analysis fertility panel if this local code specifically represents male semen fertility screening"
+        }
+      ]
+    },
+    {
+      "row_id": 5138,
+      "omop_concept_id": "3049207",
+      "omop_concept_name": "Fetal Trisomy 21 risk [Likelihood] Based on maternal age",
+      "reasoning": "Fetal Trisomy 21 risk bcs prenatal age-risk screening in Finnish labs defaults to Down syndrome ; [Likelihood] bcs risk is a likelihood ; Based on maternal age bcs ikariski (ika = age, riski = risk)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3052868",
+          "reason": "Code says only age risk (ikariski) without specifying Trisomy 21 vs Trisomy 18"
+        },
+        {
+          "omop_concept_id": "46235244",
+          "reason": "Prior risk phrasing variant if specifically denoting prior before biochemical/NT adjustment"
+        }
+      ]
+    },
+    {
+      "row_id": 5139,
+      "omop_concept_id": "3034708",
+      "omop_concept_name": "Nucleated erythrocytes/Leukocytes [Ratio] in Blood",
+      "reasoning": "Nucleated erythrocytes/Leukocytes bcs l-erblast (leukocyte-relative erythroblasts) and UNIT u/100leuk ; [Ratio] bcs UNIT u/100leuk and deciles 1-9 ; in Blood bcs standard blood smear/count ; no method bcs code states no method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5140,
+      "omop_concept_id": "3034708",
+      "omop_concept_name": "Nucleated erythrocytes/Leukocytes [Ratio] in Blood",
+      "reasoning": "Nucleated erythrocytes/Leukocytes bcs l-erblast (prefix l- for leukocyte-relative erythroblasts) ; [Ratio] bcs deciles 1-9 match /100 leukocytes ; in Blood bcs standard blood differential ; no method bcs code states no method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5141,
+      "omop_concept_id": "3045209",
+      "omop_concept_name": "Lutropin/Follitropin [Ratio] in Serum or Plasma",
+      "reasoning": "Lutropin/Follitropin bcs lh/fsh in p-lh/fsh ; [Ratio] bcs slash ratio in code and deciles 0.5-2.8 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5142,
+      "omop_concept_id": "3049207",
+      "omop_concept_name": "Fetal Trisomy 21 risk [Likelihood] Based on maternal age",
+      "reasoning": "Fetal Trisomy 21 risk bcs down in pt-downiri ; [Likelihood] bcs ri (riski) ; Based on maternal age bcs iri (ikariski = age risk)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5143,
+      "omop_concept_id": "3043238",
+      "omop_concept_name": "Trisomy 21 risk [Likelihood] in Fetus",
+      "reasoning": "Trisomy 21 risk bcs down in pt-downris ; [Likelihood] bcs ris (riski) ; in Fetus bcs prenatal Down risk refers to fetus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5144,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-erist (eristys = patient isolation status/need) is an administrative/infection-control clinical observation, not a laboratory test, and no matching concept is in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5145,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-naistp is too truncated/ambiguous to identify the analyte or test (naist = women/gynecology, p = unknown)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5146,
+      "omop_concept_id": "1988411",
+      "omop_concept_name": "Permanent pacemaker panel",
+      "reasoning": "Permanent pacemaker panel bcs pt-tahdist (tahdistin = cardiac pacemaker) with no numeric values or units indicating an overall evaluation; no qualifier in code distinguishes permanent vs temporary or EKG-only",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014761",
+          "reason": "Could be EKG-based pacemaker interpretation given the N abnormality flags if it is a single EKG assessment"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No generic pacemaker evaluation concept without Permanent or by EKG qualifiers is present in candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 5147,
+      "omop_concept_id": "3044532",
+      "omop_concept_name": "9-Hydroxyrisperidone [Moles/volume] in Serum or Plasma",
+      "reasoning": "9-Hydroxyrisperidone bcs 9-hrisp in s-9-hrisp ; [Moles/volume] bcs UNIT nmol/l and deciles 20-141 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5148,
+      "omop_concept_id": "3044532",
+      "omop_concept_name": "9-Hydroxyrisperidone [Moles/volume] in Serum or Plasma",
+      "reasoning": "9-Hydroxyrisperidone bcs 9-hrisp in s-9-hrisp ; [Moles/volume] bcs BELOW 14% and 79% numeric records show quantitative assay and Finnish TDM uses nmol/l ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023194",
+          "reason": "Mass/volume if this un-united subset used ug/L instead of nmol/L"
+        }
+      ]
+    },
+    {
+      "row_id": 5149,
+      "omop_concept_id": "3044532",
+      "omop_concept_name": "9-Hydroxyrisperidone [Moles/volume] in Serum or Plasma",
+      "reasoning": "9-Hydroxyrisperidone bcs 9hrispe in s-9hrispe ; [Moles/volume] bcs UNIT nmol/l and deciles 23.2-107.6 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5150,
+      "omop_concept_id": "609162",
+      "omop_concept_name": "Atherosclerotic cardiovascular disease risk assessment score",
+      "reasoning": "Atherosclerotic cardiovascular disease risk assessment score bcs kvriski (kardiovaskulaaririski) in s-kvriski and deciles 1-10 ; serum prefix s- reflects lipid/serum-based risk calculation",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768547",
+          "reason": "Specific SCORE Conroy 2003 Quick algorithm if the local lab implements SCORE"
+        },
+        {
+          "omop_concept_id": "40768546",
+          "reason": "Specific SCORE Conroy 2003 PC algorithm if the local lab implements SCORE"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code does not specify whether FINRISKI, SCORE, or ASCVD calculator is used"
+        }
+      ]
+    },
+    {
+      "row_id": 5151,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-riski (Serum risk) is too truncated/unspecified to identify which disease risk is measured from the row's own name alone",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5152,
+      "omop_concept_id": "3038267",
+      "omop_concept_name": "risperiDONE+9-Hydroxyrisperidone [Moles/volume] in Serum or Plasma",
+      "reasoning": "risperiDONE+9-Hydroxyrisperidone bcs sumrisp (sum of risperidone and metabolite) in s-sumrisp ; [Moles/volume] bcs UNIT nmol/l and deciles 33-195.2 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5153,
+      "omop_concept_id": "3038267",
+      "omop_concept_name": "risperiDONE+9-Hydroxyrisperidone [Moles/volume] in Serum or Plasma",
+      "reasoning": "risperiDONE+9-Hydroxyrisperidone bcs sumrisp in s-sumrisp ; [Moles/volume] bcs standard Finnish TDM unit nmol/l (unit missing in this row) ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002082",
+          "reason": "Mass/volume if this un-united subset used ug/L"
+        },
+        {
+          "omop_concept_id": "40758287",
+          "reason": "Panel concept if records without values/units represent an order rather than an un-united numeric result"
+        }
+      ]
+    },
+    {
+      "row_id": 5154,
+      "omop_concept_id": "3047352",
+      "omop_concept_name": "Trisomy 18 risk [Likelihood] in Fetus",
+      "reasoning": "Trisomy 18 risk bcs t18-riski ; [Likelihood] bcs risk is expressed as a likelihood ; in Fetus bcs prenatal Trisomy 18 risk refers to fetus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5155,
+      "omop_concept_id": "40761863",
+      "omop_concept_name": "Trisomy 13 risk [Likelihood] in Fetus",
+      "reasoning": "Trisomy 13 risk bcs tr13 in tr13riskisuhde ; [Likelihood] bcs riskisuhde (risk ratio) ; in Fetus bcs prenatal Trisomy 13 risk refers to fetus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5156,
+      "omop_concept_id": "40761863",
+      "omop_concept_name": "Trisomy 13 risk [Likelihood] in Fetus",
+      "reasoning": "Trisomy 13 risk bcs tr13 in tr13risuh ; [Likelihood] bcs risuh (riskisuhde = risk ratio) ; in Fetus bcs prenatal Trisomy 13 risk refers to fetus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5157,
+      "omop_concept_id": "3047352",
+      "omop_concept_name": "Trisomy 18 risk [Likelihood] in Fetus",
+      "reasoning": "Trisomy 18 risk bcs tr18 in tr18riskisuhde ; [Likelihood] bcs riskisuhde (risk ratio) ; in Fetus bcs prenatal Trisomy 18 risk refers to fetus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5158,
+      "omop_concept_id": "3047352",
+      "omop_concept_name": "Trisomy 18 risk [Likelihood] in Fetus",
+      "reasoning": "Trisomy 18 risk bcs tr18 in tr18risuh ; [Likelihood] bcs risuh (riskisuhde = risk ratio) ; in Fetus bcs prenatal Trisomy 18 risk refers to fetus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5159,
+      "omop_concept_id": "3047352",
+      "omop_concept_name": "Trisomy 18 risk [Likelihood] in Fetus",
+      "reasoning": "Trisomy 18 risk bcs tri18 in tri18risuh ; [Likelihood] bcs risuh (riskisuhde = risk ratio) ; in Fetus bcs prenatal Trisomy 18 risk refers to fetus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5160,
+      "omop_concept_id": "3004053",
+      "omop_concept_name": "ERBB2 gene duplication [Presence] in Tissue by FISH",
+      "reasoning": "ERBB2 gene duplication bcs her in ts-hercish (HER2/ERBB2 amplification) ; [Presence] bcs qualitative N flags and no numeric values ; in Tissue bcs prefix ts- (Tissue) ; by FISH bcs closest ISH method in candidates although code specifies cish (CISH)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "35976975",
+          "reason": "Method-agnostic ERBB2 gene amplification measurement (OMOP Genomic, in_target=FALSE) avoids substituting FISH for CISH"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No LOINC ERBB2 by CISH concept is present in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 5161,
+      "omop_concept_id": "40759151",
+      "omop_concept_name": "Karyotype [Identifier] in Urine by FISH Narrative",
+      "reasoning": "Karyotype [Identifier] Narrative bcs fish study with UNIT form indicating narrative report ; in Urine bcs analyte_meaning virtsan solut (urine cells) ; by FISH bcs fish in tu-fish and Fluoresenssi in situ hybridisaatio in analyte_meaning",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40762143",
+          "reason": "Interphase chromosome analysis interpretation by FISH if not framed as karyotype, though specimen is generic"
+        },
+        {
+          "omop_concept_id": "40765108",
+          "reason": "Generic FISH chromosome analysis panel if reported as a multi-probe panel"
+        }
+      ]
+    },
+    {
+      "row_id": 5162,
+      "omop_concept_id": "40759151",
+      "omop_concept_name": "Karyotype [Identifier] in Urine by FISH Narrative",
+      "reasoning": "Karyotype [Identifier] Narrative bcs fish study with no numeric values ; in Urine bcs analyte_meaning virtsan solut (urine cells) ; by FISH bcs fish in tu-fish and Fluoresenssi in situ hybridisaatio in analyte_meaning",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40762143",
+          "reason": "Interphase chromosome analysis interpretation by FISH if not framed as karyotype, though specimen is generic"
+        },
+        {
+          "omop_concept_id": "40765108",
+          "reason": "Generic FISH chromosome analysis panel if reported as a multi-probe panel"
+        }
+      ]
+    },
+    {
+      "row_id": 5163,
+      "omop_concept_id": "3033740",
+      "omop_concept_name": "Microorganism or agent identified in Specimen",
+      "reasoning": "Microorganism or agent identified bcs tunnistus (identification) ; in Specimen bcs no specimen stated in the code ; no method bcs code does not specify culture or molecular method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024461",
+          "reason": "Culture-based identification if the test is performed exclusively on cultured isolates"
+        }
+      ]
+    }
+  ],
+  "reflection": "Most rows in group 114 mapped cleanly, especially the nucleated erythrocyte counts/ratios (`b-erblas`, `b-erblast`, `l-erblast`), prenatal trisomy 21/18/13 risks (`down-*`, `ikäriski`, `pt-down*`, `t18-riski`, `tr13*`, `tr18*`, `tri18*`), `p-lh/fsh`, and the risperidone/9-hydroxyrisperidone TDM tests (`s-9-hrisp`, `s-9hrispe`, `s-sumrisp`). Seven rows were left unmapped: four DNA isolation/extraction codes (`-dnaex`, `b-dnaex`, `bm-dnaex`) which are pre-analytical sample prep steps with no matching candidates; `pt-erist` (patient isolation status, an infection-control/clinical status code rather than a lab test); `pt-naistp` (too truncated to identify without LongName); and `s-riski` (too truncated to identify the condition from the name alone despite deciles matching cardiovascular risk). Key candidate gaps were: no generic cardiovascular risk score in LOINC (forcing fallback to SNOMED `609162` for `-kvriski`/`s-kvriski`), no ERBB2 by CISH LOINC concept (requiring low-certainty mapping of `ts-hercish` to `by FISH`), no generic fertility screening LOINC panel without narrowing to semen analysis for `fertil.sel`, and no methodless pacemaker evaluation concept for `pt-tahdist`."
+}

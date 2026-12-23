@@ -32,9 +32,11 @@ The group is given as a markdown table. Each row is one observed local lab test/
 - `evidence_level` — what the row has besides its name (see below).
 - `value_missing_p` — percentage (0-100) of those records with no numeric value.
 - `value_deciles` — the 9 deciles of the observed numeric values, when available.
-- `reference_ranges` — the mean reference range the laboratories gave, per demographic bin: `AF` adult female, `AM` adult male, `MF` minor female, `MM` minor male, written `[low,high]` (a bound may be missing). Ranges are strong evidence of the quantity and the unit: a range of `[3.5,5.1]` in `mmol/l` is potassium in plasma, the same analyte in `mg/l` would sit a hundred times higher.
+- `reference_ranges` — the median reference range the laboratories gave, per demographic bin: `AF` adult female, `AM` adult male, `MF` minor female, `MM` minor male, written `[low,high]` (a bound may be missing). Ranges are strong evidence of the quantity and the unit: a range of `[3.5,5.1]` in `mmol/l` is potassium in plasma, the same analyte in `mg/l` would sit a hundred times higher.
 - `test_outcome` — how many records carry each abnormality flag the laboratory gave: `N` normal, `L` low, `H` high, `A` abnormal, and so on, e.g. `N[94];A[37]`. A test with `A` flags but no `L`/`H` is usually qualitative or ordinal.
+- `pos_neg_p` — how the results were written, when not as a plain number: the share of the records whose result text reads as positive (`POS`) or negative (`NEG`), or as a number cut at a limit, above (`ABOVE`, e.g. `>90`) or below (`BELOW`, e.g. `<5`), e.g. `POS 4%, NEG 92%`. Empty when no record was written that way.
 - `LongName` — the official Finnish long name from the national code table, when the code could be matched. Often empty.
+- `analyte_meaning` — when the full code is not in the national code table, the Finnish name of its analyte part (the code without its specimen prefix) as the national table writes it for other specimens, e.g. `ab-k` → `Kalium`. It tells what the analyte is, not the specimen.
 - `prefix_meaning` — the decoded system prefix (e.g. "Serum", "Fasting plasma", "Urine"), when recognised. Derived from the code text, so a strong but not infallible hint.
 - `suffix_meaning` — the decoded suffix (e.g. "Qualitative test (also semi-quantitative)", "Antibodies", "Culture"), when recognised.
 
@@ -52,7 +54,14 @@ A row is one **`TEST_NAME` + `UNIT`** combination, and that pair is what you are
 
 **The name is the source of truth.** `prefix_meaning` and `suffix_meaning` were derived from the `TEST_NAME` string by an earlier step, so when a name is misspelled, truncated or locally invented, the decoded prefix and suffix are wrong in exactly the same way. Treat them as extra information that can confirm what the name says — never as something that outranks it. The specimen in particular is often spelled out as a Finnish word rather than carried by a prefix: `veri` = blood, `seerumi` = serum, `plasma` = plasma, `virtsa` = urine, `likvori` = cerebrospinal fluid, `uloste` = feces, `sylki` = saliva. `c-reaktiivinenproteiini,pikatesti,veri` names blood and has no decoded prefix at all — and its leading `c-` is the start of "C-reactive", not a specimen code.
 
-**Missing values are not evidence.** `value_missing_p` describes this extract, not the laboratory test: a row with no values is a row where the numbers were not recorded or not carried through. Never conclude "no numbers, therefore qualitative". A test is qualitative when the CODE says so — the `-O` suffix, a `LongName` naming a qualitative or screening test, a component only ever reported as detected/not-detected.
+**Missing values are not evidence.** `value_missing_p` describes this extract, not the laboratory test: a row with no values is a row where the numbers were not recorded or not carried through. Never conclude "no numbers, therefore qualitative". A test is qualitative when the CODE says so — the `-O` suffix, a `LongName` naming a qualitative or screening test, a component only ever reported as detected/not-detected — or when its results were written as positive / negative (`pos_neg_p`, below).
+
+**Qualitative or quantitative.** For a code that reads as qualitative — the `-O` suffix, an immunoblot (`bl` in the code), a `LongName` naming a qualitative or screening test — the share of values decides. When most records carry a value (`value_missing_p` at most 80), the laboratories report it as a number: take the quantitative form, even with `-O`. When more than 80% of the records have no value (or the row has no values at all), take `[Presence]` (or the qualitative form of the analyte). The abnormality flags alone (`test_outcome` with only `N`/`A`) never make a test qualitative.
+
+How the results were written (`pos_neg_p`) is the most direct evidence of the scale, and it outranks how the code reads:
+- **`POS` + `NEG` on most of the records (80% or more):** the laboratories report the test as positive / negative, so it is qualitative even when the code does not read so — `[Presence]`, or the qualitative form of the analyte the concepts offer (detected / not detected, an identified organism). This is what settles a row with no unit and no values.
+- **`ABOVE` + `BELOW` on half of the records or more:** the results are numbers cut at a detection or reporting limit (`<5`, `>90`), so the test is quantitative even with `-O`: take the quantity the analyte is reported in, also when the row has no unit.
+- A smaller share, or an empty `pos_neg_p`, decides nothing: many qualitative results are written in other ways.
 
 **Never borrow from another row.** The rows are grouped by string similarity of `TEST_NAME`, so a group is a bag of codes that merely look alike. A neighbouring row's unit is not evidence about this row, and the same code can also appear in another group carrying units you cannot see here — so the units visible around you are not the units this code uses. Do not take a unit, a quantity or an answer from a sibling row, not even from a row whose `TEST_NAME` is identical.
 
@@ -63,7 +72,7 @@ A row is one **`TEST_NAME` + `UNIT`** combination, and that pair is what you are
 | `name+unit+values` | a unit and a value distribution | The strongest case. If the values contradict the unit, distrust the **unit** — units are typed by hand at hundreds of source systems and are often wrong, especially at a low `unit_share` — and decide as if the unit were absent. |
 | `name+unit` | a unit, no values | Trust the unit. It is the only quantity evidence there is, and it is usually right. |
 | `name+values` | values, no unit | Read the quantity off the magnitudes. Creatinine at 60-110 is µmol/l and takes `[Moles/volume]`; the same analyte at 0.6-1.2 is mg/dl and takes `[Mass/volume]`. |
-| `name` | neither | **You cannot fix the quantity — but you can still aim the search.** Name the analyte and the specimen you can read, and take the plainest property the analyte is ordinarily reported in; where you have no basis at all for one, leave the brackets off rather than inventing a quantity. Do not copy a sibling's unit. The search is driven mostly by the component and system, so a name with an uncertain property still retrieves the right family of concepts and lets the next step choose the quantity from real candidates. |
+| `name` | neither | **You cannot fix the quantity — but you can still aim the search.** When the code reads as qualitative (see **Qualitative or quantitative** above), write `[Presence]`. Name the analyte and the specimen you can read, and take the plainest property the analyte is ordinarily reported in; where you have no basis at all for one, leave the brackets off rather than inventing a quantity. Do not copy a sibling's unit. The search is driven mostly by the component and system, so a name with an uncertain property still retrieves the right family of concepts and lets the next step choose the quantity from real candidates. |
 
 **Some units are ratios, not concentrations.** `mmol/mol` is HbA1c IFCC, a substance ratio. `mg/mmol` is an albumin/creatinine ratio. `ml/min/173m2` is eGFR, a rate per body surface area. `%` is ambiguous by nature: it may be a fraction of a cell population, a fraction of a total mass, or activity as a percentage of normal.
 
@@ -110,9 +119,11 @@ The rules that make a name come out right:
    | `[Interpretation]` | an interpretive impression of a study |
 
    Choose the property from the **unit and the magnitude of the values** of this row, never from the analyte name: the same analyte is a different LOINC term in `mmol/l` and in `mg/l`. Apply the evidence rules above — and where this row has neither a unit nor values, take the analyte's ordinary form rather than a sibling row's unit.
-3. **The system follows `in`**: `in Serum or Plasma`, `in Blood`, `in Urine`, `in Cerebral spinal fluid`, `in Stool`, `in Red Blood Cells`. LOINC uses the combined `Serum or Plasma` for most routine chemistry; take the narrow `Serum` or `Plasma` only when the test is genuinely specific to one. Fasting is NOT part of the system — `fS` is still serum.
+3. **The system follows `in`**: `in Serum or Plasma`, `in Blood`, `in Urine`, `in Cerebral spinal fluid`, `in Stool`, `in Red Blood Cells`. LOINC uses the combined `Serum or Plasma` for most routine chemistry; take the narrow `Serum` or `Plasma` only when the test is genuinely specific to one. Fasting is NOT part of the system — `fS` is still serum — but it is part of the name: see rule 4.
 4. **The timing is folded into the system slot** when it is not a plain spot sample: `in 24 hour Urine`, `in 2 hour Urine`. A normal point-in-time sample is LOINC's default and is written nowhere in the name — do not add "point in time".
-5. **The method follows `by`, and only when it changes the clinical interpretation**: `by Automated count`, `by Test strip`, `by Culture`, `by Organism specific culture`, `by Immunoassay`, `by NAA with probe detection`, `by Electrophoresis`, `by calculation`. LOINC deliberately omits Method for most chemistry. **Leave it off unless the code states one.** Inventing a method makes the search miss the plain term that was the right answer.
+
+   **Fasting and challenge times follow a double dash** at the end of the name. The `f` prefix (`fP`, `fS`, `fB`) is a fasting sample: `Triglyceride [Moles/volume] in Serum or Plasma --fasting`. A time point in the code is a challenge test: `-0` → `--baseline`; `-60`, `-120` (minutes after a glucose dose) → `--1 hour post dose glucose`, `--2 hours post dose glucose`; `-Dj` → `--post dialysis`.
+5. **The method follows `by`, and only when it changes the clinical interpretation**: `by Automated count`, `by Test strip`, `by Culture`, `by Organism specific culture`, `by Immunoassay`, `by NAA with probe detection`, `by Electrophoresis`, `by calculation`. LOINC deliberately omits Method for most chemistry. **Leave it off unless the code states one** (in `TEST_NAME` or `LongName`) **or the values or reference ranges make it clear.** `E-MCV`, `B-Neut`, `U-Nitr-O` state no method: no `by Automated count`, no `by Test strip`. Inventing a method makes the search miss the plain term that was the right answer.
 6. **The scale is not written as a word.** It shows in the shape of the name: a quantitative test carries its property in brackets; an ordinal/qualitative one is `[Presence]`; a nominal identification drops the brackets entirely and reads `Bacteria identified in Urine by Culture`. A fraction of a cell population also drops the brackets: `Lymphocytes/Leukocytes in Blood`. Decide this from the code, never from how many values happen to be missing.
 7. **Panels are named differently, and you must write a panel name when the code orders a bundle.** A panel is an order that bundles several separately reported tests, so it is not one measurable quantity and its name is not built from the ordinary template:
 
@@ -125,8 +136,10 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
-8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge, no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
+8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
 There are exceptions to the template — some names put a body site first (`Left ventricular Ejection fraction by US.2D`), some append a challenge after a double dash (`Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose`) — but if you follow the template above you will be right for the overwhelming majority of laboratory tests, which is what this data is.
 
@@ -143,25 +156,67 @@ Additionally, return a short `reflection` (a few sentences to a short paragraph,
 [Prompt]
 Here is group 2 of the table. Write the LOINC Long Common Name for every row.
 
-| row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | LongName | prefix_meaning | suffix_meaning |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 22 | ab-kokonaishemoglobiini,verikaasuanalysaattorista | g/l | g/l | 4918 | 2178 | 100% | name+unit+values | 0 | [90, 98, 105, 113, 119, 125, 131, 138, 148] | AF[117,155] AM[134,167] | N[1163];A[2110];L[818];H[61] |  | Arterial blood |  |
-| 23 | b-erytroblastit,absoluuttiset,automaattidiffi | e9/l | e9/l | 11113 | 6063 | 95% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[808] |  | Blood |  |
-| 24 | glomerulussuodosnopeus,estimoitu(6354pt-gfre) | ml/min/173m2 | ml/min/173m2 | 2469 | 1321 | 100% | name+unit+values | 0 | [70, 76, 81, 85, 90, 94, 98, 103, 110] |  | N[1816];A[653] |  |  |  |
-| 25 | glomerulussuodosnopeus,estimoitu(pt-gfre) | ml/min/173m2 | ml/min/173m2 | 3424 | 1964 | 100% | name+unit+values | 0 | [70, 78, 83, 88, 92, 96, 100, 104, 110] |  | N[2821];A[603] |  |  |  |
-| 26 | glomerulussuodosnopeus,estimoitu,ckd-epi-kaava | ml/min/173m2 | ml/min/173m2 | 98554 | 17397 | 99% | name+unit+values | 0 | [39, 53, 62, 70, 77, 83, 88, 94, 103] | AF[68.59,] AM[65.68,] | N[1204];A[34098] |  |  |  |
-| 27 | kolesteroli,highdensitylipoproteiinit/lipidit | mmol/l | mmol/l | 2911 | 1924 | 100% | name+unit+values | 0 | [0.97, 1.1, 1.2, 1.3, 1.39, 1.49, 1.61, 1.76, 2.01] | AF[1.2,] AM[1,] | N[2430];A[481] |  |  |  |
-| 28 | kolesteroli,highdensitylipoprotein,plasmasta,paastotilassa(fp-kol-hdl) | mmol/l | mmol/l | 3523 | 2434 | 100% | name+unit+values | 0 | [1.02, 1.18, 1.31, 1.44, 1.58, 1.72, 1.85, 2.03, 2.28] | AF[1.11,1.21] AM[0.9,1] | N[3104];A[419] |  |  |  |
-| 29 | kolesteroli,lowdensitylipoproteiinit(ldl)/lipidit | mmol/l | mmol/l | 2757 | 1791 | 99% | name+unit+values | 0 | [2, 2.4, 2.6, 2.9, 3.1, 3.3, 3.6, 3.9, 4.3] |  |  |  |  |  |
-| 30 | kolesteroli,plasmasta,paastotilassa(fp-kol) | mmol/l | mmol/l | 3522 | 2434 | 100% | name+unit+values | 0 | [4.2, 4.5, 4.8, 5.1, 5.3, 5.6, 5.9, 6.2, 6.7] | AF[0,5] AM[0,5] | N[1343];A[2179] |  |  |  |
-| 31 | pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaav | ml/min/173m2 | ml/min/173m2 | 5341 | 1849 | 100% | name+unit+values | 0 | [45, 56, 63, 69, 75, 80, 85, 90, 97] | AF[59.68,] AM[59.61,] | N[70];A[1566];L[29] |  | Patient |  |
-| 32 | pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava | ml/min/173m2 | ml/min/173m2 | 309174 | 59962 | 97% | name+unit+values | 0 | [35, 49, 59, 68, 76, 82, 88, 93, 102] | AF[67.03,] AM[64.77,] | N[120938];A[94207];L[15532] |  | Patient |  |
-| 33 | pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava |  |  | 8677 | 4227 | 3% | name | 100 |  | AF[62.96,] AM[62.13,] | N[5504] |  | Patient |  |
-| 34 | pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava(pt-gfre-3osatutkimus) | ml/min/173m2 | ml/min/173m2 | 77233 | 8746 | 99% | name+unit+values | 0 | [38, 53, 63, 71, 78, 84, 89, 94, 103] | AF[69.52,] | N[378];A[27585] |  | Patient |  |
-| 35 | pt-glomerulussuodosnopeus,pt-gfreepiestimoitu,ckd-epi-kaava | ml/min/173m2 | ml/min/173m2 | 8986 | 4380 | 100% | name+unit+values | 0 | [70, 76, 82, 86, 90, 95, 98, 103, 110] | AF[76.32,] AM[76.13,] | N[6986];A[2000] |  | Patient |  |
-| 36 | pt-glomerulussuodusnopeus,estimoitu,ckd-epi-kaava | ml/min/173m2 | ml/min/173m2 | 15418 | 4817 | 100% | name+unit+values | 0 | [40, 50, 58, 65, 72, 78, 84, 88, 95] | AF[61.57,] AM[61.47,] | N[6428];A[5520] |  | Patient |  |
-| 37 | pt-glomerulustensuodatusnopeus,estimoitu,ckd-epi-kaava | ml/min/173m2 | ml/min/173m2 | 54186 | 18482 | 100% | name+unit+values | 0 | [41, 53, 63, 70, 77, 82, 87, 92, 99] | AF[65.06,] AM[63.53,] | N[37364];A[1054];L[15768] |  | Patient |  |
-| 38 | pt-glumerulussuodosnopeus,estimoitu,cjd-epikaava | ml/min/173m2 | ml/min/173m2 | 6300 | 2459 | 100% | name+unit+values | 0 | [40, 51, 60, 66, 72, 78, 83, 88, 94] | AF[59.49,] AM[59.53,] | N[2586];A[2119] |  | Patient |  |
-| 39 | triglyseridit,plasmasta,paastotilassa(fp-trigly) | mmol/l | mmol/l | 3521 | 2434 | 100% | name+unit+values | 0 | [0.62, 0.77, 0.88, 1.01, 1.15, 1.3, 1.5, 1.79, 2.33] | AF[0.2,2.1] AM[0.21,2.13] | N[2932];A[589] |  |  |  |
-| 40 | vb-kokonaishemoglobiini,verikaasuanalysaattorista | g/l | g/l | 18294 | 6575 | 100% | name+unit+values | 0 | [95, 106, 115, 122, 129, 135, 141, 148, 157] | AF[117,155] AM[134,167] MF[117,155] MM[134,167] | N[5323];A[6483];L[2207];H[439] |  | Venous blood |  |
+| row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 54 | 10081 | mmol/l | mmol/l | 240 | 48 | 100% | name+unit | 0 |  |  | A[111] |  |  |  |  |  |
+| 55 | 10299 | mmol/l | mmol/l | 25390 | 6491 | 99% | name+unit+values | 0 | [1.14, 1.19, 1.21, 1.24, 1.25, 1.27, 1.29, 1.31, 1.35] | AF[1.2,1.33] AM[1.2,1.33] MF[1.2,1.33] | A[8918] |  |  |  |  |  |
+| 56 | 10299 |  |  | 159 | 148 | 1% | name | 100 |  | AF[1.2,1.33] AM[1.2,1.33] |  |  |  |  |  |  |
+| 57 | 10503 | mmol/l | mmol/l | 176 | 149 | 100% | name+unit+values | 0 | [2.4, 3.1, 4.4, 5.5, 6.8, 8.1, 9.2, 11.3, 14.2] |  |  |  |  |  |  |  |
+| 58 | 10900 |  |  | 1521 | 1097 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 59 | 11086 | % | % | 802 | 262 | 99% | name+unit+values | 0 | [12.4, 12.7, 12.9, 13.1, 13.4, 13.8, 14.3, 15.3, 17] | AF[,15] AM[,14] | N[794];A[8] |  |  |  |  |  |
+| 60 | 11090 |  |  | 115 | 105 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 61 | 11092 |  |  | 169 | 89 | 81% | name | 100 |  |  |  |  |  |  |  |  |
+| 62 | 11253 |  |  | 199 | 196 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 63 | 11308 | nmol/l | nmol/l | 246 | 184 | 76% | name+unit+values | 0 | [0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3] |  |  |  |  |  |  |  |
+| 64 | 11505 |  |  | 323 | 285 | 100% | name | 100 |  |  |  | NEG 3% |  |  |  |  |
+| 65 | 11554 |  |  | 25524 | 6501 | 100% | name+values | 0.54 | [7.36, 7.38, 7.39, 7.41, 7.42, 7.43, 7.44, 7.46, 7.48] |  |  |  |  |  |  |  |
+| 66 | 11564 | mmol/l | mmol/l | 22675 | 5845 | 99% | name+unit+values | 0 | [1.12, 1.18, 1.21, 1.23, 1.24, 1.26, 1.28, 1.31, 1.35] |  |  |  |  |  |  |  |
+| 67 | 11564 |  |  | 136 | 127 | 1% | name | 100 |  |  |  |  |  |  |  |  |
+| 68 | 11615 | ug/l | ug/l | 1551 | 69 | 97% | name+unit+values | 0 | [61, 74, 86, 101, 118, 137.9, 160, 195, 248.5] |  |  |  |  |  |  |  |
+| 69 | 11616 | ug/l | ug/l | 3186 | 112 | 99% | name+unit+values | 0 | [5.2, 6.1, 6.7, 7.4, 8, 8.7, 9.6, 10.7, 12.6] |  |  |  |  |  |  |  |
+| 70 | 11624 |  |  | 163 | 163 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 71 | 11659 | ug/l | ug/l | 974 | 254 | 94% | name+unit+values | 0 | [0.1, 0.16, 0.24, 0.36, 0.55, 0.82, 1.57, 3.19, 9.43] |  | A[863] |  |  |  |  |  |
+| 72 | 11663 | umol/l | umol/l | 294 | 219 | 37% | name+unit+values | 0 | [0.05, 0.09, 0.13, 0.2, 0.29, 0.45, 0.64, 0.98, 1.54] |  | A[147] |  |  |  |  |  |
+| 73 | 11663 |  |  | 507 | 353 | 63% | name | 100 |  |  |  | BELOW 97% |  |  |  |  |
+| 74 | 11664 |  |  | 764 | 727 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 75 | 11751 |  |  | 143 | 134 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 76 | 11752 |  |  | 143 | 135 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 77 | 11753 |  |  | 143 | 134 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 78 | 11784 | nmol/l | nmol/l | 211 | 181 | 95% | name+unit+values | 0 | [0.2, 0.3, 0.3, 0.4, 0.5, 0.6, 0.7, 1, 3] |  | A[161] |  |  |  |  |  |
+| 79 | 14021 |  |  | 203 | 176 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 80 | 14025 | mg/l | mg/l | 110 | 51 | 100% | name+unit | 3.64 |  |  |  |  |  |  |  |  |
+| 81 | 14078 | ug/l | ug/l | 113 | 31 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  |
+| 82 | 14125 | e9/l | e9/l | 164 | 95 | 100% | name+unit+values | 0 | [2.22, 5.4, 10.4, 15.26, 19.37, 24.24, 29.03, 38.85, 59.88] |  | A[139] |  |  |  |  |  |
+| 83 | 14175 | ug/l | ug/l | 116 | 7 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  |
+| 84 | 14228 |  |  | 256 | 140 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 85 | 14272 | e9/l | e9/l | 84724 | 9616 | 100% | name+unit+values | 0 | [1.08, 1.73, 2.24, 2.73, 3.24, 3.83, 4.61, 5.76, 8.02] | AF[1.5,6.7] AM[1.5,6.7] | A[25759] |  |  |  |  |  |
+| 86 | 14272 |  |  | 317 | 221 | 0% | name | 100 |  | AF[1.5,6.7] AM[1.5,6.7] | A[13] |  |  |  |  |  |
+| 87 | 14273 | e9/l | e9/l | 681 | 511 | 91% | name+unit+values | 0 | [0.07, 0.11, 0.15, 0.17, 0.22, 0.26, 0.34, 0.46, 0.66] |  | A[157] |  |  |  |  |  |
+| 88 | 14286 | ng/l | ng/l | 219 | 213 | 100% | name+unit+values | 0 | [3823, 5303, 6056, 6866, 7531, 8384, 9368, 10070, 12390] |  |  |  |  |  |  |  |
+| 89 | 14288 |  |  | 202 | 182 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 90 | 14346 | g/l | g/l | 3889 | 1671 | 100% | name+unit+values | 0 | [35.3, 38.3, 40.1, 41.4, 42.6, 43.6, 44.6, 45.8, 47.5] | AF[41.9,53.5] AM[41.9,53.5] | A[1630] |  |  |  |  |  |
+| 91 | 14347 | g/l | g/l | 3883 | 1667 | 99% | name+unit+values | 0 | [1.3, 1.5, 1.6, 1.6, 1.7, 1.8, 1.9, 2.1, 2.5] | AF[1,2.1] AM[1,2.1] | A[629] |  |  |  |  |  |
+| 92 | 14348 | g/l | g/l | 3880 | 1670 | 99% | name+unit+values | 0 | [5.5, 5.9, 6.3, 6.6, 6.8, 7.2, 7.5, 7.9, 8.7] | AF[5.1,8.1] AM[5.1,8.1] | A[790] |  |  |  |  |  |
+| 93 | 14349 | g/l | g/l | 3880 | 1669 | 99% | name+unit+values | 0 | [3.6, 3.8, 4, 4.2, 4.4, 4.5, 4.7, 5, 5.3] | AF[3.8,5.8] AM[3.8,5.8] | A[730] |  |  |  |  |  |
+| 94 | 14350 | g/l | g/l | 3880 | 1669 | 99% | name+unit+values | 0 | [1.8, 2.1, 2.2, 2.4, 2.6, 2.8, 3.1, 3.6, 4.8] | AF[0.9,3.4] AM[0.9,3.4] | A[826] |  |  |  |  |  |
+| 95 | 14351 | g/l | g/l | 3880 | 1669 | 99% | name+unit+values | 0 | [3.5, 5, 6.2, 7.1, 8, 8.9, 10.2, 12, 16.5] | AF[4.7,12.2] AM[4.7,12.2] | A[1407] |  |  |  |  |  |
+| 96 | 14352 | g/l | g/l | 3664 | 1529 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1.9, 4.3, 7.7, 14.5] | AF[,0] AM[,0] | A[1462] |  |  |  |  |  |
+| 97 | 14353 | g/l | g/l | 627 | 391 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | A[38] |  |  |  |  |  |
+| 98 | 14354 | g/l | g/l | 524 | 362 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  |  |  |
+| 99 | 14355 | g/l | g/l | 216 | 177 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  |  |  |
+| 100 | 14401 | ug/l | ug/l | 111 | 55 | 100% | name+unit | 0 |  |  | A[15] |  |  |  |  |  |
+| 101 | 14416 |  |  | 103 | 90 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 102 | 14584 |  |  | 108 | 106 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 103 | 14585 |  |  | 202 | 197 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 104 | 14586 |  |  | 202 | 197 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 105 | 14587 |  |  | 202 | 197 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 106 | 14588 |  |  | 201 | 196 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 107 | 14589 |  |  | 202 | 197 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 108 | 14590 |  |  | 202 | 197 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 109 | 14591 |  |  | 202 | 197 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 110 | 14592 |  |  | 202 | 197 | 100% | name | 96.04 |  |  |  |  |  |  |  |  |
+| 111 | 14593 |  |  | 202 | 197 | 100% | name+values | 28.71 | [11, 11, 11, 11, 15, 137, 1415, 1515, 1520] |  |  |  |  |  |  |  |
+| 112 | 14594 |  |  | 202 | 197 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 113 | 14595 |  |  | 202 | 197 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 114 | 30431 |  |  | 1294 | 470 | 100% | name | 100 |  |  |  | NEG 10% |  |  |  |  |
 

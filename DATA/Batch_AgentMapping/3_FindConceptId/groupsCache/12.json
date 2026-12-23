@@ -1,0 +1,519 @@
+{
+  "rows": [
+    {
+      "row_id": 537,
+      "omop_concept_id": "3008855",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Peritoneal fluid",
+      "reasoning": "Leukocytes other/Leukocytes bcs 'leukmuu' (muut leukosyytit = other leukocytes) ; [%] bcs UNIT is '%' and values 4-70 ; in Peritoneal fluid bcs 'as-' prefix (ascitic fluid)",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "46234826",
+          "reason": "Other cells/Leukocytes in Peritoneal fluid by Manual count is slightly more frequent in OHDSI, though 'leukmuu' specifically names other leukocytes and no manual method is stated"
+        }
+      ]
+    },
+    {
+      "row_id": 538,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs 'leuc' ; [#/volume] bcs UNIT 'e9/l', values 4.6-11.2 and ref AF/AM/MF [3.4,8.2] ; in Blood bcs 'b-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 539,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs 'leuc' ; [#/volume] bcs values 4.4-14.6 matching 10*9/L ; in Blood bcs 'b-' prefix ; '-v' suffix unclear (decoded free/unconjugated is implausible for leukocytes)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unit is missing and local '-v' suffix meaning (possibly venous) is unconfirmed"
+        }
+      ]
+    },
+    {
+      "row_id": 540,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs values 5.2-13.5 matching 10*9/L ; in Blood bcs 'b-' prefix ; '-hoi' local suffix unexplained",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unit is missing and local '-hoi' suffix meaning is unconfirmed"
+        }
+      ]
+    },
+    {
+      "row_id": 541,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs UNIT 'e9/l', values 4.8-11.9 and ref [3.4,8.2] ; in Blood bcs 'b-' prefix ; '-pt' likely rapid/POCT test",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 542,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs values 4.9-12.3 and ref [3.4,8.2] matching 10*9/L ; in Blood bcs 'b-' prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unit is missing and '-pt' suffix is unconfirmed, though values and reference range match 10*9/L"
+        }
+      ]
+    },
+    {
+      "row_id": 543,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs values 4.5-13.4 matching 10*9/L ; in Blood bcs 'b-' prefix ; '/pi' likely pikatesti (rapid test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unit is missing and '/pi' suffix meaning is unconfirmed"
+        }
+      ]
+    },
+    {
+      "row_id": 544,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs 'leukos' ; [#/volume] bcs UNIT 'e9/l' ; in Blood bcs 'b-' prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Observed deciles (14.8-63.3) are unusually high for Blood leukocytes in e9/l and 'os' could indicate a fraction (%) or a selected hematology/leukocytosis cohort"
+        }
+      ]
+    },
+    {
+      "row_id": 545,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs UNIT 'e9/l', values 4.7-11.1 and ref [3.3,8.2] ; in Blood bcs 'b-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 546,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs UNIT 'e9/l', values 4.2-14.6 and ref [3.4,8.2] ; in Blood bcs 'b-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 547,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs UNIT 'e9/l', values 4.6-12.7 and ref [3.4,8.2] ; in Blood bcs 'b-' prefix ; 'vt' denotes vieritesti (POC)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 548,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs 'neu/abs' (absolute neutrophils) ; [#/volume] bcs UNIT 'e9/l' and values 1.9-6.2 ; in Blood bcs 'b-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 549,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs 'neutab' (neutrophils absolute) ; [#/volume] bcs UNIT 'e9/l' and values 2.34-6.63 ; in Blood bcs 'b-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 550,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs 'neutabs' (neutrophils absolute) ; [#/volume] bcs UNIT 'e9/l', values 1.9-6.7 and ref [1.7,7] ; in Blood bcs 'b-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 551,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs UNIT 'e9/l' and values 5-14 ; in Blood bcs 'cb-' denotes capillary blood and no Capillary blood concept is in the candidate list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Prefix 'cb-' specifies Capillary blood, which is missing from the candidate list; general Blood is the closest available specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 552,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs values 5-15.2 matching 10*9/L ; in Blood bcs 'cb-' denotes capillary blood and no Capillary blood concept is in the candidate list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unit is missing and 'cb-' specifies Capillary blood, which is missing from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 553,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs 'leuc' ; [Presence] bcs value_missing_p 100 and pos_neg_p 'NEG 3%' ; in Urine bcs no specimen stated in code, inferred from qualitative non-numeric leukocyte dipstick pattern",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix is stated in 'leuc', so Urine is inferred rather than explicit"
+        }
+      ]
+    },
+    {
+      "row_id": 554,
+      "omop_concept_id": "3044435",
+      "omop_concept_name": "Leukocytes [#/volume] in Cerebral spinal fluid --3rd tube",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs UNIT 'e6/l' and values 0-7 ; in Cerebral spinal fluid bcs 'li-' prefix ; --3rd tube bcs '-3' suffix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 555,
+      "omop_concept_id": "3022840",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Cerebral spinal fluid",
+      "reasoning": "Leukocytes other/Leukocytes bcs 'leukmuu' (muut leukosyytit = other leukocytes) ; [%] bcs UNIT '%' and values 0-11 ; in Cerebral spinal fluid bcs 'li-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 556,
+      "omop_concept_id": "3029856",
+      "omop_concept_name": "Leukocytes [#/volume] in Peritoneal dialysis fluid",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs UNIT 'e6/l' ; in Peritoneal dialysis fluid bcs 'pd-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 557,
+      "omop_concept_id": "3038692",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Peritoneal dialysis fluid by Manual count",
+      "reasoning": "Leukocytes other/Leukocytes bcs 'leukmuu' (other leukocytes) ; [%] bcs UNIT '%' ; in Peritoneal dialysis fluid bcs 'pd-' prefix ; by Manual count bcs only available candidate for this analyte and specimen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code 'pd-leukmuu' does not state Manual count, but no methodless candidate exists in the candidate table"
+        }
+      ]
+    },
+    {
+      "row_id": 558,
+      "omop_concept_id": "3015094",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Pleural fluid",
+      "reasoning": "Leukocytes other/Leukocytes bcs 'leukmuu' (other leukocytes) ; [%] bcs UNIT '%' and values 2-54 ; in Pleural fluid bcs 'pf-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 559,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code 's-leu-eo' is too abbreviated/ambiguous to identify the analyte: lacks 'ab' (antibody) or 'hla' marker, '-eo' suffix is opaque, and there is no LongName, unit, or numeric values",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 560,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code 's-leu-es' is too abbreviated/ambiguous to identify the analyte: lacks 'ab' (antibody) or 'hla' marker, '-es' suffix is opaque, and there is no LongName, unit, or numeric values",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 561,
+      "omop_concept_id": "36660377",
+      "omop_concept_name": "HLA-A+B+C (class I) Ab [Presence] in Serum or Plasma by Immunoassay",
+      "reasoning": "HLA-A+B+C (class I) Ab bcs 'leuab1' (Finnish S-LeukAb1 = HLA class I antibodies) ; [Presence] bcs value_missing_p 100 and test_outcome 'A[119]' ; in Serum or Plasma bcs 's-' prefix ; by Immunoassay bcs only non-IgG class I presence candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055286",
+          "reason": "HLA-A+B+C (class I) IgG Ab [Presence] in Serum or Plasma by Immunoassay has higher record_count, though code does not specify IgG"
+        },
+        {
+          "omop_concept_id": "3048757",
+          "reason": "HLA-A+B+C (class I) Ab in Serum (%) if quantitative PRA were intended, though value_missing_p is 100"
+        }
+      ]
+    },
+    {
+      "row_id": 562,
+      "omop_concept_id": "43055285",
+      "omop_concept_name": "HLA-DP+DQ+DR (class II) IgG Ab [Presence] in Serum by Immunoassay",
+      "reasoning": "HLA-DP+DQ+DR (class II) Ab bcs 'leuab2' (Finnish S-LeukAb2 = HLA class II antibodies) ; [Presence] bcs value_missing_p 100 and test_outcome 'A[51]' ; in Serum bcs 's-' prefix ; IgG and by Immunoassay bcs only class II presence candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048411",
+          "reason": "HLA-DP+DQ+DR (class II) Ab in Serum (%) if quantitative PRA were intended, though value_missing_p is 100"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code 's-leuab2' does not specify IgG or Immunoassay, though no plainer class II [Presence] candidate exists in the table"
+        }
+      ]
+    },
+    {
+      "row_id": 563,
+      "omop_concept_id": "3042733",
+      "omop_concept_name": "HLA Ab [Presence] in Serum",
+      "reasoning": "HLA Ab bcs 'leuk-ab' (Finnish S-LeukAb typically denotes HLA antibodies) ; [Presence] bcs '-o' suffix and value_missing_p 100 ; in Serum bcs 's-' prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001307",
+          "reason": "Neutrophil Ab [Presence] in Serum if S-Leuk-AbO tests granulocyte/neutrophil antibodies rather than HLA"
+        }
+      ]
+    },
+    {
+      "row_id": 564,
+      "omop_concept_id": "3042733",
+      "omop_concept_name": "HLA Ab [Presence] in Serum",
+      "reasoning": "HLA Ab bcs 'leukab' (Finnish S-LeukAb typically denotes HLA antibodies) ; [Presence] bcs value_missing_p 100 and no unit ; in Serum bcs 's-' prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001307",
+          "reason": "Neutrophil Ab [Presence] in Serum if granulocyte antibodies are included"
+        },
+        {
+          "omop_concept_id": "3049683",
+          "reason": "HLA Ab panel - Serum if S-LeukAb is an order bundle"
+        }
+      ]
+    },
+    {
+      "row_id": 565,
+      "omop_concept_id": "36660377",
+      "omop_concept_name": "HLA-A+B+C (class I) Ab [Presence] in Serum or Plasma by Immunoassay",
+      "reasoning": "HLA-A+B+C (class I) Ab bcs 'leukab1' (Finnish S-LeukAb1 = HLA class I antibodies) ; [Presence] bcs value_missing_p 100 and no unit ; in Serum or Plasma bcs 's-' prefix ; by Immunoassay bcs only non-IgG class I presence candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055286",
+          "reason": "HLA-A+B+C (class I) IgG Ab [Presence] in Serum or Plasma by Immunoassay has higher record_count, though IgG is not stated"
+        },
+        {
+          "omop_concept_id": "3048757",
+          "reason": "HLA-A+B+C (class I) Ab in Serum (%) if quantitative"
+        }
+      ]
+    },
+    {
+      "row_id": 566,
+      "omop_concept_id": "43055285",
+      "omop_concept_name": "HLA-DP+DQ+DR (class II) IgG Ab [Presence] in Serum by Immunoassay",
+      "reasoning": "HLA-DP+DQ+DR (class II) Ab bcs 'leukab2' (Finnish S-LeukAb2 = HLA class II antibodies) ; [Presence] bcs value_missing_p 100 and no unit ; in Serum bcs 's-' prefix ; IgG and by Immunoassay bcs only class II presence candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048411",
+          "reason": "HLA-DP+DQ+DR (class II) Ab in Serum (%) if quantitative"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code 's-leukab2' does not state IgG or Immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 567,
+      "omop_concept_id": "3042733",
+      "omop_concept_name": "HLA Ab [Presence] in Serum",
+      "reasoning": "HLA Ab bcs 'leukab' (Finnish S-LeukAb typically denotes HLA antibodies) ; [Presence] bcs value_missing_p 100 and no unit ; in Serum bcs 's-' prefix ; 'w' local suffix unexplained",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001307",
+          "reason": "Neutrophil Ab [Presence] in Serum if granulocyte antibodies"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Meaning of trailing 'w' in 's-leukabw' is unclear"
+        }
+      ]
+    },
+    {
+      "row_id": 568,
+      "omop_concept_id": "3049683",
+      "omop_concept_name": "HLA Ab panel - Serum",
+      "reasoning": "HLA Ab panel bcs 'leukpra' (Finnish S-LeukPRA = HLA panel reactive antibodies) and value_missing_p 100 with N[57] ; in Serum bcs 's-' prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3043889",
+          "reason": "HLA Ab in Serum (%) if quantitative PRA% were reported, though value_missing_p is 100"
+        },
+        {
+          "omop_concept_id": "3042733",
+          "reason": "HLA Ab [Presence] in Serum if qualitative presence result"
+        }
+      ]
+    },
+    {
+      "row_id": 569,
+      "omop_concept_id": "3013794",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Synovial fluid",
+      "reasoning": "Leukocytes other/Leukocytes bcs 'leukmuu' (other leukocytes) ; [%] bcs UNIT '%' and values 2-47 ; in Synovial fluid bcs 'sy-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 570,
+      "omop_concept_id": "3013794",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Synovial fluid",
+      "reasoning": "Leukocytes other/Leukocytes bcs 'leukmuu' (other leukocytes) ; [%] bcs values 0-47 matching percentage ; in Synovial fluid bcs 'sy-' prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unit is missing and value_missing_p is 46.36%, though values 0-47 match %"
+        }
+      ]
+    },
+    {
+      "row_id": 571,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs 'leuk' ; [Presence] bcs '-0' (typo for '-O' qualitative), value_missing_p 90.49%, pos_neg_p 'POS 19%, NEG 32%' and ordinal 0-4 values ; in Urine bcs 'u-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 572,
+      "omop_concept_id": "3018095",
+      "omop_concept_name": "Leukocytes [#/volume] in Urine",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs UNIT 'e6/l', values 0.9-598.2 and ref [,10] ; in Urine bcs 'u-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 573,
+      "omop_concept_id": "3018095",
+      "omop_concept_name": "Leukocytes [#/volume] in Urine",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs ref AF/AM/MF [,10] matching 10*6/L ; in Urine bcs 'u-' prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unit and numeric values are missing, though reference range [,10] matches 10*6/L"
+        }
+      ]
+    },
+    {
+      "row_id": 574,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Suffix '-de' in 'u-leuk-de' is unidentified and observed values [984-1269] form a tight distribution incompatible with urine leukocyte counts in 10*6/L or qualitative presence; quantity/analyte cannot be settled",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 575,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs 'leuk' ; [Presence] bcs value_missing_p 100, pos_neg_p 'NEG 56%' and test_outcome 'A[1201]' ; in Urine bcs 'u-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 576,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs 'leuk' ; [Presence] bcs '-o' suffix, value_missing_p 99.96 and pos_neg_p 'POS 36%, NEG 62%' ; in Urine bcs 'u-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 577,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs 'leuk' ; [Presence] bcs '-ov' ('-o' qualitative), value_missing_p 97.56 and pos_neg_p 'POS 48%, NEG 52%' ; in Urine bcs 'u-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 578,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs 'leuk' ; [Presence] bcs pos_neg_p 'POS 29%, NEG 69%' (98% POS+NEG) and value_missing_p 99.79 ; in Urine bcs 'u-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 579,
+      "omop_concept_id": "3018095",
+      "omop_concept_name": "Leukocytes [#/volume] in Urine",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs values 0.5-387.7 matching 10*6/L (value_missing_p 4.29) ; in Urine bcs 'u-' prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unit is missing and trailing 'b' in 'u-leukb' is unexplained"
+        }
+      ]
+    },
+    {
+      "row_id": 580,
+      "omop_concept_id": "3018095",
+      "omop_concept_name": "Leukocytes [#/volume] in Urine",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs UNIT 'e6/l' and values 1-958 ; in Urine bcs 'u-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 581,
+      "omop_concept_id": "3018095",
+      "omop_concept_name": "Leukocytes [#/volume] in Urine",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs UNIT 'e6/l', values 1-550 and ref [,10] ; in Urine bcs 'u-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 582,
+      "omop_concept_id": "3018095",
+      "omop_concept_name": "Leukocytes [#/volume] in Urine",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs ref AF/AM [,10] and pos_neg_p 'ABOVE 37%' (limit-censored numbers) ; in Urine bcs 'u-' prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unit and un-censored values are missing, though ref [,10] and ABOVE 37% indicate quantitative 10*6/L"
+        }
+      ]
+    },
+    {
+      "row_id": 583,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs 'leuk' ; [Presence] bcs '-o' suffix, value_missing_p 100 and pos_neg_p 'POS 29%, NEG 71%' ; in Urine bcs 'u-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 12, 44 of 47 rows could be mapped, mostly covering leukocytes in blood, urine, and body fluids, plus HLA/leukocyte antibodies in serum. Three rows were left unmapped: `s-leu-eo` (559) and `s-leu-es` (560) lack an antibody (`ab`) marker and have opaque `-eo`/`-es` suffixes with no numeric values or `LongName`, and `u-leuk-de` (574) has an unexplained `-de` suffix and tightly clustered values `[984..1269]` inconsistent with urine leukocyte counts or qualitative presence. Candidate gaps were seen in four places: `Leukocytes [#/volume] in Capillary blood` was absent despite being requested for `cb-leuk-hy` (551-552, mapped to general `Blood`), a methodless `Leukocytes other/Leukocytes in Peritoneal dialysis fluid` was missing for `pd-leukmuu` (557, forcing `by Manual count`), a non-IgG/methodless `HLA-DP+DQ+DR (class II) Ab [Presence] in Serum` was missing for `s-leuab2`/`s-leukab2` (562, 566), and no `Leukocyte Ab [Presence] in Serum` concept exists (Finnish `S-LeukAb` was mapped to `HLA Ab`). Note also that `li-leuk-3` (554) specifically denotes the 3rd CSF tube (`3044435`), which the earlier pass's plain CSF guess missed, and `u-leuk.` (578) was settled as `[Presence]` by `POS 29%, NEG 69%` despite having a few numeric deciles."
+}

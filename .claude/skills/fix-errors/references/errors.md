@@ -14,7 +14,7 @@ warning. The rows are written in the format of `references/tableFormats.md` (`sc
 
 - `IGNORE` / `UNDECIDED`: the `ignore_undecided` flag of `mapping.tsv`, set with an `ignore_undecided_reason`,
   whatever errors the pair has. `UNDECIDED`: errors that could not be fixed yet (**Leave undecided**); `IGNORE`: a
-  person decided to leave the pair out (**Ignore mapping**).
+  person decided to leave the pair out, **set only by a person, by hand: the skill never sets, removes or edits it**.
 - `NOT-MAPPED`: `concept_id` = `0`, no concept yet: **Map** (or **Fix unit** first).
 - `ERROR:<reason>`: a `concept_id` in which the pipeline finds an error: the scenarios of the reason, below.
 - `MAPPED`: a `concept_id` and no error. Its values are compared (and may be a case: "Value").
@@ -35,7 +35,7 @@ and used as references.
 | **Overwrite target unit** | `harmonisedUnitOverwrite.tsv`: one row per concept (and its conversions) | the target unit of the concept is missing or wrong | converted to the new unit |
 | **Ignore warning `<label>`** | `ignore` = `TRUE` in the `_warning.tsv` of the finding | the finding was reviewed and the mapping is right | `MAPPED`, compared |
 | **Leave undecided** | `mapping.tsv`: `ignore_undecided` = `UNDECIDED` and an `ignore_undecided_reason` (what is wrong, what was tried); the `concept_id` stays | the errors cannot be fixed with the evidence at hand | `UNDECIDED`, not compared |
-| **Ignore mapping** | `mapping.tsv`: `ignore_undecided` = `IGNORE` and an `ignore_undecided_reason` (reuse an existing reason when it fits) | no correct mapping exists, or not a lab test (a decision of a person) | `IGNORE`, not compared |
+| **Suggest IGNORE** (a Leave undecided) | `mapping.tsv`: `ignore_undecided` = `UNDECIDED` and `ignore_undecided_reason` = `Suggest IGNORE (<existing IGNORE reason that fits>): <evidence>`. **Never `IGNORE`: only a person sets it, by hand** | no correct mapping exists, or not a lab test | `UNDECIDED`, not compared, until a person sets `IGNORE` |
 
 - **Rules go to the property first.** A conversion is added to the property (`context` = `has_property`), so it
   holds for all its concepts. Only when the property rule would have side effects (it changes other pairs of the
@@ -43,8 +43,8 @@ and used as references.
   deleted.
 - **Ignore warning** only for the warning of the case, and only with evidence that the difference is real (a
   Finnish source, or a comparison the data supports), never from background knowledge alone.
-- **Leave undecided** when no other scenario is reliable; **Ignore mapping** when the evidence points to it (a lost
-  ignore, below; a code that is not a lab test). Never leave a pair the scenario edits at `concept_id` = `0` with no
+- **Leave undecided** when no other scenario is reliable; **Suggest IGNORE** when the evidence points to IGNORE (a
+  lost ignore, below; a code that is not a lab test). **Never set `IGNORE`**: it is a person's decision, by hand. Never leave a pair the scenario edits at `concept_id` = `0` with no
   flag (`NOT-MAPPED`) as an outcome, and never set a flag without its reason.
 - **Decisions for you**: every new `concept_id` (Map, Remap), every `ignore_undecided` set (Leave undecided, Ignore
   mapping) and every Ignore warning.
@@ -79,7 +79,9 @@ concept with no Group is compared with the other pairs of the same concept (`ref
 (unless ignored).
 
 **Precedents.** Earlier decisions are evidence: the `TRUE` rows of a warning table, the `ignore_undecided_reason`s
-of the same `TEST_NAME` or concept, the mapping of the siblings. Check that a precedent fits the case before following it: a
+of the same `TEST_NAME` or concept, the mapping of the other pairs of its batch group (`showGroup.py`), the earlier
+values of the row (`showHistory.py`: never set a row back to a value it had without showing the reason for the
+change wrong). Check that a precedent fits the case before following it: a
 precedent can itself be wrong.
 
 ## Reading a unit
@@ -92,35 +94,47 @@ pH, specific gravity. `miu/l` and `mu/l` are the same unit for WHO-calibrated ho
 (-3, -1, 2, 3) is a factor of 10^n: a unit or conversion problem, not a different test. Near ±0.3 is a factor 2; a
 molar mass factor (e.g. 88.4 for creatinine, `log10` 1.95) points to mass against moles.
 
+The scripts take the `has_property` names of `targetTable.tsv`, not the LOINC text in brackets: `Mass Concentration`
+([Mass/volume]), `Substance Concentration` ([Moles/volume]), `Catalytic Concentration`, `Arbitrary Concentration`,
+`Number Concentration` ([#/volume]), `Mass Fraction`, `Number Fraction`, `Volume Fraction`, `Log molar concentration`
+(pH), `Relative time` (INR) (e.g. `findConcepts.py cholesterol ldl --property "Substance Concentration"`).
+
 ## Mapping
 
 ### MISSING
 - Flagged in: `mapping_status` = `MISSING` (only in the step 5 table: step 4 builds its rows from `mapping.tsv`).
-- First check: how the same stem is mapped, by unit (`showPairs.py`, "Same stem, mapping by unit" and "Mapped
-  pairs per concept"). When the pairs of the analyte and unit sit on one concept and the deciles match, **Map** to
-  it. When the `TEST_NAME` has a mapped unit whose deciles match, **Fix unit** to that unit (e.g.
+- First check: the batch mapping of the pair, when it has one (`showPairs.py`: confidence, reason, alternatives),
+  and how the other pairs of its batch group are mapped (`showGroup.py`). When the pairs of the analyte and unit sit
+  on one concept and the deciles match, **Map** to it. When the `TEST_NAME` has a mapped unit whose deciles match, **Fix unit** to that unit (e.g.
   `pt-gfreepi[form]` -> `ml/min/173m2`): `mapping.tsv` needs no edit.
-- Scenarios: **Map**; **Fix unit** (+ **Map** when the fixed unit is not mapped); **Ignore mapping** (not a lab test,
+- A pair with no unit but with values (`value_missing_p` under 100): **Fix unit** to the unit of the same test (its
+  deciles); a Map with no unit ends `Error: values with missing units`.
+- **Fix unit or Map:** Fix unit when the same `TEST_NAME` is already mapped with a valid unit and the unit of the
+  pair has no rule for the property (`showUnitRules.py <concept> --unit <unit>`: e.g. `s-ph[1]` -> `ph`, since pH has a
+  rule only for `ph`); Map when the unit of the pair is valid for the property (a rule exists, or the target unit).
+  A Map to a concept with no rule for the unit ends `ERROR:PropertyUnitMismatch`: check the rule before testing.
+- Scenarios: **Map**; **Fix unit** (+ **Map** when the fixed unit is not mapped); **Suggest IGNORE** (not a lab test,
   a panel, a procedure, sample metadata such as bladder time); **Leave undecided** (a row with `concept_id` `0` and
   the reason, when no concept can be concluded).
 - Before mapping, check that the row was not there before (`git log -S '<TEST_NAME>	<UNIT>' -- DATA/2_Harmonisation/mapping.tsv`
-  and `unitFix.tsv`): a plain Map can silently reverse an earlier Ignore mapping.
+  and `unitFix.tsv`): a plain Map can silently reverse an earlier IGNORE of a person.
 - If `unitFix.tsv` already fixes it (validation WARNING "TEST_NAME + UNIT is used downstream"), map the fixed
   `UNIT`.
 - Pitfalls: two concepts that differ only in the method can both have mapped pairs (e.g. RDW 3002385 and 3019897
-  "by Automated count"): take the one most siblings of the same stem use, and say so. Keep the pair in the same
-  Group as its siblings when it is the same test.
+  "by Automated count"): take the one the pairs of the same test in its batch group use (`showGroup.py`), and say so.
+  Keep the pair in the same LOINC Group as those pairs when it is the same test.
 
 ### NOT-MAPPED
 - Flagged in: `mapping_status` = `NOT-MAPPED`: the row of `mapping.tsv` has `concept_id` = `0`.
-- First check: as for MISSING (the same stem by unit, the mapped pairs per concept). A row that had a candidate
+- First check: as for MISSING (the batch reason and alternatives, the pairs of its batch group; the batch leaves
+  `concept_id` `0` when no candidate was right, and its group reflection often says why: `showGroup.py`). A row that had a candidate
   concept before the change of the mapping model (`APPROVED` = `FALSE`) lost it: find it in the history
   (`git log -S '<TEST_NAME>	<UNIT>' -- DATA/2_Harmonisation/mapping.tsv`, then `git show <hash>:DATA/2_Harmonisation/mapping.tsv`)
   and test it as a candidate, never assume it.
 - Lost ignore: a NOT-MAPPED row with no flag, whose `TEST_NAME` or concept has other rows flagged with a reason
-  (`showPairs.py` notes it), is usually an ignore that was lost. **Ignore mapping** with that reason is then the
-  recommended scenario, when the reason fits the pair.
-- Scenarios: **Map**; **Fix unit**; **Ignore mapping**; **Leave undecided**.
+  (`showPairs.py` notes it), is usually an ignore that was lost. **Suggest IGNORE** with that reason is then the
+  recommended scenario, when the reason fits the pair (a person sets the `IGNORE`).
+- Scenarios: **Map**; **Fix unit**; **Suggest IGNORE**; **Leave undecided**.
 - Pitfalls: mapping makes the pair compared, and it may show a values problem. If the mapping is right, report the
   values problem (another case) rather than fixing it here. Mapping to a concept that can never be compared (no
   target unit, no Group, e.g. a SNOMED observation) needs a reason to be worth it.
@@ -128,7 +142,7 @@ molar mass factor (e.g. 88.4 for creatinine, `log10` 1.95) points to mass agains
 ### ERROR:MissingConceptId
 - Flagged in: `mapping_status`; the `concept_id` of `mapping.tsv` is not in `targetTable.tsv`.
 - Scenarios: **Remap** (the replacement: `hecate.py concept <id>`, "Concept replaced by" / "Maps to");
-  **Leave undecided**; **Ignore mapping**.
+  **Leave undecided**; **Suggest IGNORE**.
 - Note: the validation of step 4 stops the pipeline on a `concept_id` that is not in the target, so this status does
   not reach the step outputs today (it is to be created upstream).
 
@@ -146,12 +160,16 @@ molar mass factor (e.g. 88.4 for creatinine, `log10` 1.95) points to mass agains
 ### ERROR:SpecimenMismatch
 - Flagged in: `testname_specimen_mismatch_warning.tsv` (`ignore` = `FALSE`); the prefix against
   `DATA/2_Harmonisation/specimenSystems.tsv`.
-- First check: the siblings of the stem per concept (`showPairs.py`). A concept of the same name with a qualifier
-  in the system (`Blood^Fetus`, `Blood cord`) is usually a wrong pick among near-identical names: **Remap** to the
-  plain concept the siblings use.
+- First check: the concepts the pairs of the same test **and the same prefix** use (`showGroup.py`, then
+  `findConcepts.py <analyte> --system <system of the prefix>` and `showPairs.py <concept_id>`), and the alternatives of
+  the pair. A sibling that differs only by its prefix (`ab-` for a `vb-` pair) is not the model. A batch `reason` that
+  names another prefix than the pair's (copied from a group sibling) is wrong, whatever its confidence. A concept of the same name with a qualifier in the system (`Blood^Fetus`, `Blood cord`)
+  is usually a wrong pick among near-identical names: **Remap** to the plain concept those pairs use.
 - Scenarios: **Remap** to the same component + property in a system of the prefix (`findConcepts.py ...
   --system`); **Ignore warning SpecimenMismatch** (a LOINC convention, or no concept of the right system).
 - Outside evidence settles the specimen of the lab code (e.g. `P -TT-INR` is citrate plasma).
+- Remap every unit of the `TEST_NAME` that is on the same wrong concept in one scenario: a remap of one unit alone
+  leaves the `TEST_NAME` on two concepts of one property (`SharedProperty`).
 - Pitfalls: the values may agree whatever the specimen; a remap moves the references of both the old and the new
   concept or Group. A wrong row of `specimenSystems.tsv` itself is a change of that table, not an Ignore warning:
   report it.
@@ -161,12 +179,22 @@ molar mass factor (e.g. 88.4 for creatinine, `log10` 1.95) points to mass agains
 ### ERROR:PropertyUnitMismatch
 - Flagged in: `testname_unit_property_missmatch_warning.tsv`; no rule of `unitHarmonisation.tsv` for the
   property (or concept) + `UNIT`.
-- First check: how the other pairs of the same analyte and unit are mapped (`showPairs.py`, mapped pairs per
-  concept). When they use another concept that has a rule for this unit (e.g. HbA1c in mmol/mol on 3004410 with the
+- First check: how the other pairs of the same analyte and unit are mapped: the pairs of its batch group
+  (`showGroup.py <pair>`), and the concepts of the property the unit implies (`findConcepts.py <analyte> --property
+  <has_property>`; `showPairs.py <concept_id>` for their pairs). When they use another concept that has a rule for this unit (e.g. HbA1c in mmol/mol on 3004410 with the
   concept rule `(X+23.50)/10.93`), **Remap** to it. The unit alone can point to the current concept and still be
   the wrong choice.
 - Scenarios: **Remap**; **Fix unit**; **Add conversion** (the unit is right for the property); **Ignore warning
-  PropertyUnitMismatch**.
+  PropertyUnitMismatch**; **Suggest IGNORE** (a lost ignore, see below).
+- A remap can need a rule too: check `showUnitRules.py <new concept> --unit <UNIT>` before testing. A CONFLICT there
+  (a concept rule over the property rule with a factor 10^n) is fixed in the same scenario: a remap alone lands on a
+  DISAGREE with `log10_D5` near a whole number (`compareWithHead.py` says so). When the unit is
+  a synonym of the right concept's unit (`pg/cell` for `pg`), Remap + a property rule `<property> <UNIT> <unit> 1`;
+  Fix unit to that unit is the equivalent alternative (prefer the rule: it keeps the row and its batch columns).
+- **Lost ignore, any status:** a row with a concept and no flag, whose siblings of the same batch group and unit
+  are `IGNORE` with a reason that fits (`showGroup.py --full`), is a lost ignore as under NOT-MAPPED; an empty batch
+  `reason` on a row whose siblings all have one is a hint. **Suggest IGNORE** with the siblings' reason, tested and
+  listed under Decisions for you.
 - Pitfalls: a count (`e9/l`) against a fraction (`%`) is another concept, not a conversion. A concept with no
   Group leaves the pair compared only with its own concept.
 
@@ -176,7 +204,9 @@ molar mass factor (e.g. 88.4 for creatinine, `log10` 1.95) points to mass agains
 - First check:
   - "has no target unit": look at the Group siblings (`showUnitRules.py <concept>`). When they all have the same
     `harmonisedUnitOverwrite.tsv` row and only this concept lacks it, copy the row with the same note. A concept with
-    no unit from anywhere (SNOMED, not in lab2clean) also needs a concept rule `<concept_id> <UNIT> <unit> 1`.
+    no Group: take the target unit of the other concepts of the same analyte (`findConcepts.py <analyte>`) and of the
+    other tests mapped to them. Add a concept rule `<concept_id> <UNIT> <unit> 1` only when no property rule from the
+    `UNIT` to the chosen unit exists.
   - no rule: many mapped pairs of several tests with the same missing unit means one missing property rule. Find
     the analogous rule (`showUnitRules.py <property> --unit <UNIT>`, e.g. `mu/l -> 10*-3.[iU]/L x 1` for a missing
     `miu/l`).
@@ -208,17 +238,23 @@ molar mass factor (e.g. 88.4 for creatinine, `log10` 1.95) points to mass agains
 ### Values mismatch (KS WARNING / DISAGREE, median shift)
 - Flagged in: `ks_test_warning.tsv` (`KS` over 0.5, or |`log10_D5`| from 0.3 with `log10_D5_warning`);
   thresholds in `DATA/settings.yaml`.
+- Siblings here are the reference (the pairs of its concept or LOINC Group, `showReference.py`, `showPairs.py
+  <group_concept_id>`), not the batch group: a batch group gathers similar names, a reference the same measurement.
 - First check:
   - the reference (`showReference.py`): with 2-3 pairs, one wrong pair can make right pairs disagree. When the
     pair is right and another pair of its reference is off, fix that pair instead;
-  - the raw deciles of the pair against the raw deciles of its siblings (`showPairs.py`). When they match and only
+  - the raw deciles of the pair against the raw deciles of the other pairs of its concept (`showPairs.py <concept_id>`). When they match and only
     the harmonised values are off, the conversion is wrong (**Fix conversion**); when the raw values are off by the
     same factor, the unit is wrong (**Fix unit**);
   - a concept rule that overrides the property rule with another factor (`showUnitRules.py`, CONFLICT, a ratio of
-    10^n): delete it (the property rule applies), or correct it.
+    10^n or 2): delete it (the property rule applies), or correct it. Run it on the concept of the pair and on the
+    concepts of the reference pairs (a doubled reference makes a right pair disagree).
 - Scenarios: **Fix unit** or **Fix conversion** (`log10_D5` near a whole number or a molar mass); **Remap**
   (another specimen or test); **Overwrite target unit** (no pair agrees with the others); **Ignore warning
   ValuesMismatch** (a real difference: specimen, population, assay, a rapid test, with evidence).
+- **Ignore warning ValuesMismatch** keeps `harmonisation_values_status` as it is (WARNING or DISAGREE: only a
+  RangesMismatch ignore counts as passing). Write the expectation as `<pair>|MAPPED|` and check the `ignore` column;
+  the `setRow.py` table is `ValuesMismatch` (`RangesMismatch` for the range test).
 - Pitfalls: a DISAGREE pair is left out of the references; ignoring it puts it back and moves the other pairs. A
   Group that mixes specimens (e.g. Oxygen saturation 40654168: arterial, capillary, venous) has specimen-driven
   warnings that are not mapping errors. A pair near or below 0 (base excess) has no meaningful `log10_D5`.
@@ -232,6 +268,15 @@ molar mass factor (e.g. 88.4 for creatinine, `log10` 1.95) points to mass agains
 - Pitfalls: the ranges are means of the lab limits upstream; a low limit pulled toward 0 is not a unit problem.
   Ignoring a range warning changes only the status of that pair (ranges are not in the references of others).
 - Rerun from: 5 for the `ignore` flag.
+
+## Review of a MAPPED pair (the caller asks "is it right?")
+
+- First check: is the code a measurement at all (values, a property, a target unit, a Group)? A procedure (EKG,
+  imaging), a histology report or an admin field is not: **Suggest IGNORE** with the reason of the other rows of
+  its concept or group (`Diagnostic procedure, not lab test`, ...), tested, listed under Decisions for you.
+- Compare with the flags of the same concept and batch group (`showGroup.py --full`). When they are split (some
+  `IGNORE`, some `MAPPED`), the recommendation is medium at most, and the split is reported as a question of policy.
+- "Keep as is" is the untested alternative; say why it is or is not right.
 
 ## Not errors
 

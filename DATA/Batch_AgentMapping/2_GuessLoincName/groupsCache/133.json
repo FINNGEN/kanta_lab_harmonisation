@@ -1,0 +1,157 @@
+{
+  "rows": [
+    {
+      "row_id": 6087,
+      "loinc_name_guess": "CD19 cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 6088,
+      "loinc_name_guess": "NK cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 6089,
+      "loinc_name_guess": "NK cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 6090,
+      "loinc_name_guess": "NK cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 6091,
+      "loinc_name_guess": "NK cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 6092,
+      "loinc_name_guess": "B cells/100 lymphocytes in Blood"
+    },
+    {
+      "row_id": 6093,
+      "loinc_name_guess": "CD3 cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 6094,
+      "loinc_name_guess": "CD4 cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 6095,
+      "loinc_name_guess": "CD4 cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 6096,
+      "loinc_name_guess": "CD4 cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 6097,
+      "loinc_name_guess": "CD4 cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 6098,
+      "loinc_name_guess": "CD8 cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 6099,
+      "loinc_name_guess": "CD8 cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 6100,
+      "loinc_name_guess": "CD8 cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 6101,
+      "loinc_name_guess": "CD8 cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 6102,
+      "loinc_name_guess": "Blasts/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 6103,
+      "loinc_name_guess": "Blasts/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 6104,
+      "loinc_name_guess": "Blasts/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 6105,
+      "loinc_name_guess": "Blasts/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 6106,
+      "loinc_name_guess": "T cells.gamma delta in Small intestine"
+    },
+    {
+      "row_id": 6107,
+      "loinc_name_guess": "Blasts/100 leukocytes in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 6108,
+      "loinc_name_guess": "CD19 cells/100 lymphocytes in Blood"
+    },
+    {
+      "row_id": 6109,
+      "loinc_name_guess": "CD19 cells/100 lymphocytes in Blood"
+    },
+    {
+      "row_id": 6110,
+      "loinc_name_guess": "CD19 cells/100 lymphocytes in Blood"
+    },
+    {
+      "row_id": 6111,
+      "loinc_name_guess": "NK cells/100 lymphocytes in Blood"
+    },
+    {
+      "row_id": 6112,
+      "loinc_name_guess": "CD3 cells/100 lymphocytes in Blood"
+    },
+    {
+      "row_id": 6113,
+      "loinc_name_guess": "CD8 cells/100 lymphocytes in Blood"
+    },
+    {
+      "row_id": 6114,
+      "loinc_name_guess": "NK cells/100 lymphocytes in Blood"
+    },
+    {
+      "row_id": 6115,
+      "loinc_name_guess": "NK cells/100 lymphocytes in Blood"
+    },
+    {
+      "row_id": 6116,
+      "loinc_name_guess": "NK cells/100 lymphocytes in Blood"
+    },
+    {
+      "row_id": 6117,
+      "loinc_name_guess": "CD4 cells/100 lymphocytes in Blood"
+    },
+    {
+      "row_id": 6118,
+      "loinc_name_guess": "CD3 cells/100 lymphocytes in Blood"
+    },
+    {
+      "row_id": 6119,
+      "loinc_name_guess": "CD4 cells/100 lymphocytes in Blood"
+    },
+    {
+      "row_id": 6120,
+      "loinc_name_guess": "CD4 cells/100 lymphocytes in Blood"
+    },
+    {
+      "row_id": 6121,
+      "loinc_name_guess": "CD4 cells/CD8 cells [Ratio] in Blood"
+    },
+    {
+      "row_id": 6122,
+      "loinc_name_guess": "CD8 cells/100 lymphocytes in Blood"
+    },
+    {
+      "row_id": 6123,
+      "loinc_name_guess": "CD8 cells/100 lymphocytes in Blood"
+    },
+    {
+      "row_id": 6124,
+      "loinc_name_guess": "T cells/100 lymphocytes in Blood"
+    }
+  ],
+  "reflection": "This group highlights several recurring pitfalls in local Finnish lymphocyte-subset and differential codes: (1) False-positive prefix decoding on local descriptive names without a real specimen prefix: `b-solujenosuus` (6092) and `t-solujenosuus` (6124) share identical record and subject counts (`n=1037`, `n_subjects=471`) and represent B-cell and T-cell percentages of lymphocytes in blood, even though the automated decoder read `b-` as Blood and `t-` as Thrombocyte. (2) Mixed units inside a single unitless row: `b-nk` (6090) has deciles jumping from `0.73` (e9/l) to `87` (e6/l), which both resolve to `[#/volume]` in LOINC. (3) Misleading `analyte_meaning` lookup across prefixes: `b-t-cd4` and `b-t-cd8` (6094-6096, 6098-6100) inherit `Lymfosyytit, T-auttaja/estäjäsolujen osuus` from the `Ly-` table entry even though `B-` measures absolute concentration (`e6/l`, `e9/l`). (4) Specialized local histology code `la-t-solut` (6106) lacks a unit or values, leaving the exact LOINC property (e.g., per mm of epithelium vs per 100 epithelial cells) uncertain."
+}

@@ -15,9 +15,12 @@
 # The key must match exactly one row for --set and --delete, and none for --add (the new row is the key + --add
 # columns). COL= (no value) is an empty cell. A row of mapping is checked as step 4 does: concept_id is a number (0 =
 # not mapped yet; a new row with no concept_id gets 0), ignore_undecided is empty, IGNORE or UNDECIDED, and
-# ignore_undecided_reason is set when, and only when, ignore_undecided is. Examples:
+# ignore_undecided_reason is set when, and only when, ignore_undecided is.
+# IGNORE IS SET ONLY BY A PERSON, BY HAND (README.md, "Harmonisation workflow"): this script never sets it, never
+# removes it, never changes its reason, and refuses to edit or delete a row that has it. An agent sets UNDECIDED.
+# Examples:
 #   setRow.py mapping --key TEST_NAME=p-inr UNIT=inr --set concept_id=3022217
-#   setRow.py mapping --key TEST_NAME=rakkoaika UNIT=h --set ignore_undecided=IGNORE "ignore_undecided_reason=Patient characteristic/vital sign"
+#   setRow.py mapping --key TEST_NAME=rakkoaika UNIT=h --set ignore_undecided=UNDECIDED "ignore_undecided_reason=Suggest IGNORE (Patient characteristic/vital sign): ..."
 #   setRow.py unitFix --key TEST_NAME=pt-gfreepi MEASUREMENT_UNIT=form --add UNIT=ml/min/173m2 "unit_fix_reasoning=..."
 #   setRow.py ValuesMismatch --key TEST_NAME=vb-o2sat MEASUREMENT_UNIT=% --set ignore=TRUE
 #
@@ -110,6 +113,9 @@ else:
     if len(matches) != 1:
         sys.exit(f"the key {key} matches {len(matches)} rows of {path}, not 1")
     n = matches[0]
+    if args.table == "mapping" and "ignore_undecided" in index and field(lines[n], index["ignore_undecided"]) == "IGNORE":
+        sys.exit("not written: the row is IGNORE, a decision a person sets by hand; an agent never edits, removes or "
+                 "deletes it (report it instead)")
     if args.delete:
         del lines[n]
     else:
@@ -142,6 +148,9 @@ if args.table == "mapping" and not args.delete and "ignore_undecided" in index:
         cells[index["concept_id"]] = "0"
         lines[-1] = "\t".join(cells)
     edited = lines[-1] if args.add is not None else lines[matches[0]]
+    if field(edited, index["ignore_undecided"]) == "IGNORE":
+        sys.exit("not written: IGNORE is set only by a person, by hand; an agent sets UNDECIDED, with the reason "
+                 "starting 'Suggest IGNORE (<reason>):' when the evidence points to IGNORE")
     if mappingProblem(edited):
         sys.exit(f"not written: {mappingProblem(edited)}")
 

@@ -1,0 +1,719 @@
+{
+  "rows": [
+    {
+      "row_id": 6408,
+      "omop_concept_id": "3024869",
+      "omop_concept_name": "Neuronal Ab [Presence] in Serum",
+      "reasoning": "Neuronal Ab bcs -cnab abbreviates central nervous system neuronal antibodies ; [Presence] bcs neuronal Ab panels are qualitative ; in Serum bcs no specimen stated in the code, Serum is the default",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3006804",
+          "reason": "Specimen is missing from -cnab, so Cerebral spinal fluid is also possible."
+        },
+        {
+          "omop_concept_id": "3025275",
+          "reason": "Quantitative [Units/volume] if reported numerically, though no unit or values are present."
+        }
+      ]
+    },
+    {
+      "row_id": 6409,
+      "omop_concept_id": "43055457",
+      "omop_concept_name": "inFLIXimab Ab [Mass/volume] in Serum or Plasma",
+      "reasoning": "inFLIXimab Ab bcs infliksimabi,vasta-aineet ; [Mass/volume] bcs BELOW 8% indicates quantitative limit and no unit is given so highest-count method-free concept is chosen ; in Serum or Plasma bcs no specimen stated in the code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1175556",
+          "reason": "Finnish infliximab Ab assays are often reported in AU/ml ([Units/volume]), though this candidate adds by Immunoassay."
+        }
+      ]
+    },
+    {
+      "row_id": 6410,
+      "omop_concept_id": "3006804",
+      "omop_concept_name": "Neuronal Ab [Presence] in Cerebral spinal fluid",
+      "reasoning": "Neuronal Ab bcs LongName Neuronaaliset vasta-aineet ; [Presence] bcs NEG 7% and neuronal antibodies are qualitative ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6411,
+      "omop_concept_id": "40771459",
+      "omop_concept_name": "Voltage-gated potassium channel Ab [Moles/volume] in Cerebral spinal fluid",
+      "reasoning": "Voltage-gated potassium channel Ab bcs LongName Kaliumkanava (VGKC), vasta-aineet ; [Moles/volume] bcs BELOW 30% indicates detection limit and this is the only VGKC CSF candidate ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "NEG 60% alongside BELOW 30% leaves open whether a qualitative [Presence] in CSF concept would fit if one were in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 6412,
+      "omop_concept_id": "3009445",
+      "omop_concept_name": "Proteinase 3 Ab [Units/volume] in Serum",
+      "reasoning": "Proteinase 3 Ab bcs proteinaasi3,vasta-aineet ; [Units/volume] bcs standard quantitative property for PR3 Ab ; in Serum bcs no specimen stated in the code, Serum is standard for PR3 Ab",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit, values, or specimen prefix are present in the row."
+        }
+      ]
+    },
+    {
+      "row_id": 6413,
+      "omop_concept_id": "36304052",
+      "omop_concept_name": "Adalimumab Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Adalimumab Ab bcs LongName Adalimumabi, vasta-aineet ; [Units/volume] bcs UNIT au/ml and value_deciles 4.7-366.8 ; in Serum or Plasma bcs prefix s- for Serum",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "1175645",
+          "reason": "Exact Serum specimen and higher record count, though it adds unstated method by Immunoassay."
+        }
+      ]
+    },
+    {
+      "row_id": 6414,
+      "omop_concept_id": "36304052",
+      "omop_concept_name": "Adalimumab Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Adalimumab Ab bcs LongName Adalimumabi, vasta-aineet ; [Units/volume] bcs reference_ranges AM[,12] and ABOVE 3%, BELOW 42% fit AU/ml ; in Serum or Plasma bcs prefix s- for Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "44786773",
+          "reason": "Could be [Mass/volume] (ug/L) if reported in ng/ml, since UNIT is missing."
+        },
+        {
+          "omop_concept_id": "1175645",
+          "reason": "Exact Serum specimen, though adds by Immunoassay."
+        }
+      ]
+    },
+    {
+      "row_id": 6415,
+      "omop_concept_id": "3030313",
+      "omop_concept_name": "Adrenal Ab [Titer] in Serum",
+      "reasoning": "Adrenal Ab bcs LongName Lisamunuainen, vasta-aineet ; [Titer] bcs BELOW 78% and NEG 17% indicate titer detection cutoff ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019784",
+          "reason": "Adrenal cortex Ab [Units/volume] in Serum if reported in U/ml."
+        },
+        {
+          "omop_concept_id": "3014071",
+          "reason": "Same component and titer with higher record count, though adds unstated method by Immunofluorescence."
+        }
+      ]
+    },
+    {
+      "row_id": 6416,
+      "omop_concept_id": "40759904",
+      "omop_concept_name": "Baker's yeast Ab [Units/volume] in Serum",
+      "reasoning": "Baker's yeast Ab bcs LongName Saccharomyces cerevisiae, vasta-aineet ; [Units/volume] bcs standard quantitative ASCA reporting ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008092",
+          "reason": "IgG-specific ASCA if s-asca orders or reports IgG only."
+        },
+        {
+          "omop_concept_id": "3004593",
+          "reason": "IgA-specific ASCA if s-asca orders or reports IgA only."
+        }
+      ]
+    },
+    {
+      "row_id": 6417,
+      "omop_concept_id": "3020215",
+      "omop_concept_name": "Chikungunya virus Ab [Presence] in Serum",
+      "reasoning": "Chikungunya virus Ab bcs LongName Chikungunya-virus, vasta-aineet ; [Presence] bcs no unit or values and viral Ab screening is qualitative ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031880",
+          "reason": "Could be [Titer] if reported as a dilution titer."
+        }
+      ]
+    },
+    {
+      "row_id": 6418,
+      "omop_concept_id": "3045439",
+      "omop_concept_name": "Clostridium tetani toxoid Ab [Units/volume] in Serum",
+      "reasoning": "Clostridium tetani toxoid Ab bcs LongName Clostridium tetani, vasta-aineet (tetanus immunity targets toxoid) ; [Units/volume] bcs UNIT iu/ml and value_deciles 0.28-3.7 with AF[0.1,] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6419,
+      "omop_concept_id": "3045439",
+      "omop_concept_name": "Clostridium tetani toxoid Ab [Units/volume] in Serum",
+      "reasoning": "Clostridium tetani toxoid Ab bcs LongName Clostridium tetani, vasta-aineet ; [Units/volume] bcs 39% numeric values and ABOVE 38%, BELOW 6% ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6420,
+      "omop_concept_id": "3024869",
+      "omop_concept_name": "Neuronal Ab [Presence] in Serum",
+      "reasoning": "Neuronal Ab bcs LongName Neuronaaliset vasta-aineet ; [Presence] bcs NEG 4% and neuronal Ab screening is qualitative ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6421,
+      "omop_concept_id": "3019768",
+      "omop_concept_name": "Coxiella burnetii Ab [Presence] in Serum",
+      "reasoning": "Coxiella burnetii Ab bcs LongName Coxiella burnetii, vasta-aineet ; [Presence] bcs NEG 6% and no unit or values ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015944",
+          "reason": "Could be [Titer] if Q-fever serology is reported as IIF titers."
+        },
+        {
+          "omop_concept_id": "3043245",
+          "reason": "Could be [Interpretation] if reported as an overall serology interpretation."
+        }
+      ]
+    },
+    {
+      "row_id": 6422,
+      "omop_concept_id": "3032026",
+      "omop_concept_name": "Corynebacterium diphtheriae toxin Ab [Units/volume] in Serum",
+      "reasoning": "Corynebacterium diphtheriae toxin Ab bcs LongName Corynebacterium diphtheriae, vasta-aineet (immunity assay measures toxin Ab) ; [Units/volume] bcs UNIT iu/ml matching target 10*3.[iU]/L and value_deciles 0.02-0.95 ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021097",
+          "reason": "Omits toxin (not literally in LongName) and has 10*3.[iU]/L target with high record count, though adds by Immunoassay."
+        },
+        {
+          "omop_concept_id": "3014373",
+          "reason": "Omits toxin and method, though target_unit is 10*3.[arb'U]/L rather than IU."
+        }
+      ]
+    },
+    {
+      "row_id": 6423,
+      "omop_concept_id": "3032026",
+      "omop_concept_name": "Corynebacterium diphtheriae toxin Ab [Units/volume] in Serum",
+      "reasoning": "Corynebacterium diphtheriae toxin Ab bcs LongName Corynebacterium diphtheriae, vasta-aineet ; [Units/volume] bcs ABOVE 43%, BELOW 20% (63% censored numeric) ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021097",
+          "reason": "Omits unstated toxin, though adds by Immunoassay."
+        },
+        {
+          "omop_concept_id": "3014373",
+          "reason": "Omits both toxin and method, though target_unit is arbitrary units."
+        }
+      ]
+    },
+    {
+      "row_id": 6424,
+      "omop_concept_id": "3011229",
+      "omop_concept_name": "Endomysium Ab [Titer] in Serum",
+      "reasoning": "Endomysium Ab bcs LongName Endomysium, vasta-aineet ; [Titer] bcs N[341];A[100] and BELOW <1% fit standard Finnish IIF titer reporting ; in Serum bcs prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014854",
+          "reason": "Could be [Presence] if reported only qualitatively."
+        },
+        {
+          "omop_concept_id": "3010791",
+          "reason": "Could be [Units/volume] if measured by immunoassay."
+        }
+      ]
+    },
+    {
+      "row_id": 6425,
+      "omop_concept_id": "3020961",
+      "omop_concept_name": "Endomysium IgA Ab [Titer] in Serum",
+      "reasoning": "Endomysium IgA Ab bcs LongName Endomysium, IgA-vasta-aineet ; [Titer] bcs UNIT titre and dilution deciles 10-640 ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6426,
+      "omop_concept_id": "3020961",
+      "omop_concept_name": "Endomysium IgA Ab [Titer] in Serum",
+      "reasoning": "Endomysium IgA Ab bcs LongName Endomysium, IgA-vasta-aineet ; [Titer] bcs BELOW 62%, reference_ranges [0,5], and dilution deciles 10-640 ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6427,
+      "omop_concept_id": "3032773",
+      "omop_concept_name": "Endomysium IgG Ab [Titer] in Serum",
+      "reasoning": "Endomysium IgG Ab bcs LongName Endomysium, IgG-vasta-aineet ; [Titer] bcs reference_ranges [0,5] and BELOW 23% match 1:5 titer cutoff ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042164",
+          "reason": "NEG 35% without numeric values could fit [Presence]."
+        },
+        {
+          "omop_concept_id": "3042689",
+          "reason": "Could be [Units/volume] if reported in U/ml."
+        }
+      ]
+    },
+    {
+      "row_id": 6428,
+      "omop_concept_id": "3020961",
+      "omop_concept_name": "Endomysium IgA Ab [Titer] in Serum",
+      "reasoning": "Endomysium IgA Ab bcs s-endomysium,igavasta-aineet ; [Titer] bcs NEG 48%, BELOW 33%, and reference_ranges [0,9.9] / [0,10] fit <10 titer cutoff ; in Serum bcs prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008834",
+          "reason": "Reference range [0,10] also fits [Units/volume] (<10 U/ml)."
+        },
+        {
+          "omop_concept_id": "3016278",
+          "reason": "NEG 48% could fit [Presence] if qualitatively reported."
+        }
+      ]
+    },
+    {
+      "row_id": 6429,
+      "omop_concept_id": "3032773",
+      "omop_concept_name": "Endomysium IgG Ab [Titer] in Serum",
+      "reasoning": "Endomysium IgG Ab bcs s-endomysium,iggvasta-aineet ; [Titer] bcs standard Finnish endomysium IIF reporting alongside NEG 61% ; in Serum bcs prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042164",
+          "reason": "NEG 61% without BELOW/ABOVE could indicate [Presence]."
+        },
+        {
+          "omop_concept_id": "3042689",
+          "reason": "Could be [Units/volume] if measured quantitatively."
+        }
+      ]
+    },
+    {
+      "row_id": 6430,
+      "omop_concept_id": "3011229",
+      "omop_concept_name": "Endomysium Ab [Titer] in Serum",
+      "reasoning": "Endomysium Ab bcs s-endomysium,vasta-aineet ; [Titer] bcs standard Finnish endomysium antibody reporting ; in Serum bcs prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014854",
+          "reason": "Could be [Presence] as no unit or values are present."
+        },
+        {
+          "omop_concept_id": "3010791",
+          "reason": "Could be [Units/volume] if measured by immunoassay."
+        }
+      ]
+    },
+    {
+      "row_id": 6431,
+      "omop_concept_id": "3032700",
+      "omop_concept_name": "Glomerular basement membrane Ab [Units/volume] in Serum",
+      "reasoning": "Glomerular basement membrane Ab bcs LongName Glomerulustyvikalvo, vasta-aineet ; [Units/volume] bcs UNIT u/ml and AM[,7] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6432,
+      "omop_concept_id": "3032700",
+      "omop_concept_name": "Glomerular basement membrane Ab [Units/volume] in Serum",
+      "reasoning": "Glomerular basement membrane Ab bcs LongName Glomerulustyvikalvo, vasta-aineet ; [Units/volume] bcs BELOW 93% and reference_ranges AF[,7] AM[,7] ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6433,
+      "omop_concept_id": "3032700",
+      "omop_concept_name": "Glomerular basement membrane Ab [Units/volume] in Serum",
+      "reasoning": "Glomerular basement membrane Ab bcs s-glomerulustyvikalvo,vasta-aineet ; [Units/volume] bcs BELOW 48% indicates quantitative limit ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40770973",
+          "reason": "Could be [Presence] if reported qualitatively."
+        }
+      ]
+    },
+    {
+      "row_id": 6434,
+      "omop_concept_id": "36306063",
+      "omop_concept_name": "Golimumab Ab [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Golimumab Ab bcs LongName Golimumabi, vasta-aineet ; [Mass/volume] bcs BELOW 77% confirms quantitative concentration and this is the only Golimumab Ab candidate ; in Serum or Plasma bcs prefix s- for Serum ; by Immunoassay bcs only available candidate method",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No [Units/volume] candidate for Golimumab Ab is in the table if reported in AU/ml, and by Immunoassay is not stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 6435,
+      "omop_concept_id": "3032700",
+      "omop_concept_name": "Glomerular basement membrane Ab [Units/volume] in Serum",
+      "reasoning": "Glomerular basement membrane Ab bcs LongName Goodpasturen syndrooma, vasta-aineet ; [Units/volume] bcs BELOW 94% and AM[,7] ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6436,
+      "omop_concept_id": "1091905",
+      "omop_concept_name": "Intercellular substance and basement membrane Ab.IgG panel - Serum",
+      "reasoning": "Intercellular substance and basement membrane Ab.IgG panel bcs s-ihonepiteelinvasta-aineet(tyvik.+valia.) combines tyvikalvo (basement membrane) and valiaine (intercellular substance) with no values ; in Serum bcs prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091682",
+          "reason": "IgG is not stated in the code, so an IgA panel or combined IgG/IgA panel is also possible."
+        }
+      ]
+    },
+    {
+      "row_id": 6437,
+      "omop_concept_id": "3002044",
+      "omop_concept_name": "Basement membrane Ab [Titer] in Serum",
+      "reasoning": "Basement membrane Ab bcs LongName Ihon epiteelin tyvikalvon vasta-aineet ; [Titer] bcs UNIT titre, deciles 10-1280, and AF[,10] AM[,10] ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3049645",
+          "reason": "Basement membrane zone Ab [Titer] in Serum specifically targets skin BMZ, though record_count is 0."
+        },
+        {
+          "omop_concept_id": "40769532",
+          "reason": "Skin Ab [Titer] in Serum includes skin but loses the basement membrane specificity."
+        }
+      ]
+    },
+    {
+      "row_id": 6438,
+      "omop_concept_id": "3002044",
+      "omop_concept_name": "Basement membrane Ab [Titer] in Serum",
+      "reasoning": "Basement membrane Ab bcs LongName Ihon epiteelin tyvikalvon vasta-aineet ; [Titer] bcs BELOW 58% and reference_ranges AF[,10] AM[,10] ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3049645",
+          "reason": "Basement membrane zone Ab [Titer] in Serum is skin-specific, though record_count is 0."
+        }
+      ]
+    },
+    {
+      "row_id": 6439,
+      "omop_concept_id": "3004861",
+      "omop_concept_name": "Intercellular substance Ab [Titer] in Serum",
+      "reasoning": "Intercellular substance Ab bcs LongName Ihon epiteelin valiaineen vasta-aineet ; [Titer] bcs UNIT titre, deciles 10-200, and AF[,10] AM[,10] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6440,
+      "omop_concept_id": "3004861",
+      "omop_concept_name": "Intercellular substance Ab [Titer] in Serum",
+      "reasoning": "Intercellular substance Ab bcs LongName Ihon epiteelin valiaineen vasta-aineet ; [Titer] bcs BELOW 61% and reference_ranges AF[,10] AM[,10] ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6441,
+      "omop_concept_id": "1175556",
+      "omop_concept_name": "inFLIXimab Ab [Units/volume] in Serum by Immunoassay",
+      "reasoning": "inFLIXimab Ab bcs LongName Infliksimabi, vasta-aineet ; [Units/volume] bcs UNIT au/ml, deciles 7.4-366, and AF[,12] AM[,12] ; in Serum bcs prefix s- ; by Immunoassay bcs only LOINC [Units/volume] candidate",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6442,
+      "omop_concept_id": "1175556",
+      "omop_concept_name": "inFLIXimab Ab [Units/volume] in Serum by Immunoassay",
+      "reasoning": "inFLIXimab Ab bcs LongName Infliksimabi, vasta-aineet ; [Units/volume] bcs reference_ranges [,12] across all bins and BELOW 28% ; in Serum bcs prefix s- ; by Immunoassay bcs only LOINC [Units/volume] candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055457",
+          "reason": "Could be [Mass/volume] (ug/L) if reported in ng/ml, and has no method qualifier."
+        }
+      ]
+    },
+    {
+      "row_id": 6443,
+      "omop_concept_id": "43055457",
+      "omop_concept_name": "inFLIXimab Ab [Mass/volume] in Serum or Plasma",
+      "reasoning": "inFLIXimab Ab bcs s-infliksimabi,vasta-aineet ; [Mass/volume] bcs BELOW 24% indicates quantitative and this method-free concept has higher record count ; in Serum or Plasma bcs prefix s- for Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1175556",
+          "reason": "Exact Serum specimen and [Units/volume] (AU/ml), though adds by Immunoassay."
+        }
+      ]
+    },
+    {
+      "row_id": 6444,
+      "omop_concept_id": "3031103",
+      "omop_concept_name": "Voltage-gated potassium channel Ab [Moles/volume] in Serum",
+      "reasoning": "Voltage-gated potassium channel Ab bcs LongName Kaliumkanava (VGKC), vasta-aineet ; [Moles/volume] bcs BELOW 36% with highest record count for quantitative VGKC Ab ; in Serum bcs prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870506",
+          "reason": "Could be [Units/volume] if reported in arbitrary units."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "NEG 47% suggests qualitative [Presence] may also be used, which is absent from the candidate table."
+        }
+      ]
+    },
+    {
+      "row_id": 6445,
+      "omop_concept_id": "3018870",
+      "omop_concept_name": "Pancreatic islet cell Ab [Units/volume] in Serum",
+      "reasoning": "Pancreatic islet cell Ab bcs LongName Langerhansin saareke, vasta-aineet ; [Units/volume] bcs BELOW 98% and ICA is measured in JDF units/volume ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030880",
+          "reason": "[Moles/volume] has higher record count, though classical ICA uses JDF units rather than nmol/L."
+        }
+      ]
+    },
+    {
+      "row_id": 6446,
+      "omop_concept_id": "40761116",
+      "omop_concept_name": "Natalizumab Ab [Presence] in Serum",
+      "reasoning": "Natalizumab Ab bcs LongName Natalitsumabi, vasta-aineet ; [Presence] bcs NEG 79% ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469924",
+          "reason": "BELOW 18% could represent quantitative [Mass/volume] reporting."
+        }
+      ]
+    },
+    {
+      "row_id": 6447,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-pdhab-o is clearly qualitative Pyruvate dehydrogenase Ab [Presence] in Serum (-O suffix and POS 5%, NEG 94%), but no [Presence] concept for Pyruvate dehydrogenase Ab is in the candidate table (only quantitative [Units/volume] by Immunoassay 42868723 and SNOMED arbitrary concentration 37172647).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6448,
+      "omop_concept_id": "3009445",
+      "omop_concept_name": "Proteinase 3 Ab [Units/volume] in Serum",
+      "reasoning": "Proteinase 3 Ab bcs LongName Proteinaasi 3, vasta-aineet ; [Units/volume] bcs UNIT iu/ml, deciles 2.5-71, and reference_ranges [,2] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6449,
+      "omop_concept_id": "3009445",
+      "omop_concept_name": "Proteinase 3 Ab [Units/volume] in Serum",
+      "reasoning": "Proteinase 3 Ab bcs LongName Proteinaasi 3, vasta-aineet ; [Units/volume] bcs UNIT u/ml, deciles 2.5-57, and [0,2] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6450,
+      "omop_concept_id": "3009445",
+      "omop_concept_name": "Proteinase 3 Ab [Units/volume] in Serum",
+      "reasoning": "Proteinase 3 Ab bcs LongName Proteinaasi 3, vasta-aineet ; [Units/volume] bcs BELOW 93%, deciles 2.6-67, and reference_ranges [,2] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6451,
+      "omop_concept_id": "3009445",
+      "omop_concept_name": "Proteinase 3 Ab [Units/volume] in Serum",
+      "reasoning": "Proteinase 3 Ab bcs s-proteinaasi3,vasta-aineet ; [Units/volume] bcs reference_ranges [,2] and BELOW 40% ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6452,
+      "omop_concept_id": "3014178",
+      "omop_concept_name": "Parietal cell Ab [Units/volume] in Serum",
+      "reasoning": "Parietal cell Ab bcs LongName Parietaalisolu, vasta-aineet ; [Units/volume] bcs ABOVE 3%, BELOW 68% and reference_ranges AF[,7] ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008717",
+          "reason": "NEG 18% could reflect [Titer] at some laboratories."
+        }
+      ]
+    },
+    {
+      "row_id": 6453,
+      "omop_concept_id": "3039744",
+      "omop_concept_name": "RNA polymerase III Ab [Units/volume] in Serum",
+      "reasoning": "RNA polymerase III Ab bcs LongName RNA-polymeraasi, vasta-aineet (clinically RNA polymerase III autoantibodies) ; [Units/volume] bcs BELOW 91% ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6454,
+      "omop_concept_id": "3038026",
+      "omop_concept_name": "Centromere Ab [Units/volume] in Serum",
+      "reasoning": "Centromere Ab bcs LongName Sentromeeri, vasta-aineet ; [Units/volume] bcs UNIT u/ml, deciles 0.5-181, and AF[,7] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6455,
+      "omop_concept_id": "3038026",
+      "omop_concept_name": "Centromere Ab [Units/volume] in Serum",
+      "reasoning": "Centromere Ab bcs LongName Sentromeeri, vasta-aineet ; [Units/volume] bcs ABOVE 7%, BELOW 59%, deciles 0.4-33, and [0,7] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6456,
+      "omop_concept_id": "3039162",
+      "omop_concept_name": "Centromere protein B Ab [Units/volume] in Serum",
+      "reasoning": "Centromere protein B Ab bcs LongName Sentromeeri (CENP-B), vasta-aineet ; [Units/volume] bcs UNIT u/ml, deciles 10-160, and [,7] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6457,
+      "omop_concept_id": "3039162",
+      "omop_concept_name": "Centromere protein B Ab [Units/volume] in Serum",
+      "reasoning": "Centromere protein B Ab bcs LongName Sentromeeri (CENP-B), vasta-aineet ; [Units/volume] bcs reference_ranges [0,7] and ABOVE 2%, BELOW 34% ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6458,
+      "omop_concept_id": "3039162",
+      "omop_concept_name": "Centromere protein B Ab [Units/volume] in Serum",
+      "reasoning": "Centromere protein B Ab bcs s-sentromeeri(cenp-b),vasta-aineet ; [Units/volume] bcs standard quantitative CENP-B assay ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042239",
+          "reason": "Could be [Presence] as no unit or values are present."
+        }
+      ]
+    },
+    {
+      "row_id": 6459,
+      "omop_concept_id": "3038026",
+      "omop_concept_name": "Centromere Ab [Units/volume] in Serum",
+      "reasoning": "Centromere Ab bcs s-sentromeeri,vasta-aineet ; [Units/volume] bcs AF[,7] and ABOVE 4%, BELOW 32% ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6460,
+      "omop_concept_id": "3039162",
+      "omop_concept_name": "Centromere protein B Ab [Units/volume] in Serum",
+      "reasoning": "Centromere protein B Ab bcs s-sentromeerip,vasta-aineet (truncated Sentromeeriproteiini B) ; [Units/volume] bcs ABOVE 1%, BELOW 20% ; in Serum bcs prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3038026",
+          "reason": "Centromere Ab [Units/volume] in Serum if truncated name represents general centromere Ab."
+        },
+        {
+          "omop_concept_id": "42529527",
+          "reason": "Centromere protein A Ab if sentromeerip refers to CENP-A rather than CENP-B."
+        }
+      ]
+    },
+    {
+      "row_id": 6461,
+      "omop_concept_id": "3002621",
+      "omop_concept_name": "Streptococcal DNAse B [Units/volume] in Serum",
+      "reasoning": "Streptococcal DNAse B (Ab) bcs LongName Streptococcus DNAasi, vasta-aineet ; [Units/volume] bcs UNIT u/ml and deciles 105-717 ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6462,
+      "omop_concept_id": "3002621",
+      "omop_concept_name": "Streptococcal DNAse B [Units/volume] in Serum",
+      "reasoning": "Streptococcal DNAse B (Ab) bcs LongName Streptococcus DNAasi, vasta-aineet ; [Units/volume] bcs BELOW 96% and AF[,200] AM[,200] ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6463,
+      "omop_concept_id": "3026884",
+      "omop_concept_name": "Strongyloides sp Ab [Units/volume] in Serum",
+      "reasoning": "Strongyloides sp Ab bcs LongName Strongyloides stercoralis, vasta-aineet ; [Units/volume] bcs UNIT od, deciles 0-0.39, and AF[,0.5] ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011979",
+          "reason": "Optical density (od) implies an immunoassay, matching by Immunoassay."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is optical density (od) rather than arbitrary units, and candidate specifies Strongyloides sp rather than Strongyloides stercoralis."
+        }
+      ]
+    },
+    {
+      "row_id": 6464,
+      "omop_concept_id": "3036352",
+      "omop_concept_name": "Purkinje cells Ab [Presence] in Serum",
+      "reasoning": "Purkinje cells Ab bcs LongName Tr (Purkinjensolu, Trotter), vasta-aineet ; [Presence] bcs NEG 94% ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6465,
+      "omop_concept_id": "36305389",
+      "omop_concept_name": "Ustekinumab Ab [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Ustekinumab Ab bcs LongName Ustekinumabi, vasta-aineet ; [Mass/volume] bcs BELOW 93% confirms quantitative and [Mass/volume] has higher record count ; in Serum or Plasma bcs prefix s- for Serum ; by Immunoassay bcs only available candidate method",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36305036",
+          "reason": "Could be [Units/volume] if reported in AU/ml rather than ng/ml."
+        }
+      ]
+    },
+    {
+      "row_id": 6466,
+      "omop_concept_id": "36305882",
+      "omop_concept_name": "Vedolizumab Ab [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Vedolizumab Ab bcs LongName Vedolitsumabi, vasta-aineet ; [Mass/volume] bcs quantitative reference_ranges [,4] and only Vedolizumab Ab candidate ; in Serum or Plasma bcs prefix s- for Serum ; by Immunoassay bcs only available candidate method",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Reference range [,4] likely represents AU/ml ([Units/volume]), which is absent from the candidate table, and by Immunoassay is not stated."
+        }
+      ]
+    },
+    {
+      "row_id": 6467,
+      "omop_concept_id": "36305882",
+      "omop_concept_name": "Vedolizumab Ab [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Vedolizumab Ab bcs vedolitsumabi,vasta-aineet ; [Mass/volume] bcs only Vedolizumab Ab candidate in table ; in Serum or Plasma bcs no specimen stated in the code ; by Immunoassay bcs only available candidate method",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit, values, or specimen are present, and no [Units/volume] candidate is available."
+        }
+      ]
+    }
+  ],
+  "reflection": "59 of 60 rows in group 141 could be mapped to standard LOINC concepts, covering autoimmune, infectious serology, and anti-drug antibodies. One row (`6447`, `s-pdhab-o`) was left unmapped because the `-O` suffix and `POS 5%, NEG 94%` strongly indicate a qualitative `[Presence]` test, whereas the candidate list only contained quantitative Pyruvate dehydrogenase Ab concepts (`42868723` `[Units/volume]` and SNOMED `37172647`). Several candidate gaps forced low-certainty compromises: Golimumab Ab (`36306063`) and Vedolizumab Ab (`36305882`) lacked `[Units/volume]` options despite Finnish anti-drug antibody assays frequently using AU/ml (reflected in `[,4]` for `s-vedolab`), `li-kkab` (`40771459`) and `s-kkab` (`3031103`) lacked `[Presence]` concepts despite high `NEG` shares, and `s-ihonepiteelinvasta-aineet(tyvik.+välia.)` (`6436`) only had Ig-class-specific panels (`1091905`). The earlier guesses also missed the `-o` qualitative cue on `s-pdhab-o`? Actually the guess got `[Presence]` right for `s-pdhab-o`, so the semantic search simply failed to retrieve a matching `[Presence]` concept."
+}

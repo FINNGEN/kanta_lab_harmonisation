@@ -1,0 +1,215 @@
+{
+  "rows": [
+    {
+      "row_id": 2459,
+      "omop_concept_id": "1091215",
+      "omop_concept_name": "Spermatozoa IgA Ab/Spermatozoa in Semen",
+      "reasoning": "Spermatozoa IgA Ab bcs -mar-iga (Mixed Antiglobulin Reaction for IgA) ; ratio (%) bcs MAR test is reported as % bound spermatozoa and pos_neg_p shows BELOW 9% ; in Semen bcs MAR antisperm antibody test is performed on semen (no specimen prefix in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3043733",
+          "reason": "Unit is missing and value_missing_p is 100, so if reported qualitatively as presence/absence rather than a % threshold, [Presence] in Semen would fit."
+        }
+      ]
+    },
+    {
+      "row_id": 2460,
+      "omop_concept_id": "1091099",
+      "omop_concept_name": "Spermatozoa IgG Ab/Spermatozoa in Semen",
+      "reasoning": "Spermatozoa IgG Ab bcs -mar-igg (Mixed Antiglobulin Reaction for IgG) ; ratio (%) bcs MAR test is reported as % bound spermatozoa and pos_neg_p shows BELOW 9% ; in Semen bcs MAR antisperm antibody test is performed on semen (no specimen prefix in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3043988",
+          "reason": "Unit is missing and value_missing_p is 100, so if reported qualitatively as presence/absence rather than a % threshold, [Presence] in Semen would fit."
+        }
+      ]
+    },
+    {
+      "row_id": 2461,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code -pakfin1 appears to be a local package or administrative identifier with no LongName, unit, or numeric values, and no candidate matches it.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2462,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code -pakfinag3 appears to be a local package or unspecified antigen test (NEG 3%) with no LongName, unit, or identifiable analyte, and no candidate matches it.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2463,
+      "omop_concept_id": "3017937",
+      "omop_concept_name": "Magnesium [Moles/time] in 24 hour Urine",
+      "reasoning": "Magnesium bcs du-mg and LongName dU-Magnesium ; [Moles/time] bcs UNIT mmol over 24h collection, deciles 2.1-7, and reference_ranges AF[1,12] AM[1,12] ; in 24 hour Urine bcs prefix du- and prefix_meaning 24-hour urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2464,
+      "omop_concept_id": "3017937",
+      "omop_concept_name": "Magnesium [Moles/time] in 24 hour Urine",
+      "reasoning": "Magnesium bcs du-mg and LongName dU-Magnesium ; [Moles/time] bcs Finnish dU-Mg standard reporting in mmol/24h supported by reference_ranges AF[0.6,12] ; in 24 hour Urine bcs prefix du- and prefix_meaning 24-hour urine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025734",
+          "reason": "UNIT is missing and 72.12% of values are missing; if reported as concentration (mmol/L) in 24h urine rather than 24h output (mmol/24h), [Moles/volume] would apply."
+        }
+      ]
+    },
+    {
+      "row_id": 2465,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code li-varlikv represents a stored spare cerebrospinal fluid specimen (varalikvori) rather than a laboratory analyte, and no candidate matches it.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2466,
+      "omop_concept_id": "3012095",
+      "omop_concept_name": "Magnesium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Magnesium bcs p-magnesium ; [Moles/volume] bcs UNIT mmol/l, deciles 0.63-0.93, and reference_ranges AF[0.71,0.94] AM[0.71,0.94] ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2467,
+      "omop_concept_id": "3012095",
+      "omop_concept_name": "Magnesium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Magnesium bcs p-magnesium ; [Moles/volume] bcs deciles 0.64-0.94 and reference_ranges AF[0.7,1] AM[0.7,1] fitting mmol/L ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2468,
+      "omop_concept_id": "3012095",
+      "omop_concept_name": "Magnesium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Magnesium bcs p-mg and LongName P -Magnesium ; [Moles/volume] bcs UNIT mmol/l, deciles 0.64-0.94, and reference_ranges 0.71-0.94 ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2469,
+      "omop_concept_id": "3012095",
+      "omop_concept_name": "Magnesium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Magnesium bcs p-mg and LongName P -Magnesium ; [Moles/volume] bcs reference_ranges 0.71-0.94 fitting mmol/L ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2470,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code paketinosa ('paketin osa', part of a package) is an administrative placeholder rather than an identifiable laboratory test, and no candidate matches it.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2471,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code pt-taksim1 cannot be identified as a known laboratory or clinical test from the name alone, has no LongName, unit, or values, and has no matching candidate.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2472,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code pt-taksim3 cannot be identified as a known laboratory or clinical test from the name alone, has no LongName, unit, or values, and has no matching candidate.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2473,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code pt-valtim is truncated ('valtimo...' = artery) with no LongName, unit, or values to establish what arterial parameter is measured, and no artery-specific candidate is present in the candidate table.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2474,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code pt-vartig cannot be identified as a known laboratory or clinical test from the name alone, has no LongName, unit, or values, and has no matching candidate.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2475,
+      "omop_concept_id": "3012095",
+      "omop_concept_name": "Magnesium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Magnesium bcs s-mg and LongName S -Magnesium ; [Moles/volume] bcs UNIT mmol/l, deciles 0.77-0.95, and reference_ranges 0.71-0.94 ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2476,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs bakt in u-baktvi/oma and pos_neg_p POS 3%, NEG 43% ; in Urine bcs prefix u- and prefix_meaning Urine ; by Culture bcs suffix vi (viljely) in baktvi/oma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2477,
+      "omop_concept_id": "40762154",
+      "omop_concept_name": "Adulterants [Interpretation] in Urine",
+      "reasoning": "Adulterants bcs manip (manipulaatiotesti, urine adulteration/manipulation check) ; [Interpretation] bcs test_outcome N[28] indicating qualitative/interpretive validity result ; in Urine bcs prefix u- and prefix_meaning Urine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761809",
+          "reason": "If u-manip is used as an order panel bundling urine creatinine, pH, and oxidants rather than a single interpretive result, Adulterants panel - Urine would fit."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Adulterants [Presence] in Urine (as guessed) was not present among the retrieved candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 2478,
+      "omop_concept_id": "3017400",
+      "omop_concept_name": "Magnesium [Moles/volume] in Urine",
+      "reasoning": "Magnesium bcs u-mg and LongName U -Magnesium ; [Moles/volume] bcs UNIT mmol/l and deciles 0.82-6.38 ; in Urine bcs prefix u- and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2479,
+      "omop_concept_id": "3022113",
+      "omop_concept_name": "Urinalysis microscopic panel - Urine sediment",
+      "reasoning": "Urinalysis microscopic panel bcs partik (partikkelit, urine formed elements/particles panel) and value_missing_p 100 ; in Urine sediment bcs prefix u- and prefix_meaning Urine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3041668",
+          "reason": "If u-partik specifically denotes an automated particle count panel rather than general urine sediment microscopy, the automated count panel could apply, though the code does not state automated."
+        }
+      ]
+    },
+    {
+      "row_id": 2480,
+      "omop_concept_id": "3022113",
+      "omop_concept_name": "Urinalysis microscopic panel - Urine sediment",
+      "reasoning": "Urinalysis microscopic panel bcs partikk (partikkelit, urine formed elements/particles panel) and value_missing_p 100 ; in Urine sediment bcs prefix u- and prefix_meaning Urine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3041668",
+          "reason": "If u-partikk specifically denotes an automated particle count panel rather than general urine sediment microscopy, the automated count panel could apply, though the code does not state automated."
+        }
+      ]
+    }
+  ],
+  "reflection": "In group 53, 14 of 22 rows were mapped: all magnesium tests (`du-mg`, `p-magnesium`, `p-mg`, `s-mg`, `u-mg`) mapped cleanly to the corresponding LOINC concepts, along with urine bacterial culture (`u-baktvi/oma`), urine sediment particle panels (`u-partik`, `u-partikk`), urine adulteration testing (`u-manip`), and semen MAR antisperm antibody tests (`-mar-iga`, `-mar-igg`). Eight rows were left unmapped: administrative/specimen-storage codes (`li-varlikv`, `paketinosa`), opaque local package/test codes (`-pakfin1`, `-pakfinag3`, `pt-taksim1`, `pt-taksim3`, `pt-vartig`), and the truncated code `pt-valtim` where the specific arterial measurement is unknown and no artery-specific concept was in the candidate pool (the earlier guess `Physical findings of Artery` only retrieved broader vessel/extremity concepts). For `u-manip`, `Adulterants [Presence] in Urine` was missing from the candidate list, leaving `Adulterants [Interpretation] in Urine` and `Adulterants panel - Urine` as the available options."
+}

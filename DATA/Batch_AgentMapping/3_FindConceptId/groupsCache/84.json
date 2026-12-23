@@ -1,0 +1,575 @@
+{
+  "rows": [
+    {
+      "row_id": 3741,
+      "omop_concept_id": "21494125",
+      "omop_concept_name": "Th-To Ab [Presence] in Serum by Line blot",
+      "reasoning": "Th-To Ab bcs th/to in TEST_NAME ; [Presence] bcs pos_neg_p is NEG 94% ; in Serum bcs no specimen stated in code, standard for autoantibodies ; by Line blot bcs (ib) in TEST_NAME indicates immunoblot",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix is present in -th/to(ib), so Serum is assumed"
+        }
+      ]
+    },
+    {
+      "row_id": 3742,
+      "omop_concept_id": "3000481",
+      "omop_concept_name": "Estrogen+Progesterone receptor Ag [Presence] in Tissue by Immune stain",
+      "reasoning": "Estrogen+Progesterone receptor Ag bcs 2575ts-resepto is Finnish code 2575 Ts-ReseptO ; [Presence] bcs value_missing_p 100 and suffix -o ; in Tissue bcs ts prefix ; by Immune stain bcs immunohistochemistry is standard for Ts-ReseptO though not explicit in truncated string",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4173097",
+          "reason": "SNOMED Estrogen-progesterone receptor assay measurement avoids assuming Immune stain method and [Presence] property"
+        }
+      ]
+    },
+    {
+      "row_id": 3743,
+      "omop_concept_id": "3002173",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial blood",
+      "reasoning": "Hemoglobin bcs chb in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 109-152 ; in Arterial blood bcs prefix ab",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3744,
+      "omop_concept_id": "3002173",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial blood",
+      "reasoning": "Hemoglobin bcs thb (total hemoglobin) in TEST_NAME ; [Mass/volume] bcs UNIT g/l, deciles 87-147, and ref ranges 117-167 ; in Arterial blood bcs prefix ab",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3745,
+      "omop_concept_id": "3002173",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial blood",
+      "reasoning": "Hemoglobin bcs thb in TEST_NAME ; [Mass/volume] bcs ref range AM[134,167] fits g/L ; in Arterial blood bcs prefix ab",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3746,
+      "omop_concept_id": "3002173",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial blood",
+      "reasoning": "Hemoglobin bcs thb in TEST_NAME ; [Mass/volume] bcs UNIT g/l ; in Arterial blood bcs prefix ab",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3747,
+      "omop_concept_id": "40766800",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells [Units/volume] corrected for background in Blood",
+      "reasoning": "M. tuberculosis stimulated gamma interferon release by CD4+ T-cells corrected for background bcs tb1 is QuantiFERON-TB Gold Plus TB1-Nil tube ; [Units/volume] bcs pos_neg_p BELOW 5% indicates quantitative reporting ; in Blood bcs prefix b",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3050388",
+          "reason": "Uncorrected CD4+ T-cells IFN-gamma concept if TB1 is not background-subtracted"
+        },
+        {
+          "omop_concept_id": "42869528",
+          "reason": "Qualitative interpretation if values are not reported numerically"
+        }
+      ]
+    },
+    {
+      "row_id": 3748,
+      "omop_concept_id": "36305335",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells [Units/volume] corrected for background in Blood",
+      "reasoning": "M. tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells corrected for background bcs tb2 is QuantiFERON-TB Gold Plus TB2-Nil tube ; [Units/volume] bcs pos_neg_p BELOW 5% indicates quantitative reporting ; in Blood bcs prefix b",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36304997",
+          "reason": "Uncorrected CD4+ and CD8+ T-cells IFN-gamma concept if TB2 is not background-subtracted"
+        }
+      ]
+    },
+    {
+      "row_id": 3749,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs thb in TEST_NAME ; [Mass/volume] bcs UNIT g/l, deciles 93-156, and ref ranges 117-167 ; in Blood bcs prefix b",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3750,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs thb in TEST_NAME ; [Mass/volume] bcs ref range AM[134,167] fits g/L ; in Blood bcs prefix b",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3751,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME botnia with no LongName, unit, values, or ref ranges cannot be identified as a specific laboratory analyte (likely local/study code), and no candidate matches it",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3752,
+      "omop_concept_id": "3006184",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Capillary blood",
+      "reasoning": "Hemoglobin bcs chb in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 109-161 ; in Capillary blood bcs prefix cb",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3753,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tth (older abbreviation for tyreotropiini/TSH) in TEST_NAME ; [Units/volume] bcs standard Finnish SI reporting in mU/L (no unit or values in row) ; in Serum or Plasma bcs prefix fp (fasting qualifier absent from candidates so plain concept chosen: rule 3, no fasting TSH candidate available, plain chosen over --baseline).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or values are present in row and no --fasting Thyrotropin candidate exists in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 3754,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tth (tyreotropiini/TSH) in TEST_NAME ; [Units/volume] bcs standard Finnish reporting in mU/L (no unit or values in row) ; in Serum or Plasma bcs prefix fs (no --fasting TSH candidate available so plain chosen: no fasting TSH candidate in list).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or values are present in row and no --fasting Thyrotropin candidate exists in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 3755,
+      "omop_concept_id": "3021337",
+      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin I.cardiac bcs tni in TEST_NAME ; [Mass/volume] bcs UNIT ug/l and deciles 0-0.06 ; in Serum or Plasma bcs prefix p",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3756,
+      "omop_concept_id": "36306105",
+      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method",
+      "reasoning": "Troponin I.cardiac bcs tni in TEST_NAME ; [Mass/volume] bcs UNIT ng/l, deciles 4-1644, and ref AM[,57] ; in Serum or Plasma bcs prefix p ; by High sensitivity method bcs trailing h (herkka) in p-tnih and ng/l scale",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3757,
+      "omop_concept_id": "36306105",
+      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method",
+      "reasoning": "Troponin I.cardiac bcs tni in TEST_NAME ; [Mass/volume] bcs pos_neg_p BELOW 98% and ref AM[,57] fit quantitative ng/L ; in Serum or Plasma bcs prefix p ; by High sensitivity method bcs trailing h in p-tnih and ng/L ref range",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3758,
+      "omop_concept_id": "36306105",
+      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method",
+      "reasoning": "Troponin I.cardiac bcs tnl is lowercase/OCR variant of TnI ; [Mass/volume] bcs UNIT ng/l and deciles 3-247 ; in Serum or Plasma bcs prefix p ; by High sensitivity method bcs ng/l values down to 3 ng/l fit high-sensitivity assay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021337",
+          "reason": "Plain Troponin I.cardiac without High sensitivity method since high sensitivity is not stated in p-tnl"
+        }
+      ]
+    },
+    {
+      "row_id": 3759,
+      "omop_concept_id": "3021337",
+      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin I.cardiac bcs tnl is lowercase/OCR variant of TnI ; [Mass/volume] bcs UNIT ug/l, deciles 0-0.05, and ref [,0.04] ; in Serum or Plasma bcs prefix p",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME reads p-tnl rather than p-tni due to I/l ambiguity"
+        }
+      ]
+    },
+    {
+      "row_id": 3760,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh in TEST_NAME (-ong denotes problem/interference investigation) ; [Units/volume] bcs UNIT mu/l and deciles 0.54-18.7 ; in Serum or Plasma bcs prefix p",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The -ong suffix indicates an interference/problem workup not captured in the plain TSH concept"
+        }
+      ]
+    },
+    {
+      "row_id": 3761,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh in TEST_NAME (1:10 dilution) ; [Units/volume] bcs deciles 1.1-19.4 fit mU/L ; in Serum or Plasma bcs prefix p",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The 1:10 dilution qualifier in p-tsh1:10 is not represented in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 3762,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh in TEST_NAME (1:2 dilution) ; [Units/volume] bcs deciles 0.8-20.6 fit mU/L ; in Serum or Plasma bcs prefix p",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The 1:2 dilution qualifier in p-tsh1:2 is not represented in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 3763,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh in TEST_NAME (1:5 dilution) ; [Units/volume] bcs deciles 0.75-19.25 fit mU/L ; in Serum or Plasma bcs prefix p",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The 1:5 dilution qualifier in p-tsh1:5 is not represented in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 3764,
+      "omop_concept_id": "3005353",
+      "omop_concept_name": "Prothrombin activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Prothrombin activity actual/normal bcs tt (tromboplastiiniaika) with UNIT % and ref [70,130] ; in Platelet poor plasma bcs prefix p and coagulation testing ; by Coagulation assay bcs only Prothrombin activity % candidate available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3765,
+      "omop_concept_id": "3005353",
+      "omop_concept_name": "Prothrombin activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Prothrombin activity actual/normal bcs tt in TEST_NAME with deciles 52-140 and ref [70,130] matching % ; in Platelet poor plasma bcs prefix p ; by Coagulation assay bcs only Prothrombin activity % candidate available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3766,
+      "omop_concept_id": "43055246",
+      "omop_concept_name": "Days in therapeutic INR range/Days INR result determined [Ratio]",
+      "reasoning": "Days in therapeutic INR range/Days INR result determined bcs ttr (time in therapeutic range) ; [Ratio] (target_unit %) bcs UNIT % and deciles 51-100 ; no system in LOINC concept despite prefix p",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "44810004",
+          "reason": "SNOMED International normalized ratio time in therapeutic range expressed as percentage matches TTR directly"
+        }
+      ]
+    },
+    {
+      "row_id": 3767,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code pt-acth-ro represents an ACTH stimulation test (likely interpretation/report), but the candidate list lacks a plain Cortisol post corticotropin stimulation panel or ACTH stimulation test interpretation (candidate 3045515 specifies using IV corticosteroids and 3003431 specifies 1 hour post dose Cortisol interpretation), and -ro is ambiguous without LongName",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3768,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code pt-acthrma represents an ACTH stimulation test variant, but no plain Cortisol post corticotropin stimulation panel is in the candidate list (only Cortisol+17-OHP or Cortisol.free panels or CRH/arginine/insulin panels), and suffix rma is ambiguous without LongName",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3769,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code pt-acthrmk represents an ACTH stimulation test variant, but no plain Cortisol post corticotropin stimulation panel is in the candidate list, and suffix rmk is ambiguous without LongName",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3770,
+      "omop_concept_id": "43055246",
+      "omop_concept_name": "Days in therapeutic INR range/Days INR result determined [Ratio]",
+      "reasoning": "Days in therapeutic INR range/Days INR result determined bcs ttr (time in therapeutic range) and prefix pt (patient-level parameter) ; [Ratio] (target_unit %) bcs standard TTR reporting (value_missing_p 14.04 indicates numeric results, no unit/deciles shown).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "44810004",
+          "reason": "SNOMED International normalized ratio time in therapeutic range expressed as percentage matches TTR directly"
+        }
+      ]
+    },
+    {
+      "row_id": 3771,
+      "omop_concept_id": "3006257",
+      "omop_concept_name": "Acetylcholine receptor Ab [Moles/volume] in Serum",
+      "reasoning": "Acetylcholine receptor Ab bcs achrab in TEST_NAME ; [Moles/volume] bcs ref range [,0.25] and pos_neg_p BELOW 91% fit nmol/L ; in Serum bcs prefix s",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010454",
+          "reason": "Acetylcholine receptor binding Ab [Moles/volume] in Serum if the assay specifically measures binding antibodies"
+        }
+      ]
+    },
+    {
+      "row_id": 3772,
+      "omop_concept_id": "3001019",
+      "omop_concept_name": "Free T4 and TSH panel - Serum or Plasma",
+      "reasoning": "Free T4 and TSH panel bcs s-tsh,s-t4v joins TSH and free T4 (t4v) with value_missing_p 100 ; in Serum or Plasma bcs prefix s",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3773,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh in TEST_NAME ; [Units/volume] bcs UNIT mu/l and deciles 0.88-7.58 ; in Serum or Plasma bcs prefix s",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The -peg suffix (post-PEG precipitation for macro-TSH) is not present in any candidate concept"
+        }
+      ]
+    },
+    {
+      "row_id": 3774,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh in TEST_NAME ; [Units/volume] bcs deciles 1.21-8.7 fit mU/L ; in Serum or Plasma bcs prefix s",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The -peg suffix (post-PEG precipitation) is not present in any candidate concept and UNIT is missing"
+        }
+      ]
+    },
+    {
+      "row_id": 3775,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh in s-tshrefl ; [Units/volume] bcs UNIT mu/l, deciles 0.47-3.5, and ref [0.5,3.6] ; in Serum or Plasma bcs prefix s",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3776,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh in s-tshrefl ; [Units/volume] bcs ref AF[0.5,3.6] and pos_neg_p BELOW <1% fit quantitative TSH rather than a panel ; in Serum or Plasma bcs prefix s",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001019",
+          "reason": "Free T4 and TSH panel if some empty-value rows represent the reflex order itself"
+        }
+      ]
+    },
+    {
+      "row_id": 3777,
+      "omop_concept_id": "3001019",
+      "omop_concept_name": "Free T4 and TSH panel - Serum or Plasma",
+      "reasoning": "Free T4 and TSH panel bcs s-tshreflpt (TSH reflex package/panel, pt) with no unit, values, or ref range ; in Serum or Plasma bcs prefix s",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009201",
+          "reason": "Thyrotropin alone if s-tshreflpt records only the TSH component of the reflex protocol"
+        }
+      ]
+    },
+    {
+      "row_id": 3778,
+      "omop_concept_id": "40766800",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells [Units/volume] corrected for background in Blood",
+      "reasoning": "M. tuberculosis stimulated gamma interferon release by CD4+ T-cells corrected for background bcs tb1 is QuantiFERON-TB Gold Plus TB1-Nil tube and ref [,0.35] ; [Units/volume] bcs UNIT iu/ml and deciles 0.42-5.09 ; in Blood bcs IGRA test",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3050388",
+          "reason": "Uncorrected CD4+ T-cells IFN-gamma concept, though ref [,0.35] indicates background-corrected"
+        }
+      ]
+    },
+    {
+      "row_id": 3779,
+      "omop_concept_id": "40766800",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells [Units/volume] corrected for background in Blood",
+      "reasoning": "M. tuberculosis stimulated gamma interferon release by CD4+ T-cells corrected for background bcs tb1 and ref [,0.35] ; [Units/volume] bcs deciles 0.43-6.35 and pos_neg_p BELOW 80% fit IU/mL ; in Blood bcs IGRA test",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3050388",
+          "reason": "Uncorrected CD4+ T-cells IFN-gamma concept, though ref [,0.35] indicates background-corrected"
+        }
+      ]
+    },
+    {
+      "row_id": 3780,
+      "omop_concept_id": "36305335",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells [Units/volume] corrected for background in Blood",
+      "reasoning": "M. tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells corrected for background bcs tb2 is QuantiFERON-TB Gold Plus TB2-Nil tube and ref [,0.35] ; [Units/volume] bcs UNIT iu/ml and deciles 0.43-5.4 ; in Blood bcs IGRA test",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "36304997",
+          "reason": "Uncorrected CD4+ and CD8+ T-cells IFN-gamma concept, though ref [,0.35] indicates background-corrected"
+        }
+      ]
+    },
+    {
+      "row_id": 3781,
+      "omop_concept_id": "36305335",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells [Units/volume] corrected for background in Blood",
+      "reasoning": "M. tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells corrected for background bcs tb2 and ref [,0.35] ; [Units/volume] bcs deciles 0.4-5.12 and pos_neg_p BELOW 81% fit IU/mL ; in Blood bcs IGRA test",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "36304997",
+          "reason": "Uncorrected CD4+ and CD8+ T-cells IFN-gamma concept, though ref [,0.35] indicates background-corrected"
+        }
+      ]
+    },
+    {
+      "row_id": 3782,
+      "omop_concept_id": "21494125",
+      "omop_concept_name": "Th-To Ab [Presence] in Serum by Line blot",
+      "reasoning": "Th-To Ab bcs th/to in TEST_NAME ; [Presence] bcs pos_neg_p POS 3%, NEG 93% ; in Serum bcs no specimen stated, standard for autoantibodies ; by Line blot bcs least restrictive candidate available for Th-To Ab [Presence]",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055279",
+          "reason": "Th-To IgG Ab [Presence] in Serum or Plasma by Immunoassay if tested by ELISA/immunoassay for IgG specifically"
+        }
+      ]
+    },
+    {
+      "row_id": 3783,
+      "omop_concept_id": "3028064",
+      "omop_concept_name": "Tetrahydrocannabinol [Presence] in Urine",
+      "reasoning": "Tetrahydrocannabinol bcs thc in TEST_NAME ; [Presence] bcs pos_neg_p POS 11%, NEG 89% ; in Urine bcs no specimen stated in code, urine is standard for qualitative drug screens",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028300",
+          "reason": "Cannabinoids [Presence] in Urine if thc refers generally to cannabinoid immunoassay metabolites"
+        },
+        {
+          "omop_concept_id": "3000201",
+          "reason": "Tetrahydrocannabinol [Presence] in Urine by Screen method if known to be a screening immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 3784,
+      "omop_concept_id": "3018646",
+      "omop_concept_name": "Tetrahydrocannabinol [Presence] in Urine by Screen method >50 ng/mL",
+      "reasoning": "Tetrahydrocannabinol bcs thc in TEST_NAME ; [Presence] bcs pos_neg_p POS 5%, NEG 95% ; in Urine bcs no specimen stated, 50 ng/mL is standard urine cutoff ; by Screen method >50 ng/mL bcs 50 in thc50",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43533388",
+          "reason": "Cannabinoids [Presence] in Urine by Screen method >50 ng/mL if reported as class cannabinoids"
+        }
+      ]
+    },
+    {
+      "row_id": 3785,
+      "omop_concept_id": "1617716",
+      "omop_concept_name": "Glucose measurements in range out of Total glucose measurements during reporting period",
+      "reasoning": "Glucose measurements in range out of Total glucose measurements during reporting period bcs tir (Time in Range) for CGM glucose monitoring ; % (target_unit) bcs value_missing_p 0.6 indicates numeric percentage values",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37174353",
+          "reason": "SNOMED Percentage of time in target glucose range using minimally-invasive CGM device if minimally-invasive CGM is known"
+        }
+      ]
+    },
+    {
+      "row_id": 3786,
+      "omop_concept_id": "3045284",
+      "omop_concept_name": "traMADol [Presence] in Urine",
+      "reasoning": "traMADol bcs tml in TEST_NAME ; [Presence] bcs pos_neg_p POS 22%, NEG 78% ; in Urine bcs no specimen stated in code, urine is standard for qualitative drug testing",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013542",
+          "reason": "traMADol [Presence] in Urine by Screen method if screening assay"
+        },
+        {
+          "omop_concept_id": "3009272",
+          "reason": "traMADol [Presence] in Urine by Confirmatory method if confirmatory LC-MS"
+        }
+      ]
+    },
+    {
+      "row_id": 3787,
+      "omop_concept_id": "3028064",
+      "omop_concept_name": "Tetrahydrocannabinol [Presence] in Urine",
+      "reasoning": "Tetrahydrocannabinol bcs thc in TEST_NAME ; [Presence] bcs standard qualitative reporting for urine THC (no unit or values in row) ; in Urine bcs prefix u",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028300",
+          "reason": "Cannabinoids [Presence] in Urine if u-thc reports class cannabinoids"
+        },
+        {
+          "omop_concept_id": "3000201",
+          "reason": "Tetrahydrocannabinol [Presence] in Urine by Screen method if screening immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 3788,
+      "omop_concept_id": "3045284",
+      "omop_concept_name": "traMADol [Presence] in Urine",
+      "reasoning": "traMADol bcs tml in TEST_NAME ; [Presence] bcs standard qualitative urine tramadol testing (no unit, values, or pos_neg_p in row) ; in Urine bcs prefix u",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009803",
+          "reason": "traMADol [Mass/volume] in Urine if u-tml is reported quantitatively"
+        },
+        {
+          "omop_concept_id": "3009272",
+          "reason": "traMADol [Presence] in Urine by Confirmatory method if confirmatory testing"
+        }
+      ]
+    },
+    {
+      "row_id": 3789,
+      "omop_concept_id": "3004119",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Venous blood",
+      "reasoning": "Hemoglobin bcs thb in TEST_NAME ; [Mass/volume] bcs UNIT g/l, deciles 96-156, and ref ranges 117-167 ; in Venous blood bcs prefix vb",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3790,
+      "omop_concept_id": "3004119",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Venous blood",
+      "reasoning": "Hemoglobin bcs thb in TEST_NAME ; [Mass/volume] bcs ref ranges AF[117,155] AM[134,167] fit g/L ; in Venous blood bcs prefix vb",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Group 84 contained 50 rows, of which 46 were mapped and 4 were left unmapped. Hemoglobin codes (`ab-chb`, `ab-thb`, `b-thb`, `cb-chb`, `vb-thb`), Troponin I codes (`p-tni.`, `p-tnih`, `p-tnl`), Prothrombin time (`p-tt.`), Acetylcholine receptor Ab (`s-achrab`), and QuantiFERON-TB Gold Plus tubes (`b-tb1`, `b-tb2`, `tb1`, `tb2`) mapped cleanly, with reference ranges (`[,0.35]` for TB1/TB2, `[,0.25]` for AChRAb, `[70,130]` for TT%) and `pos_neg_p` (`BELOW` vs `POS/NEG`) resolving scale and method cleanly even when units were missing. Note that `p-tnl` is an uppercase-I/lowercase-l OCR or typo variant of `P-TnI`, where the `ng/l` row (`3758`) reflects high-sensitivity Troponin I while the `ug/l` row (`3759`) reflects conventional Troponin I. Several candidate-list gaps lowered certainty or prevented mapping: (1) no `--fasting` Thyrotropin concept exists in the list for `fp-tth` and `fs-tth`, nor any `--post PEG precipitation` or dilution TSH concepts for `s-tsh-peg` and `p-tsh1:10`/`1:2`/`1:5`; (2) `pt-acth-ro`, `pt-acthrma`, and `pt-acthrmk` (rows 3767-3769) were left unmapped because the search returned CRH/arginine/insulin panels, combined 17-OHP/free cortisol panels, or `ACTH stimulation test using IV corticosteroids` (`3045515`), missing the plain `Cortisol post corticotropin stimulation panel` and plain ACTH stimulation test interpretation, and the local suffixes lacked `LongName`; (3) `botnia` (row 3751) had no `LongName`, values, or identifiable analyte. For `p-ttr`, `pt-ttr`, and `tir`, LOINC concepts (`43055246` and `1617716`) were preferred over SNOMED concepts."
+}

@@ -1,0 +1,211 @@
+{
+  "rows": [
+    {
+      "row_id": 10688,
+      "omop_concept_id": "40758926",
+      "omop_concept_name": "cycloSPORINE [Mass/volume] in Blood by LC/MS/MS",
+      "reasoning": "cycloSPORINE bcs siklosporiinia ; [Mass/volume] bcs UNIT ug/l and value_deciles 49.4-163.4 ; in Blood bcs b- prefix ; by LC/MS/MS bcs massaspektrometrinen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10689,
+      "omop_concept_id": "44786754",
+      "omop_concept_name": "Tacrolimus [Mass/volume] in Blood by LC/MS/MS",
+      "reasoning": "Tacrolimus bcs takrolimuusi ; [Mass/volume] bcs UNIT ug/l ; in Blood bcs b- prefix ; by LC/MS/MS bcs massaspekrometrinen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10690,
+      "omop_concept_id": "44786754",
+      "omop_concept_name": "Tacrolimus [Mass/volume] in Blood by LC/MS/MS",
+      "reasoning": "Tacrolimus bcs takrolimuusi ; [Mass/volume] bcs UNIT ug/l and value_deciles 4.5-10.4 ; in Blood bcs b- prefix ; by LC/MS/MS bcs massaspektrometrinen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10691,
+      "omop_concept_id": "44786754",
+      "omop_concept_name": "Tacrolimus [Mass/volume] in Blood by LC/MS/MS",
+      "reasoning": "Tacrolimus bcs takrolimuusi ; [Mass/volume] bcs quantitative reporting (BELOW 14% and 62% numeric) in Finnish routine ug/l ; in Blood bcs b- prefix ; by LC/MS/MS bcs massaspektrometrinen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and value_deciles are absent in this row, though BELOW 14% confirms a quantitative concentration and Finnish routine reporting is ug/L."
+        }
+      ]
+    },
+    {
+      "row_id": 10692,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code pt-poamlm1 (Pt-Yöpolygrafia, ambulatorinen, jalkaliikerekisteröinnein) is an ambulatory nocturnal cardiorespiratory polygraphy with leg movement recording (without EEG sleep staging); the candidate list contains no nocturnal polygraphy or general sleep study panel, only Polysomnography panel.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10693,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code pt-pol (Pt-Yöpolygrafia unilaboratoriossa) is a nocturnal cardiorespiratory polygraphy in a sleep laboratory (without EEG sleep staging); the candidate list lacks a cardiorespiratory polygraphy or non-PSG sleep study concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10694,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code pt-polamb (Pt-Yöpolygrafia, ambulatorinen) is an ambulatory nocturnal cardiorespiratory polygraphy (without EEG sleep staging); the candidate list lacks an ambulatory sleep study or cardiorespiratory polygraphy concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10695,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code pt-polamb1 (Pt-Yöpolygrafia, suppea, ambulatorinen) is a limited ambulatory nocturnal cardiorespiratory polygraphy (without EEG); the candidate list lacks a limited sleep study or cardiorespiratory polygraphy concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10696,
+      "omop_concept_id": "1002224",
+      "omop_concept_name": "Polysomnography panel",
+      "reasoning": "Polysomnography panel bcs pt-psg and LongName Pt-Unipolygrafia unilaboratoriossa ; setting (unilaboratoriossa) not further qualified in LOINC panel",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10697,
+      "omop_concept_id": "1002224",
+      "omop_concept_name": "Polysomnography panel",
+      "reasoning": "Polysomnography panel bcs pt-psg-amb and LongName Pt-Unipolygrafia, ambulatorinen ; ambulatory qualifier (-amb) not present in candidate panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The code specifies ambulatory polysomnography (ambulatorinen), which is broader than the inpatient lab setting implied by generic Polysomnography panel."
+        }
+      ]
+    },
+    {
+      "row_id": 10698,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code pt-yöpolygrafia is a nocturnal cardiorespiratory polygraphy (without EEG sleep staging); the candidate list contains no nocturnal polygraphy or non-PSG sleep study concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10699,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code pt-yöpolygrafia,ambulatorinen is an ambulatory nocturnal cardiorespiratory polygraphy (without EEG); the candidate list lacks an ambulatory sleep study or cardiorespiratory polygraphy concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10700,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code pt-yöpolygrafia,ambulatorinen,hyvinsuppeaunirekisteröintikotona is a very limited home sleep apnea recording; the candidate list lacks a home sleep apnea study or limited polygraphy concept, and the code does not specify oximetry alone.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10701,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code pt-yöpolygrafia,ambulatorinen,jalkaliikerekisteröinnein is an ambulatory nocturnal cardiorespiratory polygraphy with leg movement recording (without EEG); the candidate list lacks a matching sleep polygraphy concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10702,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code pt-yöpolygrafia,suppea,ambulatorinen is a limited ambulatory nocturnal cardiorespiratory polygraphy (without EEG); the candidate list lacks a limited sleep study or cardiorespiratory polygraphy concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10703,
+      "omop_concept_id": "3017446",
+      "omop_concept_name": "Testosterone [Moles/volume] in Serum or Plasma",
+      "reasoning": "Testosterone bcs testosteroni ; [Moles/volume] bcs UNIT nmol/l and value_deciles 0.62-6.9 ; in Serum or Plasma bcs s- prefix ; no LOINC in_target [Moles/volume] candidate includes LC/MS/MS method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37473899",
+          "reason": "SNOMED concept captures mass spectrometry method (massaspektrometrinen) and molar concentration in serum, but is in_target=FALSE and non-LOINC while LOINC 3017446 is in_target=TRUE."
+        }
+      ]
+    },
+    {
+      "row_id": 10704,
+      "omop_concept_id": "3017446",
+      "omop_concept_name": "Testosterone [Moles/volume] in Serum or Plasma",
+      "reasoning": "Testosterone bcs testosteroni ; [Moles/volume] bcs UNIT nmol/l and value_deciles 0.2-8.8 ; in Serum or Plasma bcs s- prefix and seerumista ; no LOINC in_target [Moles/volume] candidate includes LC/MS/MS method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37473899",
+          "reason": "SNOMED concept captures mass spectrometry method (massaspektrometrinen) and molar concentration in serum, but is in_target=FALSE and non-LOINC while LOINC 3017446 is in_target=TRUE."
+        }
+      ]
+    },
+    {
+      "row_id": 10705,
+      "omop_concept_id": "40758926",
+      "omop_concept_name": "cycloSPORINE [Mass/volume] in Blood by LC/MS/MS",
+      "reasoning": "cycloSPORINE bcs siklosporiinia ; [Mass/volume] bcs UNIT ug/l and value_deciles 53-144 ; in Blood bcs verestä ; by LC/MS/MS bcs massaspektrometrinen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10706,
+      "omop_concept_id": "40758926",
+      "omop_concept_name": "cycloSPORINE [Mass/volume] in Blood by LC/MS/MS",
+      "reasoning": "cycloSPORINE bcs siklosporiinia ; [Mass/volume] bcs UNIT ug/l ; in Blood bcs veri ; by LC/MS/MS bcs massaspektrometrinen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10707,
+      "omop_concept_id": "44786754",
+      "omop_concept_name": "Tacrolimus [Mass/volume] in Blood by LC/MS/MS",
+      "reasoning": "Tacrolimus bcs takrolimuusi ; [Mass/volume] bcs UNIT ug/l ; in Blood bcs routine whole blood TDM (no specimen stated in TEST_NAME) ; by LC/MS/MS bcs massaspektrometrinen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen is stated in TEST_NAME, though tacrolimus is routinely measured in whole blood."
+        }
+      ]
+    },
+    {
+      "row_id": 10708,
+      "omop_concept_id": "44786754",
+      "omop_concept_name": "Tacrolimus [Mass/volume] in Blood by LC/MS/MS",
+      "reasoning": "Tacrolimus bcs takrolimuusi ; [Mass/volume] bcs UNIT ug/l and value_deciles 4.1-9.1 ; in Blood bcs verestä ; by LC/MS/MS bcs massaspektrometrinen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10709,
+      "omop_concept_id": "1002224",
+      "omop_concept_name": "Polysomnography panel",
+      "reasoning": "Polysomnography panel bcs unipolygrafia ; limited qualifier (suppea) not represented in candidate panel",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "suppea (limited) denotes a reduced-channel sleep study that may omit full EEG sleep staging and overlap clinically with nocturnal polygraphy."
+        }
+      ]
+    }
+  ],
+  "reflection": "In group 249, all 9 mass-spectrometric drug/hormone rows (cyclosporine, tacrolimus, testosterone) and the 3 `Unipolygrafia`/PSG rows (`pt-psg`, `pt-psg-amb`, `unipolygrafia,suppea`) could be mapped, while the 9 `Yöpolygrafia` rows (`pt-pol*`, `pt-poamlm1`, `pt-yöpolygrafia*`) were left unmapped. Two clear candidate gaps appeared: (1) LOINC `Testosterone [Moles/volume] in Serum or Plasma by LC/MS/MS` was absent from the candidate list (only `[Mass/volume]` by LC/MS/MS and an out-of-target SNOMED mass-spec concept were returned), forcing fallback to the methodless LOINC concept `3017446`; and (2) no cardiorespiratory polygraphy, home sleep apnea test, or general non-PSG sleep study concept (e.g. SNOMED `Sleep study` / `Cardiorespiratory sleep study`) was retrieved for the `Yöpolygrafia` codes (28,576+ records for `pt-polamb`), which lack EEG sleep staging and therefore should not be conflated with `Polysomnography panel`."
+}

@@ -1,0 +1,117 @@
+{
+  "rows": [
+    {
+      "row_id": 6897,
+      "loinc_name_guess": "Glutamate decarboxylase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6898,
+      "loinc_name_guess": "Glutamate decarboxylase Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6899,
+      "loinc_name_guess": "Myeloperoxidase Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6900,
+      "loinc_name_guess": "Thyroid peroxidase Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6901,
+      "loinc_name_guess": "Thyroid peroxidase Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6902,
+      "loinc_name_guess": "Thyroid peroxidase Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6903,
+      "loinc_name_guess": "Glutamate decarboxylase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6904,
+      "loinc_name_guess": "Glutamate decarboxylase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6905,
+      "loinc_name_guess": "Glutamate decarboxylase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6906,
+      "loinc_name_guess": "Glutamate decarboxylase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6907,
+      "loinc_name_guess": "Myeloperoxidase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6908,
+      "loinc_name_guess": "Myeloperoxidase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6909,
+      "loinc_name_guess": "Myeloperoxidase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6910,
+      "loinc_name_guess": "Myeloperoxidase Ab.IgG [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6911,
+      "loinc_name_guess": "Myeloperoxidase Ab.IgG [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6912,
+      "loinc_name_guess": "Myeloperoxidase Ab.IgG [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6913,
+      "loinc_name_guess": "Myeloperoxidase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6914,
+      "loinc_name_guess": "Glutamate decarboxylase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6915,
+      "loinc_name_guess": "Thyroid peroxidase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6916,
+      "loinc_name_guess": "Thyroid peroxidase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6917,
+      "loinc_name_guess": "Thyroid peroxidase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6918,
+      "loinc_name_guess": "Thyroid peroxidase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6919,
+      "loinc_name_guess": "Thyroid peroxidase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6920,
+      "loinc_name_guess": "Thyroid peroxidase Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6921,
+      "loinc_name_guess": "Thyroid peroxidase Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6922,
+      "loinc_name_guess": "Thyroid peroxidase Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6923,
+      "loinc_name_guess": "Thyroid peroxidase Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6924,
+      "loinc_name_guess": "Thyroid peroxidase Ab [Units/volume] in Serum or Plasma"
+    }
+  ],
+  "reflection": "Group 154 contains three autoantibody families: glutamate decarboxylase (GAD), myeloperoxidase (MPO, including IgG-specific rows 6910-6912), and thyroid peroxidase (TPO, including misspelled local codes `tyroideaperoksidaasi,vasta-aineet` in 6923-6924). Several high-volume rows lack `UNIT` and have 82-100% missing numeric values (e.g. 6901, 6905, 6909, 6911, 6917), but their high `BELOW` shares (72-97%) and numeric upper reference limits clearly show they are quantitative assays censored below a detection cutoff rather than qualitative tests. A notable ambiguity is `s-negadab` (6914, `S -Neuronaaliset glutamaattidekarboksylaasi (GAD), vasta-aineet`), which distinguishes a neurological clinical indication in Finnish coding that LOINC does not separate from `Glutamate decarboxylase Ab` (or `Glutamate decarboxylase 65 Ab`). Additionally, different unit conventions (`iu/ml`, `u/ml`, and `ru` in 6904) all map to `[Units/volume]` in LOINC Long Common Names even when reference ranges differ markedly (e.g. `s-tpoab` upper limit 25 in `iu/ml` vs 60 in `u/ml`, or `s-gadab` 10 in `iu/ml` vs 5.35 in `ru`)."
+}

@@ -1,0 +1,57 @@
+{
+  "rows": [
+    {
+      "row_id": 6290,
+      "loinc_name_guess": "Treponema pallidum Ab [Presence] in Cerebral spinal fluid by Hemagglutination"
+    },
+    {
+      "row_id": 6291,
+      "loinc_name_guess": "Treponema pallidum Ab [Titer] in Serum by Hemagglutination"
+    },
+    {
+      "row_id": 6292,
+      "loinc_name_guess": "Treponema pallidum Ab [Titer] in Serum by Hemagglutination"
+    },
+    {
+      "row_id": 6293,
+      "loinc_name_guess": "Treponema pallidum Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 6294,
+      "loinc_name_guess": "Treponema pallidum Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 6295,
+      "loinc_name_guess": "Treponema pallidum Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 6296,
+      "loinc_name_guess": "Treponema pallidum Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 6297,
+      "loinc_name_guess": "Treponema pallidum Ab in Serum by Hemagglutination"
+    },
+    {
+      "row_id": 6298,
+      "loinc_name_guess": "Treponema pallidum Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 6299,
+      "loinc_name_guess": "Treponema pallidum Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 6300,
+      "loinc_name_guess": "Treponema pallidum Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 6301,
+      "loinc_name_guess": "Treponema pallidum Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 6302,
+      "loinc_name_guess": "Treponema pallidum Ab [Presence] in Serum"
+    }
+  ],
+  "reflection": "This group highlights several typical challenges with Finnish syphilis serology data: (1) `s-tpha` splits into two rows where positive samples carry `titre` and numeric dilutions (row 6291), while negative or below-cutoff results (`<80` / `NEG`) arrive without a unit (row 6292), and `li-tpha` (row 6290) similarly mixes `NEG` (50%) and `BELOW` (41%) without a unit, making the boundary between `[Presence]` and `[Titer]` ambiguous. (2) `s-trpaab` (row 6299) carries a numeric EIA cutoff reference range (`[,0.9]`), yet 92% of records are reported qualitatively (`POS`/`NEG`), showing that labs suppress raw index values in favor of qualitative interpretations. (3) Local free-text codes contain spelling variants and typos (`treponeema`, `pallidun`), sub-test suffixes (`osa`, `osatutkimus`), and missing specimen prefixes (`trpaab`, `treponemapallidum,vasta-aineet`). Seeing sample raw result strings (especially for `BELOW` entries on `li-tpha` and `s-tpha`) would remove the remaining uncertainty between `[Presence]` and `[Titer]`."
+}

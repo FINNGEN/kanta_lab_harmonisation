@@ -1,0 +1,21 @@
+diff --git a/DATA/2_Harmonisation/harmonisedUnitOverwrite.tsv b/DATA/2_Harmonisation/harmonisedUnitOverwrite.tsv
+index b40cff8..8b51607 100644
+--- a/DATA/2_Harmonisation/harmonisedUnitOverwrite.tsv
++++ b/DATA/2_Harmonisation/harmonisedUnitOverwrite.tsv
+@@ -33,3 +33,4 @@ concept_id	harmonised_unit	note
+ 3005033	mm	lab2clean gives no unit; fetal nuchal translucency is measured in mm
+ 3048559	1	lab2clean gives no unit; a multiple of the median has no unit
+ 3016436	U/L	lab2clean gives no unit; LD is reported in U/L like the other enzymes
++3013924	10*3.[iU]/L	not in lab2clean; tetanus IgG Ab is reported in IU/mL (WHO standard), like Clostridium tetani toxoid Ab 3045439
+diff --git a/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv b/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv
+index e25d14e..d56507c 100644
+--- a/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv
++++ b/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv
+@@ -266,7 +266,6 @@ s-chpnabg	bu/ml	no rule in unitHarmonisation.tsv from UNIT 'bu/ml' to the target
+ s-chpnabg	eiu	no rule in unitHarmonisation.tsv from UNIT 'eiu' to the target unit '10*3.[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 3006237	FALSE
+ s-chpnabm	index	no rule in unitHarmonisation.tsv from UNIT 'index' to the target unit '10*3.[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 3025830	FALSE
+ s-cic	ugeq/ml	no rule in unitHarmonisation.tsv from UNIT 'ugeq/ml' to the target unit 'mg/L' for has_property 'Mass Concentration' or concept_id 3031619	FALSE
+-s-clteabg	iu/ml	concept_id 3013924 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'iu/ml' cannot be converted	FALSE
+ s-cmvabg	eiu	no rule in unitHarmonisation.tsv from UNIT 'eiu' to the target unit '10*3.[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 3005356	FALSE
+ s-cmvavi	index	no rule in unitHarmonisation.tsv from UNIT 'index' to the target unit '%' for has_property 'Ratio' or concept_id 3041375	FALSE
+ s-covid-19-koronavirustauti,piikkiproteiinivasta-aineet	au/ml	no rule in unitHarmonisation.tsv from UNIT 'au/ml' to the target unit '10*3.[iU]/L' for has_property 'Arbitrary Concentration' or concept_id 586522	FALSE

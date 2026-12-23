@@ -1,0 +1,125 @@
+{
+  "rows": [
+    {
+      "row_id": 7786,
+      "loinc_name_guess": "Microsporum audouinii DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7787,
+      "loinc_name_guess": "Microsporum audouinii DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7788,
+      "loinc_name_guess": "Microsporum canis [Presence] in Specimen"
+    },
+    {
+      "row_id": 7789,
+      "loinc_name_guess": "Microsporum canis+Microsporum ferrugineum DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7790,
+      "loinc_name_guess": "Microsporum canis+Microsporum ferrugineum DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7791,
+      "loinc_name_guess": "Clostridioides difficile toxin genes [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7792,
+      "loinc_name_guess": "Clostridioides difficile toxin genes [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7793,
+      "loinc_name_guess": "Clostridioides difficile toxin genes [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7794,
+      "loinc_name_guess": "Clostridioides difficile toxin genes [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7795,
+      "loinc_name_guess": "Cryptosporidium sp DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7796,
+      "loinc_name_guess": "Cryptosporidium sp DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7797,
+      "loinc_name_guess": "Cryptosporidium sp DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7798,
+      "loinc_name_guess": "Clostridioides difficile antigen [Presence] in Stool"
+    },
+    {
+      "row_id": 7799,
+      "loinc_name_guess": "Clostridioides difficile toxin [Presence] in Stool"
+    },
+    {
+      "row_id": 7800,
+      "loinc_name_guess": "Clostridioides difficile [Presence] in Stool by Organism specific culture"
+    },
+    {
+      "row_id": 7801,
+      "loinc_name_guess": "Clostridioides difficile culture and toxin panel - Stool"
+    },
+    {
+      "row_id": 7802,
+      "loinc_name_guess": "Clostridioides difficile toxin genes [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7803,
+      "loinc_name_guess": "Clostridioides difficile DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7804,
+      "loinc_name_guess": "Clostridioides difficile DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7805,
+      "loinc_name_guess": "Clostridioides difficile toxin genes [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7806,
+      "loinc_name_guess": "Clostridioides difficile toxin genes [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7807,
+      "loinc_name_guess": "Cryptosporidium sp antigen [Presence] in Stool"
+    },
+    {
+      "row_id": 7808,
+      "loinc_name_guess": "Cryptosporidium parvum+Cryptosporidium hominis DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7809,
+      "loinc_name_guess": "Cryptosporidium parvum+Cryptosporidium hominis DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7810,
+      "loinc_name_guess": "Cryptosporidium parvum+Cryptosporidium hominis DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7811,
+      "loinc_name_guess": "Cryptosporidium sp DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7812,
+      "loinc_name_guess": "Cryptosporidium sp DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7813,
+      "loinc_name_guess": "Cryptosporidium sp [Presence] in Stool by Acid fast stain"
+    },
+    {
+      "row_id": 7814,
+      "loinc_name_guess": "Cryptosporidium sp [Presence] in Stool"
+    },
+    {
+      "row_id": 7815,
+      "loinc_name_guess": "Microsporum sp [Presence] in Specimen"
+    }
+  ],
+  "reflection": "This group consists entirely of qualitative microbiology tests (`evidence_level` = `name`, `value_missing_p` = 100) for *Microsporum*, *Clostridioides difficile*, and *Cryptosporidium*. Several rows show typical source-system artifacts: leading hyphens on dermatophyte sub-tests (`-microsporumaudouinii,nukleiinihappo`), a stray newline symbol (`␤` in row 7794), truncated abbreviations (`nu.h(kval` in row 7805), and typos (`f-gryptosporidium` in row 7814). Two main ambiguities arose: (1) rows without an explicit specimen prefix (`clostridiumdifficile,toksiinigeeni,nukleiinihappo`, `cryptosporidiumspp.nukleiinihappo`, and the *Microsporum* rows) are almost certainly stool or skin/hair/nail sub-results from multiplex panels, yet writing `in Specimen` keeps the query faithful to the row text when no specimen is named; (2) `f-cldivit` (`viljely ja toksiinin osoittaminen`) could represent either a two-test order panel or a single toxigenic culture result, and having sample result texts or sub-component linkage would resolve that cleanly."
+}

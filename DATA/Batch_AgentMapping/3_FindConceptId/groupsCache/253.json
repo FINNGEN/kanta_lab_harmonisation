@@ -1,0 +1,383 @@
+{
+  "rows": [
+    {
+      "row_id": 10909,
+      "omop_concept_id": "3019060",
+      "omop_concept_name": "Gas panel - Arterial blood",
+      "reasoning": "Gas panel bcs TEST_NAME ab-vekaas and LongName Verikaasuanalyysi (pO2,pCO2,pH,laskenta) ; in Arterial blood bcs prefix ab- and prefix_meaning Arterial blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10910,
+      "omop_concept_id": "1988420",
+      "omop_concept_name": "Gas and electrolytes panel - Arterial blood",
+      "reasoning": "Gas and electrolytes panel bcs verikaasuanalyysi,laaja denotes an extended blood gas panel including electrolytes ; in Arterial blood bcs prefix ab- and prefix_meaning Arterial blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019060",
+          "reason": "Gas panel without electrolytes if laaja refers to calculated parameters rather than electrolytes"
+        }
+      ]
+    },
+    {
+      "row_id": 10911,
+      "omop_concept_id": "1988420",
+      "omop_concept_name": "Gas and electrolytes panel - Arterial blood",
+      "reasoning": "Gas and electrolytes panel bcs verikaasuanalyysi,laaja,astrupl denotes an extended blood gas/Astrup panel including electrolytes ; in Arterial blood bcs prefix ab- and prefix_meaning Arterial blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019060",
+          "reason": "Plain arterial gas panel if laaja,astrupl does not include electrolytes"
+        }
+      ]
+    },
+    {
+      "row_id": 10912,
+      "omop_concept_id": "3019060",
+      "omop_concept_name": "Gas panel - Arterial blood",
+      "reasoning": "Gas panel bcs verikaasuanalyysi,perus denotes a basic blood gas panel ; in Arterial blood bcs prefix ab- and prefix_meaning Arterial blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10913,
+      "omop_concept_id": "1988420",
+      "omop_concept_name": "Gas and electrolytes panel - Arterial blood",
+      "reasoning": "Gas and electrolytes panel bcs verikaasuanalyysi,teho is an intensive care blood gas panel typically covering gases and electrolytes (and metabolites, not in candidate list) ; in Arterial blood bcs prefix ab- and prefix_meaning Arterial blood",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1259511",
+          "reason": "ICU blood gas panels often include lactate, though this candidate omits electrolytes"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate list lacks a combined gas, electrolytes, and metabolites panel for arterial blood"
+        }
+      ]
+    },
+    {
+      "row_id": 10914,
+      "omop_concept_id": "3019060",
+      "omop_concept_name": "Gas panel - Arterial blood",
+      "reasoning": "Gas panel bcs verikaasuanalyysi ; in Arterial blood bcs prefix ab- and suffix word valtimoveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10915,
+      "omop_concept_id": "1988420",
+      "omop_concept_name": "Gas and electrolytes panel - Arterial blood",
+      "reasoning": "Gas and electrolytes panel bcs verikaasuanalyysilaaja,elektrolyytit,glu,lakt explicitly includes blood gases and electrolytes (glucose and lactate are not covered by any candidate) ; in Arterial blood bcs prefix ab- and prefix_meaning Arterial blood",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1259511",
+          "reason": "Covers lactate from the code name, though it omits electrolytes and glucose"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No candidate includes gas, electrolytes, glucose, and lactate together"
+        }
+      ]
+    },
+    {
+      "row_id": 10916,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs cb-vekaas and LongName Verikaasuanalyysi (pO2,pCO2,pH,laskenta) ; in Capillary blood bcs prefix cb- and prefix_meaning Capillary blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10917,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs verikaasuanalyysi(po2,pco2,ph,laskenta) ; in Capillary blood bcs prefix cb- and prefix_meaning Capillary blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10918,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs verikaasuanalyysi ; in Capillary blood bcs prefix cb- and word kapillaarinäyte",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10919,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs verikaasuanalyysi,laaja (electrolytes implied by laaja are absent from capillary candidates) ; in Capillary blood bcs prefix cb- and prefix_meaning Capillary blood",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate list lacks Gas and electrolytes panel - Capillary blood to capture laaja"
+        }
+      ]
+    },
+    {
+      "row_id": 10920,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs verikaasuanalyysi,perus denotes a basic blood gas panel ; in Capillary blood bcs prefix cb- and prefix_meaning Capillary blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10921,
+      "omop_concept_id": "3042095",
+      "omop_concept_name": "Gas panel - Arterial cord blood",
+      "reasoning": "Gas panel bcs ua-vekaas and LongName Verikaasuanalyysi ; in Arterial cord blood bcs prefix ua-, prefix_meaning Umbilical artery blood, and LongName napavaltimoveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10922,
+      "omop_concept_id": "3000991",
+      "omop_concept_name": "Gas panel - Venous blood",
+      "reasoning": "Gas panel bcs vb-vekaas and LongName Verikaasuanalyysi (pO2,pCO2,pH,laskenta) ; in Venous blood bcs prefix vb- and prefix_meaning Venous blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10923,
+      "omop_concept_id": "3000991",
+      "omop_concept_name": "Gas panel - Venous blood",
+      "reasoning": "Gas panel bcs verikaasuanalyysi(po2,pco2,ph,laskenta) ; in Venous blood bcs prefix vb- and prefix_meaning Venous blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10924,
+      "omop_concept_id": "3966454",
+      "omop_concept_name": "Gas and electrolytes panel - Venous blood",
+      "reasoning": "Gas and electrolytes panel bcs verikaasuanalyysi,laaja denotes an extended blood gas panel including electrolytes ; in Venous blood bcs prefix vb- and prefix_meaning Venous blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000991",
+          "reason": "Plain venous gas panel if laaja does not include electrolytes"
+        }
+      ]
+    },
+    {
+      "row_id": 10925,
+      "omop_concept_id": "3000991",
+      "omop_concept_name": "Gas panel - Venous blood",
+      "reasoning": "Gas panel bcs verikaasuanalyysi ; in Venous blood bcs prefix vb- and word laskimoveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10926,
+      "omop_concept_id": "3000991",
+      "omop_concept_name": "Gas panel - Venous blood",
+      "reasoning": "Gas panel bcs verikaasuanalyysi,perus denotes a basic blood gas panel ; in Venous blood bcs prefix vb- and prefix_meaning Venous blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10927,
+      "omop_concept_id": "3966454",
+      "omop_concept_name": "Gas and electrolytes panel - Venous blood",
+      "reasoning": "Gas and electrolytes panel bcs verikaasuanalyysilaaja,elektrolyytit,glu,lakt explicitly includes blood gases and electrolytes (glucose and lactate are absent from candidate panel) ; in Venous blood bcs prefix vb- and prefix_meaning Venous blood",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1259993",
+          "reason": "Covers lactate from the code name, though it omits electrolytes and glucose"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No candidate includes gas, electrolytes, glucose, and lactate together"
+        }
+      ]
+    },
+    {
+      "row_id": 10928,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs verikaasuanalyysi ; in Capillary blood bcs word kapillaariveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10929,
+      "omop_concept_id": "3966454",
+      "omop_concept_name": "Gas and electrolytes panel - Venous blood",
+      "reasoning": "Gas and electrolytes panel bcs verikaasuanalyysi,laaja denotes an extended blood gas panel including electrolytes ; in Venous blood bcs word laskimoverestä",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000991",
+          "reason": "Plain venous gas panel if laaja does not include electrolytes"
+        }
+      ]
+    },
+    {
+      "row_id": 10930,
+      "omop_concept_id": "3000991",
+      "omop_concept_name": "Gas panel - Venous blood",
+      "reasoning": "Gas panel bcs verikaasuanalyysi ; in Venous blood bcs word laskimoveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10931,
+      "omop_concept_id": "3019060",
+      "omop_concept_name": "Gas panel - Arterial blood",
+      "reasoning": "Gas panel bcs verikaasuanalyysi ; in Arterial blood bcs word valtimoveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10932,
+      "omop_concept_id": "3966454",
+      "omop_concept_name": "Gas and electrolytes panel - Venous blood",
+      "reasoning": "Gas and electrolytes panel bcs verikaasut,elektrolyytitym.(laboratorio) ; in Venous blood bcs word laskimo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "ym. (etc.) implies metabolites or other analytes may also be included beyond electrolytes"
+        }
+      ]
+    },
+    {
+      "row_id": 10933,
+      "omop_concept_id": "3964699",
+      "omop_concept_name": "Gas and electrolytes point of care panel - Venous blood",
+      "reasoning": "Gas and electrolytes point of care panel bcs verikaasut,elektrolyytitym.(osasto) where osasto indicates ward/point-of-care testing ; in Venous blood bcs word laskimoveri",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3966454",
+          "reason": "Standard Gas and electrolytes panel - Venous blood if osasto only indicates ordering department rather than POC method"
+        }
+      ]
+    },
+    {
+      "row_id": 10934,
+      "omop_concept_id": "3005833",
+      "omop_concept_name": "Gas panel - Blood",
+      "reasoning": "Gas panel bcs verikaasut,elektrolyytitym. (no Gas and electrolytes panel - Blood candidate available) ; in Blood bcs verikaasut with no specific blood source stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate list lacks Gas and electrolytes panel - Blood"
+        }
+      ]
+    },
+    {
+      "row_id": 10935,
+      "omop_concept_id": "3005833",
+      "omop_concept_name": "Gas panel - Blood",
+      "reasoning": "Gas panel bcs verikaasut,elektrolyytitym.,dialyysi,koneveri (no Gas and electrolytes panel - Blood or dialysis circuit candidate available) ; in Blood bcs koneveri",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate list lacks Gas and electrolytes panel - Blood and any dialysis circuit qualifier"
+        }
+      ]
+    },
+    {
+      "row_id": 10936,
+      "omop_concept_id": "3966454",
+      "omop_concept_name": "Gas and electrolytes panel - Venous blood",
+      "reasoning": "Gas and electrolytes panel bcs verikaasut,elektrolyytitym. ; in Venous blood bcs word laskimoveri",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "ym. (etc.) indicates additional analytes such as metabolites may be included"
+        }
+      ]
+    },
+    {
+      "row_id": 10937,
+      "omop_concept_id": "1988420",
+      "omop_concept_name": "Gas and electrolytes panel - Arterial blood",
+      "reasoning": "Gas and electrolytes panel bcs verikaasut,elektrolyytitym. ; in Arterial blood bcs word valtimoveri",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "ym. (etc.) indicates additional analytes such as metabolites may be included"
+        }
+      ]
+    },
+    {
+      "row_id": 10938,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs verikaasut,metaboliititym.(osasto) (no capillary gas and metabolites or POC candidate available) ; in Capillary blood bcs word kapillaariveri",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate list lacks a capillary gas and metabolites panel or capillary POC panel"
+        }
+      ]
+    },
+    {
+      "row_id": 10939,
+      "omop_concept_id": "3005833",
+      "omop_concept_name": "Gas panel - Blood",
+      "reasoning": "Gas panel bcs verikaasut,metaboliititym. (no gas and metabolites panel candidate available) ; in Blood bcs verikaasut with no specific blood source stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate list lacks a gas and metabolites panel for unspecified blood"
+        }
+      ]
+    },
+    {
+      "row_id": 10940,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs verikaasut,metaboliititym. (no capillary gas and metabolites panel candidate available) ; in Capillary blood bcs word kapillaariveri",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate list lacks a capillary gas and metabolites panel"
+        }
+      ]
+    },
+    {
+      "row_id": 10941,
+      "omop_concept_id": "1616796",
+      "omop_concept_name": "Gas panel - Central venous blood",
+      "reasoning": "Gas panel bcs verikaasuanalyysi,laaja (no central venous gas and electrolytes panel candidate available) ; in Central venous blood bcs prefix zb- and prefix_meaning Central blood",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3966454",
+          "reason": "Includes electrolytes from laaja, though it only specifies Venous blood rather than Central venous blood"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate list lacks Gas and electrolytes panel - Central venous blood"
+        }
+      ]
+    },
+    {
+      "row_id": 10942,
+      "omop_concept_id": "1616796",
+      "omop_concept_name": "Gas panel - Central venous blood",
+      "reasoning": "Gas panel bcs verikaasuanalyysi,perus ; in Central venous blood bcs prefix zb- and prefix_meaning Central blood",
+      "certainty": "medium",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 34 rows in group 253 are blood gas order panels (`value_missing_p` 100, `evidence_level` `name`), and all could be mapped to a `LOINC` `in_target` panel concept matching their specimen, though with varying specificity. Basic blood gas codes (`ab-vekaas`, `cb-vekaas`, `vb-vekaas`, `ua-vekaas`, `perus`, and specimen-explicit basic codes) mapped cleanly with high certainty (or medium for `zb-verikaasuanalyysi,perus`), while extended venous and arterial panels (`laaja`, `elektrolyytitym.`) mapped to `Gas and electrolytes panel` concepts (`3966454`, `1988420`, and `3964699` for `(osasto)` ward/POC venous testing). Key gaps in the candidate list caused low-certainty fallback mappings to plain `Gas panel` concepts: there were no candidates for `Gas and electrolytes panel - Capillary blood` (affecting `cb-verikaasuanalyysi,laaja`), `Gas and electrolytes panel - Blood` (affecting `verikaasut,elektrolyytitym.,` and `dialyysi,koneveri`), `Gas and electrolytes panel - Central venous blood` (affecting `zb-verikaasuanalyysi,laaja`), or any `Gas and metabolites` / `Gas, electrolytes, glucose and lactate` panels (affecting `teho`, `elektrolyytit,glu,lakt`, and `metaboliititym.` rows). The earlier pass's guesses were generally accurate in identifying the Finnish specimen and panel scope, even where the OMOP/LOINC candidate pool lacked those combined panels."
+}

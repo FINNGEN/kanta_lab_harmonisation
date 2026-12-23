@@ -1,0 +1,455 @@
+{
+  "rows": [
+    {
+      "row_id": 6087,
+      "omop_concept_id": "3010503",
+      "omop_concept_name": "CD19 cells [#/volume] in Blood",
+      "reasoning": "CD19 cells bcs b-cd19,b-solut names CD19+ B-cells ; [#/volume] bcs UNIT e9/l and deciles 0-0.25 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6088,
+      "omop_concept_id": "3025271",
+      "omop_concept_name": "CD3-CD16+CD56+ (Natural killer) cells [#/volume] in Blood",
+      "reasoning": "CD3-CD16+CD56+ (Natural killer) cells bcs b-nk and LongName B -NK-solut (exact markers inferred from standard NK panel) ; [#/volume] bcs UNIT e6/l, deciles 59-504, and ref range 90-590 ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020358",
+          "reason": "CD16+CD56+ cells [#/volume] in Blood has higher record count if CD3 gating is not used."
+        }
+      ]
+    },
+    {
+      "row_id": 6089,
+      "omop_concept_id": "3025271",
+      "omop_concept_name": "CD3-CD16+CD56+ (Natural killer) cells [#/volume] in Blood",
+      "reasoning": "CD3-CD16+CD56+ (Natural killer) cells bcs b-nk and LongName B -NK-solut (exact markers inferred from standard NK panel) ; [#/volume] bcs UNIT e9/l and deciles 0.05-0.46 ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020358",
+          "reason": "CD16+CD56+ cells [#/volume] in Blood has higher record count if CD3 gating is not used."
+        }
+      ]
+    },
+    {
+      "row_id": 6090,
+      "omop_concept_id": "3025271",
+      "omop_concept_name": "CD3-CD16+CD56+ (Natural killer) cells [#/volume] in Blood",
+      "reasoning": "CD3-CD16+CD56+ (Natural killer) cells bcs b-nk and LongName B -NK-solut (exact markers inferred) ; [#/volume] bcs ref range 84-724 and deciles mixing 0.06-0.73 (e9/l) and 87-233 (e6/l) ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020358",
+          "reason": "CD16+CD56+ cells [#/volume] in Blood if CD3 gating is not used."
+        }
+      ]
+    },
+    {
+      "row_id": 6091,
+      "omop_concept_id": "3025271",
+      "omop_concept_name": "CD3-CD16+CD56+ (Natural killer) cells [#/volume] in Blood",
+      "reasoning": "CD3-CD16+CD56+ (Natural killer) cells bcs b-nk,nk-solut (exact markers inferred) ; [#/volume] bcs UNIT e9/l and deciles 0.09-0.59 ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020358",
+          "reason": "CD16+CD56+ cells [#/volume] in Blood if CD3 gating is not used."
+        }
+      ]
+    },
+    {
+      "row_id": 6092,
+      "omop_concept_id": "1092118",
+      "omop_concept_name": "CD19 cells/Lymphocytes in Blood",
+      "reasoning": "CD19 cells bcs b-solujenosuus (B-cell share, leading b- is B-cell not Blood; CD19 inferred as standard pan-B marker) ; /Lymphocytes bcs UNIT % and deciles 0-25 fit B-cell % of lymphocytes ; in Blood bcs no specimen stated in code, inferred from routine lymphocyte subset testing",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016228",
+          "reason": "CD19 cells/cells in Blood is widely used in OHDSI (204,270 records), though Lymphocytes is the true denominator."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No generic B lymphocytes/Lymphocytes concept is in the candidate list, and CD19 and Blood are inferred."
+        }
+      ]
+    },
+    {
+      "row_id": 6093,
+      "omop_concept_id": "3011412",
+      "omop_concept_name": "CD3 cells [#/volume] in Blood",
+      "reasoning": "CD3 cells bcs t-cd3,t-solut names CD3+ T-cells ; [#/volume] bcs UNIT e9/l and deciles 0.64-2.5 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6094,
+      "omop_concept_id": "3028167",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells [#/volume] in Blood",
+      "reasoning": "CD3+CD4+ (T4 helper) cells bcs t-cd4 names T-helper CD4 cells ; [#/volume] bcs UNIT e6/l, deciles 168-1243, and ref range 404-1612 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6095,
+      "omop_concept_id": "3028167",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells [#/volume] in Blood",
+      "reasoning": "CD3+CD4+ (T4 helper) cells bcs t-cd4 names T-helper CD4 cells ; [#/volume] bcs UNIT e9/l, deciles 0.168-1.306, and ref range 0.4-1.61 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6096,
+      "omop_concept_id": "3028167",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells [#/volume] in Blood",
+      "reasoning": "CD3+CD4+ (T4 helper) cells bcs t-cd4 names T-helper CD4 cells ; [#/volume] bcs deciles 0.203-1.247 (e9/l) and ref range 404-1612 (e6/l) ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is missing and values are in e9/l scale while reference range is in e6/l scale."
+        }
+      ]
+    },
+    {
+      "row_id": 6097,
+      "omop_concept_id": "3028167",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells [#/volume] in Blood",
+      "reasoning": "CD3+CD4+ (T4 helper) cells bcs t-cd4,t-auttajasolut explicitly names CD4+ T helper cells ; [#/volume] bcs UNIT e9/l and deciles 0.19-1.4 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6098,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code measures CD3+CD8+ (T8 suppressor) cells [#/volume] in Blood (b-t-cd8 with e6/l unit, deciles 142-1174, ref 220-1129), but no CD8 or CD3+CD8+ [#/volume] concept is in the candidate list (only specific double-positive CD8 subsets such as CD8+CD28+ or CD8+CD38+).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6099,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code measures CD3+CD8+ (T8 suppressor) cells [#/volume] in Blood (b-t-cd8 with e9/l unit and deciles 0.15-1.14), but no CD8 or CD3+CD8+ [#/volume] concept is in the candidate list (only specific double-positive CD8 subsets).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6100,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code measures CD3+CD8+ (T8 suppressor) cells [#/volume] in Blood (b-t-cd8 with ref range 220-1129), but no CD8 or CD3+CD8+ [#/volume] concept is in the candidate list (only specific double-positive CD8 subsets).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6101,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code measures CD3+CD8+ (T8 suppressor) cells [#/volume] in Blood (b-t-cd8,t-estäjäsolut with e9/l unit and deciles 0.19-1.17), but no CD8 or CD3+CD8+ [#/volume] concept is in the candidate list (only specific double-positive CD8 subsets).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6102,
+      "omop_concept_id": "3025159",
+      "omop_concept_name": "Blasts/Leukocytes in Blood",
+      "reasoning": "Blasts bcs blastit and analyte_meaning Blastisolut ; /Leukocytes bcs UNIT % and deciles 0-1 ; in Blood bcs ref range 0-0 fits peripheral blood rather than bone marrow (specimen not stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023643",
+          "reason": "Blasts/Leukocytes in Blood by Manual count if specifically from manual microscopy differential."
+        },
+        {
+          "omop_concept_id": "3009992",
+          "reason": "Blasts/cells in Bone marrow if any records came from marrow, though ref range 0-0 argues strongly for blood."
+        }
+      ]
+    },
+    {
+      "row_id": 6103,
+      "omop_concept_id": "3025159",
+      "omop_concept_name": "Blasts/Leukocytes in Blood",
+      "reasoning": "Blasts bcs blastit and analyte_meaning Blastisolut ; /Leukocytes bcs ref range 0-0 and N[1281] fit quantitative differential % (unit and values missing) ; in Blood bcs ref range 0-0 fits peripheral blood (specimen not stated in code)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023643",
+          "reason": "Blasts/Leukocytes in Blood by Manual count if manual microscopy differential."
+        }
+      ]
+    },
+    {
+      "row_id": 6104,
+      "omop_concept_id": "3025159",
+      "omop_concept_name": "Blasts/Leukocytes in Blood",
+      "reasoning": "Blasts bcs l-blastit ; /Leukocytes bcs l- prefix (Leukocyte), UNIT %, deciles 0-1, and ref range 0-0 ; in Blood bcs L-Blastit with ref range 0-0 is standard blood leukocyte differential",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023643",
+          "reason": "Blasts/Leukocytes in Blood by Manual count if restricted to manual count."
+        }
+      ]
+    },
+    {
+      "row_id": 6105,
+      "omop_concept_id": "3025159",
+      "omop_concept_name": "Blasts/Leukocytes in Blood",
+      "reasoning": "Blasts bcs l-blastit ; /Leukocytes bcs l- prefix (Leukocyte), ref range 0-0, and H[12] outcome (unit missing, 99.68% values missing) ; in Blood bcs L-Blastit with ref range 0-0 is standard blood leukocyte differential",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023643",
+          "reason": "Blasts/Leukocytes in Blood by Manual count if manual differential."
+        }
+      ]
+    },
+    {
+      "row_id": 6106,
+      "omop_concept_id": "40762135",
+      "omop_concept_name": "TCR gamma delta cells/cells in Tissue",
+      "reasoning": "TCR gamma delta cells bcs la-t-solut and analyte_meaning T-solureseptori gamma/delta-positiiviset solut ohutsuolen pintaepiteelissä ; /cells bcs no unit or values present so % is inferred from closest tissue concept ; in Tissue bcs la- mucosal biopsy in small intestine epithelium",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3052184",
+          "reason": "TCR gamma delta Ag [Presence] in Tissue by Immune stain if reported qualitatively, though N[61] suggests a normal count/range."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "In Finnish practice La-T-solut is often reported as linear cell density (cells/mm epithelium), which has no candidate concept."
+        }
+      ]
+    },
+    {
+      "row_id": 6107,
+      "omop_concept_id": "3025698",
+      "omop_concept_name": "Blasts/Leukocytes in Cerebral spinal fluid",
+      "reasoning": "Blasts bcs li-blastit and LongName Li-Blastisolut ; /Leukocytes bcs CSF leukocyte differential blast share (unit and values missing, NEG 3%) ; in Cerebral spinal fluid bcs li- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008833",
+          "reason": "Blasts/Leukocytes in Cerebral spinal fluid by Manual count has higher record count and CSF diffs are usually manual, though method is not stated in code."
+        }
+      ]
+    },
+    {
+      "row_id": 6108,
+      "omop_concept_id": "1092118",
+      "omop_concept_name": "CD19 cells/Lymphocytes in Blood",
+      "reasoning": "CD19 cells bcs b-cd19,b-solujenosuus ; /Lymphocytes bcs ly- prefix (Lymphocyte), UNIT %, and deciles 0-11 ; in Blood bcs specimen not stated in code, inferred from peripheral lymphocyte subset test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016228",
+          "reason": "CD19 cells/cells in Blood has 204,270 records in OHDSI, though Lymphocytes is the explicit denominator."
+        }
+      ]
+    },
+    {
+      "row_id": 6109,
+      "omop_concept_id": "1092118",
+      "omop_concept_name": "CD19 cells/Lymphocytes in Blood",
+      "reasoning": "CD19 cells bcs b-cd19-solujenosuus ; /Lymphocytes bcs ly-lymfosyytit, UNIT %, and deciles 2-24 ; in Blood bcs specimen not stated in code, inferred from peripheral lymphocyte subset test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016228",
+          "reason": "CD19 cells/cells in Blood has 204,270 records in OHDSI, though Lymphocytes is the explicit denominator."
+        }
+      ]
+    },
+    {
+      "row_id": 6110,
+      "omop_concept_id": "1092118",
+      "omop_concept_name": "CD19 cells/Lymphocytes in Blood",
+      "reasoning": "CD19 cells bcs b-cd19-solujenosuus ; /Lymphocytes bcs ly-lymfosyytit and BELOW 36% censored values indicating quantitative % ; in Blood bcs specimen not stated in code, inferred from peripheral lymphocyte subset test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016228",
+          "reason": "CD19 cells/cells in Blood has 204,270 records in OHDSI."
+        }
+      ]
+    },
+    {
+      "row_id": 6111,
+      "omop_concept_id": "3027831",
+      "omop_concept_name": "CD3-CD16+CD56+ (Natural killer) cells/cells in Blood",
+      "reasoning": "CD3-CD16+CD56+ (Natural killer) cells bcs nk-solujenosuus (exact markers inferred from standard NK gating) ; /cells bcs UNIT %, deciles 4-28, and ly-lymfosyytit (no NK/Lymphocytes candidate available) ; in Blood bcs specimen not stated in code, inferred",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015455",
+          "reason": "CD16+CD56+ cells/cells in Blood has higher record count if CD3 gating is not used."
+        }
+      ]
+    },
+    {
+      "row_id": 6112,
+      "omop_concept_id": "1175426",
+      "omop_concept_name": "CD3 cells/Lymphocytes in Blood",
+      "reasoning": "CD3 cells bcs t-cd3-solujenosuus ; /Lymphocytes bcs ly-lymfosyytit, UNIT %, and deciles 58-92 ; in Blood bcs specimen not stated in code, inferred from peripheral lymphocyte subset test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022533",
+          "reason": "CD3 cells/cells in Blood has 793,800 records in OHDSI, though Lymphocytes is the explicit denominator."
+        }
+      ]
+    },
+    {
+      "row_id": 6113,
+      "omop_concept_id": "21494814",
+      "omop_concept_name": "CD8 cells/Lymphocytes in Specimen",
+      "reasoning": "CD8 cells bcs t-estäjäsolujenosuus (T-suppressor/CD8 cells) ; /Lymphocytes bcs ly-lymfosyytit, UNIT %, and deciles 16-57 ; in Specimen bcs no blood specimen stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6114,
+      "omop_concept_id": "3027831",
+      "omop_concept_name": "CD3-CD16+CD56+ (Natural killer) cells/cells in Blood",
+      "reasoning": "CD3-CD16+CD56+ (Natural killer) cells bcs ly-nk and analyte_meaning NK-solut (exact markers inferred) ; /cells bcs UNIT %, deciles 4-29, ref 5-26, and ly- prefix (no NK/Lymphocytes candidate available) ; in Blood bcs specimen not stated in code, inferred",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015455",
+          "reason": "CD16+CD56+ cells/cells in Blood if CD3 gating is not used."
+        }
+      ]
+    },
+    {
+      "row_id": 6115,
+      "omop_concept_id": "3027831",
+      "omop_concept_name": "CD3-CD16+CD56+ (Natural killer) cells/cells in Blood",
+      "reasoning": "CD3-CD16+CD56+ (Natural killer) cells bcs ly-nk and analyte_meaning NK-solut (exact markers inferred) ; /cells bcs ref range 5-26 and ly- prefix (unit missing, 97.22% values missing) ; in Blood bcs specimen not stated in code, inferred",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015455",
+          "reason": "CD16+CD56+ cells/cells in Blood if CD3 gating is not used."
+        }
+      ]
+    },
+    {
+      "row_id": 6116,
+      "omop_concept_id": "3027831",
+      "omop_concept_name": "CD3-CD16+CD56+ (Natural killer) cells/cells in Blood",
+      "reasoning": "CD3-CD16+CD56+ (Natural killer) cells bcs ly-nk,nk-solujenosuus (exact markers inferred) ; /cells bcs UNIT %, deciles 5-30, and ly- prefix (no NK/Lymphocytes candidate available) ; in Blood bcs specimen not stated in code, inferred",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015455",
+          "reason": "CD16+CD56+ cells/cells in Blood if CD3 gating is not used."
+        }
+      ]
+    },
+    {
+      "row_id": 6117,
+      "omop_concept_id": "3014037",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/cells in Blood",
+      "reasoning": "CD3+CD4+ (T4 helper) cells bcs t-auttajasojenosuus (T-helper cells) ; /cells bcs UNIT %, deciles 17-63, and ly- prefix ; in Blood bcs specimen not stated in code, inferred from standard peripheral lymphocyte subset panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21494815",
+          "reason": "CD4 cells/Lymphocytes in Specimen matches the Lymphocytes denominator (ly-) and unstated specimen better, though lacks T4 helper qualifier and has lower record count."
+        }
+      ]
+    },
+    {
+      "row_id": 6118,
+      "omop_concept_id": "1175426",
+      "omop_concept_name": "CD3 cells/Lymphocytes in Blood",
+      "reasoning": "CD3 cells bcs t-cd3,t-solujenosuus ; /Lymphocytes bcs ly- prefix, UNIT %, and deciles 63-93 ; in Blood bcs specimen not stated in code, inferred from peripheral lymphocyte subset panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022533",
+          "reason": "CD3 cells/cells in Blood has 793,800 records in OHDSI, though Lymphocytes is the explicit denominator."
+        }
+      ]
+    },
+    {
+      "row_id": 6119,
+      "omop_concept_id": "3014037",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/cells in Blood",
+      "reasoning": "CD3+CD4+ (T4 helper) cells bcs ly-t-cd4 and LongName Ly-Lymfosyytit, T-auttajasolujen osuus ; /cells bcs UNIT %, deciles 19-58, ref 33-58, and Ly- prefix ; in Blood bcs specimen not stated in code, inferred from standard blood panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21494815",
+          "reason": "CD4 cells/Lymphocytes in Specimen explicitly uses Lymphocytes denominator and generic Specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 6120,
+      "omop_concept_id": "3014037",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/cells in Blood",
+      "reasoning": "CD3+CD4+ (T4 helper) cells bcs ly-t-cd4 and LongName Ly-Lymfosyytit, T-auttajasolujen osuus ; /cells bcs ref range 33-58 and Ly- prefix (unit and values missing) ; in Blood bcs specimen not stated in code, inferred",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "21494815",
+          "reason": "CD4 cells/Lymphocytes in Specimen explicitly uses Lymphocytes denominator and generic Specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 6121,
+      "omop_concept_id": "40757349",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood",
+      "reasoning": "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells bcs ly-t-cd4/cd8,t-auttaja/estäjäsolujensuhde ; [# Ratio] bcs suhde (ratio) and deciles 0.9-4.3 ; in Blood bcs specimen not explicitly stated in code, inferred from peripheral blood lymphocyte subset panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020073",
+          "reason": "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Specimen if specimen is not guaranteed to be blood (and avoids target_unit % quirk on 40757349)."
+        }
+      ]
+    },
+    {
+      "row_id": 6122,
+      "omop_concept_id": "21494814",
+      "omop_concept_name": "CD8 cells/Lymphocytes in Specimen",
+      "reasoning": "CD8 cells bcs ly-t-cd8 and LongName Ly-Lymfosyytit, T-estäjäsolujen osuus ; /Lymphocytes bcs Ly- prefix, UNIT %, deciles 15-53, and ref 13-39 ; in Specimen bcs no blood specimen stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6123,
+      "omop_concept_id": "21494814",
+      "omop_concept_name": "CD8 cells/Lymphocytes in Specimen",
+      "reasoning": "CD8 cells bcs ly-t-cd8 and LongName Ly-Lymfosyytit, T-estäjäsolujen osuus ; /Lymphocytes bcs Ly- prefix and ref range 13-39 (unit and values missing) ; in Specimen bcs no blood specimen stated in code",
+      "certainty": "low",
+      "alternatives": []
+    },
+    {
+      "row_id": 6124,
+      "omop_concept_id": "1175426",
+      "omop_concept_name": "CD3 cells/Lymphocytes in Blood",
+      "reasoning": "CD3 cells bcs t-solujenosuus (T-cell share; leading t- is T-cell not Thrombocyte; CD3 inferred as pan-T marker) ; /Lymphocytes bcs UNIT % and deciles 47-92 fit T-cell % of lymphocytes ; in Blood bcs specimen not stated in code, inferred",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022533",
+          "reason": "CD3 cells/cells in Blood has 793,800 records in OHDSI, though Lymphocytes is the true denominator."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No generic T lymphocytes/Lymphocytes concept is in the candidate list, and CD3 and Blood are inferred."
+        }
+      ]
+    }
+  ],
+  "reflection": "Mapped 34 of 38 rows in group 133 (CD19, CD3, CD4, CD8%, CD4/CD8 ratio, NK cells, blood/CSF blasts, and mucosal gamma/delta T-cells). The main gap in the candidate table was the complete absence of `CD3+CD8+ (T8 suppressor) cells [#/volume] in Blood` (or `CD8 cells [#/volume] in Blood`), forcing rows 6098-6101 (`b-t-cd8`) to remain unmapped because the search guess `CD8 cells [#/volume] in Blood` was crowded out by double-positive CD8 subset concepts (`CD8+CD28+`, `CD8+CD38+`, `CD8+HLA-DR+`, etc.). Similarly, `CD3+CD8+ (T8 suppressor) cells/cells in Blood` was absent for `ly-t-cd8` (mapped instead to `CD8 cells/Lymphocytes in Specimen`). Two prefix-decoding traps appeared in this group: `b-solujenosuus` (row 6092, B-cells share) was mis-decoded as `Blood`, and `t-solujenosuus` (row 6124, T-cells share) was mis-decoded as `Thrombocyte`; both also lacked generic `B lymphocytes/Lymphocytes` or `T lymphocytes/Lymphocytes` candidates and were mapped with low certainty to `CD19` and `CD3` `/Lymphocytes in Blood`. Also note that `40757349` (`CD3+CD4+/CD3+CD8+ [# Ratio] in Blood`) carries `target_unit` = `%` in the candidate table despite being a unitless ratio (deciles 0.9-4.3), which should be checked in target unit harmonisation."
+}

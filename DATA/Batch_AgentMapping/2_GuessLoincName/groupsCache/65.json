@@ -1,0 +1,89 @@
+{
+  "rows": [
+    {
+      "row_id": 3011,
+      "loinc_name_guess": "Candida albicans DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3012,
+      "loinc_name_guess": "Candida sp DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3013,
+      "loinc_name_guess": "Chlamydia pneumoniae DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3014,
+      "loinc_name_guess": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3015,
+      "loinc_name_guess": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3016,
+      "loinc_name_guess": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3017,
+      "loinc_name_guess": "Staphylococcus aureus DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3018,
+      "loinc_name_guess": "Sexually transmitted infection organism DNA panel - Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3019,
+      "loinc_name_guess": "Clostridioides difficile DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3020,
+      "loinc_name_guess": "Adenovirus DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 3021,
+      "loinc_name_guess": "Astrovirus RNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 3022,
+      "loinc_name_guess": "Clostridioides difficile toxin B gene [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 3023,
+      "loinc_name_guess": "Clostridioides difficile toxin B gene [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 3024,
+      "loinc_name_guess": "Clostridioides difficile DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 3025,
+      "loinc_name_guess": "Cryptosporidium sp DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 3026,
+      "loinc_name_guess": "Cyclospora cayetanensis DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 3027,
+      "loinc_name_guess": "Cryptococcus sp DNA [Presence] in Cerebral spinal fluid by NAA with probe detection"
+    },
+    {
+      "row_id": 3028,
+      "loinc_name_guess": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection"
+    },
+    {
+      "row_id": 3029,
+      "loinc_name_guess": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection"
+    },
+    {
+      "row_id": 3030,
+      "loinc_name_guess": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Urine by NAA with probe detection"
+    },
+    {
+      "row_id": 3031,
+      "loinc_name_guess": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Urine by NAA with probe detection"
+    }
+  ],
+  "reflection": "This group consists entirely of qualitative nucleic acid amplification tests (`-Nh` / `-NhO`), with several recurring Finnish coding quirks: (1) **Missing specimen prefixes** (`-calbnho` through `-stinho`, plus `cldinho` with no hyphen) leave the specimen unspecified (`Specimen`), even though `LongName` or clinical context would clarify whether a general swab or specific site was intended. (2) **Context-dependent abbreviations**: `cryp` means *Cryptosporidium* in `f-crypnho` (stool) but *Cryptococcus* in `li-crypnho` (CSF). (3) **Synonymous local abbreviations and typos**: `-ctjtnho` (*Chlamydia trachomatis ja tippuri* = gonorrhea) duplicates `-ctngnho`; `f-cdltnho` and `f-cidtnho` appear to be local/typo variants for *C. difficile* toxin gene (`F-CdToNhO` / `F-CldiNhO`); and `u-ctngnh0` substitutes `0` for `O`. (4) **Ambiguous multiplex codes**: `-stinho` likely represents a multiplex STI PCR panel, but without `LongName` or sub-component results it is impossible to know the exact pathogen combination (e.g. whether *Mycoplasma genitalium* or *Trichomonas vaginalis* are included)."
+}

@@ -1,0 +1,117 @@
+{
+  "rows": [
+    {
+      "row_id": 3032,
+      "loinc_name_guess": "Human papilloma virus 16 DNA [Presence] in Cervix by NAA with probe detection"
+    },
+    {
+      "row_id": 3033,
+      "loinc_name_guess": "Human papilloma virus 18 DNA [Presence] in Cervix by NAA with probe detection"
+    },
+    {
+      "row_id": 3034,
+      "loinc_name_guess": "Human papilloma virus 45 DNA [Presence] in Cervix by NAA with probe detection"
+    },
+    {
+      "row_id": 3035,
+      "loinc_name_guess": "Human papilloma virus 31+33+52+58 DNA [Presence] in Cervix by NAA with probe detection"
+    },
+    {
+      "row_id": 3036,
+      "loinc_name_guess": "Human papilloma virus 35+39+51+56+59+66+68 DNA [Presence] in Cervix by NAA with probe detection"
+    },
+    {
+      "row_id": 3037,
+      "loinc_name_guess": "Human papilloma virus high risk DNA [Presence] in Cervix by NAA with probe detection"
+    },
+    {
+      "row_id": 3038,
+      "loinc_name_guess": "Influenza virus A and B and Respiratory syncytial virus RNA panel - Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3039,
+      "loinc_name_guess": "Influenza virus A and B and Respiratory syncytial virus RNA panel - Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3040,
+      "loinc_name_guess": "Influenza virus A and B and Respiratory syncytial virus and SARS-CoV-2 (COVID-19) RNA panel - Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3041,
+      "loinc_name_guess": "Respiratory bacterial pathogens DNA panel - Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3042,
+      "loinc_name_guess": "Respiratory viral pathogens DNA and RNA panel - Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3043,
+      "loinc_name_guess": "Respiratory pathogens DNA and RNA panel - Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3044,
+      "loinc_name_guess": "Respiratory syncytial virus RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3045,
+      "loinc_name_guess": "Respiratory syncytial virus A RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3046,
+      "loinc_name_guess": "Respiratory syncytial virus B RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3047,
+      "loinc_name_guess": "Trichophyton rubrum DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3048,
+      "loinc_name_guess": "Trichophyton rubrum DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3049,
+      "loinc_name_guess": "Enterovirus and Rhinovirus and Respiratory syncytial virus RNA panel - Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3050,
+      "loinc_name_guess": "Yersinia sp DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 3051,
+      "loinc_name_guess": "Influenza virus A and B and Respiratory syncytial virus RNA panel - Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3052,
+      "loinc_name_guess": "Middle East respiratory syndrome coronavirus RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3053,
+      "loinc_name_guess": "Respiratory bacterial pathogens DNA panel - Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3054,
+      "loinc_name_guess": "Respiratory pathogens DNA and RNA panel - Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3055,
+      "loinc_name_guess": "Respiratory syncytial virus RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3056,
+      "loinc_name_guess": "Respiratory syncytial virus A RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3057,
+      "loinc_name_guess": "Respiratory syncytial virus B RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3058,
+      "loinc_name_guess": "Respiratory syncytial virus RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3059,
+      "loinc_name_guess": "Trichomonas vaginalis DNA [Presence] in Specimen by NAA with probe detection"
+    }
+  ],
+  "reflection": "Group 66 consists almost entirely of qualitative nucleic acid amplification tests (`-NhO`) where the specimen prefix was stripped (`-` or empty), leaving `prefix_meaning`, `suffix_meaning`, and `LongName` empty on nearly every row. Key ambiguities include: (1) distinguishing whether multiplex codes like `-inrscvnho` or `-resnho` represent true multi-target panel orders versus single combined qualitative results when `pos_neg_p` shows POS/NEG percentages; (2) decoding heavily abbreviated local pathogen codes without `LongName`, such as `-trrunho`/`-trubnho` (inferred as *Trichophyton rubrum* from positivity rate ~38% and dermatophyte PCR naming), `enrirsvnho` (Enterovirus/Rhinovirus/RSV), and `mersnho` (inferred as MERS-CoV from matching `n_subjects=438` with `respnho` on a BioFire-like respiratory panel); and (3) exact specimen mapping (`Cervix` vs `Specimen` for HPV, `Respiratory specimen` vs `Nasopharynx` for respiratory PCRs) when the Finnish prefix was omitted. Including sample specimen text from the source records or the national `XXX-` code mappings in `LongName` would remove most of this uncertainty."
+}

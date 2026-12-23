@@ -1,0 +1,427 @@
+{
+  "rows": [
+    {
+      "row_id": 1608,
+      "omop_concept_id": "3049806",
+      "omop_concept_name": "Human bocavirus Ag [Presence] in Specimen by Immunofluorescence",
+      "reasoning": "Human bocavirus Ag bcs bokaag in TEST_NAME ; [Presence] bcs antigen detection without numeric values ; in Specimen bcs no specimen stated in TEST_NAME ; by Immunofluorescence bcs only general-specimen bocavirus Ag candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Immunofluorescence method is not stated in -bokaag and is inferred only because no methodless Human bocavirus Ag [Presence] in Specimen concept is in the candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 1609,
+      "omop_concept_id": "3034661",
+      "omop_concept_name": "Human coronavirus Ag [Presence] in Specimen by Immunofluorescence",
+      "reasoning": "Human coronavirus Ag bcs koroag in TEST_NAME ; [Presence] bcs NEG 96% in pos_neg_p ; in Specimen bcs no specimen stated in TEST_NAME ; by Immunofluorescence bcs only general human coronavirus Ag candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Immunofluorescence method is not stated in -koroag and is chosen only because no methodless Human coronavirus Ag [Presence] in Specimen concept is in the candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 1610,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "-nor90(ib) represents NOR-90 (UBF) autoantibody by immunoblot, but no candidate in the table has NOR-90 Ab as its component (only unrelated myositis/ANA immunoblot antibodies such as sp100, PML, PL-7, and Mi-2 were returned)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1611,
+      "omop_concept_id": "3006899",
+      "omop_concept_name": "Norfloxacin [Susceptibility]",
+      "reasoning": "Norfloxacin bcs norfloksasiini in TEST_NAME ; [Susceptibility] bcs antimicrobial name in microbiological susceptibility testing with no concentration unit or numeric values",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1612,
+      "omop_concept_id": "3051861",
+      "omop_concept_name": "Differential panel - Bone marrow",
+      "reasoning": "Differential panel bcs morflkl (morphological classification) in TEST_NAME ; Bone marrow bcs bm- prefix and prefix_meaning",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1613,
+      "omop_concept_id": "1091444",
+      "omop_concept_name": "Human coronavirus 229E RNA [Presence] in Specimen",
+      "reasoning": "Human coronavirus 229E RNA bcs corona229e in TEST_NAME (strain-specific respiratory coronavirus testing) ; [Presence] bcs qualitative pathogen detection without numeric values ; in Specimen bcs no specimen stated in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3041642",
+          "reason": "Human coronavirus 229E RNA [Presence] in Specimen by NAA with probe detection is widely used (714,800 records) if probe-based NAA can be assumed, though corona229e states no method"
+        }
+      ]
+    },
+    {
+      "row_id": 1614,
+      "omop_concept_id": "1091978",
+      "omop_concept_name": "Human coronavirus HKU1 RNA [Presence] in Specimen by Molecular genetics method",
+      "reasoning": "Human coronavirus HKU1 RNA bcs coronahku1 in TEST_NAME ; [Presence] bcs NEG 100% in pos_neg_p ; in Specimen bcs no specimen stated in TEST_NAME ; by Molecular genetics method bcs no methodless HKU1 candidate in list and this adds least method specificity",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40765160",
+          "reason": "Human coronavirus HKU1 RNA [Presence] in Specimen by NAA with probe detection has 720,310 records, though probe-based NAA is not stated in coronahku1"
+        }
+      ]
+    },
+    {
+      "row_id": 1615,
+      "omop_concept_id": "1092072",
+      "omop_concept_name": "Human coronavirus NL63 RNA [Presence] in Specimen by Molecular genetics method",
+      "reasoning": "Human coronavirus NL63 RNA bcs coronanl63 in TEST_NAME ; [Presence] bcs qualitative pathogen detection without numeric values ; in Specimen bcs no specimen stated in TEST_NAME ; by Molecular genetics method bcs no methodless NL63 candidate in list and this adds least method specificity",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3040359",
+          "reason": "Human coronavirus NL63 RNA [Presence] in Specimen by NAA with probe detection has 720,260 records, though probe-based NAA is not stated in coronanl63"
+        }
+      ]
+    },
+    {
+      "row_id": 1616,
+      "omop_concept_id": "1091408",
+      "omop_concept_name": "Human coronavirus OC43 RNA [Presence] in Specimen",
+      "reasoning": "Human coronavirus OC43 RNA bcs coronaoc43 in TEST_NAME ; [Presence] bcs qualitative pathogen detection without numeric values ; in Specimen bcs no specimen stated in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3038546",
+          "reason": "Human coronavirus OC43 RNA [Presence] in Specimen by NAA with probe detection has 714,730 records, though probe-based NAA is not stated in coronaoc43"
+        }
+      ]
+    },
+    {
+      "row_id": 1617,
+      "omop_concept_id": "3052592",
+      "omop_concept_name": "Norovirus Ag [Presence] in Stool",
+      "reasoning": "Norovirus Ag bcs noroag in TEST_NAME ; [Presence] bcs POS 6% and NEG 84% in pos_neg_p ; in Stool bcs f- prefix and prefix_meaning Feces",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1618,
+      "omop_concept_id": "40758035",
+      "omop_concept_name": "Norovirus genogroup I RNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Norovirus genogroup I RNA bcs norogi in TEST_NAME (genogroup I/II differentiation is performed by RT-PCR) ; [Presence] bcs N[37] in test_outcome and no numeric values ; in Stool bcs f- prefix and prefix_meaning Feces ; by NAA with probe detection bcs only GI RNA in Stool candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042198",
+          "reason": "Norovirus genogroup I Ag [Presence] in Stool is possible if genogrouping were antigen-based, since f-norogi does not explicitly state RNA or NAA"
+        }
+      ]
+    },
+    {
+      "row_id": 1619,
+      "omop_concept_id": "40758036",
+      "omop_concept_name": "Norovirus genogroup II RNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Norovirus genogroup II RNA bcs norogii in TEST_NAME (genogroup I/II differentiation is performed by RT-PCR) ; [Presence] bcs NEG 86% in pos_neg_p ; in Stool bcs f- prefix and prefix_meaning Feces ; by NAA with probe detection bcs only GII RNA in Stool candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1259564",
+          "reason": "Norovirus genogroup II Ag [Presence] in Stool is possible if genogrouping were antigen-based, since f-norogii does not explicitly state RNA or NAA"
+        }
+      ]
+    },
+    {
+      "row_id": 1620,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "li-borrabl denotes total/unspecified Borrelia burgdorferi antibodies in cerebrospinal fluid by immunoblot, but all CSF Borrelia immunoblot candidates in the table are restricted to IgG-only, IgM-only, or single kD bands and no total Ab concept was returned",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1621,
+      "omop_concept_id": "3027008",
+      "omop_concept_name": "Opiates [Presence] in Urine",
+      "reasoning": "Opiates bcs mor/opi300 in TEST_NAME (300 ng/mL opiate screen calibrated to morphine) ; [Presence] bcs qualitative drug screen cutoff ; in Urine bcs 300 ng/mL cutoff is standard for urine opiate screening (no specimen prefix stated)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015208",
+          "reason": "Opiates [Presence] in Urine by Screen method fits the 300 cutoff assay (25.4M records), though screen method is not explicitly spelled out in mor/opi300"
+        },
+        {
+          "omop_concept_id": "3021043",
+          "reason": "Morphine [Presence] in Urine if the assay reports specifically morphine rather than opiates class"
+        },
+        {
+          "omop_concept_id": "3044286",
+          "reason": "Opiates [Presence] in Specimen avoids assuming Urine since mor/opi300 lacks a specimen prefix"
+        }
+      ]
+    },
+    {
+      "row_id": 1622,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "nor90 represents NOR-90 (UBF) autoantibody, but no candidate in the table has NOR-90 Ab as its component",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1623,
+      "omop_concept_id": "3006899",
+      "omop_concept_name": "Norfloxacin [Susceptibility]",
+      "reasoning": "Norfloxacin bcs norfloksas (truncated Finnish norfloksasiini) in TEST_NAME ; [Susceptibility] bcs antimicrobial name in microbiological testing with no concentration unit or numeric values",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1624,
+      "omop_concept_id": "3006899",
+      "omop_concept_name": "Norfloxacin [Susceptibility]",
+      "reasoning": "Norfloxacin bcs norfloxaci (truncated norfloxacin) in TEST_NAME ; [Susceptibility] bcs antimicrobial name with N[511] in test_outcome and no concentration unit or numeric values",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1625,
+      "omop_concept_id": "1616677",
+      "omop_concept_name": "Norovirus genogroup I RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Norovirus genogroup I RNA bcs norogi in TEST_NAME ; [Presence] bcs qualitative pathogen detection without numeric values ; in Specimen bcs no specimen stated in norogi ; by NAA with probe detection bcs only non-stool GI RNA candidate available",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40758035",
+          "reason": "Norovirus genogroup I RNA [Presence] in Stool by NAA with probe detection (10,430 records) if norogi is primarily tested on stool despite lacking the f- prefix"
+        },
+        {
+          "omop_concept_id": "3042198",
+          "reason": "Norovirus genogroup I Ag [Presence] in Stool if antigen-based and on stool"
+        }
+      ]
+    },
+    {
+      "row_id": 1626,
+      "omop_concept_id": "1616915",
+      "omop_concept_name": "Norovirus genogroup II RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Norovirus genogroup II RNA bcs norogii in TEST_NAME ; [Presence] bcs NEG 85% in pos_neg_p ; in Specimen bcs no specimen stated in norogii ; by NAA with probe detection bcs only non-stool GII RNA candidate available",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40758036",
+          "reason": "Norovirus genogroup II RNA [Presence] in Stool by NAA with probe detection (10,430 records) if norogii is primarily tested on stool despite lacking the f- prefix"
+        },
+        {
+          "omop_concept_id": "1259564",
+          "reason": "Norovirus genogroup II Ag [Presence] in Stool if antigen-based and on stool"
+        }
+      ]
+    },
+    {
+      "row_id": 1627,
+      "omop_concept_id": "3016888",
+      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgG Ab bcs bor-abg in TEST_NAME and suffix_meaning IgG antibodies ; [Units/volume] bcs reference_ranges AF[0,10] and BELOW 21% in pos_neg_p (NEG 73% is under 80%) ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020518",
+          "reason": "Borrelia burgdorferi IgG Ab [Presence] in Serum (163,120 records) because value_missing_p is 100 and 73% of results are written as NEG"
+        }
+      ]
+    },
+    {
+      "row_id": 1628,
+      "omop_concept_id": "3021623",
+      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Presence] in Serum",
+      "reasoning": "Borrelia burgdorferi IgM Ab bcs bor-abm in TEST_NAME and suffix_meaning IgM antibodies ; [Presence] bcs POS 7% and NEG 82% (89% total) in pos_neg_p with no reference_ranges ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1629,
+      "omop_concept_id": "3020518",
+      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Presence] in Serum",
+      "reasoning": "Borrelia burgdorferi IgG Ab bcs borabg in TEST_NAME ; [Presence] bcs POS 32% and NEG 57% (89% total) in pos_neg_p ; in Serum bcs s- prefix and prefix_meaning Serum (jt denotes confirmatory test without naming immunoblot)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000535",
+          "reason": "Borrelia burgdorferi IgG Ab [Presence] in Serum by Immunoblot (547,830 records) if jt (confirmatory test) is performed by immunoblot"
+        }
+      ]
+    },
+    {
+      "row_id": 1630,
+      "omop_concept_id": "3016888",
+      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgG Ab bcs borabgv in TEST_NAME ; [Units/volume] bcs UNIT au/ml and value_deciles [8..155] ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1631,
+      "omop_concept_id": "3016888",
+      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgG Ab bcs borabgv in TEST_NAME ; [Units/volume] bcs value_deciles [9..190], reference_ranges AF[,10] AM[,10], and ABOVE 13% + BELOW 59% in pos_neg_p ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1632,
+      "omop_concept_id": "3004072",
+      "omop_concept_name": "Borrelia burgdorferi Ab [Presence] in Serum",
+      "reasoning": "Borrelia burgdorferi Ab bcs borab in s-borabjt ; [Presence] bcs POS 7%, NEG 12% in pos_neg_p with N[295];A[10] in test_outcome and no numeric values ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024784",
+          "reason": "Borrelia burgdorferi Ab [Interpretation] in Serum if s-borabjt (confirmatory test) reports interpretive text rather than simple presence"
+        }
+      ]
+    },
+    {
+      "row_id": 1633,
+      "omop_concept_id": "3021623",
+      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Presence] in Serum",
+      "reasoning": "Borrelia burgdorferi IgM Ab bcs borabm in TEST_NAME ; [Presence] bcs POS 20% and NEG 74% (94% total) in pos_neg_p ; in Serum bcs s- prefix and prefix_meaning Serum (jt denotes confirmatory test without naming immunoblot)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3037859",
+          "reason": "Borrelia burgdorferi IgM Ab [Presence] in Serum by Immunoblot (555,580 records) if jt (confirmatory test) is performed by immunoblot"
+        }
+      ]
+    },
+    {
+      "row_id": 1634,
+      "omop_concept_id": "3008230",
+      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgM Ab bcs borabmv in TEST_NAME ; [Units/volume] bcs UNIT au/ml and value_deciles [3..50] ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1635,
+      "omop_concept_id": "3008230",
+      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgM Ab bcs borabmv in TEST_NAME ; [Units/volume] bcs value_deciles [3..60] and reference_ranges AF[,18] AM[,18] ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1636,
+      "omop_concept_id": "40761025",
+      "omop_concept_name": "Borrelia burgdorferi C6 Ab [Presence] in Serum",
+      "reasoning": "Borrelia burgdorferi C6 Ab bcs borc6ab in TEST_NAME ; [Presence] bcs N[238];A[239] in test_outcome, POS 13% NEG 7% in pos_neg_p, and no numeric values ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1637,
+      "omop_concept_id": "3024784",
+      "omop_concept_name": "Borrelia burgdorferi Ab [Interpretation] in Serum",
+      "reasoning": "Borrelia burgdorferi Ab bcs borrab in TEST_NAME ; [Interpretation] bcs -l suffix commonly denoting lausunto (interpretation/comment) with no numeric values ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004072",
+          "reason": "Borrelia burgdorferi Ab [Presence] in Serum (2,297,670 records) if -l does not denote an interpretation/comment"
+        },
+        {
+          "omop_concept_id": "3025090",
+          "reason": "Borrelia burgdorferi Ab [Units/volume] in Serum if s-borrab-l carries quantitative antibody results in an extract without units/values"
+        }
+      ]
+    },
+    {
+      "row_id": 1638,
+      "omop_concept_id": "21494261",
+      "omop_concept_name": "Hazelnut recombinant (rCor a) 14 IgE Ab [Units/volume] in Serum",
+      "reasoning": "Hazelnut recombinant (rCor a) 14 IgE Ab bcs cora14e in TEST_NAME ; [Units/volume] bcs UNIT u/ml and value_deciles [0..0.62] ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1639,
+      "omop_concept_id": "21494261",
+      "omop_concept_name": "Hazelnut recombinant (rCor a) 14 IgE Ab [Units/volume] in Serum",
+      "reasoning": "Hazelnut recombinant (rCor a) 14 IgE Ab bcs cora14e in TEST_NAME ; [Units/volume] bcs value_deciles [0..0.01] matching kU/L (u/ml) IgE scale and BELOW 14% ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1640,
+      "omop_concept_id": "40768453",
+      "omop_concept_name": "Hazelnut native (nCor a) 9 IgE Ab [Units/volume] in Serum",
+      "reasoning": "Hazelnut native (nCor a) 9 IgE Ab bcs cora9e in TEST_NAME (Cor a 9 IgE allergen component is native nCor a 9, not IgG4) ; [Units/volume] bcs UNIT u/ml and value_deciles [0..1.19] ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1641,
+      "omop_concept_id": "40768453",
+      "omop_concept_name": "Hazelnut native (nCor a) 9 IgE Ab [Units/volume] in Serum",
+      "reasoning": "Hazelnut native (nCor a) 9 IgE Ab bcs cora9e in TEST_NAME (Cor a 9 IgE allergen component is native nCor a 9, not IgG4) ; [Units/volume] bcs value_deciles [0..0.01] matching kU/L (u/ml) IgE scale and BELOW 12% ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1642,
+      "omop_concept_id": "3008832",
+      "omop_concept_name": "Norclozapine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Norclozapine bcs norklot in TEST_NAME ; [Moles/volume] bcs UNIT nmol/l and value_deciles [345..1709] ; in Serum or Plasma bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1643,
+      "omop_concept_id": "3008832",
+      "omop_concept_name": "Norclozapine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Norclozapine bcs norklot in TEST_NAME ; [Moles/volume] bcs BELOW 78% in pos_neg_p confirming quantitative assay and standard Finnish SI reporting in nmol/L ; in Serum or Plasma bcs s- prefix and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3012984",
+          "reason": "Norclozapine [Mass/volume] in Serum or Plasma if this unitless subset were reported in ug/L instead of nmol/L"
+        }
+      ]
+    },
+    {
+      "row_id": 1644,
+      "omop_concept_id": "3008832",
+      "omop_concept_name": "Norclozapine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Norclozapine bcs norklots (Finnish norklotsapiini) in TEST_NAME ; [Moles/volume] bcs value_missing_p 2.48% confirming quantitative assay and standard Finnish SI reporting in nmol/L ; in Serum or Plasma bcs s- prefix and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3012984",
+          "reason": "Norclozapine [Mass/volume] in Serum or Plasma if reported in mass concentration rather than SI molar units"
+        }
+      ]
+    },
+    {
+      "row_id": 1645,
+      "omop_concept_id": "3024995",
+      "omop_concept_name": "Toxoplasma gondii IgG Ab [Presence] in Serum",
+      "reasoning": "Toxoplasma gondii IgG Ab bcs tox-abg in TEST_NAME and suffix_meaning IgG antibodies ; [Presence] bcs NEG 94% in pos_neg_p ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1646,
+      "omop_concept_id": "3021043",
+      "omop_concept_name": "Morphine [Presence] in Urine",
+      "reasoning": "Morphine bcs morf in TEST_NAME ; [Presence] bcs -o suffix, suffix_meaning Qualitative test, and NEG 98% in pos_neg_p ; in Urine bcs u- prefix and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 35, 36 of 39 rows were mapped and 3 were left unmapped. **Unmapped rows & candidate gaps:** `-nor90(ib)` (1610) and `nor90` (1622) could not be mapped because the candidate list contained no NOR-90 (UBF) antibody concepts (only unrelated ENA/myositis immunoblot antigens); `li-borrabl` (1620) was left unmapped because all CSF *Borrelia burgdorferi* immunoblot candidates were restricted to IgG-only, IgM-only, or single-band epitopes rather than total/unspecified `Borrelia burgdorferi Ab [Presence] in Cerebral spinal fluid by Immunoblot`. **Missing methodless candidates:** For `-bokaag` (1608) and `-koroag` (1609), only `by Immunofluorescence` concepts were present in Specimen, and for `coronahku1` (1614) and `coronanl63` (1615) no methodless `in Specimen` RNA concepts were returned (unlike 229E and OC43), forcing selection of `by Molecular genetics method`. **Guess pitfalls caught:** For `s-cora9e` (1640, 1641), the earlier pass guessed *recombinant* (rCor a 9) IgE, which pulled in `rCor a 9 IgG4 Ab [Mass/volume]` (`1617117`), whereas the actual `u/ml` IgE assay maps to `Hazelnut native (nCor a) 9 IgE Ab [Units/volume] in Serum` (`40768453`). Similarly, `s-bor-abg` (1627) had `AF[0,10]` and `BELOW 21%` pointing toward `[Units/volume]` despite `NEG 73%` and missing numeric values."
+}

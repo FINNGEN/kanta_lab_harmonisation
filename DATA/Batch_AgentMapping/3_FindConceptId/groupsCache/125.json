@@ -1,0 +1,334 @@
+{
+  "rows": [
+    {
+      "row_id": 5697,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Catch-all administrative/ordering code (-generik = general special test) with no identifiable analyte, unit, or values.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5698,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Catch-all administrative/ordering code (-kemerik = chemistry special test) with no identifiable analyte, unit, or values.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5699,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Catch-all administrative/ordering code (-mikerik = microbiology special test) with no identifiable analyte, unit, or values.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5700,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "aika/ed.virt means time since previous urination (bladder incubation time, 2-8 h), whereas the candidate Collection duration of Urine refers to timed urine collection duration; no matching concept for time since last void in candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5701,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "aika/ed.virt means time since previous urination (bladder incubation time), whereas the candidate Collection duration of Urine refers to timed urine collection duration; no matching concept for time since last void in candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5702,
+      "omop_concept_id": "3005807",
+      "omop_concept_name": "Platelet function (closure time) collagen+EPINEPHrine induced [Time] in Blood",
+      "reasoning": "Platelet function (closure time) collagen+EPINEPHrine induced bcs c/epi in TEST_NAME and deciles 88-177 matching PFA closure time ; [Time] bcs UNIT s ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5703,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Catch-all administrative/ordering code (b-genesik = blood genetic special test) with no identifiable analyte, unit, or values.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5704,
+      "omop_concept_id": "3005807",
+      "omop_concept_name": "Platelet function (closure time) collagen+EPINEPHrine induced [Time] in Blood",
+      "reasoning": "Platelet function (closure time) collagen+EPINEPHrine induced bcs ko/epi1 (kollageeni/epinefriini) in TEST_NAME and ref range AF[82,150] ; [Time] bcs UNIT s and deciles 90-201 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5705,
+      "omop_concept_id": "3005807",
+      "omop_concept_name": "Platelet function (closure time) collagen+EPINEPHrine induced [Time] in Blood",
+      "reasoning": "Platelet function (closure time) collagen+EPINEPHrine induced bcs ko/epi1 (kollageeni/epinefriini) in TEST_NAME and ref range AF[82,150] ; [Time] bcs ABOVE 77% indicating numeric limit-censored seconds matching AF[82,150] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5706,
+      "omop_concept_id": "3005807",
+      "omop_concept_name": "Platelet function (closure time) collagen+EPINEPHrine induced [Time] in Blood",
+      "reasoning": "Platelet function (closure time) collagen+EPINEPHrine induced bcs ko/epi2 (kollageeni/epinefriini) in TEST_NAME and ref range AF[82,150] ; [Time] bcs UNIT s and deciles 89-208 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5707,
+      "omop_concept_id": "3005807",
+      "omop_concept_name": "Platelet function (closure time) collagen+EPINEPHrine induced [Time] in Blood",
+      "reasoning": "Platelet function (closure time) collagen+EPINEPHrine induced bcs ko/epi2 (kollageeni/epinefriini) in TEST_NAME and ref range AF[82,150] ; [Time] bcs ABOVE 76% indicating numeric limit-censored seconds matching AF[82,150] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5708,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Catch-all administrative/ordering code (bm-genesik = bone marrow genetic special test) with no identifiable analyte, unit, or values.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5709,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Non-specific project/administrative code (f-projekti) with no identifiable analyte.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5710,
+      "omop_concept_id": "3007164",
+      "omop_concept_name": "IgA [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgA bcs igakeli (IgA for celiac screening to rule out IgA deficiency) ; [Mass/volume] bcs standard Finnish SI reporting (g/L) and ABOVE 18% suggesting threshold-censored concentration ; in Serum or Plasma bcs no specimen stated in the code so serum/plasma assumed for IgA",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit, values, or specimen prefix present in this row to directly confirm [Mass/volume] or Serum."
+        }
+      ]
+    },
+    {
+      "row_id": 5711,
+      "omop_concept_id": "3019406",
+      "omop_concept_name": "Latex IgE Ab [Units/volume] in Serum",
+      "reasoning": "Latex IgE Ab bcs lateksi in allergy test context ; [Units/volume] bcs standard quantitative allergen-specific IgE reporting when no unit/values given ; in Serum bcs no specimen stated in the code so Serum assumed",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3966284",
+          "reason": "Could be a qualitative latex IgE test if reported without numbers."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Plain name lateksi without specimen prefix could also represent a skin prick test rather than a serum IgE assay."
+        }
+      ]
+    },
+    {
+      "row_id": 5712,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Administrative IT code (linkkiweblabiin = link to WebLab portal), not a laboratory test.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5713,
+      "omop_concept_id": "3014117",
+      "omop_concept_name": "Lycopene [Moles/volume] in Plasma",
+      "reasoning": "Lycopene bcs lykopeeni in TEST_NAME ; [Moles/volume] bcs UNIT umol/l and deciles 0.14-0.95 ; in Plasma bcs no specimen stated in the code and Plasma is the only Lycopene specimen among candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not stated in lykopeeni; Finnish testing may use fasting serum rather than plasma."
+        }
+      ]
+    },
+    {
+      "row_id": 5714,
+      "omop_concept_id": "3044286",
+      "omop_concept_name": "Opiates [Presence] in Specimen",
+      "reasoning": "Opiates bcs opi in TEST_NAME ; [Presence] bcs qualitative drug screening with no unit or numeric values ; in Specimen bcs no specimen stated in the code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027008",
+          "reason": "Unprefixed opi is commonly a sub-component of a urine drug screen panel (U-Huum-O)."
+        }
+      ]
+    },
+    {
+      "row_id": 5715,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Catch-all administrative/ordering code (p-hyyerik = plasma coagulation special test) with no identifiable analyte, unit, or values.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5716,
+      "omop_concept_id": "3010015",
+      "omop_concept_name": "Selenium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Selenium bcs p-se and LongName P -Seleeni ; [Moles/volume] bcs UNIT umol/l and deciles 0.92-1.7 matching ref range [0.64,1.52] ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5717,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Administrative project code (projekti1), not a laboratory analyte.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5718,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code pt-neni cannot be identified from the name alone and has no unit, values, LongName, or matching candidate in the table.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5719,
+      "omop_concept_id": "3007164",
+      "omop_concept_name": "IgA [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgA bcs igakeli (IgA for celiac screening) and ref range [0.07,] matching selective IgA deficiency cutoff 0.07 g/L ; [Mass/volume] bcs ref range [0.07,] (g/L) and ABOVE 21% ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5720,
+      "omop_concept_id": "3011897",
+      "omop_concept_name": "Casein IgE Ab [Units/volume] in Serum",
+      "reasoning": "Casein IgE Ab bcs kaseiie (kaseiini IgE) in TEST_NAME ; [Units/volume] bcs UNIT u/ml and deciles 0.01-23.4 ; in Serum bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5721,
+      "omop_concept_id": "36305790",
+      "omop_concept_name": "Ustekinumab [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Ustekinumab bcs usteki in TEST_NAME ; [Mass/volume] bcs UNIT mg/l and deciles 1-8.5 ; in Serum or Plasma bcs s- prefix (Serum) ; by Immunoassay bcs no methodless non-trough Ustekinumab candidate exists in table",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5722,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epi in TEST_NAME ; [#/volume] bcs UNIT e6/l and deciles 0.2-18.4 matching ref range [0,10] ; in Urine bcs u- prefix (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5723,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epi in TEST_NAME ; [#/volume] bcs ref range AF[0,10] matching 10*6/L ; in Urine bcs u- prefix (Urine)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and numeric values are missing in this row, though ref range [0,10] points to 10*6/L."
+        }
+      ]
+    },
+    {
+      "row_id": 5724,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epit in TEST_NAME ; [#/volume] bcs UNIT e6/l and deciles 0.2-16.3 matching ref range [0,10] ; in Urine bcs u- prefix (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5725,
+      "omop_concept_id": "1091601",
+      "omop_concept_name": "Epithelial cells [#/area] in Urine sediment",
+      "reasoning": "Epithelial cells bcs epit in TEST_NAME ; [#/area] bcs UNIT u/field and deciles 0-4 ; in Urine sediment bcs u- prefix and per-field microscopy unit, chosen without adding an unstated magnification method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010189",
+          "reason": "Microscopy high power field (/[HPF]) is far more widely used in OHDSI (71M records) if u/field represents HPF."
+        },
+        {
+          "omop_concept_id": "3043366",
+          "reason": "Microscopy low power field (/[LPF]) matches epithelial cell sediment counting in some labs (463k records)."
+        }
+      ]
+    },
+    {
+      "row_id": 5726,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epit in TEST_NAME ; [#/volume] bcs ref range [0,10] matching 10*6/L ; in Urine bcs u- prefix (Urine)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and numeric values are missing in this row, though ref range [0,10] points to 10*6/L."
+        }
+      ]
+    },
+    {
+      "row_id": 5727,
+      "omop_concept_id": "3046861",
+      "omop_concept_name": "Legionella sp Ag [Presence] in Urine",
+      "reasoning": "Legionella sp Ag bcs legi in TEST_NAME and analyte_meaning -Legionella (kval) without specifying pneumophila ; [Presence] bcs -o suffix (qualitative) and no numeric values ; in Urine bcs u- prefix (Urine)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003479",
+          "reason": "Commercial urinary Legionella antigen assays specifically target Legionella pneumophila."
+        },
+        {
+          "omop_concept_id": "3036072",
+          "reason": "Most urinary antigen tests specifically detect Legionella pneumophila serogroup 1."
+        }
+      ]
+    },
+    {
+      "row_id": 5728,
+      "omop_concept_id": "3044943",
+      "omop_concept_name": "Nickel [Moles/volume] in Urine",
+      "reasoning": "Nickel bcs u-ni and LongName U -Nikkeli ; [Moles/volume] bcs UNIT umol/l and deciles 0.01-0.06 matching ref range [,0.05] ; in Urine bcs u- prefix (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5729,
+      "omop_concept_id": "3044943",
+      "omop_concept_name": "Nickel [Moles/volume] in Urine",
+      "reasoning": "Nickel bcs u-ni and LongName U -Nikkeli ; [Moles/volume] bcs BELOW 43% indicating limit-censored numeric concentration and standard Finnish SI reporting (umol/L) ; in Urine bcs u- prefix (Urine)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit is recorded on this row."
+        }
+      ]
+    },
+    {
+      "row_id": 5730,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Non-laboratory dermatological treatment code (uvb,kapeakaistainen = narrowband UVB phototherapy).",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Of the 34 rows in group 125, 22 were mapped and 12 were left unmapped. The unmapped rows fall into three clear categories: local administrative/catch-all special-test codes (`-generik`, `-kemerik`, `-mikerik`, `b-genesik`, `bm-genesik`, `p-hyyerik`, `f-projekti`, `projekti1`, `linkkiweblabiin`), a non-lab treatment (`uvb,kapeakaistainen`), an obscure patient-level code (`pt-neni`), and `aika/ed.virt` (`5700`, `5701`), where the earlier guess (`Collection duration [Time] of Urine`) conflated bladder incubation time (time since previous urination, 2–8 h) with timed urine collection duration (`Collection duration of Urine`).\n\nAll mapped concepts were `in_target = TRUE`. Notably, `s-igakeli` (`5719`) and `igakeli` (`5710`) could be confidently identified as total `IgA [Mass/volume] in Serum or Plasma` rather than celiac-specific antibodies thanks to the reference range `[0.07,]` (0.07 g/L = selective IgA deficiency threshold). For `u-epit` in `u/field` (`5725`), `1091601` (`Epithelial cells [#/area] in Urine sediment`) avoids inventing HPF vs LPF magnification, though its OHDSI `record_count` is 0; similarly `s-usteki` (`5721`) required taking `by Immunoassay` because no methodless Ustekinumab candidate was present. For `u-legi-o` (`5727`), the guess narrowed to `Legionella pneumophila`, whereas `Legionella sp Ag [Presence] in Urine` (`3046861`) better matches the plain `-Legionella` code name."
+}

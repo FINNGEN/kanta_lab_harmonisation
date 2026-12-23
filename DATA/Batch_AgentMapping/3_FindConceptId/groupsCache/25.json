@@ -1,0 +1,382 @@
+{
+  "rows": [
+    {
+      "row_id": 1157,
+      "omop_concept_id": "21493991",
+      "omop_concept_name": "Centromere protein A Ab [Presence] in Serum by Line blot",
+      "reasoning": "Centromere protein A Ab bcs cenp-a-ab in TEST_NAME ; [Presence] bcs value_missing_p 100 and NEG 100% in pos_neg_p ; in Serum bcs no specimen stated in code (autoantibody panel implies serum) ; by Line blot bcs (ib) states immunoblot and only Line blot candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not explicitly stated in -cenp-a-ab(ib), and the code states (ib) (immunoblot) rather than specifically Line blot."
+        }
+      ]
+    },
+    {
+      "row_id": 1158,
+      "omop_concept_id": "40759853",
+      "omop_concept_name": "Centromere protein B Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Centromere protein B Ab bcs cenp-b-ab in TEST_NAME ; [Presence] bcs (ib) and value_missing_p 100 ; in Serum bcs no specimen stated in code (autoantibody panel implies serum) ; by Immunoblot bcs (ib) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen Serum is inferred from the autoantibody test rather than stated in -cenp-b-ab(ib)."
+        }
+      ]
+    },
+    {
+      "row_id": 1159,
+      "omop_concept_id": "21494119",
+      "omop_concept_name": "RNA polymerase III RP11 Ab [Presence] in Serum by Line blot",
+      "reasoning": "RNA polymerase III RP11 Ab bcs rp11 in TEST_NAME ; [Presence] bcs (ib) and value_missing_p 100 ; in Serum bcs no specimen stated in code ; by Line blot bcs (ib) states immunoblot and only Line blot candidate exists for generic Ab",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Ab and Serum are not explicitly written in -rp11(ib), and (ib) maps to Line blot because no generic Immunoblot candidate is present."
+        }
+      ]
+    },
+    {
+      "row_id": 1160,
+      "omop_concept_id": "21494120",
+      "omop_concept_name": "RNA polymerase III RP155 Ab [Presence] in Serum by Line blot",
+      "reasoning": "RNA polymerase III RP155 Ab bcs rp155 in TEST_NAME ; [Presence] bcs (ib) and value_missing_p 100 ; in Serum bcs no specimen stated in code ; by Line blot bcs (ib) states immunoblot and only Line blot candidate exists for generic Ab",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Ab and Serum are not explicitly written in -rp155(ib), and (ib) maps to Line blot because no generic Immunoblot candidate is present."
+        }
+      ]
+    },
+    {
+      "row_id": 1161,
+      "omop_concept_id": "40759812",
+      "omop_concept_name": "SCL-70 extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "SCL-70 extractable nuclear Ab bcs scl-70-ab in TEST_NAME ; [Presence] bcs (ib), value_missing_p 100, and NEG 100% in pos_neg_p ; in Serum bcs no specimen stated in code ; by Immunoblot bcs (ib) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen Serum is inferred from the autoantibody test rather than stated in -scl-70-ab(ib)."
+        }
+      ]
+    },
+    {
+      "row_id": 1162,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code b-rna.kt has an ambiguous analyte/suffix (.kt) that cannot be reliably identified, and the candidate list contains only specific viral/RNase P RNAs in Blood or RNA antibodies in Serum with no matching concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1163,
+      "omop_concept_id": "21493991",
+      "omop_concept_name": "Centromere protein A Ab [Presence] in Serum by Line blot",
+      "reasoning": "Centromere protein A Ab bcs cenp-a in TEST_NAME ; [Presence] bcs ib, value_missing_p 100, and NEG 92% in pos_neg_p ; in Serum bcs no specimen stated in code ; by Line blot bcs ib states immunoblot and only Line blot candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Ab and Serum are inferred from cenp-a-ib, and ib maps to Line blot due to absence of a generic Immunoblot candidate."
+        }
+      ]
+    },
+    {
+      "row_id": 1164,
+      "omop_concept_id": "40759853",
+      "omop_concept_name": "Centromere protein B Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Centromere protein B Ab bcs cenp-b in TEST_NAME ; [Presence] bcs ib, value_missing_p 100, and NEG 93% in pos_neg_p ; in Serum bcs no specimen stated in code ; by Immunoblot bcs ib in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Ab and Serum are not explicitly stated in cenp-b-ib."
+        }
+      ]
+    },
+    {
+      "row_id": 1165,
+      "omop_concept_id": "42870555",
+      "omop_concept_name": "Ku Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Ku Ab bcs ku-ab in TEST_NAME ; [Presence] bcs (ib) and value_missing_p 100 ; in Serum bcs no specimen stated in code ; by Immunoblot bcs (ib) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen Serum is inferred from the autoantibody test rather than stated in ku-ab(ib)."
+        }
+      ]
+    },
+    {
+      "row_id": 1166,
+      "omop_concept_id": "40759864",
+      "omop_concept_name": "PL-12 Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "PL-12 Ab bcs pl-12-ab in TEST_NAME (ignoring spurious Placenta prefix_meaning) ; [Presence] bcs (ib) and value_missing_p 100 ; in Serum bcs no specimen stated in code ; by Immunoblot bcs (ib) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen Serum is not explicitly stated in pl-12-ab(ib)."
+        }
+      ]
+    },
+    {
+      "row_id": 1167,
+      "omop_concept_id": "40759863",
+      "omop_concept_name": "PL-7 Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "PL-7 Ab bcs pl-7-ab in TEST_NAME (ignoring spurious Placenta prefix_meaning) ; [Presence] bcs (ib), value_missing_p 100, and NEG 95% in pos_neg_p ; in Serum bcs no specimen stated in code ; by Immunoblot bcs (ib) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen Serum is not explicitly stated in pl-7-ab(ib)."
+        }
+      ]
+    },
+    {
+      "row_id": 1168,
+      "omop_concept_id": "40759851",
+      "omop_concept_name": "Ribosomal P Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Ribosomal P Ab bcs ribos-p in TEST_NAME ; [Presence] bcs ib, value_missing_p 100, and NEG 100% in pos_neg_p ; in Serum bcs no specimen stated in code ; by Immunoblot bcs ib in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Ab and Serum are inferred from ribos-p-ib rather than explicitly written."
+        }
+      ]
+    },
+    {
+      "row_id": 1169,
+      "omop_concept_id": "42528595",
+      "omop_concept_name": "U1 small nuclear ribonucleoprotein 70kD Ab [Presence] in Serum by Line blot",
+      "reasoning": "U1 small nuclear ribonucleoprotein 70kD Ab bcs rnp-70k in TEST_NAME ; [Presence] bcs ib, value_missing_p 100, and NEG 100% in pos_neg_p ; in Serum bcs no specimen stated in code ; by Line blot bcs ib states immunoblot and no generic Immunoblot candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3041131",
+          "reason": "Methodless U1 small nuclear ribonucleoprotein 70kD Ab [Presence] in Serum if ib should not be narrowed to Line blot."
+        }
+      ]
+    },
+    {
+      "row_id": 1170,
+      "omop_concept_id": "42528596",
+      "omop_concept_name": "U1 small nuclear ribonucleoprotein A Ab [Presence] in Serum by Line blot",
+      "reasoning": "U1 small nuclear ribonucleoprotein A Ab bcs rnp-a in TEST_NAME ; [Presence] bcs ib and value_missing_p 100 ; in Serum bcs no specimen stated in code ; by Line blot bcs ib states immunoblot and no generic Immunoblot candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051588",
+          "reason": "Methodless U1 small nuclear ribonucleoprotein A Ab [Presence] in Serum if ib should not be narrowed to Line blot."
+        }
+      ]
+    },
+    {
+      "row_id": 1171,
+      "omop_concept_id": "42528597",
+      "omop_concept_name": "U1 small nuclear ribonucleoprotein C Ab [Presence] in Serum by Line blot",
+      "reasoning": "U1 small nuclear ribonucleoprotein C Ab bcs rnp-c in TEST_NAME ; [Presence] bcs ib, value_missing_p 100, and NEG 100% in pos_neg_p ; in Serum bcs no specimen stated in code ; by Line blot bcs ib states immunoblot and only Line blot candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Ab and Serum are inferred from rnp-c-ib, and ib maps to Line blot."
+        }
+      ]
+    },
+    {
+      "row_id": 1172,
+      "omop_concept_id": "21494119",
+      "omop_concept_name": "RNA polymerase III RP11 Ab [Presence] in Serum by Line blot",
+      "reasoning": "RNA polymerase III RP11 Ab bcs rp11 in TEST_NAME ; [Presence] bcs NEG 98% in pos_neg_p and value_missing_p 100 ; in Serum bcs no specimen stated in code ; by Line blot bcs no methodless RP11 candidate exists and this avoids adding an unstated IgG qualifier",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055282",
+          "reason": "Alternative if the assay is an IgG-specific immunoassay rather than a line blot, though rp11 does not state IgG or method."
+        }
+      ]
+    },
+    {
+      "row_id": 1173,
+      "omop_concept_id": "21494120",
+      "omop_concept_name": "RNA polymerase III RP155 Ab [Presence] in Serum by Line blot",
+      "reasoning": "RNA polymerase III RP155 Ab bcs rp155 in TEST_NAME ; [Presence] bcs NEG 98% in pos_neg_p and value_missing_p 100 ; in Serum bcs no specimen stated in code ; by Line blot bcs no methodless RP155 candidate exists and this avoids adding an unstated IgG qualifier",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055281",
+          "reason": "Alternative if the assay is an IgG-specific immunoassay rather than a line blot, though rp155 does not state IgG or method."
+        }
+      ]
+    },
+    {
+      "row_id": 1174,
+      "omop_concept_id": "3038026",
+      "omop_concept_name": "Centromere Ab [Units/volume] in Serum",
+      "reasoning": "Centromere Ab bcs cenp-ab in TEST_NAME ; [Units/volume] bcs UNIT u/ml and value_deciles [1..152] ; in Serum bcs s- prefix in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1175,
+      "omop_concept_id": "3038026",
+      "omop_concept_name": "Centromere Ab [Units/volume] in Serum",
+      "reasoning": "Centromere Ab bcs cenp-ab in TEST_NAME ; [Units/volume] bcs reference_ranges AF[,7] and censored numeric pos_neg_p ABOVE 2%, BELOW 28% ; in Serum bcs s- prefix in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1176,
+      "omop_concept_id": "3001199",
+      "omop_concept_name": "Ribosomal P Ab [Units/volume] in Serum",
+      "reasoning": "Ribosomal P Ab bcs rib-pab in TEST_NAME ; [Units/volume] bcs reference_ranges AF[,7] and censored numeric pos_neg_p BELOW 94% ; in Serum bcs s- prefix in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1177,
+      "omop_concept_id": "3039744",
+      "omop_concept_name": "RNA polymerase III Ab [Units/volume] in Serum",
+      "reasoning": "RNA polymerase III Ab bcs rnapol3 in TEST_NAME ; [Units/volume] bcs reference_ranges AF[,7] ; in Serum bcs s- prefix in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1178,
+      "omop_concept_id": "40762119",
+      "omop_concept_name": "U1 small nuclear ribonucleoprotein 70kD Ab [Units/volume] in Serum",
+      "reasoning": "U1 small nuclear ribonucleoprotein 70kD Ab bcs rnp70 in TEST_NAME ; [Units/volume] bcs reference_ranges AF[,7] AM[,7] and BELOW 43% in pos_neg_p ; in Serum bcs s- prefix in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1179,
+      "omop_concept_id": "40762119",
+      "omop_concept_name": "U1 small nuclear ribonucleoprotein 70kD Ab [Units/volume] in Serum",
+      "reasoning": "U1 small nuclear ribonucleoprotein 70kD Ab bcs rnp70-ab in TEST_NAME ; [Units/volume] bcs UNIT u/ml and value_deciles [1..29] ; in Serum bcs s- prefix in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1180,
+      "omop_concept_id": "40762119",
+      "omop_concept_name": "U1 small nuclear ribonucleoprotein 70kD Ab [Units/volume] in Serum",
+      "reasoning": "U1 small nuclear ribonucleoprotein 70kD Ab bcs rnp70-ab in TEST_NAME ; [Units/volume] bcs reference_ranges AF[,7] and BELOW 28% in pos_neg_p ; in Serum bcs s- prefix in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1181,
+      "omop_concept_id": "40759842",
+      "omop_concept_name": "Ribonucleoprotein extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Ribonucleoprotein extractable nuclear Ab bcs rnpab in TEST_NAME ; [Presence] bcs bl, value_missing_p 100, and POS 2%, NEG 97% in pos_neg_p ; in Serum bcs s- prefix in TEST_NAME ; by Immunoblot bcs bl in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1182,
+      "omop_concept_id": "40759851",
+      "omop_concept_name": "Ribosomal P Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Ribosomal P Ab bcs rrnpab (ribosomal RNP / Ribosomal P) in TEST_NAME ; [Presence] bcs value_missing_p 100 and POS <1%, NEG 100% in pos_neg_p ; in Serum bcs s- prefix in TEST_NAME ; by Immunoblot bcs trailing b (truncated bl) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Abbreviation rrnpabb is non-standard (interpreted as ribosomal RNP / Ribosomal P Ab by blot)."
+        }
+      ]
+    },
+    {
+      "row_id": 1183,
+      "omop_concept_id": "3010645",
+      "omop_concept_name": "SCL-70 extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "SCL-70 extractable nuclear Ab bcs scl70-ab in TEST_NAME ; [Units/volume] bcs UNIT u/ml and value_deciles [0.7..1.8] ; in Serum bcs s- prefix in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1184,
+      "omop_concept_id": "40759812",
+      "omop_concept_name": "SCL-70 extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "SCL-70 extractable nuclear Ab bcs scl70 in TEST_NAME ; [Presence] bcs bl, value_missing_p 100, and POS <1%, NEG 99% in pos_neg_p ; in Serum bcs s- prefix in TEST_NAME ; by Immunoblot bcs bl in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1185,
+      "omop_concept_id": "40759812",
+      "omop_concept_name": "SCL-70 extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "SCL-70 extractable nuclear Ab bcs scl-70 in TEST_NAME ; [Presence] bcs ib, value_missing_p 100, and NEG 99% in pos_neg_p ; in Serum bcs no specimen stated in code ; by Immunoblot bcs ib in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Ab and Serum are inferred from scl-70-ib rather than explicitly written."
+        }
+      ]
+    },
+    {
+      "row_id": 1186,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Analyte is Smith (Sm) B antibody by immunoblot (sm-b-ib), and the candidate list contains no Smith (Sm) / Sm B antibody concepts.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1187,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Analyte is Smith (Sm) D antibody by immunoblot (sm-d-ib), and the candidate list contains no Smith (Sm) / Sm D antibody concepts.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1188,
+      "omop_concept_id": "40766175",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear 52kD Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear 52kD Ab bcs ss-a-52 in TEST_NAME ; [Presence] bcs ib, value_missing_p 100, and POS 8%, NEG 92% in pos_neg_p ; in Serum bcs no specimen stated in code ; by Immunoblot bcs ib in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Ab and Serum are inferred from ss-a-52-ib rather than explicitly written."
+        }
+      ]
+    },
+    {
+      "row_id": 1189,
+      "omop_concept_id": "40762107",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear 60kD Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear 60kD Ab bcs ss-a-60 in TEST_NAME ; [Presence] bcs ib, value_missing_p 100, and POS 5%, NEG 95% in pos_neg_p ; in Serum bcs no specimen stated in code ; by Immunoblot bcs ib in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Ab and Serum are inferred from ss-a-60-ib rather than explicitly written."
+        }
+      ]
+    },
+    {
+      "row_id": 1190,
+      "omop_concept_id": "40759844",
+      "omop_concept_name": "Sjogrens syndrome-B extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Sjogrens syndrome-B extractable nuclear Ab bcs ss-b in TEST_NAME ; [Presence] bcs ib and value_missing_p 100 ; in Serum bcs no specimen stated in code ; by Immunoblot bcs ib in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Ab and Serum are inferred from ss-b-ib rather than explicitly written."
+        }
+      ]
+    }
+  ],
+  "reflection": "Group 25 consists mainly of autoimmune extractable nuclear / systemic sclerosis autoantibody tests, split between quantitative serum immunoassays (rows 1174-1180 and 1183, all mapped with high certainty) and qualitative immunoblot panel components (1157-1161, 1163-1173, 1181-1182, 1184-1190). Thirty-one of 34 rows were mapped, all to in-target LOINC concepts. Three rows could not be mapped: row 1162 (b-rna.kt) is an unclear/ambiguous code with no matching candidate, and rows 1186-1187 (sm-b-ib, sm-d-ib) could not be mapped because the candidate pool lacked any Smith (Sm / Sm-B / Sm-D) antibody concepts despite the guesses naming them. Several candidate gaps forced method compromises: Centromere protein A, RNA polymerase III RP11/RP155, and U1 snRNP 70kD/A/C only had 'by Line blot' candidates rather than generic 'by Immunoblot' (or methodless candidates for RP11/RP155). Additionally, prefix_meaning misread pl-12-ab(ib) and pl-7-ab(ib) as Placenta."
+}

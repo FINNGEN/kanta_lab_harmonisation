@@ -1,0 +1,145 @@
+{
+  "rows": [
+    {
+      "row_id": 2010,
+      "loinc_name_guess": "Spermatozoa [#/volume] in Semen --post wash"
+    },
+    {
+      "row_id": 2011,
+      "loinc_name_guess": "Spermatozoa [#/volume] in Semen --post wash"
+    },
+    {
+      "row_id": 2012,
+      "loinc_name_guess": "Volume of Semen"
+    },
+    {
+      "row_id": 2013,
+      "loinc_name_guess": "Erythrocyte Ab [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 2014,
+      "loinc_name_guess": "Erythrocyte Ab [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 2015,
+      "loinc_name_guess": "Oxygen saturation in Arterial blood"
+    },
+    {
+      "row_id": 2016,
+      "loinc_name_guess": "Chimerism in Blood by Molecular genetics method"
+    },
+    {
+      "row_id": 2017,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2018,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2019,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2020,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2021,
+      "loinc_name_guess": "Influenza virus A and B and Respiratory syncytial virus panel - Nasopharynx"
+    },
+    {
+      "row_id": 2022,
+      "loinc_name_guess": "Influenza virus A and B and SARS-CoV-2 and Respiratory syncytial virus panel - Nasopharynx"
+    },
+    {
+      "row_id": 2023,
+      "loinc_name_guess": "Influenza virus A and B panel - Nasopharynx"
+    },
+    {
+      "row_id": 2024,
+      "loinc_name_guess": "Respiratory syncytial virus [Presence] in Nasopharynx"
+    },
+    {
+      "row_id": 2025,
+      "loinc_name_guess": "Respiratory virus Ag panel - Nasopharynx"
+    },
+    {
+      "row_id": 2026,
+      "loinc_name_guess": "Respiratory virus and SARS-CoV-2 Ag panel - Nasopharynx"
+    },
+    {
+      "row_id": 2027,
+      "loinc_name_guess": "Potassium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2028,
+      "loinc_name_guess": "Sodium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2029,
+      "loinc_name_guess": "Penicilloyl G IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2030,
+      "loinc_name_guess": "Penicilloyl V IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 2031,
+      "loinc_name_guess": "Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma"
+    },
+    {
+      "row_id": 2032,
+      "loinc_name_guess": "Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma"
+    },
+    {
+      "row_id": 2033,
+      "loinc_name_guess": "Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma"
+    },
+    {
+      "row_id": 2034,
+      "loinc_name_guess": "Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma"
+    },
+    {
+      "row_id": 2035,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2036,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2037,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2038,
+      "loinc_name_guess": "Heart rate"
+    },
+    {
+      "row_id": 2039,
+      "loinc_name_guess": "Heart rate"
+    },
+    {
+      "row_id": 2040,
+      "loinc_name_guess": "Heart rate"
+    },
+    {
+      "row_id": 2041,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2042,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2043,
+      "loinc_name_guess": "Urinalysis macro (dipstick) panel - Urine"
+    },
+    {
+      "row_id": 2044,
+      "loinc_name_guess": "Oxygen saturation in Venous blood"
+    }
+  ],
+  "reflection": "Group 44 contains many locally invented or truncated Finnish abbreviations with no `LongName` or `analyte_meaning` populated. Several rows appear to be administrative, specimen-handling, or biobank sample codes (`bpdna-os`, `bpplasm-os`, `bpserum-os`, `s-prkäsit`, `pvlisäm`) or opaque `Pt-` codes (`pt-pha-avs`, `pt-pol-as`, `pt-pol-eil`) that lack an identifiable analyte. Other notable ambiguities include `penicilg`/`penicilv` (which lack specimen prefixes and units, though `BELOW 100%` and ~1 test per subject strongly suggest allergen-specific IgE rather than drug levels), `u-seul-os` (ambiguous between urinalysis dipstick screening and urine drug/culture screening), and `pulssi` carrying a corrupted `form` unit despite clear bpm values (56-88). Access to local laboratory catalog descriptions or sample text results for `Pt-` and `-os` codes would resolve most remaining uncertainties."
+}

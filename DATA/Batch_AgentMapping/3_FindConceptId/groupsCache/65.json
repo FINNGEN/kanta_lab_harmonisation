@@ -1,0 +1,278 @@
+{
+  "rows": [
+    {
+      "row_id": 3011,
+      "omop_concept_id": "3964675",
+      "omop_concept_name": "Candida albicans DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Candida albicans DNA bcs calb and nh in -calbnho ; [Presence] bcs o in nho and pos_neg_p POS 4%, NEG 94% ; in Specimen bcs no specimen prefix before hyphen ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method is unstated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3012,
+      "omop_concept_id": "1175462",
+      "omop_concept_name": "Candida sp DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Candida sp DNA bcs ca and nh in -canho ; [Presence] bcs o in nho and pos_neg_p NEG 73% ; in Specimen bcs no specimen prefix before hyphen ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method is unstated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "ca is a short two-letter analyte code without LongName, so Candida sp is inferred rather than directly confirmed"
+        }
+      ]
+    },
+    {
+      "row_id": 3013,
+      "omop_concept_id": "3031478",
+      "omop_concept_name": "Chlamydophila pneumoniae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydophila pneumoniae DNA bcs chpn and nh in -chpnnh ; [Presence] bcs pos_neg_p NEG 100% ; in Specimen bcs no specimen prefix before hyphen ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method is unstated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3014,
+      "omop_concept_id": "43055688",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel bcs ct (Chlamydia trachomatis) and jt (ja tippuri, Neisseria gonorrhoeae) with nh in -ctjtnho and empty pos_neg_p ; in Specimen bcs no specimen prefix before hyphen ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766734",
+          "reason": "Panel with NAA probe method specified, though it narrows nucleic acid to rRNA"
+        },
+        {
+          "omop_concept_id": "3036736",
+          "reason": "Combined presence concept if reported as a single pooled result rather than a panel"
+        }
+      ]
+    },
+    {
+      "row_id": 3015,
+      "omop_concept_id": "43055688",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel bcs ct and ng with nh in -ctngnho and empty pos_neg_p ; in Specimen bcs no specimen prefix before hyphen ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766734",
+          "reason": "Panel with NAA probe method specified, though it narrows nucleic acid to rRNA"
+        },
+        {
+          "omop_concept_id": "3036736",
+          "reason": "Combined presence concept if reported as a single pooled result rather than a panel"
+        }
+      ]
+    },
+    {
+      "row_id": 3016,
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs ct and nh in -ctnho ; [Presence] bcs o in nho ; in Specimen bcs no specimen prefix before hyphen ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method is unstated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3017,
+      "omop_concept_id": "40764165",
+      "omop_concept_name": "Staphylococcus aureus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Staphylococcus aureus DNA bcs stau and nh in -staunho ; [Presence] bcs o in nho and test_outcome A[33] ; in Specimen bcs no specimen prefix before hyphen ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method is unstated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3018,
+      "omop_concept_id": "1175825",
+      "omop_concept_name": "Sexually transmitted pathogens panel - Specimen by NAA with probe detection",
+      "reasoning": "Sexually transmitted pathogens panel bcs sti (sexually transmitted infection) in -stinho ; in Specimen bcs no specimen prefix before hyphen ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method is unstated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36031325",
+          "reason": "CT+NG+TV panel if this local code covers only those three STI pathogens"
+        }
+      ]
+    },
+    {
+      "row_id": 3019,
+      "omop_concept_id": "40764128",
+      "omop_concept_name": "Clostridioides difficile DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Clostridioides difficile DNA bcs cldi and nh in cldinho ; [Presence] bcs o in nho ; in Specimen bcs no specimen prefix in cldinho ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method is unstated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051552",
+          "reason": "C. difficile toxin genes in Stool if cldinho is locally used for fecal toxin gene PCR despite omitting f- and t"
+        }
+      ]
+    },
+    {
+      "row_id": 3020,
+      "omop_concept_id": "36304745",
+      "omop_concept_name": "Adenovirus DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Adenovirus DNA bcs adeno and nh in f-adenonho ; [Presence] bcs o in nho and pos_neg_p POS <1%, NEG 99% ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method is unstated",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "37021247",
+          "reason": "Adenovirus 40+41 if the stool assay only targets enteric serotypes 40 and 41"
+        }
+      ]
+    },
+    {
+      "row_id": 3021,
+      "omop_concept_id": "37020445",
+      "omop_concept_name": "Astrovirus RNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Astrovirus RNA bcs astro and nh in f-astronho ; [Presence] bcs o in nho and pos_neg_p POS <1%, NEG 99% ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method is unstated",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493478",
+          "reason": "Astrovirus subtypes 1-8 by NAA with non-probe detection if non-probe multiplex assay is used"
+        }
+      ]
+    },
+    {
+      "row_id": 3022,
+      "omop_concept_id": "3051552",
+      "omop_concept_name": "Clostridioides difficile toxin genes [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Clostridioides difficile toxin genes bcs cdlt (C. difficile + toxin t) and nh in f-cdltnho without specifying toxin A or B ; [Presence] bcs o in nho ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method is unstated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "44816714",
+          "reason": "Toxin B tcdB gene if the local assay specifically targets tcdB"
+        }
+      ]
+    },
+    {
+      "row_id": 3023,
+      "omop_concept_id": "3051552",
+      "omop_concept_name": "Clostridioides difficile toxin genes [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Clostridioides difficile toxin genes bcs cidt (C. difficile + toxin t) and nh in f-cidtnho without specifying toxin A or B ; [Presence] bcs o in nho and pos_neg_p POS 10%, NEG 90% ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method is unstated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "44816714",
+          "reason": "Toxin B tcdB gene if the local assay specifically targets tcdB"
+        }
+      ]
+    },
+    {
+      "row_id": 3024,
+      "omop_concept_id": "3966351",
+      "omop_concept_name": "Clostridioides difficile DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Clostridioides difficile DNA bcs cld and nh in f-cldnhok ; [Presence] bcs o in nhok and pos_neg_p NEG 85% ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method and trailing k are unstated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051552",
+          "reason": "C. difficile toxin genes in Stool if the assay targets toxin genes despite no t in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 3025,
+      "omop_concept_id": "36305771",
+      "omop_concept_name": "Cryptosporidium sp DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Cryptosporidium sp DNA bcs cryp and nh in f-crypnho ; [Presence] bcs o in nho and pos_neg_p POS 3%, NEG 93% ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe vs non-probe is unstated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493473",
+          "reason": "Same component, property and stool specimen with non-probe NAA detection"
+        }
+      ]
+    },
+    {
+      "row_id": 3026,
+      "omop_concept_id": "1616599",
+      "omop_concept_name": "Cyclospora cayetanensis DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Cyclospora cayetanensis DNA bcs cycl and nh in f-cyclnho ; [Presence] bcs o in nho and pos_neg_p NEG 98% ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe vs non-probe is unstated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493474",
+          "reason": "Same component, property and stool specimen with non-probe NAA detection"
+        }
+      ]
+    },
+    {
+      "row_id": 3027,
+      "omop_concept_id": "1175408",
+      "omop_concept_name": "Cryptococcus sp rRNA gene [Presence] in Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Cryptococcus sp rRNA gene bcs cryp and nh in li-crypnho (rRNA gene added because plain Cryptococcus sp DNA is absent from candidates) ; [Presence] bcs o in nho ; in Cerebral spinal fluid bcs li- prefix ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method is unstated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988916",
+          "reason": "Cryptococcus gattii+neoformans DNA by NAA with probe detection if those two species are targeted"
+        },
+        {
+          "omop_concept_id": "21493347",
+          "reason": "Cryptococcus gattii+neoformans DNA by NAA with non-probe detection if a syndromic meningitis panel is used"
+        }
+      ]
+    },
+    {
+      "row_id": 3028,
+      "omop_concept_id": "3024950",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chtr and nh in u-chtrnh ; [Presence] bcs pos_neg_p NEG 92% ; in Urine bcs u- prefix ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method is unstated",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031356",
+          "reason": "Chlamydia trachomatis rRNA if an rRNA-based TMA assay is used instead of DNA PCR"
+        }
+      ]
+    },
+    {
+      "row_id": 3029,
+      "omop_concept_id": "3024950",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chtr and nh in u-chtrnh-o ; [Presence] bcs -o suffix (Qualitative test) ; in Urine bcs u- prefix ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method is unstated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031356",
+          "reason": "Chlamydia trachomatis rRNA if an rRNA-based TMA assay is used instead of DNA PCR"
+        }
+      ]
+    },
+    {
+      "row_id": 3030,
+      "omop_concept_id": "42868635",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs ct, ng and nh in u-ctngnh0 (0 typo for o) with empty pos_neg_p (rRNA added because DNA panel - Urine is absent from candidates) ; in Urine bcs u- prefix ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method is unstated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055688",
+          "reason": "DNA panel in Specimen if matching DNA is preferred over preserving the Urine specimen"
+        },
+        {
+          "omop_concept_id": "3045281",
+          "reason": "Combined CT+NG DNA presence in Urine if reported as a single pooled result rather than a panel"
+        }
+      ]
+    },
+    {
+      "row_id": 3031,
+      "omop_concept_id": "42868635",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs ct, ng and nh in u-ctngnho with empty pos_neg_p (rRNA added because DNA panel - Urine is absent from candidates) ; in Urine bcs u- prefix ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method is unstated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055688",
+          "reason": "DNA panel in Specimen if matching DNA is preferred over preserving the Urine specimen"
+        },
+        {
+          "omop_concept_id": "3045281",
+          "reason": "Combined CT+NG DNA presence in Urine if reported as a single pooled result rather than a panel"
+        }
+      ]
+    }
+  ],
+  "reflection": "All 21 rows in group 65 (nucleic acid amplification tests for bacteria, fungi, parasites, and viruses) could be mapped to standard `in_target` LOINC concepts. Several candidate gaps forced compromises: `Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen by NAA with probe detection` and `Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Urine by NAA with probe detection` were absent from the candidates, requiring fallback to `43055688` (`DNA panel - Specimen`) for rows 3014-3015 (`-ctjtnho`, `-ctngnho`) and `42868635` (`rRNA panel - Urine by NAA with probe detection`) for rows 3030-3031 (`u-ctngnh0`, `u-ctngnho`). Similarly, `Cryptococcus sp DNA [Presence] in Cerebral spinal fluid by NAA with probe detection` was missing for row 3027 (`li-crypnho`), requiring `1175408` (`Cryptococcus sp rRNA gene`). For rows 3022 and 3023 (`f-cdltnho`, `f-cidtnho`), the earlier pass guessed `toxin B gene`, whereas the Finnish codes only state toxin (`t`) without specifying A or B, so the broader `3051552` (`toxin genes`) was chosen. Empty `LongName` across all rows reduced certainty on abbreviated codes like `-canho` and `f-cldnhok`."
+}

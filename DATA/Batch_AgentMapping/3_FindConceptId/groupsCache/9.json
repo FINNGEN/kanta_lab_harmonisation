@@ -1,0 +1,622 @@
+{
+  "rows": [
+    {
+      "row_id": 383,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs kemse (kemiallinen seulonta) and -o suffix ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "pos_neg_p shows POS 14%, NEG 9% and LongName is missing, so some records may report an overall screening flag rather than a pure order panel."
+        }
+      ]
+    },
+    {
+      "row_id": 384,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs kemseu (truncated kemiallinen seulonta) ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "LongName is missing and value_missing_p is 100%, relying on abbreviation u-kemseu alone."
+        }
+      ]
+    },
+    {
+      "row_id": 385,
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs eryt ; [Presence] bcs value_missing_p 100% and POS 22%, NEG 9% ; in Urine bcs u- prefix ; no Test strip Erythrocytes [Presence] candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011397",
+          "reason": "Dipstick erythrocyte/blood pads are often mapped to Hemoglobin [Presence] in Urine by Test strip in OHDSI."
+        },
+        {
+          "omop_concept_id": "3009105",
+          "reason": "reference_ranges AF[5,7] AM[5,7] could indicate a semi-quantitative or numeric count in some source systems."
+        }
+      ]
+    },
+    {
+      "row_id": 386,
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "Glucose bcs gluk ; [Presence] bcs value_missing_p 100% and POS 5%, NEG 11% ; in Urine bcs u- prefix ; by Test strip bcs kemseu (chemical screening dipstick)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020650",
+          "reason": "Plain Glucose [Presence] in Urine without method if kemseu is not treated as explicitly stating Test strip."
+        }
+      ]
+    },
+    {
+      "row_id": 387,
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs ket ; [Presence] bcs value_missing_p 100% and POS 6% ; in Urine bcs u- prefix ; by Test strip bcs kemseu (chemical screening dipstick)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028893",
+          "reason": "Plain Ketones [Presence] in Urine without method if kemseu is not treated as stating Test strip."
+        }
+      ]
+    },
+    {
+      "row_id": 388,
+      "omop_concept_id": "3000348",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine by Test strip",
+      "reasoning": "Leukocyte esterase bcs leuk in dipstick screening ; [Presence] bcs value_missing_p 100% and POS 29%, NEG 9% ; in Urine bcs u- prefix ; by Test strip bcs kemseu (chemical screening dipstick)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 389,
+      "omop_concept_id": "3021601",
+      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
+      "reasoning": "Nitrite bcs nit ; [Presence] bcs value_missing_p 100% and POS 9% ; in Urine bcs u- prefix ; by Test strip bcs kemseu (chemical screening dipstick)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042812",
+          "reason": "Plain Nitrite [Presence] in Urine without method if kemseu is not treated as stating Test strip."
+        }
+      ]
+    },
+    {
+      "row_id": 390,
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs op (ominaispaino) and deciles 1.01-1.025 ; of Urine bcs u- prefix ; by Test strip bcs kemseu and 0.005 value steps",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 391,
+      "omop_concept_id": "3022621",
+      "omop_concept_name": "pH of Urine by Test strip",
+      "reasoning": "pH bcs ph and deciles 5-7 ; of Urine bcs u- prefix ; by Test strip bcs kemseu and 0.5 value steps",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 392,
+      "omop_concept_id": "3014051",
+      "omop_concept_name": "Protein [Presence] in Urine by Test strip",
+      "reasoning": "Protein bcs prot ; [Presence] bcs value_missing_p 100% and POS 8% ; in Urine bcs u- prefix ; by Test strip bcs kemseu (chemical screening dipstick)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3037185",
+          "reason": "Plain Protein [Presence] in Urine without method if kemseu is not treated as stating Test strip."
+        }
+      ]
+    },
+    {
+      "row_id": 393,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs kemseul (kemiallinen seulonta) with trailing comma and no subcode ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Trailing comma suggests a truncated subcode or panel header row without LongName."
+        }
+      ]
+    },
+    {
+      "row_id": 394,
+      "omop_concept_id": "3018834",
+      "omop_concept_name": "Bilirubin.total [Presence] in Urine by Test strip",
+      "reasoning": "Bilirubin.total bcs bil ; [Presence] bcs value_missing_p 100% and POS 4% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011258",
+          "reason": "Plain Bilirubin.total [Presence] in Urine without method if kemseul is not treated as stating Test strip."
+        }
+      ]
+    },
+    {
+      "row_id": 395,
+      "omop_concept_id": "1092452",
+      "omop_concept_name": "Blood [Presence] in Urine",
+      "reasoning": "Blood bcs bld ; [Presence] bcs POS 28%, NEG 71% and value_missing_p 99.34% ; in Urine bcs u- prefix ; no Blood [Presence] in Urine by Test strip candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011397",
+          "reason": "Hemoglobin [Presence] in Urine by Test strip is the standard OHDSI LOINC mapping for urine dipstick blood pads (39M records vs 0 for 1092452)."
+        }
+      ]
+    },
+    {
+      "row_id": 396,
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs eryt ; [Presence] bcs value_missing_p 82.68%, POS 21%, NEG 49%, and 1-3 ordinal scores ; in Urine bcs u- prefix ; no Test strip Erythrocytes [Presence] candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011397",
+          "reason": "Dipstick erythrocyte/blood pads are commonly mapped to Hemoglobin [Presence] in Urine by Test strip in OHDSI."
+        },
+        {
+          "omop_concept_id": "3009105",
+          "reason": "reference_ranges AF[5,7] AM[5,7] could indicate a numeric count if not ordinal coding."
+        }
+      ]
+    },
+    {
+      "row_id": 397,
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "Glucose bcs glu ; [Presence] bcs POS 6%, NEG 94% and value_missing_p 100% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 398,
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "Glucose bcs gluk ; [Presence] bcs value_missing_p 97.75%, POS 3%, NEG 35%, and 1-4 ordinal + grades ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 399,
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs ket ; [Presence] bcs POS 5%, NEG 79% and value_missing_p 99.83% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 400,
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs keto ; [Presence] bcs value_missing_p 100% in dipstick panel ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028893",
+          "reason": "Plain Ketones [Presence] in Urine without method if kemseul is not treated as stating Test strip."
+        }
+      ]
+    },
+    {
+      "row_id": 401,
+      "omop_concept_id": "3000348",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine by Test strip",
+      "reasoning": "Leukocyte esterase bcs leu in dipstick screening ; [Presence] bcs POS 27%, NEG 72% and value_missing_p 99.19% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 402,
+      "omop_concept_id": "3000348",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine by Test strip",
+      "reasoning": "Leukocyte esterase bcs leuk in dipstick screening ; [Presence] bcs POS 26%, NEG 46% and 1-4 ordinal + scores ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013171",
+          "reason": "value_missing_p is 78.73% (below 80%) and POS+NEG is 72%, though deciles 1-4 reflect semi-quantitative + grades rather than Units/volume."
+        }
+      ]
+    },
+    {
+      "row_id": 403,
+      "omop_concept_id": "3021601",
+      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
+      "reasoning": "Nitrite bcs nit ; [Presence] bcs POS 11%, NEG 81% and value_missing_p 100% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 404,
+      "omop_concept_id": "3021601",
+      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
+      "reasoning": "Nitrite bcs nitr ; [Presence] bcs POS 7%, NEG 65% and value_missing_p 100% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042812",
+          "reason": "Plain Nitrite [Presence] in Urine without method if kemseul is not treated as stating Test strip."
+        }
+      ]
+    },
+    {
+      "row_id": 405,
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs omin.p (ominaispaino) and deciles 1.01-1.025 ; of Urine bcs u- prefix ; by Test strip bcs kemseul and 0.005 value steps",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 406,
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs op (ominaispaino) and deciles 1.01-1.025 ; of Urine bcs u- prefix ; by Test strip bcs kemseul and 0.005 value steps",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 407,
+      "omop_concept_id": "3022621",
+      "omop_concept_name": "pH of Urine by Test strip",
+      "reasoning": "pH bcs ph and deciles 5.5-7 ; of Urine bcs u- prefix ; by Test strip bcs kemseul and 0.5 value steps",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 408,
+      "omop_concept_id": "3014051",
+      "omop_concept_name": "Protein [Presence] in Urine by Test strip",
+      "reasoning": "Protein bcs pro ; [Presence] bcs POS 6%, NEG 94% and value_missing_p 99.67% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 409,
+      "omop_concept_id": "3014051",
+      "omop_concept_name": "Protein [Presence] in Urine by Test strip",
+      "reasoning": "Protein bcs prot ; [Presence] bcs value_missing_p 89.56%, POS 12%, NEG 56%, and 1-2 ordinal + scores ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 410,
+      "omop_concept_id": "3029937",
+      "omop_concept_name": "Albumin [Presence] in Urine by Test strip",
+      "reasoning": "Albumin bcs u-alb-o ; [Presence] bcs -o suffix and NEG 72% with no numeric deciles ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025987",
+          "reason": "Plain Albumin [Presence] in Urine without method if kemseul is not treated as stating Test strip."
+        }
+      ]
+    },
+    {
+      "row_id": 411,
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs u-eryt ; [Presence] bcs POS 16%, NEG 75% and value_missing_p 83.7% ; in Urine bcs u- prefix ; no Test strip Erythrocytes [Presence] candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011397",
+          "reason": "Dipstick erythrocyte/blood pads are commonly mapped to Hemoglobin [Presence] in Urine by Test strip in OHDSI."
+        }
+      ]
+    },
+    {
+      "row_id": 412,
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "Glucose bcs u-gluk ; [Presence] bcs NEG 89% and value_missing_p 89.67% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 413,
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "Glucose bcs u-gluk-o ; [Presence] bcs -o suffix, POS 7%, NEG 91%, and value_missing_p 92.68% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 414,
+      "omop_concept_id": "3011397",
+      "omop_concept_name": "Hemoglobin [Presence] in Urine by Test strip",
+      "reasoning": "Hemoglobin bcs u-hb-o ; [Presence] bcs -o suffix, POS 17%, NEG 68%, value_missing_p 85.23%, and 1-3 ordinal scores ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 415,
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs u-keto ; [Presence] bcs NEG 94% and value_missing_p 94.57% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 416,
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs u-keto-o ; [Presence] bcs -o suffix, POS 4%, NEG 95%, and value_missing_p 96.53% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 417,
+      "omop_concept_id": "3000348",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine by Test strip",
+      "reasoning": "Leukocyte esterase bcs u-leuc in dipstick screening ; [Presence] bcs NEG 84% and value_missing_p 84.78% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 418,
+      "omop_concept_id": "3000348",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine by Test strip",
+      "reasoning": "Leukocyte esterase bcs u-leuk-o in dipstick screening ; [Presence] bcs -o suffix, POS 25%, NEG 74% (99%), and 1-4 ordinal + scores ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 419,
+      "omop_concept_id": "3021601",
+      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
+      "reasoning": "Nitrite bcs u-nitr ; [Presence] bcs NEG 91% and value_missing_p 100% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 420,
+      "omop_concept_id": "3021601",
+      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
+      "reasoning": "Nitrite bcs u-nitr-o ; [Presence] bcs -o suffix, POS 12%, NEG 87%, and value_missing_p 100% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 421,
+      "omop_concept_id": "3022621",
+      "omop_concept_name": "pH of Urine by Test strip",
+      "reasoning": "pH bcs u-ph and deciles 5.5-7.5 ; of Urine bcs u- prefix ; by Test strip bcs kemseul and 0.5 value steps",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 422,
+      "omop_concept_id": "3014051",
+      "omop_concept_name": "Protein [Presence] in Urine by Test strip",
+      "reasoning": "Protein bcs u-prot ; [Presence] bcs POS 16%, NEG 78% and value_missing_p 83.7% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 423,
+      "omop_concept_id": "3014051",
+      "omop_concept_name": "Protein [Presence] in Urine by Test strip",
+      "reasoning": "Protein bcs u-prot-o ; [Presence] bcs -o suffix, POS 13%, NEG 79%, value_missing_p 88.12%, and 1-3 ordinal scores ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 424,
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs u-sg and deciles 1.01-1.025 ; of Urine bcs u- prefix ; by Test strip bcs kemseul and 0.005 value steps",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 425,
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs u-suhti (suhteellinen tiheys) and deciles 1.015-1.025 ; of Urine bcs u- prefix ; by Test strip bcs kemseul and 0.005 value steps",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 426,
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs u-suhtih (suhteellinen tiheys) and deciles 1.015-1.025 with ref range 1.01-1.04 ; of Urine bcs u- prefix ; by Test strip bcs kemseul and 0.005 value steps",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 427,
+      "omop_concept_id": "1092452",
+      "omop_concept_name": "Blood [Presence] in Urine",
+      "reasoning": "Blood bcs u-veri-o ; [Presence] bcs -o suffix and POS 25%, NEG 75% ; in Urine bcs u- prefix ; no Blood [Presence] in Urine by Test strip candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011397",
+          "reason": "Hemoglobin [Presence] in Urine by Test strip is the standard OHDSI LOINC mapping for urine dipstick blood pads (39M records vs 0 for 1092452)."
+        }
+      ]
+    },
+    {
+      "row_id": 428,
+      "omop_concept_id": "3037426",
+      "omop_concept_name": "Urobilinogen [Presence] in Urine by Test strip",
+      "reasoning": "Urobilinogen bcs urobil ; [Presence] bcs value_missing_p 100% and dipstick screening context ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3037072",
+          "reason": "Urobilinogen [Mass/volume] in Urine by Test strip if the source lab reports quantitative mg/L rather than qualitative presence."
+        },
+        {
+          "omop_concept_id": "3006473",
+          "reason": "Urobilinogen [Units/volume] in Urine by Test strip if reported in Ehrlich units/L."
+        }
+      ]
+    },
+    {
+      "row_id": 429,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs kemseula (kemiallinen seulonta) ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029361",
+          "reason": "Trailing a in u-kemseula may denote automated test strip reader (automaattinen)."
+        }
+      ]
+    },
+    {
+      "row_id": 430,
+      "omop_concept_id": "3029937",
+      "omop_concept_name": "Albumin [Presence] in Urine by Test strip",
+      "reasoning": "Albumin bcs u-alb-o ; [Presence] bcs -o suffix, POS 15%, NEG 85%, and value_missing_p 85.02% ; in Urine bcs u- prefix ; by Test strip bcs kemseula (chemical screening dipstick)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025987",
+          "reason": "Plain Albumin [Presence] in Urine if kemseula is not treated as stating Test strip."
+        }
+      ]
+    },
+    {
+      "row_id": 431,
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "Glucose bcs u-gluk-o ; [Presence] bcs -o suffix, POS 10%, NEG 90%, and value_missing_p 89.91% ; in Urine bcs u- prefix ; by Test strip bcs kemseula (chemical screening dipstick)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030260",
+          "reason": "Trailing a in u-kemseula may denote Automated test strip."
+        }
+      ]
+    },
+    {
+      "row_id": 432,
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs u-keto-o ; [Presence] bcs -o suffix, POS 5%, NEG 95%, and value_missing_p 95.43% ; in Urine bcs u- prefix ; by Test strip bcs kemseula (chemical screening dipstick)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760844",
+          "reason": "Trailing a in u-kemseula may denote Automated test strip."
+        }
+      ]
+    },
+    {
+      "row_id": 433,
+      "omop_concept_id": "3000348",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine by Test strip",
+      "reasoning": "Leukocyte esterase bcs u-leuk-o in dipstick screening ; [Presence] bcs -o suffix and NEG 73% ; in Urine bcs u- prefix ; by Test strip bcs kemseula (chemical screening dipstick)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40763086",
+          "reason": "Trailing a in u-kemseula may denote Automated test strip."
+        }
+      ]
+    },
+    {
+      "row_id": 434,
+      "omop_concept_id": "3021601",
+      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
+      "reasoning": "Nitrite bcs u-nitr-o ; [Presence] bcs -o suffix, POS 12%, NEG 88%, and value_missing_p 100% ; in Urine bcs u- prefix ; by Test strip bcs kemseula (chemical screening dipstick)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030758",
+          "reason": "Trailing a in u-kemseula may denote Automated test strip."
+        }
+      ]
+    },
+    {
+      "row_id": 435,
+      "omop_concept_id": "3022621",
+      "omop_concept_name": "pH of Urine by Test strip",
+      "reasoning": "pH bcs u-ph and deciles 5.5-7.5 ; of Urine bcs u- prefix ; by Test strip bcs kemseula and 0.5 value steps",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029305",
+          "reason": "Trailing a in u-kemseula may denote Automated test strip."
+        }
+      ]
+    },
+    {
+      "row_id": 436,
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs u-suhtih (suhteellinen tiheys) and deciles 1.015-1.03 with ref range 1.01-1.04 ; of Urine bcs u- prefix ; by Test strip bcs kemseula and 0.005 value steps",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3039919",
+          "reason": "Trailing a in u-kemseula may denote Automated test strip."
+        }
+      ]
+    },
+    {
+      "row_id": 437,
+      "omop_concept_id": "1092452",
+      "omop_concept_name": "Blood [Presence] in Urine",
+      "reasoning": "Blood bcs u-veri-o ; [Presence] bcs -o suffix and POS 31%, NEG 69% ; in Urine bcs u- prefix ; no Blood [Presence] in Urine by Test strip candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011397",
+          "reason": "Hemoglobin [Presence] in Urine by Test strip is the standard OHDSI LOINC mapping for urine dipstick blood pads."
+        },
+        {
+          "omop_concept_id": "40760861",
+          "reason": "Hemoglobin [Presence] in Urine by Automated test strip if trailing a in u-kemseula denotes automated."
+        }
+      ]
+    },
+    {
+      "row_id": 438,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs kemseul (kemiallinen seulonta) ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "osatut (osatutkimus) indicates a partial/subset dipstick panel whose exact subset of pads is unspecified."
+        }
+      ]
+    },
+    {
+      "row_id": 439,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs kemseup (kemiallinen seulonta pikatesti/truncated) ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "LongName is missing so the trailing p in u-kemseup (likely pikatesti, rapid test) is unconfirmed."
+        }
+      ]
+    }
+  ],
+  "reflection": "All 57 rows in group 9 belong to the Finnish `U-KemSeul` (*virtsan kemiallinen seulonta*, urine dipstick chemical screening) family and its sub-observations (`eryt`, `gluk`/`glu`, `ket`/`keto`, `leuk`/`leu`/`leuc`, `nit`/`nitr`, `op`/`omin.p`/`u-sg`/`u-suhti`/`u-suhtih`, `ph`, `prot`/`pro`, `bil`, `urobil`, `u-alb-o`, `u-hb-o`, `bld`/`u-veri-o`), and all 57 could be mapped.\n\nKey observations and issues:\n- **Missing `LongName`**: None of the 57 rows had a `LongName` decoded, leaving local variants like `u-kemseula` (rows 429–437, where trailing `a` may mean *automaattinen*), `u-kemseulosatut` (row 438, partial sub-test), and `u-kemseup` (row 439) at `medium` certainty.\n- **Candidate gaps vs. LOINC conventions**: `Blood [Presence] in Urine by Test strip` and `Erythrocytes [Presence] in Urine by Test strip` do not exist in the candidate list (the former does not exist in LOINC, where dipstick blood is typically `Hemoglobin [Presence] in Urine by Test strip`, `3011397`). For `bld` / `u-veri-o` (395, 427, 437) and `eryt` (385, 396, 411), I chose the literal component concepts `Blood [Presence] in Urine` (`1092452`, 0 OHDSI records) and `Erythrocytes [Presence] in Urine` (`3045424`) and flagged `3011397` as an alternative.\n- **Ordinal `+` scores parsed as numbers**: Rows like `u-kemseul,leuk` (402), `u-kemseul,u-leuk-o` (418), `u-kemseul,gluk` (398), and `u-kemseul,u-hb-o` (414) show `value_deciles` of `[1..3]` or `[1..4]`, representing `+` to `++++` dipstick grades alongside high `POS`/`NEG` shares rather than quantitative concentrations.\n- **Method evidence from values**: `Specific gravity` (0.005 increments) and `pH` (0.5 increments) deciles directly confirm the `by Test strip` method across all `u-kemseu`/`u-kemseul`/`u-kemseula` rows."
+}

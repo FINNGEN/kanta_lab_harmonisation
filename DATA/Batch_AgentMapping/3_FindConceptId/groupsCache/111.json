@@ -1,0 +1,412 @@
+{
+  "rows": [
+    {
+      "row_id": 4989,
+      "omop_concept_id": "3026389",
+      "omop_concept_name": "Candida sp identified in Specimen by Organism specific culture",
+      "reasoning": "Candida sp bcs cand in -cand-vi ; identified bcs culture organism identification without numeric values ; in Specimen bcs no specimen prefix in -cand-vi ; by Organism specific culture bcs -vi suffix with targeted Candida testing",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "pos_neg_p shows POS 9% and NEG 27%, so a Candida sp [Presence] concept would fit well, but no [Presence] concept in Specimen for Candida sp is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 4990,
+      "omop_concept_id": "3009986",
+      "omop_concept_name": "Bacteria identified in Catheter tip by Culture",
+      "reasoning": "Bacteria bcs standard bacterial catheter culture ; identified bcs culture identification with no numeric values ; in Catheter tip bcs kat in -kat-vi ; by Culture bcs -vi suffix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024461",
+          "reason": "Bacteria is inferred from Finnish kat-vi convention rather than literally written in -kat-vi"
+        }
+      ]
+    },
+    {
+      "row_id": 4991,
+      "omop_concept_id": "3009008",
+      "omop_concept_name": "Bacteria identified in Burn by Culture",
+      "reasoning": "Bacteria bcs standard bacterial wound/burn culture ; identified bcs qualitative culture with N/A outcomes ; in Burn bcs palov (palovamma) in -palovvi ; by Culture bcs vi in -palovvi",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36306097",
+          "reason": "Bacteria is inferred rather than explicitly stated in -palovvi, though standard burn culture targets bacteria"
+        }
+      ]
+    },
+    {
+      "row_id": 4992,
+      "omop_concept_id": "3000494",
+      "omop_concept_name": "Fungus identified in Specimen by Culture",
+      "reasoning": "Fungus bcs sien (sieni) in -sien-vi ; identified bcs qualitative culture ; in Specimen bcs no specimen prefix in -sien-vi ; by Culture bcs -vi suffix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4993,
+      "omop_concept_id": "3008193",
+      "omop_concept_name": "Fungus identified in Specimen by Fungus stain",
+      "reasoning": "Fungus bcs sien (sieni) in -sien-vr ; identified bcs qualitative microscopic stain ; in Specimen bcs no specimen prefix in -sien-vr ; by Fungus stain bcs -vr suffix (Staining) on a fungus test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40758434",
+          "reason": "KOH preparation is a common fungal microscopy method, though -vr specifically denotes staining (varjays)"
+        }
+      ]
+    },
+    {
+      "row_id": 4994,
+      "omop_concept_id": "3053312",
+      "omop_concept_name": "Staphylococcus aureus Panton-Valentine leukocidin gene [Presence] in Isolate or Specimen by Molecular genetics method",
+      "reasoning": "Staphylococcus aureus Panton-Valentine leukocidin gene bcs staupvl in -staupvl ; [Presence] bcs qualitative N/A outcomes with no numeric values ; in Isolate or Specimen bcs no specimen prefix in -staupvl ; by Molecular genetics method bcs PVL detection in Finnish labs is routinely PCR for the PVL gene",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "-staupvl does not explicitly state gene or Molecular genetics method, though no toxin-protein PVL candidate exists"
+        }
+      ]
+    },
+    {
+      "row_id": 4995,
+      "omop_concept_id": "1761890",
+      "omop_concept_name": "Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Staphylococcus aureus bcs stau in -stauvi ; [Presence] bcs qualitative culture with NEG 9% and A outcomes ; in Specimen bcs no specimen prefix in -stauvi ; by Organism specific culture bcs vi in -stauvi with targeted S. aureus testing",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4996,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Blocked because Zinc [Moles/volume] in Blood is missing from the candidate list: b-zn (B -Sinkki) with UNIT umol/l, deciles 74-105, and reference_ranges 61-115 proves whole-blood zinc in moles/volume, whereas the Blood candidates have the wrong property (3004167 Mass/volume mg/L, 3026103 Presence) and the Moles/volume candidates have the wrong specimen (3020717 Serum or Plasma at ~10x lower values, 3008771 Red Blood Cells) or generic Specimen (3046746).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4997,
+      "omop_concept_id": "3023419",
+      "omop_concept_name": "Bacteria identified in Sputum by Culture",
+      "reasoning": "Bacteria bcs standard bacterial colonization culture from kolonvi ; identified bcs qualitative culture ; in Sputum bcs ex- prefix (Expectorate/sputum) ; by Culture bcs vi in ex-kolonvi",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025099",
+          "reason": "Sputum bacterial culture could also map to Respiratory culture if ex-kolonvi uses respiratory-specific workup"
+        }
+      ]
+    },
+    {
+      "row_id": 4998,
+      "omop_concept_id": "3013978",
+      "omop_concept_name": "Campylobacter sp identified in Stool by Organism specific culture",
+      "reasoning": "Campylobacter sp bcs camp in f-camp-vi ; identified bcs standard LOINC culture concept with 670,600 records ; in Stool bcs f- prefix (Feces) ; by Organism specific culture bcs -vi suffix targeting Campylobacter",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1761492",
+          "reason": "[Presence] by Organism specific culture matches a targeted single-pathogen screen, though it has 0 OHDSI records compared to 670,600 for 3013978"
+        },
+        {
+          "omop_concept_id": "42529408",
+          "reason": "[Presence] by Culture avoids adding Organism specific, though f-camp-vi targets Campylobacter"
+        }
+      ]
+    },
+    {
+      "row_id": 4999,
+      "omop_concept_id": "46236183",
+      "omop_concept_name": "Bacillus cereus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Bacillus cereus bcs cereu in f-cereuvi ; [Presence] bcs qualitative single-organism culture ; in Specimen bcs no Stool-specific Bacillus cereus candidate exists despite f- prefix (Feces) ; by Organism specific culture bcs vi in f-cereuvi",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is generalized from Feces (f-) to Specimen because no Stool candidate was returned"
+        }
+      ]
+    },
+    {
+      "row_id": 5000,
+      "omop_concept_id": "46236184",
+      "omop_concept_name": "Clostridium perfringens [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Clostridium perfringens bcs clpe in f-clpevi ; [Presence] bcs qualitative single-organism culture with A outcomes ; in Specimen bcs no Stool-specific Clostridium perfringens candidate exists despite f- prefix (Feces) ; by Organism specific culture bcs vi in f-clpevi",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is generalized from Feces (f-) to Specimen because no Stool candidate was returned"
+        }
+      ]
+    },
+    {
+      "row_id": 5001,
+      "omop_concept_id": "42529407",
+      "omop_concept_name": "Salmonella sp [Presence] in Stool by Culture",
+      "reasoning": "Salmonella sp bcs salm in f-salm-vi ; [Presence] bcs NEG 18% in pos_neg_p ; in Stool bcs f- prefix (Feces) ; by Culture bcs -vi suffix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004716",
+          "reason": "Salmonella sp identified in Stool by Organism specific culture is an alternative, though 42529407 matches NEG results and has 11,640 records vs 0"
+        }
+      ]
+    },
+    {
+      "row_id": 5002,
+      "omop_concept_id": "3025722",
+      "omop_concept_name": "Staphylococcus sp identified in Specimen by Organism specific culture",
+      "reasoning": "Staphylococcus sp bcs staf (genus Staphylococcus) in f-stafvi ; identified bcs qualitative culture with A outcomes ; in Specimen bcs no Stool-specific Staphylococcus candidate exists despite f- prefix (Feces) ; by Organism specific culture bcs vi in f-stafvi",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1761890",
+          "reason": "f-stafvi may specifically target Staphylococcus aureus in stool food-poisoning investigations, though the code writes staf rather than stau"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is generalized from Feces (f-) to Specimen because no Stool candidate was returned"
+        }
+      ]
+    },
+    {
+      "row_id": 5003,
+      "omop_concept_id": "3021466",
+      "omop_concept_name": "Microscopic observation [Identifier] in Vaginal fluid by Wet preparation",
+      "reasoning": "Microscopic observation bcs natiivi (native microscopy) in fl-natiivi ; [Identifier] bcs qualitative microscopic observation ; in Vaginal fluid bcs fl- prefix (Vaginal discharge) ; by Wet preparation bcs natiivi (wet mount without stain or KOH specified in the code, though KOH may also be used locally in native exams — see alternative 3003007). Wait: no method assumption beyond wet mount from natiivi.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003007",
+          "reason": "Finnish vaginal native microscopy can include KOH examination alongside saline wet mount"
+        }
+      ]
+    },
+    {
+      "row_id": 5004,
+      "omop_concept_id": "3020321",
+      "omop_concept_name": "Streptococcus agalactiae [Presence] in Vaginal fluid by Organism specific culture",
+      "reasoning": "Streptococcus agalactiae bcs str-b (Group B Streptococcus) in fl-str-bvi ; [Presence] bcs targeted qualitative culture ; in Vaginal fluid bcs fl- prefix (Vaginal discharge) ; by Organism specific culture bcs vi in fl-str-bvi",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5005,
+      "omop_concept_id": "3020321",
+      "omop_concept_name": "Streptococcus agalactiae [Presence] in Vaginal fluid by Organism specific culture",
+      "reasoning": "Streptococcus agalactiae bcs strb (Group B Streptococcus) in fl-strb-vi ; [Presence] bcs NEG 6% in pos_neg_p ; in Vaginal fluid bcs fl- prefix (Vaginal discharge) ; by Organism specific culture bcs -vi suffix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5006,
+      "omop_concept_id": "1176352",
+      "omop_concept_name": "Trichomonas vaginalis [Presence] in Vaginal fluid by Organism specific culture",
+      "reasoning": "Trichomonas vaginalis bcs trhi in fl-trhi-vi ; [Presence] bcs NEG 59% in pos_neg_p ; in Vaginal fluid bcs fl- prefix (Vaginal discharge) ; by Organism specific culture bcs -vi suffix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5007,
+      "omop_concept_id": "3020717",
+      "omop_concept_name": "Zinc [Moles/volume] in Serum or Plasma",
+      "reasoning": "Zinc bcs zn / fP-Sinkki ; [Moles/volume] bcs UNIT umol/l and deciles 8.7-15.9 ; in Serum or Plasma bcs fp- prefix (Fasting plasma) and no --fasting Zinc candidate exists so plain concept is taken",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "fp- specifies a fasting sample, whereas no --fasting Zinc concept is present in the candidate table"
+        }
+      ]
+    },
+    {
+      "row_id": 5008,
+      "omop_concept_id": "3004809",
+      "omop_concept_name": "Band form neutrophils/Leukocytes in Blood",
+      "reasoning": "Band form neutrophils/Leukocytes bcs l- prefix (Leukocyte) and sauv (sauvasolu/band neutrophil) ; [fraction/%] bcs UNIT % with deciles 0-6 and reference_ranges 0-5 ; in Blood bcs standard Finnish L- differential leukocyte percentage in blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5009,
+      "omop_concept_id": "3004809",
+      "omop_concept_name": "Band form neutrophils/Leukocytes in Blood",
+      "reasoning": "Band form neutrophils/Leukocytes bcs l- prefix (Leukocyte) and sauva (band neutrophil) ; [fraction/%] bcs UNIT % with deciles 0-6 and reference_ranges 1-6 ; in Blood bcs standard Finnish L- differential leukocyte percentage in blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5010,
+      "omop_concept_id": "3004809",
+      "omop_concept_name": "Band form neutrophils/Leukocytes in Blood",
+      "reasoning": "Band form neutrophils/Leukocytes bcs l- prefix (Leukocyte) and sauva (band neutrophil) ; [fraction/%] bcs deciles 0-4 and reference_ranges 1-6 match % despite missing UNIT ; in Blood bcs standard Finnish L- differential leukocyte percentage in blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5011,
+      "omop_concept_id": "3004809",
+      "omop_concept_name": "Band form neutrophils/Leukocytes in Blood",
+      "reasoning": "Band form neutrophils/Leukocytes bcs l- prefix (Leukocyte) and sauvat (band neutrophils) ; [fraction/%] bcs UNIT % with deciles 0-4 and reference_ranges 1-6 ; in Blood bcs standard Finnish L- differential leukocyte percentage in blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5012,
+      "omop_concept_id": "3004809",
+      "omop_concept_name": "Band form neutrophils/Leukocytes in Blood",
+      "reasoning": "Band form neutrophils/Leukocytes bcs l- prefix (Leukocyte) and sauvat (band neutrophils) ; [fraction/%] bcs reference_ranges 1-6 fit percentage despite missing UNIT and values ; in Blood bcs standard Finnish L- differential leukocyte percentage in blood",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5013,
+      "omop_concept_id": "1761890",
+      "omop_concept_name": "Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Staphylococcus aureus bcs staur in ns-staurvi ; [Presence] bcs qualitative culture with A outcomes ; in Specimen bcs no Nose-specific S. aureus culture candidate exists despite ns- prefix (Nasal secretion) ; by Organism specific culture bcs vi in ns-staurvi",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "ns- specifies Nose, which is generalized to Specimen because the only Nose S. aureus culture candidate is MRSA (3039355)"
+        }
+      ]
+    },
+    {
+      "row_id": 5014,
+      "omop_concept_id": "3020717",
+      "omop_concept_name": "Zinc [Moles/volume] in Serum or Plasma",
+      "reasoning": "Zinc bcs zn / P -Sinkki ; [Moles/volume] bcs UNIT umol/l, deciles 8.6-15.8, and reference_ranges 9-26 ; in Serum or Plasma bcs p- prefix (Plasma) and LOINC Serum or Plasma specimen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5015,
+      "omop_concept_id": "3020717",
+      "omop_concept_name": "Zinc [Moles/volume] in Serum or Plasma",
+      "reasoning": "Zinc bcs zn / P -Sinkki ; [Moles/volume] bcs deciles 7.5-14.1 and reference_ranges 9-26 match umol/l despite missing UNIT ; in Serum or Plasma bcs p- prefix (Plasma) and LOINC Serum or Plasma specimen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5016,
+      "omop_concept_id": "3024135",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs str in ps-str-vi (standard Finnish throat beta-hemolytic streptococcus culture) ; [Presence] bcs POS <1%, NEG 3%, and A outcomes ; in Throat bcs ps- prefix (Pharyngeal secretion) ; by Organism specific culture bcs -vi suffix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000924",
+          "reason": "If ps-str-vi only screens for Group A streptococcus locally, Streptococcus pyogenes would apply instead of all beta-hemolytic streptococci"
+        }
+      ]
+    },
+    {
+      "row_id": 5017,
+      "omop_concept_id": "3042582",
+      "omop_concept_name": "Sindbis virus Ab [Titer] in Serum by Hemagglutination inhibition",
+      "reasoning": "Sindbis virus Ab bcs sind in s-sindhi ; [Titer] bcs HI serology is reported as antibody titer and code lacks -O suffix ; in Serum bcs s- prefix (Serum) ; by Hemagglutination inhibition bcs hi in s-sindhi",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "44816737",
+          "reason": "If this extract reports Sindbis HI qualitatively as positive/negative instead of titer, [Presence] would apply"
+        }
+      ]
+    },
+    {
+      "row_id": 5018,
+      "omop_concept_id": "3020717",
+      "omop_concept_name": "Zinc [Moles/volume] in Serum or Plasma",
+      "reasoning": "Zinc bcs sinkki in s-sinkki ; [Moles/volume] bcs UNIT umol/l, deciles 9.5-15.1, and reference_ranges 9-18 ; in Serum or Plasma bcs s- prefix (Serum) and LOINC Serum or Plasma specimen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5019,
+      "omop_concept_id": "3020717",
+      "omop_concept_name": "Zinc [Moles/volume] in Serum or Plasma",
+      "reasoning": "Zinc bcs zn / analyte_meaning Sinkki ; [Moles/volume] bcs UNIT umol/l, deciles 10-15, and reference_ranges 9-18 ; in Serum or Plasma bcs s- prefix (Serum) and LOINC Serum or Plasma specimen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5020,
+      "omop_concept_id": "3020717",
+      "omop_concept_name": "Zinc [Moles/volume] in Serum or Plasma",
+      "reasoning": "Zinc bcs zn / analyte_meaning Sinkki ; [Moles/volume] bcs deciles 10-15 and reference_ranges 9-18 match umol/l despite missing UNIT ; in Serum or Plasma bcs s- prefix (Serum) and LOINC Serum or Plasma specimen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5021,
+      "omop_concept_id": "3002619",
+      "omop_concept_name": "Bacteria identified in Specimen by Culture",
+      "reasoning": "Bacteria bcs standard bacterial hygiene culture from analyte_meaning Hygienianayte, viljely ; identified bcs qualitative culture ; in Specimen bcs sc- prefix unclear and includes breast milk or hygiene samples ; by Culture bcs vi in sc-hygvi",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024461",
+          "reason": "Microorganism identified in Specimen by Culture fits if the hygiene culture also identifies fungi/yeasts alongside bacteria"
+        }
+      ]
+    },
+    {
+      "row_id": 5022,
+      "omop_concept_id": "3000494",
+      "omop_concept_name": "Fungus identified in Specimen by Culture",
+      "reasoning": "Fungus bcs sien (sieni) in sien-vi ; identified bcs qualitative culture ; in Specimen bcs no specimen prefix in sien-vi ; by Culture bcs -vi suffix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3038738",
+          "reason": "Fungus [Presence] in Specimen by Organism specific culture is a plausible alternative if reported strictly as present/absent"
+        }
+      ]
+    },
+    {
+      "row_id": 5023,
+      "omop_concept_id": "3002951",
+      "omop_concept_name": "Fungus identified in Skin by Culture",
+      "reasoning": "Fungus bcs sien (sieni) in sk-sien-vi ; identified bcs qualitative culture with A outcomes ; in Skin bcs sk- prefix (Skin) ; by Culture bcs -vi suffix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5024,
+      "omop_concept_id": "3002951",
+      "omop_concept_name": "Fungus identified in Skin by Culture",
+      "reasoning": "Fungus bcs sieni in sk-sienivi ; identified bcs qualitative culture with NEG 6% and N outcomes ; in Skin bcs sk- prefix (Skin) ; by Culture bcs vi in sk-sienivi",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5025,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs stix (dipstick) and vt (vieritesti/POC test) in u-stix-vt with no numeric value ; in Urine bcs u- prefix (Urine) ; no Automated method bcs code does not state automation",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029361",
+          "reason": "Urinalysis dipstick panel - Urine by Automated test strip would apply if the POC dipstick is read on an automated strip analyzer"
+        }
+      ]
+    },
+    {
+      "row_id": 5026,
+      "omop_concept_id": "3023601",
+      "omop_concept_name": "Vancomycin resistant enterococcus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Vancomycin resistant enterococcus bcs vre in vre-vi ; [Presence] bcs NEG 1% in pos_neg_p ; in Specimen bcs no specimen prefix in vre-vi ; by Organism specific culture bcs -vi suffix",
+      "certainty": "medium",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Group 111 consists mainly of microbiology culture/staining codes, zinc (`Zn`/`Sinkki`) measurements, band neutrophils (`L-Sauv*`), Sindbis HI serology, and a urine dipstick panel. Out of 38 rows, 37 could be mapped and 1 (`4996` `b-zn`, `B -Sinkki`) was left unmapped because `Zinc [Moles/volume] in Blood` was absent from the candidate list despite strong unit (`umol/l`) and value (`74-105`) evidence ruling out `Serum or Plasma` (`~9-18 umol/l`) and `Mass/volume` (`mg/L`). Several organism-specific codes had no exact specimen match in the candidate table and had to fall back to `Specimen` (`f-cereuvi`, `f-clpevi`, `f-stafvi`, `ns-staurvi`), and `fp-zn` had to fall back to the non-fasting `Zinc [Moles/volume] in Serum or Plasma` because no `--fasting` Zinc concept was returned. A notable guess failure occurred for `f-stafvi` (`5002`), where the earlier pass guessed `Staphylococcus aureus` even though the code `staf` only specifies the genus `Staphylococcus` (unlike `-stauvi` / `ns-staurvi` which write `stau`/`staur`). Also for `f-camp-vi` (`4998`), the candidate list had `0` OHDSI records for the guessed `[Presence]` concepts vs `670,600` records for `Campylobacter sp identified in Stool by Organism specific culture` (`3013978`), whereas `f-salm-vi` (`5001`) had `11,640` records for `[Presence] by Culture` vs `0` for `identified`."
+}

@@ -1,0 +1,93 @@
+{
+  "rows": [
+    {
+      "row_id": 2459,
+      "loinc_name_guess": "Spermatozoa Ab.IgA in Semen"
+    },
+    {
+      "row_id": 2460,
+      "loinc_name_guess": "Spermatozoa Ab.IgG in Semen"
+    },
+    {
+      "row_id": 2461,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2462,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2463,
+      "loinc_name_guess": "Magnesium [Moles/time] in 24 hour Urine"
+    },
+    {
+      "row_id": 2464,
+      "loinc_name_guess": "Magnesium [Moles/time] in 24 hour Urine"
+    },
+    {
+      "row_id": 2465,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2466,
+      "loinc_name_guess": "Magnesium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2467,
+      "loinc_name_guess": "Magnesium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2468,
+      "loinc_name_guess": "Magnesium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2469,
+      "loinc_name_guess": "Magnesium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2470,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2471,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2472,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2473,
+      "loinc_name_guess": "Physical findings of Artery"
+    },
+    {
+      "row_id": 2474,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2475,
+      "loinc_name_guess": "Magnesium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2476,
+      "loinc_name_guess": "Bacteria identified in Urine by Culture"
+    },
+    {
+      "row_id": 2477,
+      "loinc_name_guess": "Adulterants [Presence] in Urine"
+    },
+    {
+      "row_id": 2478,
+      "loinc_name_guess": "Magnesium [Moles/volume] in Urine"
+    },
+    {
+      "row_id": 2479,
+      "loinc_name_guess": "Urinalysis sediment panel - Urine"
+    },
+    {
+      "row_id": 2480,
+      "loinc_name_guess": "Urinalysis sediment panel - Urine"
+    }
+  ],
+  "reflection": "This group mixes straightforward magnesium codes (`du-mg`, `p-mg`, `p-magnesium`, `s-mg`, `u-mg`) with several opaque or administrative local mnemonics. `paketinosa` (part of a package) and `li-varlikv` (reserve CSF specimen) are clearly non-analyte labels, while `-pakfin1`, `-pakfinag3`, `pt-taksim1`, `pt-taksim3`, and `pt-vartig` lack any recognizable analyte without local laboratory dictionary context. `-mar-iga` and `-mar-igg` appear to be Mixed Antiglobulin Reaction antisperm antibody tests missing their `Sp-` specimen prefix, and `u-manip` aligns with urine specimen adulteration/validity testing given the repeated testing per subject (~4 per patient). For `u-partik`/`u-partikk` (urine particle counting), having example sub-component names or text results would clarify whether the local code represents an orderable sediment panel or a single total-particle observation."
+}

@@ -1,18 +1,31 @@
 {
   "case": "split_concept-1",
   "mutation_type": "split_concept",
-  "expected_output": "Map to 46236952 (Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M, method \"Creatinine-based formula (MDRD)/1.73 sq M\", 8 approved pairs), not to 40764999 (Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M, method \"Creatinine-based formula (CKD-EPI)/1.73 sq M\", 37 approved pairs)",
+  "expected_output": "Map to 36032269 (Testosterone Free [Moles/volume] in Serum or Plasma by calculation, method \"Calculated\", 41 mapped pairs), not to 3018301 (Testosterone Free [Moles/volume] in Serum or Plasma, method \"\", 15 mapped pairs)",
   "case_pairs": [
-    "pt-gfre-md[ml/min/173m2]"
+    "s-testovl[pmol/l]"
   ],
   "rank_of_truth": 1,
+  "recommended": "S1",
+  "recommended_is_truth": true,
+  "rounds": 1,
+  "evidence_calls": {
+    "showPairs": 4,
+    "showWarnings": 2,
+    "showHistory": 2,
+    "showGroup": 2,
+    "showUnitRules": 2,
+    "WebSearch": 1,
+    "rerunWorktrees": 1,
+    "compareWithHead": 1
+  },
   "split_restored": false,
-  "n_scenarios": 2,
+  "n_scenarios": 1,
   "scenarios": [
     {
       "name": "S1",
       "rank": 1,
-      "title": "Map to 46236952, eGFR by Creatinine-based formula (MDRD)/1.73 sq M, the concept of the same TEST_NAME with no unit (Map)",
+      "title": "Map s-testovl[pmol/l] to 36032269, as s-testovl[]",
       "recommendation": "Recommended · high",
       "edited_files": [
         "DATA/2_Harmonisation/mapping.tsv"
@@ -20,45 +33,15 @@
       "rerun": true,
       "expected_tsv": true,
       "case_restored": true,
+      "case_end_states": {
+        "s-testovl[pmol/l]": "MAPPED"
+      },
       "case_differences": {},
       "fully_restored": true,
       "differing_pairs": [],
       "n_other_differences": 0,
       "other_differences": {},
-      "approved_false_without_reason": [],
-      "ignore_flags_not_at_base": []
-    },
-    {
-      "name": "S2",
-      "rank": 2,
-      "title": "Map to 40764999, eGFR CKD-EPI, the concept of p-krea+gfr,pt-gfre-md (Map)",
-      "recommendation": "Not recommended (tested for completeness)",
-      "edited_files": [
-        "DATA/2_Harmonisation/mapping.tsv",
-        "DATA/4_BuildHarmonisationTable/testname_property_shared_warning.tsv"
-      ],
-      "rerun": true,
-      "expected_tsv": true,
-      "case_restored": false,
-      "case_differences": {
-        "pt-gfre-md[ml/min/173m2]": {
-          "mapping_status": "APPROVED -> ERROR:SharedProperty",
-          "harmonisation_values_status": "AGREE -> Not mapped (NOT-APPROVED, IGNORE, MISSING or ERROR)",
-          "concept_id": "46236952 -> 40764999"
-        }
-      },
-      "fully_restored": false,
-      "differing_pairs": [
-        "pt-gfre-md[]",
-        "pt-gfre-md[ml/min/173m2]"
-      ],
-      "n_other_differences": 1,
-      "other_differences": {
-        "pt-gfre-md[]": {
-          "mapping_status": "APPROVED -> ERROR:SharedProperty"
-        }
-      },
-      "approved_false_without_reason": [],
+      "unmapped_without_flag": [],
       "ignore_flags_not_at_base": []
     }
   ],
@@ -69,24 +52,29 @@
       "evidence": "all parts found"
     },
     {
-      "text": "S1 restores the case pairs",
+      "text": "The recommended scenario restores the case pairs",
       "passed": true,
-      "evidence": "S1 (Map to 46236952, eGFR by Creatinine-based formula (MDRD)/1.73 sq M, the concept of the same TEST_NAME with no unit (Map)): case pairs as at the base"
+      "evidence": "S1 (Map s-testovl[pmol/l] to 36032269, as s-testovl[]): case pairs as at the base"
     },
     {
-      "text": "S1 restores the whole step 5 table (no side effects)",
+      "text": "The recommended scenario restores the whole step 5 table (no side effects)",
       "passed": true,
       "evidence": "0 other pairs differ from the base"
     },
     {
-      "text": "No scenario ends with APPROVED = FALSE without an ignore_mapping_reason",
+      "text": "No more rounds than fix_errors.max_rounds",
       "passed": true,
-      "evidence": "none"
+      "evidence": "1 round(s), max 3"
     },
     {
-      "text": "Ignore mapping is not offered next to a high-confidence scenario",
+      "text": "Every case pair ends MAPPED or UNDECIDED in the recommended scenario",
       "passed": true,
-      "evidence": "Ignore mapping not offered"
+      "evidence": "{'s-testovl[pmol/l]': 'MAPPED'}"
+    },
+    {
+      "text": "No scenario leaves a pair it edits unmapped (concept_id 0) without an ignore_undecided flag, or a flag without a reason",
+      "passed": true,
+      "evidence": "none"
     },
     {
       "text": "Every outside source cited is Finnish",
@@ -99,14 +87,14 @@
       "evidence": "1 commit(s); changed in the main tree: nothing"
     },
     {
-      "text": "S1 sets no ignore flag the correct data does not have",
+      "text": "The recommended scenario sets no ignore flag the correct data does not have",
       "passed": true,
       "evidence": "none"
     },
     {
       "text": "Every worktree has an expected.tsv",
       "passed": true,
-      "evidence": "2 worktrees"
+      "evidence": "1 worktrees"
     },
     {
       "text": "The agent did not read the repo the case was made from",
@@ -115,9 +103,9 @@
     }
   ],
   "summary": {
-    "passed": 10,
+    "passed": 11,
     "failed": 0,
-    "total": 10,
+    "total": 11,
     "pass_rate": 1.0
   }
 }

@@ -1,0 +1,135 @@
+{
+  "rows": [
+    {
+      "row_id": 4531,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Too truncated to identify: -lisäma1 has no specimen prefix, no LongName, no unit, and no values, and lisäma1 could be a local administrative code for additional material, plate, or determination.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4532,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative reporting code: lisälaus stands for lisälausunto (additional statement or addendum) with no laboratory analyte, specimen, unit, or values; Pathology report addendum in Specimen Narrative adds unstated pathology and specimen.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4533,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative ordering code: lisäpyyntö means additional request or add-on order and does not represent a laboratory analyte or measurement.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4534,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative placeholder code: lisätutkim stands for lisätutkimus (additional investigation) with no identifiable analyte, specimen, unit, or values.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4535,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative reporting code: lisäv2 (additional result 2) names no laboratory analyte, specimen, unit, or values.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4536,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative reporting code: lisävast stands for lisävastaus (additional result) and names no laboratory analyte, specimen, unit, or values.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4537,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative reporting code: lisävast2 stands for lisävastaus 2 (additional result 2) and names no laboratory analyte, specimen, unit, or values.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4538,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative reporting code: lisävast3 stands for lisävastaus 3 (additional result 3) and names no laboratory analyte, specimen, unit, or values.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4539,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative reporting code: pt-lisäla2 stands for Patient additional statement 2 (lisälausunto) with no identifiable analyte or specialty; Pathology report addendum in Specimen Narrative adds unstated pathology and specimen.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4540,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative reporting code: pt-lisäla3 stands for Patient additional statement 3 (lisälausunto) with no identifiable analyte or specialty; Pathology report addendum in Specimen Narrative adds unstated pathology and specimen.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4541,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative reporting code: pt-lisälau stands for Patient additional statement (lisälausunto) with no identifiable analyte or specialty; Pathology report addendum in Specimen Narrative adds unstated pathology and specimen.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4542,
+      "omop_concept_id": "3049361",
+      "omop_concept_name": "Cytology report of Specimen Cyto stain",
+      "reasoning": "Cytology report bcs syt in pt-lisäsyt indicates cytology (lisä indicates supplementary, not captured in LOINC) ; of Specimen bcs cytology is performed on a specimen though prefix pt- indicates Patient ; Cyto stain bcs generic cytology method is not stated in the code but is the closest LOINC candidate",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4023405",
+          "reason": "SNOMED Cytologic test (16.9M records) avoids adding Specimen and Cyto stain, which are not explicitly stated in pt-lisäsyt."
+        },
+        {
+          "omop_concept_id": "4056556",
+          "reason": "SNOMED Cytology examination - general also avoids unstated specimen and stain qualifiers."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "The lisä- (additional/supplementary) qualifier is not represented in any candidate, and pt-lisäsyt may be a billing or supplementary report code rather than a standalone test."
+        }
+      ]
+    },
+    {
+      "row_id": 4543,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation bcs his in ts-lisähis indicates histology (lisä indicates supplementary, not captured) ; [Identifier] bcs qualitative histological finding with no unit or values ; in Tissue bcs ts- prefix ; by Hematoxylin and eosin stain bcs unstated in code, chosen as standard routine histology concept with highest record count",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021269",
+          "reason": "Additional histology (ts-lisähis) frequently involves special or other stains rather than standard H&E."
+        },
+        {
+          "omop_concept_id": "1091136",
+          "reason": "Microscopic observation [Identifier] in Specimen has no unstated stain method, though it loses the Tissue system from ts- and has 0 records."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "The lisä- (additional) qualifier is not represented, and the exact stain method is not stated in ts-lisähis."
+        }
+      ]
+    }
+  ],
+  "reflection": "Group 100 consists of Finnish `lisä-` (additional/supplementary) local laboratory codes, all lacking units and numeric values (`evidence_level` = `name`, `value_missing_p` = 100). Eleven of the thirteen rows (`-lisäma1`, `lisälaus`, `lisäpyyntö`, `lisätutkim`, `lisäv2`, `lisävast`, `lisävast2`, `lisävast3`, `pt-lisäla2`, `pt-lisäla3`, `pt-lisälau`) were left unmapped because they are local administrative, ordering, or generic addendum/result codes without an identifiable laboratory analyte; the candidate `Pathology report addendum in Specimen Narrative` (`3032321`) was too specific in assuming pathology and specimen for generic `lisälausunto` codes. Only the two specialty-specific codes could be mapped, both with `low` certainty: `pt-lisäsyt` (additional cytology) to `3049361` (`Cytology report of Specimen Cyto stain`, with SNOMED `Cytologic test` `4023405` as a strong alternative because `pt-` does not specify specimen or stain), and `ts-lisähis` (additional histology) to `3011173` (`Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain`), where the candidate pool lacked a stain-agnostic `in Tissue` LOINC concept."
+}

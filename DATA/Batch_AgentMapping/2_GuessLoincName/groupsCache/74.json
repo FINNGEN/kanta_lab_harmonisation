@@ -1,0 +1,69 @@
+{
+  "rows": [
+    {
+      "row_id": 3297,
+      "loinc_name_guess": "Platelet reactivity index VASP [Ratio] in Blood"
+    },
+    {
+      "row_id": 3298,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Blood"
+    },
+    {
+      "row_id": 3299,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Blood"
+    },
+    {
+      "row_id": 3300,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Blood"
+    },
+    {
+      "row_id": 3301,
+      "loinc_name_guess": "Blood group antibodies identified in Blood"
+    },
+    {
+      "row_id": 3302,
+      "loinc_name_guess": "Blood group antibodies identified in Blood"
+    },
+    {
+      "row_id": 3303,
+      "loinc_name_guess": "Blood group antibodies identified in Blood"
+    },
+    {
+      "row_id": 3304,
+      "loinc_name_guess": "Blood group antibodies identified in Blood"
+    },
+    {
+      "row_id": 3305,
+      "loinc_name_guess": "Blood group antibodies identified in Blood"
+    },
+    {
+      "row_id": 3306,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 3307,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 3308,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 3309,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 3310,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 3311,
+      "loinc_name_guess": "Blood group antibodies identified in Serum or Plasma"
+    },
+    {
+      "row_id": 3312,
+      "loinc_name_guess": "Bacteria identified in Urine by Culture"
+    }
+  ],
+  "reflection": "Group 74 consists mainly of local blood-bank codes for red-cell/blood-group antibody screening and identification (`vrab`, `vrabt`), none of which had `LongName` or `analyte_meaning` populated. Ambiguities included distinguishing antibody screening from antibody identification across local sub-codes (`-ne`, `-tnä`, `-tsp`, `-tu4`, `-tu5`, `-tua`, `-tus`, `-osp`) where `pos_neg_p` was mostly empty for the `b-vrab*` rows, and knowing whether `b-vrabtu5` (which had 656 `N` outcomes and no `A`) is a screen or an identification sub-result. `p-vrab-0` illustrates a `0`/`O` transcription typo for the `-O` qualitative suffix, and `u-varabak` appears to be a local reserve-sample code for urine bacterial culture (`varanäyte bakteeriviljelyyn`). `pt-vartspq` had no recognizable analyte or test family and was left empty; having specimen/text-result samples or local laboratory descriptions would resolve both `pt-vartspq` and the `b-vrabtu*` sub-codes."
+}

@@ -1,0 +1,552 @@
+{
+  "rows": [
+    {
+      "row_id": 5598,
+      "omop_concept_id": "3007286",
+      "omop_concept_name": "Helminth identified in Specimen",
+      "reasoning": "Helminth identified bcs -Mato, lajimääritys in LongName and mato in TEST_NAME ; in Specimen bcs leading - prefix indicates unspecified specimen ; no method stated in row",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5599,
+      "omop_concept_id": "3033427",
+      "omop_concept_name": "Fungus identified in Specimen",
+      "reasoning": "Fungus identified bcs -Sieni, lajimääritys in LongName and sien in TEST_NAME ; in Specimen bcs leading - prefix indicates unspecified specimen ; no method stated in row",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5600,
+      "omop_concept_id": "3003396",
+      "omop_concept_name": "Base excess in Arterial blood by calculation",
+      "reasoning": "Base excess bcs be in TEST_NAME and emäsylimäärä in LongName ; in Arterial blood bcs ab- prefix ; by calculation bcs only calculation concepts exist for base excess and UNIT mmol/l with values [-5.1..5.8] match",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5601,
+      "omop_concept_id": "3003396",
+      "omop_concept_name": "Base excess in Arterial blood by calculation",
+      "reasoning": "Base excess bcs be in TEST_NAME and emäsylimäärä in LongName ; in Arterial blood bcs ab- prefix ; by calculation bcs only calculation concepts exist and reference_ranges [-2.5,2.5] confirm mmol/l",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5602,
+      "omop_concept_id": "3003396",
+      "omop_concept_name": "Base excess in Arterial blood by calculation",
+      "reasoning": "Base excess bcs emäsylimäärä in TEST_NAME ; in Arterial blood bcs ab- prefix ; by calculation bcs UNIT mmol/l and values [-5.9..6.6] match calculated base excess",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5603,
+      "omop_concept_id": "3013867",
+      "omop_concept_name": "Bacteria identified in Specimen by Aerobe culture",
+      "reasoning": "Bacteria identified bcs baktlm in TEST_NAME and Bakteeri in analyte_meaning ; in Specimen bcs no specimen prefix ; by Aerobe culture bcs aerobinen lajimääritys in analyte_meaning",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002619",
+          "reason": "TEST_NAME baktlm does not explicitly include a culture or aerobe suffix, so generic culture could fit if non-aerobic methods are included"
+        }
+      ]
+    },
+    {
+      "row_id": 5604,
+      "omop_concept_id": "3006315",
+      "omop_concept_name": "Basophils [#/volume] in Blood",
+      "reasoning": "Basophils bcs basofiilien in TEST_NAME ; [#/volume] bcs abs.määrä in TEST_NAME and UNIT e9/l with deciles [0.02..0.06] ; in Blood bcs normal counts N[178] at [0.02..0.06] e9/l despite no explicit specimen word in TEST_NAME ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5605,
+      "omop_concept_id": "3003129",
+      "omop_concept_name": "Base excess in Capillary blood by calculation",
+      "reasoning": "Base excess bcs be in TEST_NAME and emäsylimäärä in LongName ; in Capillary blood bcs cb- prefix ; by calculation bcs UNIT mmol/l and deciles [-4.8..6.5] match calculated base excess",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5606,
+      "omop_concept_id": "3003129",
+      "omop_concept_name": "Base excess in Capillary blood by calculation",
+      "reasoning": "Base excess bcs be in TEST_NAME and emäsylimäärä in LongName ; in Capillary blood bcs cb- prefix ; by calculation bcs reference_ranges [-3,3] confirm mmol/l",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5607,
+      "omop_concept_id": "3003129",
+      "omop_concept_name": "Base excess in Capillary blood by calculation",
+      "reasoning": "Base excess bcs emäsylimäärä in TEST_NAME ; in Capillary blood bcs cb- prefix ; by calculation bcs UNIT mmol/l and deciles [-5..6.8] match",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5608,
+      "omop_concept_id": "3003129",
+      "omop_concept_name": "Base excess in Capillary blood by calculation",
+      "reasoning": "Base excess bcs emäsylimäärä in TEST_NAME and reference_ranges [-2.5,2.5] ; in Capillary blood bcs cb- prefix ; by calculation bcs deciles [-7.3..-0.2] fit mmol/l",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5609,
+      "omop_concept_id": "3051593",
+      "omop_concept_name": "INR in Capillary blood by Coagulation assay",
+      "reasoning": "INR bcs inr in TEST_NAME and deciles [1..1.2] ; in Capillary blood bcs cb- prefix ; by Coagulation assay bcs pikamääritys and only coagulation assay INR concepts exist",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5610,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs UNIT mg/l and deciles [2..107] ; in Serum, Plasma or Blood bcs no specimen stated in TEST_NAME ; by Rapid immunoassay bcs pikamääritys in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "pikamääritys states rapid testing without explicitly naming immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 5611,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs reference_ranges [0,8] and pos_neg_p ABOVE 16%, BELOW 84% ; in Serum, Plasma or Blood bcs no specimen stated in TEST_NAME ; by Rapid immunoassay bcs pikamääritys in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "pikamääritys states rapid testing without explicitly naming immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 5612,
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs abo-jarh in TEST_NAME ; [Type] bcs veriryhmämääritys in TEST_NAME ; in Blood bcs e- prefix for blood group testing",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5613,
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs abo-jarh in TEST_NAME ; [Type] bcs veriryhmämääritys in TEST_NAME ; in Blood bcs e- prefix (neuvolanäyte denotes maternal prenatal blood sample, no separate candidate needed for maternal sample origin) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5614,
+      "omop_concept_id": "3003129",
+      "omop_concept_name": "Base excess in Capillary blood by calculation",
+      "reasoning": "Base excess bcs emäsylimäärä in TEST_NAME ; in Capillary blood bcs kapillaariveri in TEST_NAME ; by calculation bcs UNIT mmol/l and deciles [-6.4..7.8] match",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5615,
+      "omop_concept_id": "3003129",
+      "omop_concept_name": "Base excess in Capillary blood by calculation",
+      "reasoning": "Base excess bcs emäsylimäärä in TEST_NAME ; in Capillary blood bcs kapillaariveri in TEST_NAME ; by calculation bcs reference_ranges [-3,3] confirm mmol/l",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5616,
+      "omop_concept_id": "3012501",
+      "omop_concept_name": "Base excess in Blood by calculation",
+      "reasoning": "Base excess bcs emäsylimäärä in TEST_NAME ; in Blood bcs koneveri in TEST_NAME indicates whole blood on analyzer without arterial/venous/capillary specification ; by calculation bcs UNIT mmol/l matches",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5617,
+      "omop_concept_id": "3012501",
+      "omop_concept_name": "Base excess in Blood by calculation",
+      "reasoning": "Base excess bcs emäsylimäärä in TEST_NAME ; in Blood bcs koneveri in TEST_NAME indicates unspecified whole blood ; by calculation bcs only calculation concept exists",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5618,
+      "omop_concept_id": "3002032",
+      "omop_concept_name": "Base excess in Venous blood by calculation",
+      "reasoning": "Base excess bcs emäsylimäärä in TEST_NAME ; in Venous blood bcs laskimoveri in TEST_NAME ; by calculation bcs UNIT mmol/l and deciles [0.5..6.9] match",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5619,
+      "omop_concept_id": "3002032",
+      "omop_concept_name": "Base excess in Venous blood by calculation",
+      "reasoning": "Base excess bcs emäsylimäärä in TEST_NAME and reference_ranges [-3,3] ; in Venous blood bcs laskimoveri in TEST_NAME ; by calculation bcs deciles [-8..-0.4] fit mmol/l",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5620,
+      "omop_concept_id": "3003396",
+      "omop_concept_name": "Base excess in Arterial blood by calculation",
+      "reasoning": "Base excess bcs emäsylimäärä in TEST_NAME ; in Arterial blood bcs valtimoveri in TEST_NAME ; by calculation bcs UNIT mmol/l and deciles [-1.9..8.2] match",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5621,
+      "omop_concept_id": "3003396",
+      "omop_concept_name": "Base excess in Arterial blood by calculation",
+      "reasoning": "Base excess bcs emäsylimäärä in TEST_NAME and reference_ranges [-3,3] ; in Arterial blood bcs valtimoveri in TEST_NAME ; by calculation bcs deciles [-10.5..-0.6] fit mmol/l",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5622,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs rf in TEST_NAME and Reumafaktori in analyte_meaning ; [Units/volume] bcs pos_neg_p BELOW 95% indicates censored quantitative result and standard Finnish RF reporting ; in Serum or Plasma bcs fp- prefix (no --fasting candidate available) ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5623,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs reumafaktori in TEST_NAME ; [Units/volume] bcs standard Finnish RF reporting despite missing UNIT and values ; in Serum or Plasma bcs fs- prefix (no --fasting candidate available) ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5624,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs rf in TEST_NAME and Reumafaktori in analyte_meaning ; [Units/volume] bcs UNIT iu/ml and deciles [7..107.9] ; in Serum or Plasma bcs fs- prefix (no --fasting candidate available) ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5625,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs rf in TEST_NAME and Reumafaktori in analyte_meaning ; [Units/volume] bcs deciles [6..29], reference_ranges [,14], and pos_neg_p BELOW 90% ; in Serum or Plasma bcs fs- prefix (no --fasting candidate available) ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5626,
+      "omop_concept_id": "3019198",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
+      "reasoning": "Lymphocytes bcs lymfosyyttien in TEST_NAME ; [#/volume] bcs absol.määrä in TEST_NAME and UNIT e9/l with deciles [0.86..2.93] ; in Blood bcs normal counts N[178] at [0.86..2.93] e9/l despite no explicit specimen word in TEST_NAME ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5627,
+      "omop_concept_id": "3001604",
+      "omop_concept_name": "Monocytes [#/volume] in Blood",
+      "reasoning": "Monocytes bcs monosyyttien in TEST_NAME ; [#/volume] bcs abs.määrä in TEST_NAME and UNIT e9/l with deciles [0.42..1.02] ; in Blood bcs normal counts N[178] at [0.42..1.02] e9/l despite no explicit specimen word in TEST_NAME ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5628,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr in TEST_NAME and deciles [1.7..3.3] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs pikamittari and only coagulation assay INR concepts exist",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042605",
+          "reason": "pikamittari POC INR meters often measure whole blood while reporting under a p- code, so Platelet poor plasma or blood could fit"
+        },
+        {
+          "omop_concept_id": "3051593",
+          "reason": "pikamittari POC INR meters physically use capillary whole blood"
+        }
+      ]
+    },
+    {
+      "row_id": 5629,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs reumafaktori in TEST_NAME ; [Units/volume] bcs UNIT iu/ml and deciles [5..47.4] ; in Serum or Plasma bcs p- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5630,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs reumafaktori in TEST_NAME ; [Units/volume] bcs reference_ranges [0,14] and pos_neg_p BELOW 76% ; in Serum or Plasma bcs p- prefix ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5631,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs reumafaktori in TEST_NAME ; [Units/volume] bcs UNIT iu/ml and deciles [6..50] ; in Serum or Plasma bcs p- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5632,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs reumafaktori in TEST_NAME ; [Units/volume] bcs reference_ranges [0,14] and pos_neg_p BELOW 85% ; in Serum or Plasma bcs p- prefix ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5633,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs reumafaktori,rf in TEST_NAME ; [Units/volume] bcs UNIT iu/ml and deciles [10.3..85.8] ; in Serum or Plasma bcs p- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5634,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs reumafaktori,rf in TEST_NAME ; [Units/volume] bcs reference_ranges [0,14] ; in Serum or Plasma bcs p- prefix ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5635,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs rf in TEST_NAME and Reumafaktori in LongName ; [Units/volume] bcs UNIT iu/ml and deciles [6..99] ; in Serum or Plasma bcs p- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5636,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs rf in TEST_NAME and Reumafaktori in LongName ; [Units/volume] bcs UNIT u/ml and deciles [10..145] with reference_ranges [,14] ; in Serum or Plasma bcs p- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5637,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs rf in TEST_NAME and Reumafaktori in LongName ; [Units/volume] bcs reference_ranges [0,14] and pos_neg_p BELOW 99% ; in Serum or Plasma bcs p- prefix ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5638,
+      "omop_concept_id": "3042552",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Pleural fluid",
+      "reasoning": "Rheumatoid factor bcs rf in TEST_NAME and Reumafaktori in analyte_meaning ; [Units/volume] bcs UNIT iu/ml and deciles [0..57] ; in Pleural fluid bcs pf- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5639,
+      "omop_concept_id": "3042552",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Pleural fluid",
+      "reasoning": "Rheumatoid factor bcs rf in TEST_NAME and Reumafaktori in analyte_meaning ; [Units/volume] bcs pos_neg_p BELOW 37% and standard RF reporting despite missing UNIT ; in Pleural fluid bcs pf- prefix ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5640,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME raskauksienmäärä,g with deciles [1..4] means Gravida (total pregnancies including current, LOINC [#] Pregnancies), which is missing from the candidate list; SNOMED 4078008 Number of previous pregnancies is a different concept that excludes the current pregnancy",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5641,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs reumafaktori in TEST_NAME ; [Units/volume] bcs UNIT iu/ml and deciles [11..104] ; in Serum or Plasma bcs standard RF specimen despite no specimen stated in TEST_NAME ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091917",
+          "reason": "no specimen is explicitly stated in TEST_NAME so in Specimen could fit if non-blood specimens are mixed in"
+        }
+      ]
+    },
+    {
+      "row_id": 5642,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs reumafaktori in TEST_NAME ; [Units/volume] bcs pos_neg_p BELOW 97% and reference_ranges [0,] ; in Serum or Plasma bcs standard RF specimen despite no specimen stated in TEST_NAME ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091917",
+          "reason": "no specimen is explicitly stated in TEST_NAME so in Specimen could fit"
+        }
+      ]
+    },
+    {
+      "row_id": 5643,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs reumafaktori in TEST_NAME ; [Units/volume] bcs UNIT kiu/l and deciles [4..42] ; in Serum or Plasma bcs seerumista in TEST_NAME ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5644,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs reumafaktori in TEST_NAME ; [Units/volume] bcs standard Finnish RF reporting despite missing UNIT ; in Serum or Plasma bcs seerumista in TEST_NAME ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5645,
+      "omop_concept_id": "44786774",
+      "omop_concept_name": "Adalimumab [Mass/volume] in Serum or Plasma",
+      "reasoning": "Adalimumab bcs adalimumabipitoisuusmääritys in TEST_NAME ; [Mass/volume] bcs UNIT mg/l and deciles [5.3..17.3] ; in Serum or Plasma bcs s- prefix ; no timing or method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5646,
+      "omop_concept_id": "44786773",
+      "omop_concept_name": "Adalimumab Ab [Mass/volume] in Serum or Plasma",
+      "reasoning": "Adalimumab Ab bcs adalimumabivasta-ainemääritys in TEST_NAME ; [Mass/volume] bcs highest-used in_target quantitative form despite missing UNIT and values ; in Serum or Plasma bcs s- prefix ; no method stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36304052",
+          "reason": "adalimumab antibodies are also commonly reported in arbitrary units [Units/volume] when UNIT is absent"
+        },
+        {
+          "omop_concept_id": "649422",
+          "reason": "in_target is FALSE, but [Measurement] fits better when neither mass nor unit concentration can be confirmed"
+        }
+      ]
+    },
+    {
+      "row_id": 5647,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs reumafaktori in TEST_NAME ; [Units/volume] bcs UNIT kiu/l and deciles [4..41] ; in Serum or Plasma bcs s- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5648,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs reumafaktori in TEST_NAME ; [Units/volume] bcs reference_ranges [0,14] and pos_neg_p BELOW 82% ; in Serum or Plasma bcs s- prefix ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5649,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs rf in TEST_NAME and Reumafaktori in LongName ; [Units/volume] bcs UNIT iu/ml and deciles [7..52.8] ; in Serum or Plasma bcs s- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5650,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs rf in TEST_NAME and Reumafaktori in LongName ; [Units/volume] bcs UNIT kiu/l and deciles [5..34] ; in Serum or Plasma bcs s- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5651,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs rf in TEST_NAME and Reumafaktori in LongName ; [Units/volume] bcs UNIT u/ml and deciles [5..36] ; in Serum or Plasma bcs s- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5652,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs rf in TEST_NAME and Reumafaktori in LongName ; [Units/volume] bcs reference_ranges [0,14] and pos_neg_p BELOW 95% ; in Serum or Plasma bcs s- prefix ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5653,
+      "omop_concept_id": "4264419",
+      "omop_concept_name": "Parity",
+      "reasoning": "Parity bcs synnytystenmäärä,p in TEST_NAME and deciles [0..2] ; no LOINC parity candidate present so SNOMED chosen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5654,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs baktlm in TEST_NAME and Bakteeri, aerobinen lajimääritys in analyte_meaning ; in Urine bcs u- prefix ; by Culture bcs aerobinen lajimääritys and only Urine culture concept available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5655,
+      "omop_concept_id": "3002032",
+      "omop_concept_name": "Base excess in Venous blood by calculation",
+      "reasoning": "Base excess bcs be in TEST_NAME and emäsylimäärä in LongName ; in Venous blood bcs vb- prefix ; by calculation bcs UNIT mmol/l and deciles [-5.1..5.2] match",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5656,
+      "omop_concept_id": "3002032",
+      "omop_concept_name": "Base excess in Venous blood by calculation",
+      "reasoning": "Base excess bcs be in TEST_NAME and emäsylimäärä in LongName ; in Venous blood bcs vb- prefix ; by calculation bcs reference_ranges [-3,3] confirm mmol/l",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5657,
+      "omop_concept_id": "3002032",
+      "omop_concept_name": "Base excess in Venous blood by calculation",
+      "reasoning": "Base excess bcs emäsylimäärä in TEST_NAME ; in Venous blood bcs vb- prefix ; by calculation bcs UNIT mmol/l and deciles [-4.8..6] match",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5658,
+      "omop_concept_id": "3002032",
+      "omop_concept_name": "Base excess in Venous blood by calculation",
+      "reasoning": "Base excess bcs emäsylimäärä in TEST_NAME ; in Venous blood bcs vb- prefix ; by calculation bcs reference_ranges [-2.5,2.5] confirm mmol/l",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5659,
+      "omop_concept_id": "1616922",
+      "omop_concept_name": "Base excess in Central venous blood by calculation",
+      "reasoning": "Base excess bcs emäsylimäärä in TEST_NAME ; in Central venous blood bcs zb- prefix (central blood) ; by calculation bcs UNIT mmol/l and deciles [0.1..6.2] match",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5660,
+      "omop_concept_id": "1616922",
+      "omop_concept_name": "Base excess in Central venous blood by calculation",
+      "reasoning": "Base excess bcs emäsylimäärä in TEST_NAME ; in Central venous blood bcs zb- prefix (central blood) ; by calculation bcs deciles [-5.5..-0.6] fit mmol/l",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "### Group 123 Reflection\n\n- **Mapped rows (62/63):** Almost all rows mapped cleanly, spanning base excess across arterial (`ab-`), capillary (`cb-`), venous (`vb-`), central venous (`zb-`), and unspecified blood (`koneveri`), rheumatoid factor (`p-`, `s-`, `fs-`, `fp-`, `pf-`, and unprefixed), rapid CRP (`crp-pikamääritys`), POC/capillary INR, blood group (`e-abo-jarh-*`), absolute leukocyte subset counts, adalimumab / adalimumab antibodies, and microbial identifications (`-matolm`, `-sienlm`, `baktlm`, `u-baktlm`).\n- **Unmapped row (1/63):** Row `5640` (`raskauksienmäärä,g`, Gravida) was left unmapped because the corresponding LOINC concept (`[#] Pregnancies`) was missing from the candidate table; the retrieved SNOMED concept `4078008` (`Number of previous pregnancies`) is clinically distinct as confirmed by the deciles starting at `1` rather than `0`.\n- **Candidate list & target gaps:**\n  - No `--fasting` rheumatoid factor concept was available for `fp-rf`, `fs-rf`, and `fs-reumafaktori`, requiring fallback to `3021614` (`Rheumatoid factor [Units/volume] in Serum or Plasma`).\n  - For `synnytystenmäärä,p` (row `5653`), no LOINC parity concept (`[#] Parity`) was retrieved, so SNOMED `4264419` (`Parity`) was used.\n  - For `s-adalimumabivasta-ainemääritys` (row `5646`), no unit or values were available to distinguish `[Mass/volume]` (`44786773`) from `[Units/volume]` (`36304052`), and the unit-agnostic `[Measurement]` concept (`649422`) was marked `in_target = FALSE`."
+}

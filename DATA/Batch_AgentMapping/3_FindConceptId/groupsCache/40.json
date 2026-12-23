@@ -1,0 +1,290 @@
+{
+  "rows": [
+    {
+      "row_id": 1856,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs gluk in b-gluk(vo.hoitaja) ; [Moles/volume] bcs Finnish routine glucose SI unit is mmol/l (no unit or values present in row) ; in Blood bcs b- prefix and prefix_meaning Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3040151",
+          "reason": "Outpatient nurse (vo.hoitaja) POC blood glucose is often capillary blood, though b- only states Blood"
+        },
+        {
+          "omop_concept_id": "3000483",
+          "reason": "Mass concentration if unit were mg/l or mg/dl, though unlikely in Finland"
+        }
+      ]
+    },
+    {
+      "row_id": 1857,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in crp(hoitaja) ; [Mass/volume] bcs UNIT mg/l and value_deciles 7-110 ; in Serum or Plasma bcs no specimen stated in code so routine chemistry default applies",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Specimen is unstated and nurse-performed CRP may be whole blood or plasma-calibrated POC"
+        },
+        {
+          "omop_concept_id": "3051387",
+          "reason": "Nurse-performed CRP is frequently measured from capillary blood, though code does not state capillary"
+        }
+      ]
+    },
+    {
+      "row_id": 1858,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in crp(hoitaja) ; [Mass/volume] bcs BELOW 96% indicates quantitative limit-censored reporting and Finnish CRP standard is mg/l ; in Serum or Plasma bcs no specimen stated in code so routine chemistry default applies",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Specimen is unstated and nurse-performed CRP may be whole blood or plasma-calibrated"
+        },
+        {
+          "omop_concept_id": "3051387",
+          "reason": "Nurse-performed CRP may be capillary blood, though code does not state capillary"
+        }
+      ]
+    },
+    {
+      "row_id": 1859,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in crp(päiv.hoitaja) ; [Mass/volume] bcs UNIT mg/l and value_deciles 6-90 ; in Serum or Plasma bcs no specimen stated in code so routine chemistry default applies",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Specimen is unstated and emergency nurse CRP may be whole blood or plasma-calibrated"
+        },
+        {
+          "omop_concept_id": "3051387",
+          "reason": "Nurse-performed CRP may be capillary blood, though code does not state capillary"
+        }
+      ]
+    },
+    {
+      "row_id": 1860,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in crp(päiv.hoitaja) ; [Mass/volume] bcs ABOVE 2% and BELOW 98% confirm quantitative limit-censored values in standard Finnish mg/l ; in Serum or Plasma bcs no specimen stated in code so routine chemistry default applies",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Specimen is unstated and emergency nurse CRP may be whole blood or plasma-calibrated"
+        },
+        {
+          "omop_concept_id": "3051387",
+          "reason": "Nurse-performed CRP may be capillary blood, though code does not state capillary"
+        }
+      ]
+    },
+    {
+      "row_id": 1861,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in crp(vo.hoitaja) ; [Mass/volume] bcs UNIT mg/l and value_deciles 6-74 ; in Serum or Plasma bcs no specimen stated in code so routine chemistry default applies",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Specimen is unstated and clinic nurse CRP may be whole blood or plasma-calibrated"
+        },
+        {
+          "omop_concept_id": "3051387",
+          "reason": "Nurse-performed CRP may be capillary blood, though code does not state capillary"
+        }
+      ]
+    },
+    {
+      "row_id": 1862,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in crp(vo.hoitaja) ; [Mass/volume] bcs Finnish standard CRP reporting in mg/l (no unit or values in row) ; in Serum or Plasma bcs no specimen stated in code so routine chemistry default applies",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Specimen is unstated and clinic nurse CRP may be whole blood or plasma-calibrated"
+        },
+        {
+          "omop_concept_id": "3051387",
+          "reason": "Nurse-performed CRP may be capillary blood, though code does not state capillary"
+        }
+      ]
+    },
+    {
+      "row_id": 1863,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs ekg in ekg(hoitaja) with no lead count or panel qualifier stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "Clinical EKGs recorded by clinic nurses are typically 12-lead EKGs, though the code omits 12"
+        }
+      ]
+    },
+    {
+      "row_id": 1864,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs ekg in ekg(päiv.hoitaja) with no lead count or panel qualifier stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "Clinical EKGs recorded by emergency nurses are typically 12-lead EKGs, though the code omits 12"
+        }
+      ]
+    },
+    {
+      "row_id": 1865,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs ghb-a1c in ghb-a1c(vo.hoitaja) ; in Blood bcs glycated hemoglobin is a whole-blood analyte ; by IFCC protocol bcs UNIT mmol/mol and value_deciles 40-65 uniquely reflect IFCC standardization",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004410",
+          "reason": "Method-less Hemoglobin A1c/Hemoglobin.total in Blood has higher record_count and target_unit %, and the code string does not state IFCC; no explicit [Moles/mole] concept is in candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 1866,
+      "omop_concept_id": "3004410",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs ghb-a1c in ghb-a1c(vo.hoitaja) ; in Blood bcs glycated hemoglobin is a whole-blood analyte ; no method chosen bcs no unit or values distinguish protocol and code states none",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40762352",
+          "reason": "Finnish laboratories standardize HbA1c to IFCC mmol/mol, though this row lacks unit and values"
+        }
+      ]
+    },
+    {
+      "row_id": 1867,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs glukoosi in glukoosi(hoitaja) ; [Moles/volume] bcs UNIT mmol/l and value_deciles 5.5-13.5 ; in Serum or Plasma bcs no specimen stated in code so routine chemistry default applies",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020491",
+          "reason": "Nurse-performed POC glucose is often measured in whole blood, though no b- prefix is present"
+        },
+        {
+          "omop_concept_id": "46236948",
+          "reason": "Specimen is unstated in code and Serum, Plasma or Blood covers both possibilities"
+        }
+      ]
+    },
+    {
+      "row_id": 1868,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs glukoosi in glukoosi(hoitaja) ; [Moles/volume] bcs Finnish standard glucose SI unit is mmol/l (no unit or values in row) ; in Serum or Plasma bcs no specimen stated in code so routine chemistry default applies",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020491",
+          "reason": "Nurse-performed POC glucose is often measured in whole blood, though no b- prefix is present"
+        },
+        {
+          "omop_concept_id": "46236948",
+          "reason": "Specimen is unstated in code and Serum, Plasma or Blood covers both possibilities"
+        }
+      ]
+    },
+    {
+      "row_id": 1869,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs glukoosi in glukoosi(päiv.hoitaja) ; [Moles/volume] bcs value_deciles 4.8-12.5 fit mmol/l ; in Serum or Plasma bcs no specimen stated in code so routine chemistry default applies",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020491",
+          "reason": "Emergency nurse POC glucose is often measured in whole blood, though no b- prefix is present"
+        },
+        {
+          "omop_concept_id": "46236948",
+          "reason": "Specimen is unstated in code and Serum, Plasma or Blood covers both possibilities"
+        }
+      ]
+    },
+    {
+      "row_id": 1870,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in hb(hoitaja) ; [Mass/volume] bcs UNIT g/l and value_deciles 82-149 ; in Blood bcs hemoglobin is a whole-blood measurement",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1871,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in hb(päiv.hoitaja) ; [Mass/volume] bcs value_deciles 101-152 fit g/l ; in Blood bcs hemoglobin is a whole-blood measurement",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1872,
+      "omop_concept_id": "3033319",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat",
+      "reasoning": "Streptococcus pyogenes Ag bcs strepa in strepa(päiv.hoitaja) ; [Presence] bcs NEG 75% and value_missing_p 100 ; in Throat bcs group A strep antigen tests are performed on throat swabs (not explicitly stated in code) ; no method chosen bcs rapid test not stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21491660",
+          "reason": "Emergency nurse Strep A antigen test is typically a rapid immunoassay, though code does not state rapid"
+        },
+        {
+          "omop_concept_id": "3008051",
+          "reason": "Specimen is not explicitly named in strepa(päiv.hoitaja)"
+        }
+      ]
+    },
+    {
+      "row_id": 1873,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs tnt in tnt(päiv.hoitaja) ; [Mass/volume] bcs BELOW 89% confirms quantitative limit-censored reporting and TnT is measured as mass concentration ; in Serum or Plasma bcs no specimen stated in code so routine chemistry default applies",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048529",
+          "reason": "Emergency nurse POC Troponin T is frequently run on whole blood and has higher record_count"
+        },
+        {
+          "omop_concept_id": "40769783",
+          "reason": "High-sensitivity Troponin T is widely used in Finland, though hs is not stated in code"
+        }
+      ]
+    },
+    {
+      "row_id": 1874,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs ketoaineet in u-ketoaineet(päiv.hoitaja) ; [Presence] bcs POS 16% and NEG 82% (98% positive/negative) with value_missing_p 85.54 ; in Urine bcs u- prefix and prefix_meaning Urine ; no method chosen bcs test strip not stated in code",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035350",
+          "reason": "Emergency nurse urine ketones are commonly checked by dipstick, though code omits test strip"
+        }
+      ]
+    }
+  ],
+  "reflection": "All 19 rows in group 40 represent nurse-performed point-of-care or clinic tests (`hoitaja`, `päiv.hoitaja`, `vo.hoitaja`) and all could be mapped to standard LOINC concepts. The main ambiguity across the group is specimen and method omission: codes like `crp(...)`, `glukoosi(...)`, `tnt(...)`, `strepa(...)`, and `ekg(...)` lack explicit specimen prefixes or method qualifiers (`12 lead`, `Rapid immunoassay`, `Test strip`), so routine defaults (`Serum or Plasma`, methodless concepts, and plain `EKG study` over `12 lead EKG panel`) were chosen with alternatives noted. For `ghb-a1c(vo.hoitaja)` with `mmol/mol` (row 1865), an explicit `[Moles/mole]` LOINC concept was absent from the candidates, making `by IFCC protocol` (`40762352`, despite its `target_unit` `%`) the closest match. The `pos_neg_p` column was decisive in distinguishing quantitative limit-censored assays (`BELOW 96%` on `crp`, `BELOW 89%` on `tnt`) from qualitative `[Presence]` assays (`NEG 75%` on `strepa`, `POS 16%, NEG 82%` on `u-ketoaineet`)."
+}

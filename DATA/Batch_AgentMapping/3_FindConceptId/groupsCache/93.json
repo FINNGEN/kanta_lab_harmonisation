@@ -1,0 +1,528 @@
+{
+  "rows": [
+    {
+      "row_id": 4222,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs krea in -krea ; [Moles/volume] bcs UNIT umol/l and deciles 48-440 ; in Serum or Plasma bcs no specimen stated in code but values 48-440 umol/l match serum/plasma creatinine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235076",
+          "reason": "Specimen-agnostic Serum, Plasma or Blood concept since -krea carries no prefix"
+        },
+        {
+          "omop_concept_id": "3026726",
+          "reason": "Generic in Specimen concept since -krea carries no prefix"
+        }
+      ]
+    },
+    {
+      "row_id": 4223,
+      "omop_concept_id": "3038385",
+      "omop_concept_name": "Creatinine [Moles/volume] in Peritoneal fluid",
+      "reasoning": "Creatinine bcs krea and LongName As-Kreatiniini ; [Moles/volume] bcs UNIT umol/l and deciles 53-621 ; in Peritoneal fluid bcs prefix as- (Ascitic fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4224,
+      "omop_concept_id": "40762887",
+      "omop_concept_name": "Creatinine [Moles/volume] in Blood",
+      "reasoning": "Creatinine bcs krea and analyte_meaning Kreatiniini ; [Moles/volume] bcs deciles 57-160 and reference_ranges AF[50,90] AM[60,100] match umol/l ; in Blood bcs prefix b- (Blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4225,
+      "omop_concept_id": "40762887",
+      "omop_concept_name": "Creatinine [Moles/volume] in Blood",
+      "reasoning": "Creatinine bcs kreatiniini in b-kreatiniini ; [Moles/volume] bcs deciles 66-162 and reference_ranges AF[50,90] AM[60,100] match umol/l ; in Blood bcs prefix b- (Blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4226,
+      "omop_concept_id": "3007196",
+      "omop_concept_name": "Creatinine [Moles/volume] in Dialysis fluid",
+      "reasoning": "Creatinine bcs krea and LongName Di-Kreatiniini ; [Moles/volume] bcs UNIT umol/l and deciles 144-800 ; in Dialysis fluid bcs prefix di- (Dialysis fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4227,
+      "omop_concept_id": "3014724",
+      "omop_concept_name": "Creatinine [Moles/time] in 24 hour Urine",
+      "reasoning": "Creatinine bcs krea and LongName dU-Kreatiniini ; [Moles/time] bcs UNIT mmol and deciles 3-16 with ref AF[6,13] AM[9,19] ; in 24 hour Urine bcs prefix du- (24-hour urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4228,
+      "omop_concept_id": "3014724",
+      "omop_concept_name": "Creatinine [Moles/time] in 24 hour Urine",
+      "reasoning": "Creatinine bcs krea and LongName dU-Kreatiniini ; [Moles/time] bcs deciles 5.7-14.5 and ref AF[10,18] AM[10,18] match mmol/24h ; in 24 hour Urine bcs prefix du- (24-hour urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4229,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs krea and LongName fP-Kreatiniini ; [Moles/volume] bcs UNIT umol/l and deciles 56-139 ; in Serum or Plasma bcs prefix fp- (Fasting plasma), no fasting creatinine candidate available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4230,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs krea and LongName fP-Kreatiniini ; [Moles/volume] bcs reference_ranges AF[50,90] AM[60,100] match umol/l ; in Serum or Plasma bcs prefix fp- (Fasting plasma), no fasting candidate",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4231,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs kreatiniini in fp-kreatiniini ; [Moles/volume] bcs UNIT umol/l and deciles 55-113 ; in Serum or Plasma bcs prefix fp- (Fasting plasma), no fasting candidate",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4232,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs krea and LongName fS-Kreatiniini ; [Moles/volume] bcs UNIT umol/l and deciles 58-95 ; in Serum or Plasma bcs prefix fs- (Fasting serum), no fasting candidate",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4233,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs krea and LongName fS-Kreatiniini ; [Moles/volume] bcs deciles 63-98 and reference_ranges AF[50,90] AM[60,100] match umol/l ; in Serum or Plasma bcs prefix fs- (Fasting serum), no fasting candidate",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4234,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs kreatiniini in fs-kreatiniini ; [Moles/volume] bcs UNIT umol/l and deciles 59-98 ; in Serum or Plasma bcs prefix fs- (Fasting serum), no fasting candidate",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4235,
+      "omop_concept_id": "3027012",
+      "omop_concept_name": "Platinum [Mass/volume] in Serum or Plasma",
+      "reasoning": "Platinum bcs pt in fs-pt and analyte_meaning Platina ; [Mass/volume] bcs only available serum/plasma Platinum candidate (no unit or values in row) ; in Serum or Plasma bcs prefix fs- (Fasting serum)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or values to distinguish [Mass/volume] vs [Moles/volume], and fs-pt has no LongName"
+        }
+      ]
+    },
+    {
+      "row_id": 4236,
+      "omop_concept_id": "3009508",
+      "omop_concept_name": "Creatinine [Moles/volume] in Urine",
+      "reasoning": "Creatinine bcs TEST_NAME kreatiniini ; [Moles/volume] bcs UNIT mmol/l and deciles 3.8-18.1 ; in Urine bcs no specimen stated in code but mmol/l and values 3.8-18.1 match urine creatinine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4237,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs TEST_NAME kreatiniini ; [Moles/volume] bcs UNIT umol/l and deciles 56-154 ; in Serum or Plasma bcs no specimen stated in code but ref AF[50,90] AM[60,100] and values match serum/plasma creatinine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235076",
+          "reason": "TEST_NAME kreatiniini states no specimen so Serum, Plasma or Blood is also compatible"
+        }
+      ]
+    },
+    {
+      "row_id": 4238,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs TEST_NAME kreatiniini ; [Moles/volume] bcs reference_ranges AF[50,90] AM[60,100] match umol/l ; in Serum or Plasma bcs no specimen stated in code, ref ranges match adult serum/plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235076",
+          "reason": "TEST_NAME kreatiniini states no specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 4239,
+      "omop_concept_id": "40771922",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs UNIT ml/min/173m2 and deciles 61.1-83.7 under p-krea code ; [Volume Rate/Area] bcs UNIT ml/min/173m2 ; in Serum, Plasma or Blood bcs prefix p- (Plasma) ; by based on 1.73 sq M bcs UNIT /173m2 with no formula stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40764999",
+          "reason": "CKD-EPI formula is standard in Finland if calculated by CKD-EPI, though code p-krea does not state formula"
+        }
+      ]
+    },
+    {
+      "row_id": 4240,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs krea and LongName P -Kreatiniini ; [Moles/volume] bcs UNIT umol (truncated umol/l), deciles 57-120 and ref AF[50,90] AM[60,105] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4241,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs krea and LongName P -Kreatiniini ; [Moles/volume] bcs UNIT umol/l and deciles 54-135 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4242,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs krea and LongName P -Kreatiniini ; [Moles/volume] bcs reference_ranges AF[50,90] AM[60,100] match umol/l ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4243,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs kreatiniini in p-kreatiniini ; [Moles/volume] bcs UNIT umol/l and deciles 55-131 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4244,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs kreatiniini in p-kreatiniini ; [Moles/volume] bcs reference_ranges AF[50,90] AM[60,100] match umol/l ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4245,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs kreatiniini in p-kreatiniini-vt ; [Moles/volume] bcs deciles 54-188 match umol/l ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235076",
+          "reason": "Suffix -vt likely indicates point-of-care test (vieritesti) which may be measured in whole blood"
+        }
+      ]
+    },
+    {
+      "row_id": 4246,
+      "omop_concept_id": "3021387",
+      "omop_concept_name": "Prolactin [Units/volume] in Serum or Plasma",
+      "reasoning": "Prolactin bcs prl and LongName P -Prolaktiini ; [Units/volume] bcs UNIT mu/l and deciles 139-902 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4247,
+      "omop_concept_id": "3021387",
+      "omop_concept_name": "Prolactin [Units/volume] in Serum or Plasma",
+      "reasoning": "Prolactin bcs prl and LongName P -Prolaktiini ; [Units/volume] bcs reference_ranges AF[102,496] and pos_neg_p BELOW 39% match mU/l ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4248,
+      "omop_concept_id": "3021387",
+      "omop_concept_name": "Prolactin [Units/volume] in Serum or Plasma",
+      "reasoning": "Prolactin bcs prolaktiini in p-prolaktiini ; [Units/volume] bcs UNIT mu/l and deciles 130-826 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4249,
+      "omop_concept_id": "3034426",
+      "omop_concept_name": "Prothrombin time (PT)",
+      "reasoning": "Prothrombin time (PT) bcs pt in p-pt with UNIT s (seconds) and prefix p- (Plasma), overriding analyte_meaning Platina ; target_unit s matches UNIT s ; no method or Platelet poor plasma concept in candidates so plain PT concept chosen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002417",
+          "reason": "Includes Coagulation assay in s, though specifies Blood whereas code has prefix p- (Plasma)"
+        }
+      ]
+    },
+    {
+      "row_id": 4250,
+      "omop_concept_id": "3037441",
+      "omop_concept_name": "Creatinine [Moles/volume] in Peritoneal dialysis fluid",
+      "reasoning": "Creatinine bcs krea and LongName Pd-Kreatiniini ; [Moles/volume] bcs UNIT umol/l and deciles 184-796 ; in Peritoneal dialysis fluid bcs prefix pd- (Peritoneal dialysis fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4251,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs kreatiniini in pika-kreatiniini ; [Moles/volume] bcs UNIT umol/l and deciles 52-130 ; in Serum or Plasma bcs no specimen stated in code but values match plasma/serum/blood POC creatinine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235076",
+          "reason": "Point-of-care pika-kreatiniini has no specimen prefix and may be whole blood or plasma"
+        },
+        {
+          "omop_concept_id": "40762887",
+          "reason": "POC creatinine is often assayed on whole blood"
+        }
+      ]
+    },
+    {
+      "row_id": 4252,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs kreatiniini in plasmankreatiniini(k) ; [Moles/volume] bcs UNIT umol/l and deciles 47-152 ; in Serum or Plasma bcs plasman in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4253,
+      "omop_concept_id": "1092280",
+      "omop_concept_name": "Pregabalin [Presence] in Urine",
+      "reasoning": "Pregabalin bcs TEST_NAME pregabaliini ; [Presence] bcs pos_neg_p NEG 84% ; in Urine bcs no specimen stated in code, urine is standard for qualitative drug presence screening",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1259476",
+          "reason": "No specimen is stated in pregabaliini, so Serum or Plasma [Presence] is also possible"
+        }
+      ]
+    },
+    {
+      "row_id": 4254,
+      "omop_concept_id": "3021387",
+      "omop_concept_name": "Prolactin [Units/volume] in Serum or Plasma",
+      "reasoning": "Prolactin bcs TEST_NAME prolaktiini ; [Units/volume] bcs UNIT mu/l and deciles 155-1235 ; in Serum or Plasma bcs no specimen stated in code, ref AF[102,496] AM[86,324] matches serum/plasma",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4255,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Non-laboratory administrative code: provtagnin is truncated Swedish provtagning (specimen collection/sampling), with no analyte and no unit/values",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4256,
+      "omop_concept_id": "3018980",
+      "omop_concept_name": "carBAMazepine [Moles/volume] in Serum or Plasma",
+      "reasoning": "carBAMazepine bcs karba and LongName S -Karbamatsepiini ; [Moles/volume] bcs UNIT umol/l and deciles 18-44 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4257,
+      "omop_concept_id": "3018980",
+      "omop_concept_name": "carBAMazepine [Moles/volume] in Serum or Plasma",
+      "reasoning": "carBAMazepine bcs karba and LongName S -Karbamatsepiini ; [Moles/volume] bcs deciles 18-42 and reference_ranges AF[20,40] AM[20,40] match umol/l ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4258,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs krea and LongName S -Kreatiniini ; [Moles/volume] bcs UNIT umol/l and deciles 58-107 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4259,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs krea and LongName S -Kreatiniini ; [Moles/volume] bcs reference_ranges AF[40,90] AM[60,100] match umol/l ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4260,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs kreatiniini in s-kreatiniini ; [Moles/volume] bcs UNIT umol/l and deciles 57-99 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4261,
+      "omop_concept_id": "3006442",
+      "omop_concept_name": "Creatine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatine bcs krtiin and LongName S -Kreatiini ; [Moles/volume] bcs UNIT umol/l and deciles 53-91 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020564",
+          "reason": "Deciles 53-91 umol/l and reference_ranges AF[50,90] match serum Creatinine rather than Creatine, suggesting possible source miscoding of S-Krea under S-Krtiin"
+        }
+      ]
+    },
+    {
+      "row_id": 4262,
+      "omop_concept_id": "3048469",
+      "omop_concept_name": "10-Hydroxycarbazepine [Moles/volume] in Serum or Plasma",
+      "reasoning": "10-Hydroxycarbazepine bcs ohkarba and LongName S -Hydroksikarbatsepiini (10-) ; [Moles/volume] bcs UNIT umol/l and deciles 27-100 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4263,
+      "omop_concept_id": "3048469",
+      "omop_concept_name": "10-Hydroxycarbazepine [Moles/volume] in Serum or Plasma",
+      "reasoning": "10-Hydroxycarbazepine bcs ohkarba and LongName S -Hydroksikarbatsepiini (10-) ; [Moles/volume] bcs deciles 25-105 and reference_ranges AF[30,120] AM[30,120] match umol/l ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4264,
+      "omop_concept_id": "3027159",
+      "omop_concept_name": "OXcarbazepine [Moles/volume] in Serum or Plasma",
+      "reasoning": "OXcarbazepine bcs okarba and LongName S -Okskarbatsepiini ; [Moles/volume] bcs UNIT umol/l and deciles 0.4-2 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4265,
+      "omop_concept_id": "3027159",
+      "omop_concept_name": "OXcarbazepine [Moles/volume] in Serum or Plasma",
+      "reasoning": "OXcarbazepine bcs okarba and LongName S -Okskarbatsepiini ; [Moles/volume] bcs pos_neg_p BELOW 91% indicates quantitative limit-censored assay and Finnish drug levels use molar concentration ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4266,
+      "omop_concept_id": "40763013",
+      "omop_concept_name": "Perphenazine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Perphenazine bcs perfen and LongName S -Perfenatsiini ; [Moles/volume] bcs UNIT nmol/l and deciles 0.5-6.9 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4267,
+      "omop_concept_id": "3021387",
+      "omop_concept_name": "Prolactin [Units/volume] in Serum or Plasma",
+      "reasoning": "Prolactin bcs prl and LongName S -Prolaktiini ; [Units/volume] bcs UNIT miu/l and deciles 99-454 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4268,
+      "omop_concept_id": "3021387",
+      "omop_concept_name": "Prolactin [Units/volume] in Serum or Plasma",
+      "reasoning": "Prolactin bcs prl and LongName S -Prolaktiini ; [Units/volume] bcs UNIT mu/l and deciles 116-841 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4269,
+      "omop_concept_id": "3021387",
+      "omop_concept_name": "Prolactin [Units/volume] in Serum or Plasma",
+      "reasoning": "Prolactin bcs prl and LongName S -Prolaktiini ; [Units/volume] bcs reference_ranges AF[102,496] AM[86,324] and BELOW 28% match mU/l ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4270,
+      "omop_concept_id": "43055514",
+      "omop_concept_name": "Macroprolactin [Presence] in Serum or Plasma",
+      "reasoning": "Macroprolactin bcs prlmakr and LongName S -Prolaktiini, makro ; [Presence] bcs no unit or numeric values and only test_outcome N[114] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030244",
+          "reason": "S-PrlMakr is sometimes reported quantitatively as % PEG recovery (Macroprolactin/Prolactin) when numeric values are recorded"
+        },
+        {
+          "omop_concept_id": "44816844",
+          "reason": "Quantitative Macroprolactin [Units/volume] if numeric mU/l values were stripped"
+        }
+      ]
+    },
+    {
+      "row_id": 4271,
+      "omop_concept_id": "3021387",
+      "omop_concept_name": "Prolactin [Units/volume] in Serum or Plasma",
+      "reasoning": "Prolactin bcs prolaktiini in s-prolaktiini ; [Units/volume] bcs UNIT mu/l and deciles 109-703 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4272,
+      "omop_concept_id": "3037459",
+      "omop_concept_name": "Creatinine [Moles/volume] in Body fluid",
+      "reasoning": "Creatinine bcs krea and LongName Se-Kreatiniini ; [Moles/volume] bcs UNIT umol/l and deciles 49-775 ; in Body fluid bcs prefix se- (Secretion)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4273,
+      "omop_concept_id": "3037459",
+      "omop_concept_name": "Creatinine [Moles/volume] in Body fluid",
+      "reasoning": "Creatinine bcs kreatiniini in se-kreatiniini ; [Moles/volume] bcs UNIT umol/l ; in Body fluid bcs prefix se- (Secretion)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4274,
+      "omop_concept_id": "3009508",
+      "omop_concept_name": "Creatinine [Moles/volume] in Urine",
+      "reasoning": "Creatinine bcs krea and LongName U -Kreatiniini ; [Moles/volume] bcs UNIT mmol/l and deciles 3.1-14.7 ; in Urine bcs prefix u- (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4275,
+      "omop_concept_id": "3009508",
+      "omop_concept_name": "Creatinine [Moles/volume] in Urine",
+      "reasoning": "Creatinine bcs krea and LongName U -Kreatiniini ; [Moles/volume] bcs UNIT umol/l and deciles 3114-14040 (equivalent to 3.1-14.0 mmol/l) ; in Urine bcs prefix u- (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4276,
+      "omop_concept_id": "3009508",
+      "omop_concept_name": "Creatinine [Moles/volume] in Urine",
+      "reasoning": "Creatinine bcs krea and LongName U -Kreatiniini ; [Moles/volume] bcs reference_ranges AF[1.7,19.4] AM[2.3,23.5] match mmol/l ; in Urine bcs prefix u- (Urine)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4277,
+      "omop_concept_id": "3009508",
+      "omop_concept_name": "Creatinine [Moles/volume] in Urine",
+      "reasoning": "Creatinine bcs kreatiniini in u-kreatiniini ; [Moles/volume] bcs UNIT mmol/l and deciles 3.3-13.4 ; in Urine bcs prefix u- (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4278,
+      "omop_concept_id": "3009508",
+      "omop_concept_name": "Creatinine [Moles/volume] in Urine",
+      "reasoning": "Creatinine bcs kreatiniini in u-kreatiniini ; [Moles/volume] bcs standard Finnish urine creatinine reporting (no unit or values in row) ; in Urine bcs prefix u- (Urine)",
+      "certainty": "medium",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Mapped 56 of 57 rows in group 93; the only unmapped row (`4255`, `provtagnin`) is truncated Swedish *provtagning* (specimen collection/sampling), which is an administrative code rather than a laboratory test. Two rows illustrate why row-level units and reference ranges must override automated prefix/analyte decodings: in `4249` (`p-pt`), `analyte_meaning` returned `Platina` (Pt), whereas the `s` unit and `p-` plasma prefix clearly identify Prothrombin time (`3034426`); and in `4261` (`s-krtiin`, `S -Kreatiini`), the national code names Creatine (`3006442`), yet the observed deciles (`53-91` umol/l) and `AF[50,90]` reference range match serum Creatinine, pointing to likely source miscoding. Candidate gaps noticed: `Prothrombin time (PT) in Platelet poor plasma by Coagulation assay` (LOINC 5902-2) was absent for `4249`, leaving only plain `Prothrombin time (PT)`, and no `--fasting` creatinine concept exists for `fP-`/`fS-Krea` rows (though mapping to `3020564` is standard). For `4270` (`s-prlmakr`) and `4253` (`pregabaliini`), missing units/values or missing specimen prefixes required low-certainty assignments with explicit alternatives."
+}

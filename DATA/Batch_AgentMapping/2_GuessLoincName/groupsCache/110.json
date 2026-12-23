@@ -1,0 +1,121 @@
+{
+  "rows": [
+    {
+      "row_id": 4960,
+      "loinc_name_guess": "Streptococcus pneumoniae Danish serotype 1 IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 4961,
+      "loinc_name_guess": "Streptococcus pneumoniae Danish serotype 1 IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 4962,
+      "loinc_name_guess": "Streptococcus pneumoniae Danish serotype 10A IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 4963,
+      "loinc_name_guess": "Streptococcus pneumoniae Danish serotype 11A IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 4964,
+      "loinc_name_guess": "Streptococcus pneumoniae Danish serotype 12F IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 4965,
+      "loinc_name_guess": "Streptococcus pneumoniae Danish serotype 14 IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 4966,
+      "loinc_name_guess": "Streptococcus pneumoniae Danish serotype 14 IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 4967,
+      "loinc_name_guess": "Streptococcus pneumoniae Danish serotype 15B IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 4968,
+      "loinc_name_guess": "Streptococcus pneumoniae Danish serotype 17F IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 4969,
+      "loinc_name_guess": "Streptococcus pneumoniae Danish serotype 18C IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 4970,
+      "loinc_name_guess": "Streptococcus pneumoniae Danish serotype 18C IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 4971,
+      "loinc_name_guess": "Streptococcus pneumoniae Danish serotype 19F IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 4972,
+      "loinc_name_guess": "Streptococcus pneumoniae Danish serotype 19F IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 4973,
+      "loinc_name_guess": "Streptococcus pneumoniae Danish serotype 2 IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 4974,
+      "loinc_name_guess": "Streptococcus pneumoniae Danish serotype 20A IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 4975,
+      "loinc_name_guess": "Streptococcus pneumoniae Danish serotype 23F IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 4976,
+      "loinc_name_guess": "Streptococcus pneumoniae Danish serotype 23F IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 4977,
+      "loinc_name_guess": "Streptococcus pneumoniae Danish serotype 33F IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 4978,
+      "loinc_name_guess": "Streptococcus pneumoniae Danish serotype 4 IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 4979,
+      "loinc_name_guess": "Streptococcus pneumoniae Danish serotype 4 IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 4980,
+      "loinc_name_guess": "Streptococcus pneumoniae Danish serotype 5 IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 4981,
+      "loinc_name_guess": "Streptococcus pneumoniae Danish serotype 5 IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 4982,
+      "loinc_name_guess": "Streptococcus pneumoniae Danish serotype 6B IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 4983,
+      "loinc_name_guess": "Streptococcus pneumoniae Danish serotype 6B IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 4984,
+      "loinc_name_guess": "Streptococcus pneumoniae Danish serotype 7F IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 4985,
+      "loinc_name_guess": "Streptococcus pneumoniae Danish serotype 7F IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 4986,
+      "loinc_name_guess": "Streptococcus pneumoniae Danish serotype 8 IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 4987,
+      "loinc_name_guess": "Streptococcus pneumoniae Danish serotype 9V IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 4988,
+      "loinc_name_guess": "Streptococcus pneumoniae Danish serotype 9V IgG Ab [Mass/volume] in Serum"
+    }
+  ],
+  "reflection": "All 29 rows in this group are `s-stpn<serotype>` codes representing *Streptococcus pneumoniae* serotype-specific IgG antibody measurements in serum, using the Danish serotype numbering (`6B`, `7F`, `9V`, `10A`, `11A`, `12F`, `15B`, `17F`, `18C`, `19F`, `20A`, `23F`, `33F`). Key observations and ambiguities: (1) `LongName` and `analyte_meaning` are completely empty across the entire group because these sub-codes are local/panel-component abbreviations not present in the national table lookup; adding a fallback analyte hint for the `stpn` stem would help. (2) Several rows carry the non-standard unit `ug/mlgmc` (likely `ug/ml` concatenated with GMC/IgG text) without value deciles, while other serotypes have `mg/l` (equivalent in numeric magnitude to `ug/ml`) and unitless rows with high `ABOVE`/`BELOW` censoring shares (48%-85% censored at detection/reporting limits). (3) The code `s-stpn...` itself omits the immunoglobulin class (`IgG`), though routine Finnish pneumococcal serotype panels measure IgG in `mg/l` / `ug/ml`—confirming `IgG Ab` vs total `Ab` relies on external domain knowledge of the national/reference lab assays. (4) For `s-stpn20a`, LOINC historically varied between `Danish serotype 20` and `Danish serotype 20A`, so the candidate selection step should check both."
+}

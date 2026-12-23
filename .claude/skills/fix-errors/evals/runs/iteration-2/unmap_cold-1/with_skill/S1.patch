@@ -1,0 +1,13 @@
+diff --git a/DATA/2_Harmonisation/mapping.tsv b/DATA/2_Harmonisation/mapping.tsv
+index 031026f..579d78a 100644
+--- a/DATA/2_Harmonisation/mapping.tsv
++++ b/DATA/2_Harmonisation/mapping.tsv
+@@ -7776,7 +7776,7 @@ b-täydellinenverenkuva		42870592			232	high	CBC W Differential panel bcs b-täy
+ b-neutrofiili,erillistutkimuksena	e9/l	3017732			281	high	Neutrophils bcs neutrofiili ; [#/volume] bcs UNIT e9/l and values 1.17-8.33 and reference range 1.5-6.7 ; in Blood bcs prefix b- and prefix_meaning Blood	
+ fvspido		21493451			222	medium	Spirometry panel bcs fvspido and LongName Virtaustilavuus-spirometria ja bronkodilataatiokoe ilman lausuntoa ; no pre/post bronchodilation panel in candidates	738874 Bronchodilatation test: Covers the bronchodilatation test component (OMOP Extension), though omits baseline spirometry; doubt: Code explicitly specifies both flow-volume spirometry and bronchodilation test, which no single LOINC candidate captures directly
+ pt-glomerulussuodosnopeus,ckd-epi-kaava	ml/min/173m2	40764999			199	high	Glomerular filtration rate bcs pt-glomerulussuodosnopeus ; [Volume Rate/Area] and /1.73 sq M bcs UNIT ml/min/173m2 and values [36..101] ; in Serum, Plasma or Blood bcs prefix pt- ; by Creatinine-based formula (CKD-EPI) bcs ckd-epi-kaava in TEST_NAME	
+-e-erytrosyytit,kokojakaumaprosentti	%	0						
++e-erytrosyytit,kokojakaumaprosentti	%	3002385				high	fix-errors: kokojakauma = RDW; UNIT % and deciles 12.5-17 with ref ,15/,14 as the RDW pairs of 3002385 (e-erytrosyytiit,kokojakaumaprosentti[%], b-erytrosyytit,kokojakaumaprosentti[%], e-erytrosyytit,kokojakauma[%])	
+ b-perusverenkuva,trombosyytitjaneutrofiilit		0			215		b-perusverenkuva,trombosyytitjaneutrofiilit orders CBC with platelets and neutrophils specifically, and no candidate panel covers CBC plus neutrophils without either dropping neutrophils or over-claiming a full differential	
+ otettujenpurkkien/putkienlkm	u	0			228		Administrative/pre-analytical count of collected specimen containers or tubes (otettujenpurkkien/putkienlkm), not a laboratory analyte measurement; no matching candidate exists.	
+ fvspird		21493451			222	medium	Spirometry panel bcs fvspird and LongName Virtaustilavuus-spirometria ja bronkodilaatiokoe ; no pre/post bronchodilation panel in candidates	738874 Bronchodilatation test: Covers the bronchodilatation test component (OMOP Extension), though omits baseline spirometry; doubt: Code specifies both spirometry and bronchodilation test, which no single LOINC candidate captures directly

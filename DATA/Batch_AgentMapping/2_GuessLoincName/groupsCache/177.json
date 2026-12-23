@@ -1,0 +1,101 @@
+{
+  "rows": [
+    {
+      "row_id": 7704,
+      "loinc_name_guess": "Epidermophyton floccosum DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7705,
+      "loinc_name_guess": "Epidermophyton floccosum DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7706,
+      "loinc_name_guess": "Trichophyton benhamiae DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7707,
+      "loinc_name_guess": "Trichophyton benhamiae DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7708,
+      "loinc_name_guess": "Trichophyton interdigitale DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7709,
+      "loinc_name_guess": "Trichophyton interdigitale+Trichophyton mentagrophytes DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7710,
+      "loinc_name_guess": "Trichophyton interdigitale DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7711,
+      "loinc_name_guess": "Trichophyton mentagrophytes DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7712,
+      "loinc_name_guess": "Trichophyton rubrum [Presence] in Specimen"
+    },
+    {
+      "row_id": 7713,
+      "loinc_name_guess": "Trichophyton rubrum DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7714,
+      "loinc_name_guess": "Trichophyton rubrum DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7715,
+      "loinc_name_guess": "Trichophyton schoenleinii+Trichophyton quinckeanum DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7716,
+      "loinc_name_guess": "Trichophyton tonsurans DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7717,
+      "loinc_name_guess": "Trichophyton tonsurans DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7718,
+      "loinc_name_guess": "Trichophyton verrucosum DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7719,
+      "loinc_name_guess": "Trichophyton verrucosum DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7720,
+      "loinc_name_guess": "Trichophyton violaceum DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7721,
+      "loinc_name_guess": "Trichophyton violaceum DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7722,
+      "loinc_name_guess": "Epidermophyton floccosum [Presence] in Specimen"
+    },
+    {
+      "row_id": 7723,
+      "loinc_name_guess": "Epidermophyton floccosum DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7724,
+      "loinc_name_guess": "Trichophyton mentagrophytes complex [Presence] in Specimen"
+    },
+    {
+      "row_id": 7725,
+      "loinc_name_guess": "Trichophyton rubrum DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7726,
+      "loinc_name_guess": "Trichophyton rubrum complex [Presence] in Specimen"
+    },
+    {
+      "row_id": 7727,
+      "loinc_name_guess": "Trichophyton tonsurans [Presence] in Specimen"
+    }
+  ],
+  "reflection": "All 24 rows in group 177 are dermatophyte fungal tests (*Epidermophyton* and *Trichophyton* species), likely sub-results from multiplex superficial mycosis panels. Two systematic issues appeared here: first, many `TEST_NAME` strings start with a bare `-` (missing specimen prefix, so the specimen must be left generic as `Specimen` rather than skin/nail/hair); second, `suffix_meaning` was empty for all `-nho` codes because the hyphen before `NhO` was omitted (`-trichophytonrubrumnho`), even though `nho` clearly denotes qualitative nucleic acid detection (`by NAA with probe detection`). Rows without `nukleiinihappo` or `nho` (7712, 7722, 7724, 7726, 7727) are ambiguous between PCR sub-results and culture/microscopy, so omitting the method keeps the query neutral. Additionally, combined targets (`interdigitale/mentagrophytes`, `schoenleinii/quinckeanum`) and species complexes (`mentagrophytescomplex`, `rubrumcomplex`) may not have exact 1:1 LOINC pre-coordinated terms and will need close inspection during candidate selection."
+}

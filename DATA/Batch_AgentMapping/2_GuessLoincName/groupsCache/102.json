@@ -1,0 +1,85 @@
+{
+  "rows": [
+    {
+      "row_id": 4622,
+      "loinc_name_guess": "Nuchal translucency [Length] in Fetus by US"
+    },
+    {
+      "row_id": 4623,
+      "loinc_name_guess": "Nuchal translucency [Length] in Fetus by US"
+    },
+    {
+      "row_id": 4624,
+      "loinc_name_guess": "Nitrofurantoin [Susceptibility]"
+    },
+    {
+      "row_id": 4625,
+      "loinc_name_guess": "Nitrite [Presence] in Urine"
+    },
+    {
+      "row_id": 4626,
+      "loinc_name_guess": "Nitrite [Presence] in Urine"
+    },
+    {
+      "row_id": 4627,
+      "loinc_name_guess": "Nitrofurantoin [Susceptibility]"
+    },
+    {
+      "row_id": 4628,
+      "loinc_name_guess": "Nitrofurantoin [Susceptibility]"
+    },
+    {
+      "row_id": 4629,
+      "loinc_name_guess": "Nitrofurantoin [Susceptibility]"
+    },
+    {
+      "row_id": 4630,
+      "loinc_name_guess": "Nuchal translucency [Length] in Fetus by US"
+    },
+    {
+      "row_id": 4631,
+      "loinc_name_guess": "Nitrite [Presence] in Urine"
+    },
+    {
+      "row_id": 4632,
+      "loinc_name_guess": "Nitrite [Presence] in Urine"
+    },
+    {
+      "row_id": 4633,
+      "loinc_name_guess": "Specific gravity of Urine"
+    },
+    {
+      "row_id": 4634,
+      "loinc_name_guess": "Nitrite [Presence] in Urine"
+    },
+    {
+      "row_id": 4635,
+      "loinc_name_guess": "Nitrite [Presence] in Urine"
+    },
+    {
+      "row_id": 4636,
+      "loinc_name_guess": "Nitrite [Presence] in Urine"
+    },
+    {
+      "row_id": 4637,
+      "loinc_name_guess": "Nitrite [Presence] in Urine"
+    },
+    {
+      "row_id": 4638,
+      "loinc_name_guess": "Nitrite [Presence] in Urine"
+    },
+    {
+      "row_id": 4639,
+      "loinc_name_guess": "Nitrite [Presence] in Urine"
+    },
+    {
+      "row_id": 4640,
+      "loinc_name_guess": "Nitrite [Presence] in Urine"
+    },
+    {
+      "row_id": 4641,
+      "loinc_name_guess": "Nitrite [Presence] in Urine"
+    }
+  ],
+  "reflection": "This group mixes three distinct clinical concepts brought together by string similarity: fetal nuchal translucency (`-niskaturvotus`, `s-niskaturvotus,2.-sikiö`), nitrofurantoin antimicrobial susceptibility (`-nitrofurantoiini`, `nitrf`, `nitrofur`, `nitrofuran`), and urine nitrite (`nitr`, `u-nitr*`). Two notable data quirks stood out: (1) `s-niskaturvotus,2.-sikiö` carries an `s-` prefix decoded as `Serum` because prenatal screening panels bundle maternal serum analytes with the fetal ultrasound measurement under `S-` codes, so the prefix must be overridden by the analyte (`Fetus`, not `Serum`); (2) `u-nitr-de` (row 4633) contains numeric deciles `[1009..1127]` rather than qualitative nitrite results, suggesting the `-de` suffix refers to urine density/specific gravity (`Specific gravity of Urine`) scaled as g/L rather than nitrite, though values above 1040 are unexpectedly high. Having sample text values (such as `S`/`I`/`R` for susceptibility rows or free-text comments) alongside `pos_neg_p` would make distinguishing antimicrobial susceptibility codes like `nitrf` from chemical assays much easier."
+}

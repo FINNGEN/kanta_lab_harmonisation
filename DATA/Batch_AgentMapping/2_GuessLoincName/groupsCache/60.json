@@ -1,0 +1,133 @@
+{
+  "rows": [
+    {
+      "row_id": 2813,
+      "loinc_name_guess": "Candida albicans DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2814,
+      "loinc_name_guess": "Candida parapsilosis DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 2815,
+      "loinc_name_guess": "Urea [Moles/volume] in Serum or Plasma --post dialysis"
+    },
+    {
+      "row_id": 2816,
+      "loinc_name_guess": "Urea [Moles/volume] in Serum or Plasma --pre dialysis"
+    },
+    {
+      "row_id": 2817,
+      "loinc_name_guess": "Candida albicans DNA [Presence] in Blood by NAA with probe detection"
+    },
+    {
+      "row_id": 2818,
+      "loinc_name_guess": "Candida auris DNA [Presence] in Blood by NAA with probe detection"
+    },
+    {
+      "row_id": 2819,
+      "loinc_name_guess": "Candida glabrata DNA [Presence] in Blood by NAA with probe detection"
+    },
+    {
+      "row_id": 2820,
+      "loinc_name_guess": "Candida krusei DNA [Presence] in Blood by NAA with probe detection"
+    },
+    {
+      "row_id": 2821,
+      "loinc_name_guess": "Candida parapsilosis DNA [Presence] in Blood by NAA with probe detection"
+    },
+    {
+      "row_id": 2822,
+      "loinc_name_guess": "Candida tropicalis DNA [Presence] in Blood by NAA with probe detection"
+    },
+    {
+      "row_id": 2823,
+      "loinc_name_guess": "MCM6 gene c.-13910C>T [Genotype] in Blood or Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 2824,
+      "loinc_name_guess": "Candida sp [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 2825,
+      "loinc_name_guess": "Candida sp [Presence] in Specimen by Light microscopy"
+    },
+    {
+      "row_id": 2826,
+      "loinc_name_guess": "Kt/V [Ratio]"
+    },
+    {
+      "row_id": 2827,
+      "loinc_name_guess": "Urea [Moles/volume] in Serum or Plasma --pre dialysis"
+    },
+    {
+      "row_id": 2828,
+      "loinc_name_guess": "Urea [Moles/volume] in Serum or Plasma --post dialysis"
+    },
+    {
+      "row_id": 2829,
+      "loinc_name_guess": "Kt/V [Ratio]"
+    },
+    {
+      "row_id": 2830,
+      "loinc_name_guess": "Candida sp [Presence] in Vaginal fluid by Light microscopy"
+    },
+    {
+      "row_id": 2831,
+      "loinc_name_guess": "Urea [Moles/volume] in Serum or Plasma --10 minutes post dialysis"
+    },
+    {
+      "row_id": 2832,
+      "loinc_name_guess": "Urea [Moles/volume] in Serum or Plasma --post dialysis"
+    },
+    {
+      "row_id": 2833,
+      "loinc_name_guess": "Urea [Moles/volume] in Serum or Plasma --pre dialysis"
+    },
+    {
+      "row_id": 2834,
+      "loinc_name_guess": "Thyroid radioactive iodine therapy"
+    },
+    {
+      "row_id": 2835,
+      "loinc_name_guess": "Adalimumab [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2836,
+      "loinc_name_guess": "Adalimumab [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2837,
+      "loinc_name_guess": "Adalimumab [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2838,
+      "loinc_name_guess": "Adalimumab and Adalimumab Ab panel - Serum or Plasma"
+    },
+    {
+      "row_id": 2839,
+      "loinc_name_guess": "Vedolizumab and Vedolizumab Ab panel - Serum or Plasma"
+    },
+    {
+      "row_id": 2840,
+      "loinc_name_guess": "2-Ethylidene-1,5-dimethyl-3,3-diphenylpyrrolidine [Presence] in Urine"
+    },
+    {
+      "row_id": 2841,
+      "loinc_name_guess": "Urea [Moles/volume] in Serum or Plasma --post dialysis"
+    },
+    {
+      "row_id": 2842,
+      "loinc_name_guess": "Urea [Moles/volume] in Serum or Plasma --post dialysis"
+    },
+    {
+      "row_id": 2843,
+      "loinc_name_guess": "Urea [Moles/volume] in Serum or Plasma --pre dialysis"
+    },
+    {
+      "row_id": 2844,
+      "loinc_name_guess": "Urea [Moles/volume] in Serum or Plasma --pre dialysis"
+    }
+  ],
+  "reflection": "This group highlights several recurring Finnish local-code ambiguities: (1) Bilingual and truncated microbiology names like `cand-odl.` (Swedish *odling* = culture) with numeric values (`0..3`) alongside `POS`/`NEG` flags, where semi-quantitative grading scales are mixed with binary flags; (2) Missing specimens on `-candidaalbicansnho`, `-candidaparapsilosisnho`, `cand-odl.`, and `cand.nativ`, as well as `urea,dialyysinjälkee` / `urea,ennendialyysiä` without a plasma prefix; (3) Biologic therapeutic drug monitoring suffixes `-P` (*pitoisuus*, concentration, in `s-adalip`) vs `-Pa` (*paketti*, drug level + anti-drug antibody panel, in `s-adalipa` and `s-vedolpa`), which are not covered in `suffix_meaning` and would be much clearer if recognized in preprocessing; and (4) `pt-radjodh` (*radiojodihoito*, radioiodine therapy), a clinical procedure/therapy order rather than a lab measurement, which lacks an obvious LOINC laboratory equivalent. Finally, `dialysointiteho` and `dialyysinriittävyydensuhdeluku` both refer to dialysis adequacy (Kt/V, confirmed by deciles `1.2..1.5` in row 2826), though LOINC also distinguishes equilibrated vs single-pool Kt/V and URR."
+}

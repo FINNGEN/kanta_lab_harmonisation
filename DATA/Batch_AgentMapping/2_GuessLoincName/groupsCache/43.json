@@ -1,0 +1,141 @@
+{
+  "rows": [
+    {
+      "row_id": 1976,
+      "loinc_name_guess": "Round cells [#/volume] in Semen"
+    },
+    {
+      "row_id": 1977,
+      "loinc_name_guess": "Blood gas panel - Arterial blood"
+    },
+    {
+      "row_id": 1978,
+      "loinc_name_guess": "Body fluid analysis panel - Peritoneal fluid"
+    },
+    {
+      "row_id": 1979,
+      "loinc_name_guess": "Bordetella pertussis [Presence] in Specimen"
+    },
+    {
+      "row_id": 1980,
+      "loinc_name_guess": "Blood gas panel - Capillary blood"
+    },
+    {
+      "row_id": 1981,
+      "loinc_name_guess": "Dermatophagoides pteronyssinus IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1982,
+      "loinc_name_guess": "Dermatophagoides pteronyssinus IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1983,
+      "loinc_name_guess": "Cerebral spinal fluid analysis panel"
+    },
+    {
+      "row_id": 1984,
+      "loinc_name_guess": "Cerebral spinal fluid analysis panel"
+    },
+    {
+      "row_id": 1985,
+      "loinc_name_guess": "Cerebral spinal fluid analysis panel"
+    },
+    {
+      "row_id": 1986,
+      "loinc_name_guess": "Cerebral spinal fluid analysis panel"
+    },
+    {
+      "row_id": 1987,
+      "loinc_name_guess": "Activated protein C resistance [Ratio] in Plasma"
+    },
+    {
+      "row_id": 1988,
+      "loinc_name_guess": "Urea [Moles/volume] in Serum or Plasma --post dialysis"
+    },
+    {
+      "row_id": 1989,
+      "loinc_name_guess": "Urea [Moles/volume] in Serum or Plasma --post dialysis"
+    },
+    {
+      "row_id": 1990,
+      "loinc_name_guess": "Urea [Moles/volume] in Serum or Plasma --pre dialysis"
+    },
+    {
+      "row_id": 1991,
+      "loinc_name_guess": "Urea [Moles/volume] in Serum or Plasma --pre dialysis"
+    },
+    {
+      "row_id": 1992,
+      "loinc_name_guess": "Urea [Moles/volume] in Serum or Plasma --pre dialysis"
+    },
+    {
+      "row_id": 1993,
+      "loinc_name_guess": "Body fluid analysis panel - Peritoneal dialysis fluid"
+    },
+    {
+      "row_id": 1994,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 1995,
+      "loinc_name_guess": "Body fluid analysis panel - Pleural fluid"
+    },
+    {
+      "row_id": 1996,
+      "loinc_name_guess": "Urea [Moles/volume] in Serum or Plasma --post dialysis"
+    },
+    {
+      "row_id": 1997,
+      "loinc_name_guess": "Semen analysis post wash panel - Semen"
+    },
+    {
+      "row_id": 1998,
+      "loinc_name_guess": "Proteinase 3 IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1999,
+      "loinc_name_guess": "Prolactin recovery [Ratio] in Serum or Plasma"
+    },
+    {
+      "row_id": 2000,
+      "loinc_name_guess": "Prolactin recovery [Ratio] in Serum or Plasma"
+    },
+    {
+      "row_id": 2001,
+      "loinc_name_guess": "Prolactin recovery [Ratio] in Serum or Plasma"
+    },
+    {
+      "row_id": 2002,
+      "loinc_name_guess": "Semen analysis post wash panel - Semen"
+    },
+    {
+      "row_id": 2003,
+      "loinc_name_guess": "Semen analysis post wash panel - Semen"
+    },
+    {
+      "row_id": 2004,
+      "loinc_name_guess": "Body fluid analysis panel - Synovial fluid"
+    },
+    {
+      "row_id": 2005,
+      "loinc_name_guess": "Surgical pathology study in Breast tissue"
+    },
+    {
+      "row_id": 2006,
+      "loinc_name_guess": "Choriogonadotropin [Presence] in Urine"
+    },
+    {
+      "row_id": 2007,
+      "loinc_name_guess": "Choriogonadotropin [Presence] in Urine"
+    },
+    {
+      "row_id": 2008,
+      "loinc_name_guess": "Blood gas panel - Venous blood"
+    },
+    {
+      "row_id": 2009,
+      "loinc_name_guess": "Blood gas panel - Central venous blood"
+    }
+  ],
+  "reflection": "In group 43, several rows lacked `LongName` and `analyte_meaning` entirely, making local abbreviations and truncated strings the main challenge: 1) `p-apcres.` (row 1987) had a corrupted unit `form` instead of ratio/index, though the values (2.5-3.2) and reference range (>2.2) confirmed it is an APC resistance ratio; 2) `perus-s` (row 1994) appears to be a truncated or generic label ('basic') whose `-s` suffix was auto-decoded as 'Stimulation, stimulated', leaving no identifiable analyte or specimen; 3) `b.pertus` (row 1979) lacks a specimen prefix and method, making it ambiguous between Bordetella pertussis PCR, culture, or serology despite `NEG 100%`; 4) `li-perust1`/`2`/`3` (rows 1984-1986) represent sequential CSF collection tube orders that map to the same CSF analysis panel concept in LOINC; and 5) `ts-breast` (row 2005) and `sp-pesu`/`pt-sppesu` (rows 1997, 2002, 2003) represent pathology or laboratory processing procedures (sperm washing) where mapping to LOINC panel/study concepts is approximate without knowing the exact sub-components reported."
+}

@@ -1,0 +1,722 @@
+{
+  "rows": [
+    {
+      "row_id": 1258,
+      "omop_concept_id": "646597",
+      "omop_concept_name": "MDA5 Ab [Presence] in Serum or Plasma",
+      "reasoning": "MDA5 Ab bcs -mda5 in TEST_NAME ; [Presence] bcs no unit or values and autoantibodies in this family are typically qualitative, though unconfirmed here ; in Serum or Plasma bcs no specimen stated in code and no method stated (in_target=FALSE gap)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "42529582",
+          "reason": "in_target=TRUE option if reported by Line blot in Serum"
+        },
+        {
+          "omop_concept_id": "1091126",
+          "reason": "in_target=TRUE quantitative [Units/volume] option if reported numerically rather than qualitatively"
+        }
+      ]
+    },
+    {
+      "row_id": 1259,
+      "omop_concept_id": "3020358",
+      "omop_concept_name": "CD16+CD56+ cells [#/volume] in Blood",
+      "reasoning": "CD16+CD56+ cells bcs cd16/56 in TEST_NAME ; [#/volume] bcs UNIT e9/l and value_deciles 0.06-0.44 with ref 0.07-0.56 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1260,
+      "omop_concept_id": "3020358",
+      "omop_concept_name": "CD16+CD56+ cells [#/volume] in Blood",
+      "reasoning": "CD16+CD56+ cells bcs cd16/56 in TEST_NAME ; [#/volume] bcs reference_ranges 0.07-0.56 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1261,
+      "omop_concept_id": "3020358",
+      "omop_concept_name": "CD16+CD56+ cells [#/volume] in Blood",
+      "reasoning": "CD16+CD56+ cells bcs cd16/cd56 in TEST_NAME ; [#/volume] bcs UNIT e9/l and value_deciles 0.09-0.43 with ref 0.11-0.68 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1262,
+      "omop_concept_id": "3011412",
+      "omop_concept_name": "CD3 cells [#/volume] in Blood",
+      "reasoning": "CD3 cells bcs cd3 in TEST_NAME ; [#/volume] bcs UNIT e6/l and value_deciles 325-2337 with ref 690-2540 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1263,
+      "omop_concept_id": "3011412",
+      "omop_concept_name": "CD3 cells [#/volume] in Blood",
+      "reasoning": "CD3 cells bcs cd3 in TEST_NAME ; [#/volume] bcs UNIT e9/l and value_deciles 0.33-1.96 with ref 0.86-2.25 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1264,
+      "omop_concept_id": "3011412",
+      "omop_concept_name": "CD3 cells [#/volume] in Blood",
+      "reasoning": "CD3 cells bcs cd3 in TEST_NAME ; [#/volume] bcs reference_ranges 0.86-2.25 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1265,
+      "omop_concept_id": "3019724",
+      "omop_concept_name": "CD34 cells [#/volume] in Blood",
+      "reasoning": "CD34 cells bcs cd34 in TEST_NAME ; [#/volume] bcs UNIT e6/l and value_deciles 5.5-156.8 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1266,
+      "omop_concept_id": "3028167",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells [#/volume] in Blood",
+      "reasoning": "CD3+CD4+ (T4 helper) cells bcs cd4 in TEST_NAME ; [#/volume] bcs UNIT e6/l and value_deciles 134-1332 with ref 410-1590 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1267,
+      "omop_concept_id": "3028167",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells [#/volume] in Blood",
+      "reasoning": "CD3+CD4+ (T4 helper) cells bcs cd4 in TEST_NAME ; [#/volume] bcs UNIT e9/l and value_deciles 0.15-1.08 with ref 0.52-1.47 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1268,
+      "omop_concept_id": "3028167",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells [#/volume] in Blood",
+      "reasoning": "CD3+CD4+ (T4 helper) cells bcs cd4 in TEST_NAME ; [#/volume] bcs reference_ranges 0.52-1.47 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1269,
+      "omop_concept_id": "3038211",
+      "omop_concept_name": "CD3+CD8+ (T8 suppressor) cells [#/volume] in Specimen",
+      "reasoning": "CD3+CD8+ (T8 suppressor) cells bcs cd8 in TEST_NAME ; [#/volume] bcs UNIT e6/l and value_deciles 118-1213 with ref 190-1140 ; in Specimen bcs b- indicates Blood but in Blood concept is absent from candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "CD3+CD8+ (T8 suppressor) cells [#/volume] in Blood would be more specific for b- prefix but is missing from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 1270,
+      "omop_concept_id": "3038211",
+      "omop_concept_name": "CD3+CD8+ (T8 suppressor) cells [#/volume] in Specimen",
+      "reasoning": "CD3+CD8+ (T8 suppressor) cells bcs cd8 in TEST_NAME ; [#/volume] bcs UNIT e9/l and value_deciles 0.11-1.01 with ref 0.21-0.92 ; in Specimen bcs b- indicates Blood but in Blood concept is absent from candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "CD3+CD8+ (T8 suppressor) cells [#/volume] in Blood would be more specific for b- prefix but is missing from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 1271,
+      "omop_concept_id": "3038211",
+      "omop_concept_name": "CD3+CD8+ (T8 suppressor) cells [#/volume] in Specimen",
+      "reasoning": "CD3+CD8+ (T8 suppressor) cells bcs cd8 in TEST_NAME ; [#/volume] bcs reference_ranges 0.21-0.92 ; in Specimen bcs b- indicates Blood but in Blood concept is absent from candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "CD3+CD8+ (T8 suppressor) cells [#/volume] in Blood would be more specific for b- prefix but is missing from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 1272,
+      "omop_concept_id": "42870546",
+      "omop_concept_name": "LDLR gene mutation analysis limited to known familial mutations in Blood or Tissue by Molecular genetics method",
+      "reasoning": "LDLR gene mutation analysis limited to known familial mutations bcs ldlre-4 denotes LDLR exon 4 targeted test ; in Blood or Tissue bcs b- prefix ; by Molecular genetics method bcs DNA mutation test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1176451",
+          "reason": "if e-4 indicates sequencing of exon 4 rather than known familial mutation testing, though 1176451 is full gene analysis"
+        }
+      ]
+    },
+    {
+      "row_id": 1273,
+      "omop_concept_id": "3011412",
+      "omop_concept_name": "CD3 cells [#/volume] in Blood",
+      "reasoning": "CD3 cells bcs t-cd3 in TEST_NAME ; [#/volume] bcs UNIT e6/l and value_deciles 368-2255 with ref 742-2750 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1274,
+      "omop_concept_id": "3011412",
+      "omop_concept_name": "CD3 cells [#/volume] in Blood",
+      "reasoning": "CD3 cells bcs t-cd3 in TEST_NAME ; [#/volume] bcs UNIT e9/l and value_deciles 0.43-2.61 with ref 0.7-2.1 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1275,
+      "omop_concept_id": "3011412",
+      "omop_concept_name": "CD3 cells [#/volume] in Blood",
+      "reasoning": "CD3 cells bcs t-cd3 in TEST_NAME ; [#/volume] bcs reference_ranges 742-2750 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1276,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "bm-cd138ex appears to be a bone marrow CD138+ plasma cell enrichment or extraction procedure (eristys, ex) rather than a quantitative percentage measurement, and no matching cell-isolation concept is in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1277,
+      "omop_concept_id": "1633488",
+      "omop_concept_name": "Minimal residual disease",
+      "reasoning": "Minimal residual disease bcs mrd in bm-mrd-all ; no LOINC candidate covers pan-ALL (both B-ALL and T-ALL) in Bone marrow without restricting to B-ALL and Flow cytometry",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3965853",
+          "reason": "in_target=TRUE LOINC option if bm-mrd-all specifically monitors B-ALL by Flow cytometry"
+        },
+        {
+          "omop_concept_id": "649098",
+          "reason": "in_target=FALSE Bone marrow B-ALL flow cytometry MRD option"
+        },
+        {
+          "omop_concept_id": "645216",
+          "reason": "in_target=FALSE Bone marrow T-ALL flow cytometry MRD option"
+        }
+      ]
+    },
+    {
+      "row_id": 1278,
+      "omop_concept_id": "1633488",
+      "omop_concept_name": "Minimal residual disease",
+      "reasoning": "Minimal residual disease bcs mrd in bm-mrd-vs ; all LOINC MRD candidates specify a single disease (AML, MM, B-ALL, T-ALL, CLL) whereas bm-mrd-vs (virtaussytometria) does not name the leukemia",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "a generic Minimal residual disease in Bone marrow by Flow cytometry LOINC concept is absent from the candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 1279,
+      "omop_concept_id": "3014037",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/cells in Blood",
+      "reasoning": "CD3+CD4+ (T4 helper) cells bcs cd4 in TEST_NAME ; /cells in Blood bcs UNIT % and value_deciles 17-61 matching lymphocyte percentage in Blood, though specimen is not stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21494815",
+          "reason": "CD4 cells/Lymphocytes in Specimen avoids assuming Blood specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 1280,
+      "omop_concept_id": "21494815",
+      "omop_concept_name": "CD4 cells/Lymphocytes in Specimen",
+      "reasoning": "CD4 cells bcs cd4 in TEST_NAME ; /Lymphocytes bcs UNIT %/lymf and value_deciles 14-58 ; in Specimen bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014037",
+          "reason": "widely used OHDSI concept (1.38M records) if specimen is Blood"
+        }
+      ]
+    },
+    {
+      "row_id": 1281,
+      "omop_concept_id": "3014037",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/cells in Blood",
+      "reasoning": "CD3+CD4+ (T4 helper) cells bcs cd4 in TEST_NAME ; /cells in Blood bcs highest record_count among CD4 concepts when no unit, values, or specimen are present",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028167",
+          "reason": "could be [#/volume] concentration in Blood if absolute count is reported"
+        },
+        {
+          "omop_concept_id": "21494815",
+          "reason": "if percentage of lymphocytes in an unspecified specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 1282,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "gt-cdt-ind is the combined GGT and CDT index (Anttila index, values 2.7-5.3, ref <3.5/<4), and no candidate represents the combined GGT-CDT index (candidates only represent CDT alone or CDT with ApoC-III)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1283,
+      "omop_concept_id": "3023256",
+      "omop_concept_name": "CD34 cells/cells in Blood",
+      "reasoning": "CD34 cells bcs cd34 in TEST_NAME ; /cells bcs UNIT % and l- prefix (Leukocyte) with value_deciles 0.05-0.65 ; in Blood bcs l- prefix in routine hematology",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "l- explicitly specifies Leukocytes as denominator whereas candidate has cells/cells"
+        }
+      ]
+    },
+    {
+      "row_id": 1284,
+      "omop_concept_id": "3013727",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Blood",
+      "reasoning": "Leukocytes other bcs l-mdx appears to be a transposition of L-MXD (3-part diff mid/mixed cells: monocytes+eosinophils+basophils) ; /Leukocytes bcs l- prefix, UNIT %, and value_deciles 4.3-15 ; in Blood bcs l- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "uncertain whether mdx is a transposition typo for MXD (mixed leukocytes)"
+        }
+      ]
+    },
+    {
+      "row_id": 1285,
+      "omop_concept_id": "46236971",
+      "omop_concept_name": "CD34 dose in hematopoietic progenitor cell transfusion [#/mass] per recipient body mass",
+      "reasoning": "CD34 dose in hematopoietic progenitor cell transfusion bcs la-cd34 (leukapheresis product) ; [#/mass] per recipient body mass bcs UNIT e6/kg and value_deciles 0.6-4.9",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1286,
+      "omop_concept_id": "3045389",
+      "omop_concept_name": "CD34 cells [#/volume] in Blood from Blood product unit",
+      "reasoning": "CD34 cells bcs cd34 in TEST_NAME ; [#/volume] bcs UNIT e9/l and value_deciles 0.352-2.978 ; in Blood from Blood product unit bcs la- (leukapheresis product)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1287,
+      "omop_concept_id": "36032071",
+      "omop_concept_name": "CD34 cells [#] in Blood product unit",
+      "reasoning": "CD34 cells bcs cd34 in TEST_NAME ; [#] bcs -ks suffix (kokonaissaanto/total cell count) ; in Blood product unit bcs la- (leukapheresis product)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1288,
+      "omop_concept_id": "3030044",
+      "omop_concept_name": "CD34 cells/cells in Blood from Blood product unit",
+      "reasoning": "CD34 cells bcs cd34 in TEST_NAME ; /cells bcs -os suffix (osuus/fraction), UNIT %, and value_deciles 0.22-1.75 ; in Blood from Blood product unit bcs la- (leukapheresis product)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1289,
+      "omop_concept_id": "1470003",
+      "omop_concept_name": "CD3 cells [#/volume] in Hematopoietic progenitor cells from Blood product unit",
+      "reasoning": "CD3 cells bcs t-cd3 in TEST_NAME ; [#/volume] bcs UNIT e9/l and value_deciles 27.67-60.55 ; in Hematopoietic progenitor cells from Blood product unit bcs la- (leukapheresis product)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010993",
+          "reason": "CD3 cells [#/volume] in Specimen if leukapheresis product is not an HPC harvest (e.g. DLI)"
+        }
+      ]
+    },
+    {
+      "row_id": 1290,
+      "omop_concept_id": "3001694",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells [#/volume] in Specimen",
+      "reasoning": "CD3+CD4+ (T4 helper) cells bcs t-cd4 in TEST_NAME ; [#/volume] bcs UNIT e9/l and value_deciles 15.35-37.07 (overruling analyte_meaning osuus) ; in Specimen bcs la- is leukapheresis product and no Blood product unit CD4 [#/volume] candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "a CD4 [#/volume] concept specific to Blood product unit / leukapheresis is missing from candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 1291,
+      "omop_concept_id": "3038211",
+      "omop_concept_name": "CD3+CD8+ (T8 suppressor) cells [#/volume] in Specimen",
+      "reasoning": "CD3+CD8+ (T8 suppressor) cells bcs t-cd8 in TEST_NAME ; [#/volume] bcs UNIT e9/l and value_deciles 10.77-25.95 (overruling analyte_meaning osuus) ; in Specimen bcs la- is leukapheresis product and no Blood product unit CD8 [#/volume] candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "a CD8 [#/volume] concept specific to Blood product unit / leukapheresis is missing from candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 1292,
+      "omop_concept_id": "3015455",
+      "omop_concept_name": "CD16+CD56+ cells/cells in Blood",
+      "reasoning": "CD16+CD56+ cells bcs cd16/56 in TEST_NAME ; /cells bcs ly- prefix and UNIT % with value_deciles 5-33 and ref 4-27 ; in Blood bcs ly- lymphocyte subset in blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1293,
+      "omop_concept_id": "3015455",
+      "omop_concept_name": "CD16+CD56+ cells/cells in Blood",
+      "reasoning": "CD16+CD56+ cells bcs cd16/56 in TEST_NAME ; /cells bcs ly- prefix and reference_ranges 4-27 ; in Blood bcs ly- lymphocyte subset in blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1294,
+      "omop_concept_id": "3015455",
+      "omop_concept_name": "CD16+CD56+ cells/cells in Blood",
+      "reasoning": "CD16+CD56+ cells bcs cd16/cd56 in TEST_NAME ; /cells bcs ly- prefix and UNIT % with value_deciles 5-36 and ref 5-30 ; in Blood bcs ly- lymphocyte subset in blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1295,
+      "omop_concept_id": "3016228",
+      "omop_concept_name": "CD19 cells/cells in Blood",
+      "reasoning": "CD19 cells bcs cd19-b in TEST_NAME ; /cells bcs UNIT % and value_deciles 0-25 (preferred by high record_count 204270) ; in Blood bcs ly- lymphocyte subset in blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092118",
+          "reason": "CD19 cells/Lymphocytes in Blood explicitly matches ly- (Lymphocyte) denominator though record_count is 0"
+        },
+        {
+          "omop_concept_id": "3006245",
+          "reason": "CD3-CD19+ cells/cells in Blood if gated as CD3-negative B cells"
+        }
+      ]
+    },
+    {
+      "row_id": 1296,
+      "omop_concept_id": "3022533",
+      "omop_concept_name": "CD3 cells/cells in Blood",
+      "reasoning": "CD3 cells bcs cd3 in TEST_NAME ; /cells bcs UNIT %, value_deciles 52-90, ref 58-84 (preferred by high record_count 793800) ; in Blood bcs ly- lymphocyte subset in blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1175426",
+          "reason": "CD3 cells/Lymphocytes in Blood explicitly matches ly- (Lymphocyte) denominator though record_count is 0"
+        }
+      ]
+    },
+    {
+      "row_id": 1297,
+      "omop_concept_id": "3022533",
+      "omop_concept_name": "CD3 cells/cells in Blood",
+      "reasoning": "CD3 cells bcs cd3 in TEST_NAME ; /cells bcs ly- prefix and reference_ranges 58-84 (preferred by high record_count 793800) ; in Blood bcs ly- lymphocyte subset in blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1175426",
+          "reason": "CD3 cells/Lymphocytes in Blood explicitly matches ly- (Lymphocyte) denominator though record_count is 0"
+        }
+      ]
+    },
+    {
+      "row_id": 1298,
+      "omop_concept_id": "3014037",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/cells in Blood",
+      "reasoning": "CD3+CD4+ (T4 helper) cells bcs cd4 in TEST_NAME ; /cells bcs ly- prefix, UNIT %, value_deciles 16-59, ref 34-65 ; in Blood bcs ly- lymphocyte subset in blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1299,
+      "omop_concept_id": "3014037",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/cells in Blood",
+      "reasoning": "CD3+CD4+ (T4 helper) cells bcs cd4 in TEST_NAME ; /cells bcs ly- prefix and reference_ranges 34-65 ; in Blood bcs ly- lymphocyte subset in blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1300,
+      "omop_concept_id": "3037816",
+      "omop_concept_name": "CD4+CD8+ cells/cells in Blood",
+      "reasoning": "CD4+CD8+ cells bcs cd4+cd8+ in TEST_NAME ; /cells bcs ly- prefix (lymphocyte percentage) ; in Blood bcs ly- lymphocyte subset in blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21492329",
+          "reason": "Cells.CD3+CD4+CD8+ (Double positive)/cells in Blood if gated on CD3+"
+        }
+      ]
+    },
+    {
+      "row_id": 1301,
+      "omop_concept_id": "3042388",
+      "omop_concept_name": "CD3+CD4-CD8-CD45+ cells/cells in Blood",
+      "reasoning": "CD3+CD4-CD8-CD45+ cells bcs cd4-8- in TEST_NAME (only double-negative T-cell candidate) ; /cells bcs ly- prefix, UNIT %, value_deciles 7-16 ; in Blood bcs ly- lymphocyte subset in blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "CD3+ and CD45+ are not explicitly stated in ly-cd4-8- and no plain CD4-CD8- concept is in candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 1302,
+      "omop_concept_id": "3042388",
+      "omop_concept_name": "CD3+CD4-CD8-CD45+ cells/cells in Blood",
+      "reasoning": "CD3+CD4-CD8-CD45+ cells bcs cd4-cd8- in TEST_NAME (only double-negative T-cell candidate) ; /cells bcs ly- prefix ; in Blood bcs ly- lymphocyte subset in blood",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "no unit or values present, and CD3+ and CD45+ are not explicitly stated in ly-cd4-cd8-"
+        }
+      ]
+    },
+    {
+      "row_id": 1303,
+      "omop_concept_id": "3014037",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/cells in Blood",
+      "reasoning": "CD3+CD4+ (T4 helper) cells bcs cd4-t in TEST_NAME ; /cells bcs ly- prefix, UNIT %, value_deciles 15.2-54.8, ref 33-58 ; in Blood bcs ly- lymphocyte subset in blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1304,
+      "omop_concept_id": "3014037",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/cells in Blood",
+      "reasoning": "CD3+CD4+ (T4 helper) cells bcs cd4-t in TEST_NAME ; /cells bcs ly- prefix, value_deciles 17.6-52.2, ref 33-58 ; in Blood bcs ly- lymphocyte subset in blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1305,
+      "omop_concept_id": "40757349",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood",
+      "reasoning": "CD3+CD4+/CD3+CD8+ cells bcs cd4/cd8 in TEST_NAME ; [# Ratio] bcs suhde (ratio) and value_deciles 0.45-3.69 ; in Blood bcs ly- lymphocyte subset in blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1306,
+      "omop_concept_id": "3007449",
+      "omop_concept_name": "CD3+CD8+ (T8 suppressor) cells/cells in Blood",
+      "reasoning": "CD3+CD8+ (T8 suppressor) cells bcs cd8 in TEST_NAME ; /cells bcs ly- prefix, UNIT %, value_deciles 14-56, ref 13-38 ; in Blood bcs ly- lymphocyte subset in blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1307,
+      "omop_concept_id": "3007449",
+      "omop_concept_name": "CD3+CD8+ (T8 suppressor) cells/cells in Blood",
+      "reasoning": "CD3+CD8+ (T8 suppressor) cells bcs cd8 in TEST_NAME ; /cells bcs ly- prefix and reference_ranges 13-38 ; in Blood bcs ly- lymphocyte subset in blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1308,
+      "omop_concept_id": "3022533",
+      "omop_concept_name": "CD3 cells/cells in Blood",
+      "reasoning": "CD3 cells bcs t-cd3 in TEST_NAME ; /cells bcs ly- prefix, UNIT %, value_deciles 56-92, ref 56-86 (preferred by high record_count 793800) ; in Blood bcs ly- lymphocyte subset in blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1175426",
+          "reason": "CD3 cells/Lymphocytes in Blood explicitly matches ly- (Lymphocyte) denominator though record_count is 0"
+        }
+      ]
+    },
+    {
+      "row_id": 1309,
+      "omop_concept_id": "3022533",
+      "omop_concept_name": "CD3 cells/cells in Blood",
+      "reasoning": "CD3 cells bcs t-cd3 in TEST_NAME ; /cells bcs ly- prefix and reference_ranges 56-86 (preferred by high record_count 793800) ; in Blood bcs ly- lymphocyte subset in blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1175426",
+          "reason": "CD3 cells/Lymphocytes in Blood explicitly matches ly- (Lymphocyte) denominator though record_count is 0"
+        }
+      ]
+    },
+    {
+      "row_id": 1310,
+      "omop_concept_id": "3014037",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/cells in Blood",
+      "reasoning": "CD3+CD4+ (T4 helper) cells bcs t-cd4 in TEST_NAME ; /cells bcs ly- prefix, UNIT %, value_deciles 19-63, ref 28-57 ; in Blood bcs ly- lymphocyte subset in blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1311,
+      "omop_concept_id": "40757349",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood",
+      "reasoning": "CD3+CD4+/CD3+CD8+ cells bcs t-cd4/8 in TEST_NAME ; [# Ratio] bcs UNIT ratio, value_deciles 0.5-3.6, ref 0.6-2.8 ; in Blood bcs ly- lymphocyte subset in blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1312,
+      "omop_concept_id": "40757349",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood",
+      "reasoning": "CD3+CD4+/CD3+CD8+ cells bcs t-cd4/8 in TEST_NAME ; [# Ratio] bcs reference_ranges 0.6-2.8 ; in Blood bcs ly- lymphocyte subset in blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1313,
+      "omop_concept_id": "40757349",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood",
+      "reasoning": "CD3+CD4+/CD3+CD8+ cells bcs tcd4/8 in TEST_NAME ; [# Ratio] bcs value_deciles 0.5-3.2 ; in Blood bcs ly- lymphocyte subset in blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1314,
+      "omop_concept_id": "3007449",
+      "omop_concept_name": "CD3+CD8+ (T8 suppressor) cells/cells in Blood",
+      "reasoning": "CD3+CD8+ (T8 suppressor) cells bcs tt-cd8 in TEST_NAME ; /cells bcs ly- prefix, UNIT %, value_deciles 13-53 ; in Blood bcs ly- lymphocyte subset in blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1315,
+      "omop_concept_id": "646597",
+      "omop_concept_name": "MDA5 Ab [Presence] in Serum or Plasma",
+      "reasoning": "MDA5 Ab bcs mda5 in TEST_NAME ; [Presence] bcs pos_neg_p NEG 91% ; in Serum or Plasma bcs no specimen stated in code and no method stated (in_target=FALSE gap)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42529582",
+          "reason": "in_target=TRUE option in Serum if measured by Line blot"
+        }
+      ]
+    },
+    {
+      "row_id": 1316,
+      "omop_concept_id": "3041060",
+      "omop_concept_name": "Methylenedioxymethamphetamine [Presence] in Specimen",
+      "reasoning": "Methylenedioxymethamphetamine bcs mdma in TEST_NAME ; [Presence] bcs pos_neg_p NEG 93% ; in Specimen bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022551",
+          "reason": "Methylenedioxymethamphetamine [Presence] in Urine (157k records) if urine drug screen"
+        }
+      ]
+    },
+    {
+      "row_id": 1317,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-gt-cdt is the combined GGT and CDT index (values 2.6-4.8) in Serum, and no candidate represents the combined GGT-CDT index (candidates only represent CDT alone or CDT with ApoC-III)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1318,
+      "omop_concept_id": "3023919",
+      "omop_concept_name": "Lactate dehydrogenase 2/Lactate dehydrogenase.total in Serum or Plasma by Electrophoresis",
+      "reasoning": "Lactate dehydrogenase 2/Lactate dehydrogenase.total bcs ld-2 in TEST_NAME, UNIT %, value_deciles 31.2-41.4, ref 29-42 ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs standard method and only Serum/Plasma % candidate",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1319,
+      "omop_concept_id": "3007858",
+      "omop_concept_name": "Lactate dehydrogenase 3/Lactate dehydrogenase.total in Serum or Plasma by Electrophoresis",
+      "reasoning": "Lactate dehydrogenase 3/Lactate dehydrogenase.total bcs ld-3 in TEST_NAME, UNIT %, value_deciles 16.7-25.8, ref 17-26 ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs standard method and only Serum/Plasma % candidate",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1320,
+      "omop_concept_id": "3024830",
+      "omop_concept_name": "Lactate dehydrogenase 4/Lactate dehydrogenase.total in Serum or Plasma by Electrophoresis",
+      "reasoning": "Lactate dehydrogenase 4/Lactate dehydrogenase.total bcs ld-4 in TEST_NAME, UNIT %, value_deciles 5.6-12.2, ref 6-12 ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs standard method and only Serum/Plasma % candidate",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1321,
+      "omop_concept_id": "646597",
+      "omop_concept_name": "MDA5 Ab [Presence] in Serum or Plasma",
+      "reasoning": "MDA5 Ab bcs mda5 in TEST_NAME ; [Presence] bcs -o suffix and pos_neg_p NEG 99% ; in Serum or Plasma bcs s- prefix and no method stated (in_target=FALSE gap)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42529582",
+          "reason": "in_target=TRUE option with exact in Serum specimen if measured by Line blot"
+        }
+      ]
+    },
+    {
+      "row_id": 1322,
+      "omop_concept_id": "3022533",
+      "omop_concept_name": "CD3 cells/cells in Blood",
+      "reasoning": "CD3 cells bcs t-cd3 in TEST_NAME ; /cells bcs so- (solut/total cells), UNIT %, value_deciles 17.2-48.5 ; in Blood bcs no specimen stated in code and no Blood product unit or Leukocytes denominator CD3% candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1761654",
+          "reason": "CD3 cells/cells in Blood mononuclear cells if mononuclear cell preparation"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "so- does not specify Blood (may be leukapheresis product or leukocytes denominator)"
+        }
+      ]
+    },
+    {
+      "row_id": 1323,
+      "omop_concept_id": "3014037",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/cells in Blood",
+      "reasoning": "CD3+CD4+ (T4 helper) cells bcs t-cd4 in TEST_NAME ; /cells bcs so- (solut/total cells), UNIT %, value_deciles 9.4-23.2 ; in Blood bcs no specimen stated in code and no Blood product unit or Leukocytes denominator CD4% candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1761320",
+          "reason": "CD3+CD4+ (T4 helper) cells/cells in Blood mononuclear cells if mononuclear cell preparation"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "so- does not specify Blood (may be leukapheresis product or leukocytes denominator)"
+        }
+      ]
+    },
+    {
+      "row_id": 1324,
+      "omop_concept_id": "3007449",
+      "omop_concept_name": "CD3+CD8+ (T8 suppressor) cells/cells in Blood",
+      "reasoning": "CD3+CD8+ (T8 suppressor) cells bcs t-cd8 in TEST_NAME ; /cells bcs so- (solut/total cells), UNIT %, value_deciles 6.1-19.9 ; in Blood bcs no specimen stated in code and no Blood product unit or Leukocytes denominator CD8% candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "so- does not specify Blood (may be leukapheresis product or leukocytes denominator)"
+        }
+      ]
+    },
+    {
+      "row_id": 1325,
+      "omop_concept_id": "1469934",
+      "omop_concept_name": "Homologous recombination deficiency status analysis [Presence] in Tissue by Molecular genetics method",
+      "reasoning": "Homologous recombination deficiency status analysis bcs hrd in TEST_NAME ; [Presence] bcs qualitative DNA test ; in Tissue bcs ts- prefix ; by Molecular genetics method bcs -d (DNA test) suffix",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Most rows in group 27 (65 of 68) mapped cleanly, mainly covering blood lymphocyte subsets (`b-*`, `ly-*`), leukapheresis product counts (`la-*`), LD isoenzymes (`s-ld-*`), MDA5 antibodies, MDMA, and `ts-hrd-d`. Three rows were left unmapped: `gt-cdt-ind` (1282) and `s-gt-cdt` (1317), which represent the combined GGT-CDT alcohol index absent from the candidate table, and `bm-cd138ex` (1276), which appears to be a CD138+ cell enrichment/extraction step rather than a percentage measurement. Key candidate gaps included `CD3+CD8+ (T8 suppressor) cells [#/volume] in Blood` (forcing fallback to `in Specimen` `3038211` for `b-cd8` rows 1269-1271), generic or pan-ALL `Minimal residual disease in Bone marrow` LOINC concepts (requiring fallback to Cancer Modifier `1633488` for `bm-mrd-all` and `bm-mrd-vs`), and method-free `in_target=TRUE` `MDA5 Ab [Presence]` (forcing use of `in_target=FALSE` `646597` to avoid inventing `by Line blot`). For `la-t-cd4` and `la-t-cd8`, `analyte_meaning` misleadingly said `osuus` (percentage) from another prefix even though `UNIT` (`e9/l`) and values clearly proved `#/volume`. Finally, `l-mdx` (1284) appears to be a transposition typo for `L-MXD` (mid-cell % = `Leukocytes other/Leukocytes in Blood`), and `so-t-cd3/4/8` (1322-1324) lack a decoded `so-` (*solut*) prefix and leukocyte/product denominator concepts in the candidate pool."
+}

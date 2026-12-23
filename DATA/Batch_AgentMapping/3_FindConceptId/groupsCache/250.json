@@ -1,0 +1,689 @@
+{
+  "rows": [
+    {
+      "row_id": 10710,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs value_deciles 1.2-85 consistent with mg/L ; in Serum, Plasma or Blood bcs no specimen stated in TEST_NAME ; by Rapid immunoassay bcs pikatesti in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020460",
+          "reason": "Standard Serum or Plasma CRP without Rapid immunoassay method (19.5M records) if POCT analyzer uses immunoturbidimetry rather than immunoassay"
+        },
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Serum, Plasma or Blood CRP without Rapid immunoassay method"
+        }
+      ]
+    },
+    {
+      "row_id": 10711,
+      "omop_concept_id": "1988420",
+      "omop_concept_name": "Gas and electrolytes panel - Arterial blood",
+      "reasoning": "Gas and electrolytes panel bcs happoemästase,laajapaketti indicates extended blood gas panel including electrolytes ; Arterial blood bcs ab- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1001509",
+          "reason": "Includes Carbon monoxide in addition to gas and electrolytes if laajapaketti covers CO-oximetry"
+        },
+        {
+          "omop_concept_id": "3019060",
+          "reason": "Plain Gas panel - Arterial blood if laajapaketti does not include electrolytes"
+        }
+      ]
+    },
+    {
+      "row_id": 10712,
+      "omop_concept_id": "1988420",
+      "omop_concept_name": "Gas and electrolytes panel - Arterial blood",
+      "reasoning": "Gas and electrolytes panel bcs het and analyte_meaning Happoemästase ja elektrolyytit ; Arterial blood bcs ab- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10713,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs glukoosi in TEST_NAME ; [Moles/volume] bcs value_deciles 5.6-13.3 consistent with mmol/L ; in Blood bcs b- prefix and kokoveri in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10714,
+      "omop_concept_id": "3005456",
+      "omop_concept_name": "Potassium [Moles/volume] in Blood",
+      "reasoning": "Potassium bcs kalium in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and value_deciles 3.5-4.6 ; in Blood bcs b- prefix and veri in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10715,
+      "omop_concept_id": "40762887",
+      "omop_concept_name": "Creatinine [Moles/volume] in Blood",
+      "reasoning": "Creatinine bcs kreatiniini in TEST_NAME ; [Moles/volume] bcs value_deciles 63-172 consistent with umol/L ; in Blood bcs b- prefix and veri in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10716,
+      "omop_concept_id": "40762887",
+      "omop_concept_name": "Creatinine [Moles/volume] in Blood",
+      "reasoning": "Creatinine bcs kreatiniini in TEST_NAME ; [Moles/volume] bcs UNIT umol/l and value_deciles 67-161 ; in Blood bcs b- prefix and veri in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10717,
+      "omop_concept_id": "3000285",
+      "omop_concept_name": "Sodium [Moles/volume] in Blood",
+      "reasoning": "Sodium bcs natrium in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and value_deciles 135-143 ; in Blood bcs b- prefix and veri in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10718,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code cb-het-ion (cB-Happoemästase ja elektrolyytit) requires Gas and electrolytes panel - Capillary blood, which is absent from the candidate list; available Capillary gas panels omit electrolytes",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10719,
+      "omop_concept_id": "723477",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ag bcs covid-19 in TEST_NAME with vieritesti suggesting rapid antigen POCT ; [Presence] bcs pos_neg_p POS 17%, NEG 80% ; in Respiratory system specimen bcs no specimen stated in code ; by Rapid immunoassay bcs vieritesti",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "706163",
+          "reason": "Could be a rapid point-of-care PCR/NAA RNA test rather than an antigen test since TEST_NAME does not specify Ag vs RNA"
+        },
+        {
+          "omop_concept_id": "1259611",
+          "reason": "SARS-CoV-2 RNA presence without specified method if vieritesti is rapid molecular"
+        }
+      ]
+    },
+    {
+      "row_id": 10720,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs UNIT mg/l and value_deciles 5-42 ; in Serum, Plasma or Blood bcs no specimen stated in TEST_NAME ; by Rapid immunoassay bcs pikatesti in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020460",
+          "reason": "Standard Serum or Plasma CRP without Rapid immunoassay method (19.5M records)"
+        },
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Serum, Plasma or Blood CRP without Rapid immunoassay method"
+        }
+      ]
+    },
+    {
+      "row_id": 10721,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp-pitoisuus in TEST_NAME ; [Mass/volume] bcs UNIT mg/l and value_deciles 2.5-104 ; in Serum, Plasma or Blood bcs no specimen stated in TEST_NAME ; by Rapid immunoassay bcs vieritestilaitteella in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020460",
+          "reason": "Standard Serum or Plasma CRP without Rapid immunoassay method"
+        },
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Serum, Plasma or Blood CRP without Rapid immunoassay method"
+        }
+      ]
+    },
+    {
+      "row_id": 10722,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp-pitoisuus in TEST_NAME ; [Mass/volume] bcs pitoisuus (concentration) and pos_neg_p ABOVE 7%, BELOW 79% showing censored numeric values ; in Serum, Plasma or Blood bcs no specimen stated in TEST_NAME ; by Rapid immunoassay bcs vieritestilaitteella in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020460",
+          "reason": "Standard Serum or Plasma CRP without Rapid immunoassay method"
+        },
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Serum, Plasma or Blood CRP without Rapid immunoassay method"
+        }
+      ]
+    },
+    {
+      "row_id": 10723,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs UNIT mg/l and value_deciles 2.2-96 ; in Serum, Plasma or Blood bcs no specimen stated in TEST_NAME ; by Rapid immunoassay bcs vieritesti in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020460",
+          "reason": "Standard Serum or Plasma CRP without Rapid immunoassay method"
+        },
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Serum, Plasma or Blood CRP without Rapid immunoassay method"
+        }
+      ]
+    },
+    {
+      "row_id": 10724,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs value_deciles 1.3-49 consistent with mg/L and pos_neg_p BELOW 45% ; in Serum, Plasma or Blood bcs no specimen stated in TEST_NAME ; by Rapid immunoassay bcs vieritesti in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020460",
+          "reason": "Standard Serum or Plasma CRP without Rapid immunoassay method"
+        },
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Serum, Plasma or Blood CRP without Rapid immunoassay method"
+        }
+      ]
+    },
+    {
+      "row_id": 10725,
+      "omop_concept_id": "3002032",
+      "omop_concept_name": "Base excess in Venous blood by calculation",
+      "reasoning": "Base excess bcs emäsylimäärä in TEST_NAME ; mmol/L bcs UNIT mmol/l and value_deciles 0-8 ; in Venous blood bcs laskimoverestä in TEST_NAME ; by calculation bcs base excess is a calculated blood gas parameter",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10726,
+      "omop_concept_id": "3002032",
+      "omop_concept_name": "Base excess in Venous blood by calculation",
+      "reasoning": "Base excess bcs emäsylimäärä in TEST_NAME ; mmol/L bcs value_deciles -10 to -2 ; in Venous blood bcs laskimoverestä in TEST_NAME ; by calculation bcs base excess is a calculated blood gas parameter",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10727,
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs erytrosyytit in TEST_NAME ; [Presence] bcs (kval) and pos_neg_p POS 37%, NEG 41% ; in Urine bcs virtsasta in TEST_NAME ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011397",
+          "reason": "Urine POCT dipsticks detect pseudoperoxidase activity of hemoglobin as Hemoglobin [Presence] in Urine by Test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 10728,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs glukoosi in TEST_NAME ; [Presence] bcs (kval) and pos_neg_p POS 11%, NEG 89% ; in Urine bcs virtsasta in TEST_NAME ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009261",
+          "reason": "by Test strip if vieritesti refers specifically to a urine dipstick test"
+        }
+      ]
+    },
+    {
+      "row_id": 10729,
+      "omop_concept_id": "3009343",
+      "omop_concept_name": "pH of Capillary blood",
+      "reasoning": "pH bcs happamusaste in TEST_NAME, value_deciles 7.35-7.47, and reference_ranges 7.35-7.45 ; Capillary blood bcs kapillaariverestä in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10730,
+      "omop_concept_id": "3012544",
+      "omop_concept_name": "pH of Venous blood",
+      "reasoning": "pH bcs happamuusaste in TEST_NAME and value_deciles 7.3-7.45 ; Venous blood bcs laskimoverestä in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10731,
+      "omop_concept_id": "3028626",
+      "omop_concept_name": "Oxygen [Partial pressure] in Capillary blood",
+      "reasoning": "Oxygen bcs happi in happiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, and value_deciles 6-10 ; in Capillary blood bcs kapillaariverestä in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10732,
+      "omop_concept_id": "3000991",
+      "omop_concept_name": "Gas panel - Venous blood",
+      "reasoning": "Gas panel bcs happoemästase in TEST_NAME ; Venous blood bcs laskimoverestä in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10733,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs happoemästasejahappi in TEST_NAME ; Capillary blood bcs kapillaariverestä in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10734,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs happoemästasejahappi in TEST_NAME ; Capillary blood bcs kapillaariverestä in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10735,
+      "omop_concept_id": "3000991",
+      "omop_concept_name": "Gas panel - Venous blood",
+      "reasoning": "Gas panel bcs happoemästasejahappi in TEST_NAME ; Venous blood bcs laskimoverestä in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10736,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c in TEST_NAME ; in Blood bcs standard specimen for HbA1c ; by IFCC protocol bcs value_deciles 41-72 are in IFCC mmol/mol units",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004410",
+          "reason": "Generic Hemoglobin A1c/Hemoglobin.total in Blood without explicit IFCC protocol method (107M records)"
+        }
+      ]
+    },
+    {
+      "row_id": 10737,
+      "omop_concept_id": "3021447",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Venous blood",
+      "reasoning": "Carbon dioxide bcs hiilidioksidi in TEST_NAME ; [Partial pressure] bcs osapaine, UNIT kpa, and value_deciles 4.3-7 ; in Venous blood bcs laskimoverestä in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10738,
+      "omop_concept_id": "46235783",
+      "omop_concept_name": "Chloride [Moles/volume] in Serum, Plasma or Blood",
+      "reasoning": "Chloride bcs kloridi in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and value_deciles 94-108 ; in Serum, Plasma or Blood bcs no specimen stated in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018572",
+          "reason": "Nurse-measured POCT electrolytes are commonly run on whole blood"
+        },
+        {
+          "omop_concept_id": "3014576",
+          "reason": "Most used routine chemistry Chloride in Serum or Plasma (394M records)"
+        }
+      ]
+    },
+    {
+      "row_id": 10739,
+      "omop_concept_id": "46235784",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum, Plasma or Blood",
+      "reasoning": "Sodium bcs natrium in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and value_deciles 131-143 ; in Serum, Plasma or Blood bcs no specimen stated in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000285",
+          "reason": "Nurse-measured POCT electrolytes are commonly run on whole blood"
+        },
+        {
+          "omop_concept_id": "3019550",
+          "reason": "Most used routine chemistry Sodium in Serum or Plasma (410M records)"
+        }
+      ]
+    },
+    {
+      "row_id": 10740,
+      "omop_concept_id": "3032080",
+      "omop_concept_name": "INR in Blood by Coagulation assay",
+      "reasoning": "INR bcs inr in TEST_NAME and UNIT inr ; in Blood bcs vieritesti INR is performed on whole blood ; by Coagulation assay bcs standard LOINC method for INR",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051593",
+          "reason": "INR in Capillary blood if POCT INR uses capillary fingerstick samples"
+        },
+        {
+          "omop_concept_id": "3042605",
+          "reason": "INR in Platelet poor plasma or blood if specimen could be plasma or whole blood"
+        }
+      ]
+    },
+    {
+      "row_id": 10741,
+      "omop_concept_id": "3052931",
+      "omop_concept_name": "Troponin T.cardiac [Presence] in Blood",
+      "reasoning": "Troponin T.cardiac bcs tnt in TEST_NAME ; [Presence] bcs value_missing_p 100 and pos_neg_p NEG 51% ; in Blood bcs itsetehtävä pikatesti (self-performed POCT) is typically whole blood",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469858",
+          "reason": "Troponin T [Mass/volume] by Rapid immunoassay if the 23% BELOW results represent numeric cutoff values"
+        },
+        {
+          "omop_concept_id": "3042837",
+          "reason": "Troponin T.cardiac [Presence] in Serum or Plasma (218k records)"
+        }
+      ]
+    },
+    {
+      "row_id": 10742,
+      "omop_concept_id": "3005456",
+      "omop_concept_name": "Potassium [Moles/volume] in Blood",
+      "reasoning": "Potassium bcs kalium in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l, value_deciles 3.5-4.7, and reference_ranges 3.3-4.8 ; in Blood bcs veri in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10743,
+      "omop_concept_id": "3005456",
+      "omop_concept_name": "Potassium [Moles/volume] in Blood",
+      "reasoning": "Potassium bcs kalium in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and value_deciles 3.6-4.5 ; in Blood bcs veri in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10744,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs kalium in TEST_NAME ; [Moles/volume] bcs value_deciles 3.3-4.5 and reference_ranges 3.5-4.8 ; in Serum or Plasma bcs plasmasta in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10745,
+      "omop_concept_id": "3018954",
+      "omop_concept_name": "Choriogonadotropin [Presence] in Urine",
+      "reasoning": "Choriogonadotropin bcs koriongonadotropiini in TEST_NAME ; [Presence] bcs (kval) and value_missing_p 100 ; in Urine bcs virtsasta in TEST_NAME ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21492990",
+          "reason": "by Rapid immunoassay if vieritesti specifically implies rapid immunochromatography"
+        }
+      ]
+    },
+    {
+      "row_id": 10746,
+      "omop_concept_id": "36031861",
+      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and SARS-CoV-2 and Respiratory syncytial virus RNA panel bcs korona-rs-influenssa in TEST_NAME ; Respiratory system specimen bcs respiratory viral panel ; by NAA with probe detection bcs pcrpikatesti in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10747,
+      "omop_concept_id": "40762887",
+      "omop_concept_name": "Creatinine [Moles/volume] in Blood",
+      "reasoning": "Creatinine bcs kreatiniini in TEST_NAME ; [Moles/volume] bcs value_deciles 61-147 and reference_ranges 50-100 consistent with umol/L (UNIT mmol/l is a source typo for umol/l) ; in Blood bcs veri in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10748,
+      "omop_concept_id": "46235076",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum, Plasma or Blood",
+      "reasoning": "Creatinine bcs kreatiniini in TEST_NAME ; [Moles/volume] bcs UNIT umol/l and value_deciles 61-127 ; in Serum, Plasma or Blood bcs no specimen stated in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40762887",
+          "reason": "Creatinine in Blood if pikatesti uses whole blood"
+        },
+        {
+          "omop_concept_id": "3020564",
+          "reason": "Creatinine in Serum or Plasma (6.8M records) if pikatesti uses plasma or serum"
+        }
+      ]
+    },
+    {
+      "row_id": 10749,
+      "omop_concept_id": "40762887",
+      "omop_concept_name": "Creatinine [Moles/volume] in Blood",
+      "reasoning": "Creatinine bcs kreatiniini in TEST_NAME ; [Moles/volume] bcs UNIT umol/l and value_deciles 54-127 ; in Blood bcs veri in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10750,
+      "omop_concept_id": "3047181",
+      "omop_concept_name": "Lactate [Moles/volume] in Blood",
+      "reasoning": "Lactate bcs laktaatti in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and value_deciles 0.7-3 ; in Blood bcs verestä in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10751,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs leukosyytit in TEST_NAME ; [Presence] bcs (kval) and pos_neg_p NEG 56% ; in Urine bcs virtsasta in TEST_NAME ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000348",
+          "reason": "Urine POCT dipsticks measure Leukocyte esterase [Presence] in Urine by Test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 10752,
+      "omop_concept_id": "3000285",
+      "omop_concept_name": "Sodium [Moles/volume] in Blood",
+      "reasoning": "Sodium bcs natrium in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l, value_deciles 132-143, and reference_ranges 137-144 ; in Blood bcs veri in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10753,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code natrium,kalium,glukoosijakreatiniini,pikatesti orders a 4-analyte panel (Sodium, Potassium, Glucose, Creatinine) and no candidate panel covers all four analytes",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10754,
+      "omop_concept_id": "3000285",
+      "omop_concept_name": "Sodium [Moles/volume] in Blood",
+      "reasoning": "Sodium bcs natrium in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and value_deciles 133-142 ; in Blood bcs veri in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10755,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs natrium in TEST_NAME ; [Moles/volume] bcs value_deciles 133-144 and reference_ranges 137-144 ; in Serum or Plasma bcs plasmasta in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10756,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs nitriitti in TEST_NAME ; [Presence] bcs (kval) and pos_neg_p POS 14%, NEG 86% ; in Urine bcs virtsasta in TEST_NAME ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021601",
+          "reason": "by Test strip if vieritesti refers specifically to a urine dipstick test"
+        }
+      ]
+    },
+    {
+      "row_id": 10757,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs proteiini in TEST_NAME ; [Presence] bcs (kval) and pos_neg_p POS 37%, NEG 56% ; in Urine bcs virtsasta in TEST_NAME ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014051",
+          "reason": "by Test strip if vieritesti refers specifically to a urine dipstick test"
+        }
+      ]
+    },
+    {
+      "row_id": 10758,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No suitable candidate for Puumala virus IgM rapid test in Serum: candidates only offer conflicting methods (Immunofluorescence, Line blot) or an out-of-target [Measurement] concept without a plain or rapid-immunoassay [Presence] concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10759,
+      "omop_concept_id": "723477",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ag bcs sars-cov-2-antigeenitesti in TEST_NAME ; [Presence] bcs pos_neg_p POS 13%, NEG 87% ; in Respiratory system specimen bcs no upper/lower respiratory distinction stated ; by Rapid immunoassay bcs pikatesti in TEST_NAME",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "36033641",
+          "reason": "Upper respiratory specimen if samples are strictly nasopharyngeal/nasal swabs"
+        }
+      ]
+    },
+    {
+      "row_id": 10760,
+      "omop_concept_id": "21491660",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat by Rapid immunoassay",
+      "reasoning": "Streptococcus pyogenes Ag bcs sterpa (misspelling of strepa, Group A Strep) in TEST_NAME ; [Presence] bcs pos_neg_p NEG 92% ; in Throat bcs standard throat swab specimen for strepa ; by Rapid immunoassay bcs pikatesti in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033319",
+          "reason": "Streptococcus pyogenes Ag [Presence] in Throat without method (993k records)"
+        },
+        {
+          "omop_concept_id": "3017906",
+          "reason": "in Specimen by Immunoassay since specimen is not explicitly named in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 10761,
+      "omop_concept_id": "21491660",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat by Rapid immunoassay",
+      "reasoning": "Streptococcus pyogenes Ag bcs strepa in TEST_NAME ; [Presence] bcs pos_neg_p POS 13%, NEG 73% ; in Throat bcs standard throat swab specimen for strepa ; by Rapid immunoassay bcs pikatesti in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033319",
+          "reason": "Streptococcus pyogenes Ag [Presence] in Throat without method (993k records)"
+        },
+        {
+          "omop_concept_id": "3017906",
+          "reason": "in Specimen by Immunoassay since specimen is not explicitly named in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 10762,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code troponiini,pikatesti,veri does not specify Troponin I vs Troponin T, and candidates only contain specific Troponin I.cardiac and Troponin T.cardiac concepts",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10763,
+      "omop_concept_id": "1469858",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "Troponin T.cardiac bcs troponiini-t in TEST_NAME ; [Mass/volume] bcs pit. (pitoisuus, concentration) in TEST_NAME ; in Serum, Plasma or Blood bcs no specimen stated in TEST_NAME ; by Rapid immunoassay bcs vieritestilaitteella in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048529",
+          "reason": "Troponin T.cardiac [Mass/volume] in Blood (11.4M records) if POCT uses whole blood"
+        },
+        {
+          "omop_concept_id": "3019800",
+          "reason": "Troponin T.cardiac [Mass/volume] in Serum or Plasma (2.5M records)"
+        }
+      ]
+    },
+    {
+      "row_id": 10764,
+      "omop_concept_id": "3048529",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Blood",
+      "reasoning": "Troponin T.cardiac bcs troponiinit in TEST_NAME ; [Mass/volume] bcs pos_neg_p BELOW 96% showing quantitative reporting below a detection limit ; in Blood bcs veri in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469858",
+          "reason": "by Rapid immunoassay if pikatesti method is required despite broader specimen Serum, Plasma or Blood"
+        }
+      ]
+    },
+    {
+      "row_id": 10765,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs huume in TEST_NAME ; Urine bcs u- prefix ; by Screen method bcs vieritesti POCT drug test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011288",
+          "reason": "Drugs identified in Urine by Screen method Nominal if results report identified drug names rather than a panel order"
+        },
+        {
+          "omop_concept_id": "4192939",
+          "reason": "SNOMED Drugs of abuse urine screening test if a non-panel generic screening concept is preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 10766,
+      "omop_concept_id": "46235781",
+      "omop_concept_name": "Urea [Moles/volume] in Serum, Plasma or Blood",
+      "reasoning": "Urea bcs urea in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and value_deciles 3.5-9.7 ; in Serum, Plasma or Blood bcs no specimen stated in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43534077",
+          "reason": "Urea [Moles/volume] in Blood (1.08M records) if pikatesti runs on whole blood"
+        },
+        {
+          "omop_concept_id": "3020779",
+          "reason": "Urea [Moles/volume] in Serum or Plasma if pikatesti runs on plasma or serum"
+        }
+      ]
+    },
+    {
+      "row_id": 10767,
+      "omop_concept_id": "43055246",
+      "omop_concept_name": "Days in therapeutic INR range/Days INR result determined [Ratio]",
+      "reasoning": "Days in therapeutic INR range/Days INR result determined bcs varfariinihoitotavoitetasolla (warfarin therapy at target level, i.e. TTR) ; [Ratio] bcs UNIT % and value_deciles 45-100",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "44810004",
+          "reason": "SNOMED International normalized ratio time in therapeutic range expressed as percentage"
+        }
+      ]
+    },
+    {
+      "row_id": 10768,
+      "omop_concept_id": "3966454",
+      "omop_concept_name": "Gas and electrolytes panel - Venous blood",
+      "reasoning": "Gas and electrolytes panel bcs het and LongName vB-Happoemästase ja elektrolyytit ; Venous blood bcs vb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Mapped 55 of 59 rows in this point-of-care and blood-gas group, leaving 4 rows unmapped due to genuine vocabulary/candidate gaps or ambiguous analytes: `10718` (`cb-het-ion`, missing a Capillary blood Gas and electrolytes panel; only plain Capillary Gas panels were in the candidates), `10753` (`natrium,kalium,glukoosijakreatiniini,pikatesti`, missing a 4-analyte panel covering all four components), `10758` (`s-puumalavirus,vasta-aineet,igmluokanvasta-aineidenpikatesti`, missing a methodless or rapid-immunoassay `[Presence]` concept while only Immunofluorescence, Line blot, and out-of-target `[Measurement]` were offered), and `10762` (`troponiini,pikatesti,veri`, which does not distinguish Troponin I from Troponin T). Notably, `10747` (`kreatiniini,hoitoyksikönvieritesti,veri`) had a source `UNIT` typo (`mmol/l`) contradicted by the `umol/L` deciles and reference ranges, `10736` (`hba1cpikatesti`) had `41-72` deciles confirming IFCC `mmol/mol`, and `10722`/`10764` showed high `BELOW` percentages confirming quantitative reporting despite missing numeric values. The earlier pass's guesses were generally helpful, though they defaulted to `Serum or Plasma` for unspecified POCT analytes where `Serum, Plasma or Blood` (or `Blood` for POCT INR) better fits the missing specimen."
+}

@@ -1,0 +1,652 @@
+{
+  "rows": [
+    {
+      "row_id": 5232,
+      "omop_concept_id": "3013867",
+      "omop_concept_name": "Bacteria identified in Specimen by Aerobe culture",
+      "reasoning": "Bacteria identified bcs aerobi bacterial culture in -aerobivi ; in Specimen bcs no specimen prefix in -aerobivi ; by Aerobe culture bcs aerobi in -aerobivi",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5233,
+      "omop_concept_id": "3011298",
+      "omop_concept_name": "Bacteria identified in Specimen by Anaerobe culture",
+      "reasoning": "Bacteria identified bcs anaerobi bacterial culture in -anaerobi ; in Specimen bcs no specimen prefix in -anaerobi ; by Anaerobe culture bcs anaerobi in -anaerobi",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5234,
+      "omop_concept_id": "3011958",
+      "omop_concept_name": "Ammonia [Moles/volume] in Plasma",
+      "reasoning": "Ammonia bcs ammonium-ioni in TEST_NAME (routine plasma ammonia/ammonium test, 2.5M record count) ; [Moles/volume] bcs UNIT umol/l and deciles 15-83 with ref range 0-50 ; in Plasma bcs no specimen stated in code and Plasma matches ref range 0-50 umol/l",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023183",
+          "reason": "Ammonium ion [Moles/volume] in Plasma matches the literal text ammonium-ioni, though it has 0 network records."
+        },
+        {
+          "omop_concept_id": "3005347",
+          "reason": "Ammonia [Moles/volume] in Blood is possible since no specimen prefix is present in ammonium-ioni."
+        }
+      ]
+    },
+    {
+      "row_id": 5235,
+      "omop_concept_id": "3034838",
+      "omop_concept_name": "Amoxicillin [Susceptibility]",
+      "reasoning": "Amoxicillin bcs amoxycilli in TEST_NAME ; [Susceptibility] bcs antibiotic susceptibility test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036902",
+          "reason": "Amoxicillin [Susceptibility] by Minimum inhibitory concentration (MIC) could fit given pos_neg_p BELOW 100%, though MIC is not stated in TEST_NAME."
+        }
+      ]
+    },
+    {
+      "row_id": 5236,
+      "omop_concept_id": "3045716",
+      "omop_concept_name": "Anion gap in Serum or Plasma by calculation",
+      "reasoning": "Anion gap bcs angap and analyte_meaning Anionivaje ; in Serum or Plasma bcs no specimen stated in code (standard chemistry specimen) ; by calculation bcs anion gap is calculated and deciles 14.8-22.5 fit mmol/L",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3039000",
+          "reason": "Anion gap in Blood by calculation is possible because angap carries no specimen prefix."
+        },
+        {
+          "omop_concept_id": "3037278",
+          "reason": "Anion gap in Serum or Plasma by Calculated.4Ions fits higher values 14.8-22.5 mmol/L, though the formula is not stated in TEST_NAME."
+        }
+      ]
+    },
+    {
+      "row_id": 5237,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "annosvoim (dose strength) is not an identifiable laboratory analyte and no candidate matches it",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5238,
+      "omop_concept_id": "3032080",
+      "omop_concept_name": "INR in Blood by Coagulation assay",
+      "reasoning": "INR bcs inr in b-aivoinr, UNIT inr, and deciles 0.9-1.6 ; in Blood bcs b- prefix ; by Coagulation assay bcs standard INR assay",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5239,
+      "omop_concept_id": "3039000",
+      "omop_concept_name": "Anion gap in Blood by calculation",
+      "reasoning": "Anion gap bcs angap and analyte_meaning Anionivaje ; in Blood bcs b- prefix ; by calculation bcs standard calculated anion gap with UNIT mmol/l and ref range 8-16",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5240,
+      "omop_concept_id": "3039000",
+      "omop_concept_name": "Anion gap in Blood by calculation",
+      "reasoning": "Anion gap bcs angap and analyte_meaning Anionivaje ; in Blood bcs b- prefix ; by calculation bcs standard calculated anion gap with ref range 8-16 mmol/l despite missing unit and negative outlier deciles",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5241,
+      "omop_concept_id": "3039000",
+      "omop_concept_name": "Anion gap in Blood by calculation",
+      "reasoning": "Anion gap bcs anionivaje in TEST_NAME ; in Blood bcs b- prefix ; by calculation bcs standard calculated anion gap with UNIT mmol/l and ref range 8-16",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5242,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-auria10 is not an identifiable laboratory analyte (likely a local/biobank blood collection code such as Auria Biobank 10 mL) and has no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5243,
+      "omop_concept_id": "3005745",
+      "omop_concept_name": "Bacteria identified in Blood by Aerobe culture",
+      "reasoning": "Bacteria identified bcs baktvi in b-baktvi-aerobi and POS/NEG results ; in Blood bcs b- prefix ; by Aerobe culture bcs aerobi in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5244,
+      "omop_concept_id": "3006673",
+      "omop_concept_name": "Bacteria identified in Blood by Anaerobe culture",
+      "reasoning": "Bacteria identified bcs baktvi in b-baktvi-anaerobi and POS/NEG results ; in Blood bcs b- prefix ; by Anaerobe culture bcs anaerobi in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5245,
+      "omop_concept_id": "3000690",
+      "omop_concept_name": "Aldosterone [Moles/time] in 24 hour Urine",
+      "reasoning": "Aldosterone bcs aldos and LongName dU-Aldosteroni ; [Moles/time] bcs UNIT nmol in 24h urine with deciles 10.3-75 and ref range 2.1-40 ; in 24 hour Urine bcs du- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5246,
+      "omop_concept_id": "3000690",
+      "omop_concept_name": "Aldosterone [Moles/time] in 24 hour Urine",
+      "reasoning": "Aldosterone bcs aldos and LongName dU-Aldosteroni ; [Moles/time] bcs deciles 8-89 and ref range up to 40 matching nmol/24h ; in 24 hour Urine bcs du- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5247,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "eivoitu (Finnish 'ei voitu', could not be performed) is a non-laboratory administrative/cancellation code, not an analyte",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5248,
+      "omop_concept_id": "1761890",
+      "omop_concept_name": "Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Staphylococcus aureus bcs aur in f-aurvi ; [Presence] bcs qualitative culture with no numeric values ; in Specimen bcs no Stool-specific Staphylococcus aureus culture candidate in table despite f- prefix ; by Organism specific culture bcs vi (viljely) suffix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The f- prefix indicates Feces/Stool, which is more specific than Specimen, but no Stool Staphylococcus aureus culture concept was in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 5249,
+      "omop_concept_id": "3005347",
+      "omop_concept_name": "Ammonia [Moles/volume] in Blood",
+      "reasoning": "Ammonia bcs nh4-ion and LongName fB-Ammonium-ioni (no Ammonium ion in Blood candidate) ; [Moles/volume] bcs UNIT umol/l and deciles 11-101 ; in Blood bcs fb- prefix (no --fasting Ammonia candidate in list)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "fb- indicates fasting blood and nh4-ion indicates ammonium ion, neither qualifier being available together in Blood candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 5250,
+      "omop_concept_id": "3023323",
+      "omop_concept_name": "Follitropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Follitropin bcs follikkeliastimuloivahormoni in TEST_NAME ; [Units/volume] bcs UNIT u/l and deciles 3-71.9 ; in Serum or Plasma bcs no specimen stated in code (standard chemistry specimen)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5251,
+      "omop_concept_id": "3001788",
+      "omop_concept_name": "Aldosterone [Moles/volume] in Serum or Plasma",
+      "reasoning": "Aldosterone bcs aldos and LongName fP-Aldosteroni ; [Moles/volume] bcs UNIT pmol/l and deciles 100-839 ; in Serum or Plasma bcs fp- prefix (no --fasting Aldosterone candidate in list)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5252,
+      "omop_concept_id": "3011958",
+      "omop_concept_name": "Ammonia [Moles/volume] in Plasma",
+      "reasoning": "Ammonia bcs ammonium-ioni in fp-ammonium-ioni ; [Moles/volume] bcs UNIT umol/l and deciles 16-85 ; in Plasma bcs fp- prefix (no --fasting Ammonia candidate in list)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023183",
+          "reason": "Ammonium ion [Moles/volume] in Plasma matches the literal analyte text ammonium-ioni, though with 0 network records."
+        }
+      ]
+    },
+    {
+      "row_id": 5253,
+      "omop_concept_id": "3011958",
+      "omop_concept_name": "Ammonia [Moles/volume] in Plasma",
+      "reasoning": "Ammonia bcs nh4-ion and LongName fP-Ammonium-ioni ; [Moles/volume] bcs UNIT umol/l and deciles 17-93 ; in Plasma bcs fp- prefix (no --fasting Ammonia candidate in list)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023183",
+          "reason": "Ammonium ion [Moles/volume] in Plasma matches the literal analyte text Ammonium-ioni, though with 0 network records."
+        }
+      ]
+    },
+    {
+      "row_id": 5254,
+      "omop_concept_id": "3011958",
+      "omop_concept_name": "Ammonia [Moles/volume] in Plasma",
+      "reasoning": "Ammonia bcs nh4-ion and LongName fP-Ammonium-ioni ; [Moles/volume] bcs deciles 18-103 and ref range 0-50 matching umol/l ; in Plasma bcs fp- prefix (no --fasting Ammonia candidate in list)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023183",
+          "reason": "Ammonium ion [Moles/volume] in Plasma matches the literal analyte text Ammonium-ioni, though with 0 network records."
+        }
+      ]
+    },
+    {
+      "row_id": 5255,
+      "omop_concept_id": "3000067",
+      "omop_concept_name": "Parathyrin.intact [Mass/volume] in Serum or Plasma",
+      "reasoning": "Parathyrin.intact bcs parathormoni in fp-parathormoni ; [Mass/volume] bcs UNIT ng/l and deciles 40.1-314 ; in Serum or Plasma bcs fp- prefix (no --fasting Parathyrin candidate in list)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5256,
+      "omop_concept_id": "3010566",
+      "omop_concept_name": "Parathyrin.intact [Moles/volume] in Serum or Plasma",
+      "reasoning": "Parathyrin.intact bcs parathormoni in fp-parathormoni ; [Moles/volume] bcs UNIT pmol/l and deciles 4.1-42.2 ; in Serum or Plasma bcs fp- prefix (no --fasting Parathyrin candidate in list)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5257,
+      "omop_concept_id": "3000067",
+      "omop_concept_name": "Parathyrin.intact [Mass/volume] in Serum or Plasma",
+      "reasoning": "Parathyrin.intact bcs parathormoni in fp-parathormoni ; [Mass/volume] bcs deciles 32-129 and ref range 15-65 matching ng/l ; in Serum or Plasma bcs fp- prefix (no --fasting Parathyrin candidate in list)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5258,
+      "omop_concept_id": "3000067",
+      "omop_concept_name": "Parathyrin.intact [Mass/volume] in Serum or Plasma",
+      "reasoning": "Parathyrin.intact bcs pth and LongName fP-Parathormoni ; [Mass/volume] bcs UNIT ng/l and deciles 32-390 ; in Serum or Plasma bcs fp- prefix (no --fasting Parathyrin candidate in list)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5259,
+      "omop_concept_id": "3010566",
+      "omop_concept_name": "Parathyrin.intact [Moles/volume] in Serum or Plasma",
+      "reasoning": "Parathyrin.intact bcs pth and LongName fP-Parathormoni ; [Moles/volume] bcs UNIT pmol/l and deciles 3.7-44 ; in Serum or Plasma bcs fp- prefix (no --fasting Parathyrin candidate in list)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5260,
+      "omop_concept_id": "3000067",
+      "omop_concept_name": "Parathyrin.intact [Mass/volume] in Serum or Plasma",
+      "reasoning": "Parathyrin.intact bcs pth and LongName fP-Parathormoni ; [Mass/volume] bcs ref range 18-80 matching ng/l and BELOW 28% ; in Serum or Plasma bcs fp- prefix (no --fasting Parathyrin candidate in list)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5261,
+      "omop_concept_id": "3046904",
+      "omop_concept_name": "Somatotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Somatotropin bcs gh and LongName fS-Kasvuhormoni ; [Units/volume] bcs UNIT mu/l and deciles 0.43-19.3 ; in Serum or Plasma bcs fs- prefix (no plain --fasting Somatotropin candidate in list)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5262,
+      "omop_concept_id": "3023709",
+      "omop_concept_name": "Somatotropin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Somatotropin bcs gh and LongName fS-Kasvuhormoni ; [Mass/volume] bcs UNIT ug/l and deciles 0.1-5.01 ; in Serum or Plasma bcs fs- prefix (no plain --fasting Somatotropin candidate in list)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5263,
+      "omop_concept_id": "3023709",
+      "omop_concept_name": "Somatotropin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Somatotropin bcs gh and LongName fS-Kasvuhormoni ; [Mass/volume] bcs deciles 0.12-5.2 and ref ranges 0-8 / 0-3 matching ug/l ; in Serum or Plasma bcs fs- prefix (no plain --fasting Somatotropin candidate in list)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5264,
+      "omop_concept_id": "3000067",
+      "omop_concept_name": "Parathyrin.intact [Mass/volume] in Serum or Plasma",
+      "reasoning": "Parathyrin.intact bcs pth and LongName fS-Parathormoni ; [Mass/volume] bcs UNIT ng/l and deciles 30-408 ; in Serum or Plasma bcs fs- prefix (no --fasting Parathyrin candidate in list)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5265,
+      "omop_concept_id": "3000067",
+      "omop_concept_name": "Parathyrin.intact [Mass/volume] in Serum or Plasma",
+      "reasoning": "Parathyrin.intact bcs pth and LongName fS-Parathormoni ; [Mass/volume] bcs deciles 35-183 matching ng/l ; in Serum or Plasma bcs fs- prefix (no --fasting Parathyrin candidate in list)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5266,
+      "omop_concept_id": "40759836",
+      "omop_concept_name": "Histone Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Histone Ab bcs histoni in histoni-ib ; [Presence] bcs pos_neg_p POS 6%, NEG 88% ; in Serum bcs no specimen stated in code (standard antibody specimen) ; by Immunoblot bcs -ib suffix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5267,
+      "omop_concept_id": "3001788",
+      "omop_concept_name": "Aldosterone [Moles/volume] in Serum or Plasma",
+      "reasoning": "Aldosterone bcs aldos and LongName P -Aldosteroni ; [Moles/volume] bcs UNIT pmol/l and deciles 87-781 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5268,
+      "omop_concept_id": "3045716",
+      "omop_concept_name": "Anion gap in Serum or Plasma by calculation",
+      "reasoning": "Anion gap bcs angap and LongName P -Anionivaje ; in Serum or Plasma bcs p- prefix ; by calculation bcs standard calculated anion gap with UNIT mmol/l and ref range 8-16",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5269,
+      "omop_concept_id": "3045716",
+      "omop_concept_name": "Anion gap in Serum or Plasma by calculation",
+      "reasoning": "Anion gap bcs angap and LongName P -Anionivaje ; in Serum or Plasma bcs p- prefix ; by calculation bcs standard calculated anion gap with ref range 8-16 mmol/l",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5270,
+      "omop_concept_id": "3020710",
+      "omop_concept_name": "Acetone [Moles/volume] in Serum or Plasma",
+      "reasoning": "Acetone bcs asetoni and analyte_meaning Asetoni ; [Moles/volume] bcs UNIT mmol/l and deciles 0-3.4 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5271,
+      "omop_concept_id": "3020710",
+      "omop_concept_name": "Acetone [Moles/volume] in Serum or Plasma",
+      "reasoning": "Acetone bcs asetoni and analyte_meaning Asetoni ; [Moles/volume] bcs Finnish SI reporting in mmol/l and BELOW 10% limit ; in Serum or Plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022859",
+          "reason": "Acetone [Presence] in Serum or Plasma is possible if missing numeric values represent qualitative reporting."
+        }
+      ]
+    },
+    {
+      "row_id": 5272,
+      "omop_concept_id": "3023323",
+      "omop_concept_name": "Follitropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Follitropin bcs follikkeliastimuloivahormoni in TEST_NAME ; [Units/volume] bcs UNIT u/l and deciles 2.9-70.9 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5273,
+      "omop_concept_id": "3023323",
+      "omop_concept_name": "Follitropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Follitropin bcs fsh and LongName P -Follikkelia stimuloiva hormoni ; [Units/volume] bcs UNIT u/l and deciles 3.4-73 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5274,
+      "omop_concept_id": "3023323",
+      "omop_concept_name": "Follitropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Follitropin bcs fsh and LongName P -Follikkelia stimuloiva hormoni ; [Units/volume] bcs BELOW 29% quantitative limit and standard U/L reporting ; in Serum or Plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5275,
+      "omop_concept_id": "36306105",
+      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method",
+      "reasoning": "Troponin I.cardiac bcs tni in p-hstni ; [Mass/volume] bcs UNIT ng/l and deciles 1-62 ; in Serum or Plasma bcs p- prefix ; by High sensitivity method bcs hs in p-hstni",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5276,
+      "omop_concept_id": "3009214",
+      "omop_concept_name": "Lutropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Lutropin bcs lh and LongName P -Luteinisoiva hormoni ; [Units/volume] bcs UNIT u/l and deciles 2.7-31 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5277,
+      "omop_concept_id": "3009214",
+      "omop_concept_name": "Lutropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Lutropin bcs lh and LongName P -Luteinisoiva hormoni ; [Units/volume] bcs deciles 2.8-27 and ref ranges 7.7-59 / 1.7-8.6 matching U/L ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5278,
+      "omop_concept_id": "3009214",
+      "omop_concept_name": "Lutropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Lutropin bcs luteinisoivahormoni in TEST_NAME ; [Units/volume] bcs UNIT u/l and deciles 2.8-27.6 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5279,
+      "omop_concept_id": "3011958",
+      "omop_concept_name": "Ammonia [Moles/volume] in Plasma",
+      "reasoning": "Ammonia bcs nh4-ion and analyte_meaning Ammonium-ioni (standard 2.5M-record plasma ammonia concept) ; [Moles/volume] bcs UNIT umol/l and deciles 24-111 ; in Plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023183",
+          "reason": "Ammonium ion [Moles/volume] in Plasma matches the literal analyte name Ammonium-ioni, though it has 0 network records."
+        }
+      ]
+    },
+    {
+      "row_id": 5280,
+      "omop_concept_id": "3011958",
+      "omop_concept_name": "Ammonia [Moles/volume] in Plasma",
+      "reasoning": "Ammonia bcs nh4-ion and analyte_meaning Ammonium-ioni ; [Moles/volume] bcs deciles 23-125 and ref range 0-50 matching umol/l ; in Plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023183",
+          "reason": "Ammonium ion [Moles/volume] in Plasma matches the literal analyte name Ammonium-ioni, though it has 0 network records."
+        }
+      ]
+    },
+    {
+      "row_id": 5281,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-apri is the AST-to-Platelet Ratio Index (APRI), and the search returned no APRI candidate (only AST/ALT and GGT/AST ratios or plain AST)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5282,
+      "omop_concept_id": "3022411",
+      "omop_concept_name": "Androstenedione [Moles/volume] in Serum or Plasma",
+      "reasoning": "Androstenedione bcs adioni and LongName S -Androstendioni ; [Moles/volume] bcs UNIT nmol/l and deciles 0.9-11 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5283,
+      "omop_concept_id": "3001788",
+      "omop_concept_name": "Aldosterone [Moles/volume] in Serum or Plasma",
+      "reasoning": "Aldosterone bcs aldos and LongName S -Aldosteroni ; [Moles/volume] bcs UNIT pmol/l and deciles 83-681 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5284,
+      "omop_concept_id": "3001788",
+      "omop_concept_name": "Aldosterone [Moles/volume] in Serum or Plasma",
+      "reasoning": "Aldosterone bcs aldos and LongName S -Aldosteroni ; [Moles/volume] bcs deciles 93-862 and ref range 0-520 matching pmol/l ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5285,
+      "omop_concept_id": "3003171",
+      "omop_concept_name": "Aldosterone [Moles/volume] in Serum or Plasma --upright",
+      "reasoning": "Aldosterone bcs aldos and LongName S -Aldosteroni, pysty ; [Moles/volume] bcs UNIT pmol/l and deciles 78-643 ; in Serum or Plasma bcs s- prefix ; --upright bcs -p suffix and LongName pysty",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5286,
+      "omop_concept_id": "3003171",
+      "omop_concept_name": "Aldosterone [Moles/volume] in Serum or Plasma --upright",
+      "reasoning": "Aldosterone bcs aldos and LongName S -Aldosteroni, pysty ; [Moles/volume] bcs deciles 81-806 and ref range up to 520 matching pmol/l ; in Serum or Plasma bcs s- prefix ; --upright bcs -p suffix and LongName pysty",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5287,
+      "omop_concept_id": "3001788",
+      "omop_concept_name": "Aldosterone [Moles/volume] in Serum or Plasma",
+      "reasoning": "Aldosterone bcs aldosteroni in TEST_NAME ; [Moles/volume] bcs UNIT pmol/l and deciles 95-602 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5288,
+      "omop_concept_id": "3047826",
+      "omop_concept_name": "Mullerian inhibiting substance [Mass/volume] in Serum or Plasma",
+      "reasoning": "Mullerian inhibiting substance bcs amh and LongName S -Anti-Muller hormoni ; [Mass/volume] bcs UNIT ug/l and deciles 0.42-7.06 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5289,
+      "omop_concept_id": "3047826",
+      "omop_concept_name": "Mullerian inhibiting substance [Mass/volume] in Serum or Plasma",
+      "reasoning": "Mullerian inhibiting substance bcs amh and LongName S -Anti-Muller hormoni ; [Mass/volume] bcs deciles 0.71-6.65 and ref range 0.1-7.5 matching ug/l ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5290,
+      "omop_concept_id": "3020710",
+      "omop_concept_name": "Acetone [Moles/volume] in Serum or Plasma",
+      "reasoning": "Acetone bcs asetoni and LongName S -Asetoni ; [Moles/volume] bcs BELOW 98% quantitative reporting and Finnish SI mmol/l reporting ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5291,
+      "omop_concept_id": "3014339",
+      "omop_concept_name": "Estrone (E1) [Moles/volume] in Serum or Plasma",
+      "reasoning": "Estrone (E1) bcs e1 and LongName S -Estroni ; [Moles/volume] bcs UNIT pmol/l and deciles 70-625 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5292,
+      "omop_concept_id": "3023323",
+      "omop_concept_name": "Follitropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Follitropin bcs follikkeliastimuloivahormoni in TEST_NAME ; [Units/volume] bcs UNIT iu/l and deciles 3.3-76 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5293,
+      "omop_concept_id": "3023323",
+      "omop_concept_name": "Follitropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Follitropin bcs follikkeliastimuloivahormoni in TEST_NAME ; [Units/volume] bcs UNIT u/l and deciles 3.3-76 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5294,
+      "omop_concept_id": "3023323",
+      "omop_concept_name": "Follitropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Follitropin bcs fsh and LongName S -Follikkelia stimuloiva hormoni ; [Units/volume] bcs UNIT iu/l and deciles 3.2-71.2 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5295,
+      "omop_concept_id": "3023323",
+      "omop_concept_name": "Follitropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Follitropin bcs fsh and LongName S -Follikkelia stimuloiva hormoni ; [Units/volume] bcs UNIT u/l and deciles 3.4-72.1 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5296,
+      "omop_concept_id": "3023323",
+      "omop_concept_name": "Follitropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Follitropin bcs fsh and LongName S -Follikkelia stimuloiva hormoni ; [Units/volume] bcs ref range 1-12 matching IU/L and BELOW 53% ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5297,
+      "omop_concept_id": "3023709",
+      "omop_concept_name": "Somatotropin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Somatotropin bcs gh and analyte_meaning Kasvuhormoni ; [Mass/volume] bcs UNIT ug/l and deciles 0.12-3.3 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5298,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-kilpirauhashormonit (Serum thyroid hormones) is a generic thyroid panel order and the candidate list lacks a generic Thyroid panel - Serum or Plasma concept (only specific sub-panels like Free T4 and TSH or Thyroxine and Free Thyroxine were returned)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5299,
+      "omop_concept_id": "3009214",
+      "omop_concept_name": "Lutropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Lutropin bcs lh and LongName S -Luteinisoiva hormoni ; [Units/volume] bcs UNIT iu/l and deciles 1.4-19.8 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5300,
+      "omop_concept_id": "3009214",
+      "omop_concept_name": "Lutropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Lutropin bcs lh and LongName S -Luteinisoiva hormoni ; [Units/volume] bcs UNIT u/l and deciles 2.1-20.4 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5301,
+      "omop_concept_id": "3009214",
+      "omop_concept_name": "Lutropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Lutropin bcs lh and LongName S -Luteinisoiva hormoni ; [Units/volume] bcs deciles 1.9-24.1 and ref range 0.6-12.1 matching IU/L ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5302,
+      "omop_concept_id": "3009214",
+      "omop_concept_name": "Lutropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Lutropin bcs luteinisoivahormoni in TEST_NAME ; [Units/volume] bcs UNIT iu/l and deciles 1.8-26.9 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5303,
+      "omop_concept_id": "3005082",
+      "omop_concept_name": "Progesterone [Moles/volume] in Serum or Plasma",
+      "reasoning": "Progesterone bcs prog and LongName S -Progesteroni ; [Moles/volume] bcs UNIT nmol/l and deciles 1.4-82.8 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5304,
+      "omop_concept_id": "3005082",
+      "omop_concept_name": "Progesterone [Moles/volume] in Serum or Plasma",
+      "reasoning": "Progesterone bcs prog and LongName S -Progesteroni ; [Moles/volume] bcs deciles 0.5-52.9 matching nmol/l ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Out of 73 rows in group 116, 68 could be mapped and 5 were left unmapped: three non-laboratory/administrative or biobank codes (`annosvoim`, `b-auria10`, `eivoitu`) and two laboratory tests where the candidate search missed the exact concept (`pt-apri` for AST-to-platelet ratio index, where the guess `Aspartate aminotransferase/Platelets [Ratio]` failed to retrieve an APRI concept, and `s-kilpirauhashormonit`, where the guess `Thyroid panel - Serum or Plasma` did not retrieve a generic thyroid panel). Several fasting tests (`fp-aldos`, `fp-pth`, `fp-parathormoni`, `fs-pth`, `fs-gh`, `fb-nh4-ion`, `fp-nh4-ion`, `fp-ammonium-ioni`) had `--fasting` in their guess, which do not exist in LOINC/the candidates and were mapped to the plain concepts at medium certainty. Additionally, `f-aurvi` had only a generic `Specimen` candidate (`1761890`) rather than `Stool`, and the `nh4-ion` / `ammonium-ioni` codes required balancing the literal 0-count `Ammonium ion` concept (`3023183`) against the standard 2.5M-count `Ammonia [Moles/volume] in Plasma` (`3011958`)."
+}

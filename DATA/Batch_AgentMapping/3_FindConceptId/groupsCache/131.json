@@ -1,0 +1,571 @@
+{
+  "rows": [
+    {
+      "row_id": 6009,
+      "omop_concept_id": "3044928",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen by Electron microscopy",
+      "reasoning": "Microscopic observation bcs 'em' in '-em-bl' stands for electron microscopy ; [Identifier] bcs no quantitative unit or values (100% missing) ; in Specimen bcs no specimen prefix is stated and '-bl' is unclear ; by Electron microscopy bcs 'em' in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3017281",
+          "reason": "If '-bl' refers to a tissue block, Tissue by Electron microscopy thin sectiion could apply"
+        }
+      ]
+    },
+    {
+      "row_id": 6010,
+      "omop_concept_id": "3023884",
+      "omop_concept_name": "Cholesterol in HDL/Cholesterol.total [Mass Ratio] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL/Cholesterol.total bcs 'hdl/kol' denotes HDL cholesterol to total cholesterol ; [Mass Ratio] bcs UNIT '%' and deciles [21..49] indicate a percentage ratio (numerically equal to molar ratio for cholesterol) ; in Serum or Plasma bcs no specimen stated in code and serum/plasma is standard for lipids",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "42868674",
+          "reason": "Finnish lipids are measured in mmol/l so [Molar ratio] is also valid, though numerically identical to mass ratio and 42868674 has target_unit /10*3 and 0 records"
+        }
+      ]
+    },
+    {
+      "row_id": 6011,
+      "omop_concept_id": "3023884",
+      "omop_concept_name": "Cholesterol in HDL/Cholesterol.total [Mass Ratio] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL/Cholesterol.total bcs 'hdl/kol.' denotes HDL cholesterol to total cholesterol ; [Mass Ratio] bcs UNIT '%' and deciles [21..51] indicate a percentage ratio ; in Serum or Plasma bcs no specimen stated in code and serum/plasma is standard for lipids",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "42868674",
+          "reason": "Finnish lipids are measured in mmol/l so [Molar ratio] is also valid, though numerically identical to mass ratio and 42868674 has target_unit /10*3 and 0 records"
+        }
+      ]
+    },
+    {
+      "row_id": 6012,
+      "omop_concept_id": "3002619",
+      "omop_concept_name": "Bacteria identified in Specimen by Culture",
+      "reasoning": "Bacteria identified bcs '-vi' (viljely) typically denotes bacterial culture when no other organism is named ; in Specimen bcs no specimen prefix in '-vi' ; by Culture bcs suffix_meaning 'Culture' and '-vi'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024461",
+          "reason": "Microorganism identified in Specimen by Culture is broader if '-vi' also covers fungal or other non-bacterial cultures"
+        }
+      ]
+    },
+    {
+      "row_id": 6013,
+      "omop_concept_id": "3017569",
+      "omop_concept_name": "Oxygen content in Arterial blood",
+      "reasoning": "Oxygen content bcs 'o2-vol' with deciles [11.7..18.8] and ref range [18,23] represents arterial oxygen content in vol% (not O2 saturation) ; in Arterial blood bcs prefix 'ab-' (Arterial blood)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is '%' (truncated vol%, i.e. Volume/volume), whereas 3017569 has target_unit mol/L; no Arterial blood Oxygen content [Volume/volume] or 'by calculation' concept is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 6014,
+      "omop_concept_id": "3017569",
+      "omop_concept_name": "Oxygen content in Arterial blood",
+      "reasoning": "Oxygen content bcs 'o2-vol' with UNIT 'vol%', deciles [11.9..19.7], and ref range [16,23] ; in Arterial blood bcs prefix 'ab-' (Arterial blood)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT 'vol%' is a volume fraction (mL/dL), whereas 3017569 has target_unit mol/L; no Arterial blood Oxygen content [Volume/volume] or 'by calculation' concept is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 6015,
+      "omop_concept_id": "3017569",
+      "omop_concept_name": "Oxygen content in Arterial blood",
+      "reasoning": "Oxygen content bcs 'o2-vol' with ref range [15,23] matching vol% oxygen content ; in Arterial blood bcs prefix 'ab-' (Arterial blood)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Ref range [15,23] fits vol% (Volume/volume), whereas 3017569 has target_unit mol/L; no Arterial blood Oxygen content [Volume/volume] concept is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 6016,
+      "omop_concept_id": "40758859",
+      "omop_concept_name": "Fetal blood [Volume] in Blood",
+      "reasoning": "Fetal blood bcs 'hbf' in 'b-hbfvol' (fetal hemoglobin/cells test) ; [Volume] bcs 'vol' in 'b-hbfvol' and pos_neg_p BELOW 94% (below reporting threshold in mL for fetomaternal hemorrhage) ; in Blood bcs prefix 'b-' (Blood)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018738",
+          "reason": "Could be Hemoglobin F/Hemoglobin.total in Blood (%) if 'vol' does not denote fetal blood volume"
+        }
+      ]
+    },
+    {
+      "row_id": 6017,
+      "omop_concept_id": "3009542",
+      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by calculation",
+      "reasoning": "Hematocrit bcs 'hkr' in 'b-hkr.fol' (hematokriitti) ; [Volume Fraction] bcs deciles [0.36..0.46] ; of Blood bcs prefix 'b-' (Blood) ; by calculation bcs standard automated hematology method (no methodless LOINC Hct in candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37209030",
+          "reason": "Methodless SNOMED Haematocrit volume fraction of blood avoids assuming 'by calculation', though '.fol' suffix meaning is unclear and LOINC is preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 6018,
+      "omop_concept_id": "3029547",
+      "omop_concept_name": "Molecular diagnostic overall interpretation [Presence] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "Molecular diagnostic overall interpretation bcs 'molbiol' (molekyylibiologia) with no numeric values ; [Presence] bcs qualitative study with test_outcome N[30] ; in Blood or Tissue bcs prefix 'b-' (Blood) ; by Molecular genetics method bcs 'molbiol'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "b-molbiol may be an administrative/umbrella order code for diverse molecular biology assays rather than a single [Presence] interpretation"
+        }
+      ]
+    },
+    {
+      "row_id": 6019,
+      "omop_concept_id": "3029547",
+      "omop_concept_name": "Molecular diagnostic overall interpretation [Presence] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "Molecular diagnostic overall interpretation bcs 'molbiol' (molekyylibiologia) with no numeric values ; [Presence] bcs qualitative study with test_outcome N[151] ; in Blood or Tissue bcs prefix 'bm-' (Bone marrow, subsumed under Tissue) ; by Molecular genetics method bcs 'molbiol'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No generic Bone marrow molecular genetics study concept is in the candidates, and bm-molbiol may be an umbrella order code"
+        }
+      ]
+    },
+    {
+      "row_id": 6020,
+      "omop_concept_id": "3029547",
+      "omop_concept_name": "Molecular diagnostic overall interpretation [Presence] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "Molecular diagnostic overall interpretation bcs 'molbiot' (variant/typo of molbiol, molekyylibiologia) with no numeric values ; in Blood or Tissue bcs prefix 'bm-' (Bone marrow, subsumed under Tissue) ; by Molecular genetics method bcs 'molbiot'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No generic Bone marrow molecular genetics study concept is in the candidates, and bm-molbiot may be an umbrella order code"
+        }
+      ]
+    },
+    {
+      "row_id": 6021,
+      "omop_concept_id": "3036603",
+      "omop_concept_name": "Volume of Urine",
+      "reasoning": "Volume bcs 'vm' (virtsamäärä) with UNIT 'ml' and deciles [297..1100] ; of Urine bcs prefix 'cu-' (Collected urine, duration unspecified)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4014026",
+          "reason": "SNOMED Specimen volume measurement for timed urine collection explicitly captures the timed/collected aspect of 'cu-', though it lacks a target_unit"
+        }
+      ]
+    },
+    {
+      "row_id": 6022,
+      "omop_concept_id": "3036603",
+      "omop_concept_name": "Volume of Urine",
+      "reasoning": "Volume bcs 'vm' (virtsamäärä) with deciles [282..1165] matching mL ; of Urine bcs prefix 'cu-' (Collected urine, duration unspecified)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4014026",
+          "reason": "SNOMED Specimen volume measurement for timed urine collection explicitly captures the timed/collected aspect of 'cu-', though it lacks a target_unit"
+        }
+      ]
+    },
+    {
+      "row_id": 6023,
+      "omop_concept_id": "3012565",
+      "omop_concept_name": "Volume of 24 hour Urine",
+      "reasoning": "Volume bcs 'vm' (virtsamäärä) with UNIT 'ml' and deciles [1036..3031] ; of 24 hour Urine bcs prefix 'du-' (24-hour urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6024,
+      "omop_concept_id": "3012565",
+      "omop_concept_name": "Volume of 24 hour Urine",
+      "reasoning": "Volume bcs 'vmml' (virtsamäärä ml) with UNIT 'ml' and deciles [710..2900] ; of 24 hour Urine bcs prefix 'du-' (24-hour urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6025,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs 'rdw' in 'e-rdw(ko)', UNIT '%', and deciles [12..14] (RDW-CV) ; in Red Blood Cells bcs prefix 'e-' (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6026,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: 'erisopimus' in Finnish means 'special agreement/contract', an administrative or billing code with no numeric values or units.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6027,
+      "omop_concept_id": "3023884",
+      "omop_concept_name": "Cholesterol in HDL/Cholesterol.total [Mass Ratio] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL/Cholesterol.total bcs 'hdl/kol' ; [Mass Ratio] bcs UNIT '%' and deciles [21..47] ; in Serum or Plasma bcs no specimen stated in code and serum/plasma is standard for lipids",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "42868674",
+          "reason": "Finnish lipids are measured in mmol/l so [Molar ratio] is also valid, though numerically identical to mass ratio and 42868674 has target_unit /10*3 and 0 records"
+        }
+      ]
+    },
+    {
+      "row_id": 6028,
+      "omop_concept_id": "3023884",
+      "omop_concept_name": "Cholesterol in HDL/Cholesterol.total [Mass Ratio] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL/Cholesterol.total bcs 'hdl/kol' ; [Mass Ratio] bcs standard HDL/total cholesterol ratio (no unit/values on this row) ; in Serum or Plasma bcs no specimen stated in code and serum/plasma is standard for lipids",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42868674",
+          "reason": "Missing unit/values on this row; [Molar ratio] is numerically identical to mass ratio"
+        }
+      ]
+    },
+    {
+      "row_id": 6029,
+      "omop_concept_id": "3023884",
+      "omop_concept_name": "Cholesterol in HDL/Cholesterol.total [Mass Ratio] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL/Cholesterol.total bcs 'hdl/kol.' ; [Mass Ratio] bcs UNIT '%' and deciles [23..50] ; in Serum or Plasma bcs no specimen stated in code and serum/plasma is standard for lipids",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "42868674",
+          "reason": "Finnish lipids are measured in mmol/l so [Molar ratio] is also valid, though numerically identical to mass ratio and 42868674 has target_unit /10*3 and 0 records"
+        }
+      ]
+    },
+    {
+      "row_id": 6030,
+      "omop_concept_id": "3023884",
+      "omop_concept_name": "Cholesterol in HDL/Cholesterol.total [Mass Ratio] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL/Cholesterol.total bcs 'hdl/kol.' ; [Mass Ratio] bcs standard HDL/total cholesterol ratio (no unit/values on this row) ; in Serum or Plasma bcs no specimen stated in code and serum/plasma is standard for lipids",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42868674",
+          "reason": "Missing unit/values on this row; [Molar ratio] is numerically identical to mass ratio"
+        }
+      ]
+    },
+    {
+      "row_id": 6031,
+      "omop_concept_id": "3045723",
+      "omop_concept_name": "Viable cells/cells in Specimen",
+      "reasoning": "Viable cells/cells bcs 'viabil' in 'ks-viabil' (cell viability fraction, no unit/values in extract) ; in Specimen bcs 'ks-' (kantasoluvalmiste, stem cell preparation/specimen)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045702",
+          "reason": "If 'ks-' refers to peripheral blood stem cell collection, Viable cells/cells in Blood could apply"
+        }
+      ]
+    },
+    {
+      "row_id": 6032,
+      "omop_concept_id": "40767502",
+      "omop_concept_name": "Oxygen content in Mixed venous blood by calculation",
+      "reasoning": "Oxygen content bcs 'o2-vol' with UNIT '%' (vol%) and deciles [5.5..12.3] ; in Mixed venous blood bcs prefix 'mb-' (mixed venous blood) ; by calculation bcs target_unit '%' matching volume fraction in blood gas analysis",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016846",
+          "reason": "Oxygen content in Mixed venous blood has no method and higher record count (55,160), though its target_unit is mol/L rather than %"
+        }
+      ]
+    },
+    {
+      "row_id": 6033,
+      "omop_concept_id": "4071702",
+      "omop_concept_name": "Audiometric test",
+      "reasoning": "Audiometric test bcs 'audio' in 'oma-audio' (audiometry; 'oma-' prefix unclear, no values/units)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1617160",
+          "reason": "Diagnostic audiology results panel is a LOINC concept if oma-audio represents a diagnostic audiology panel"
+        }
+      ]
+    },
+    {
+      "row_id": 6034,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code 'p-pbmcbio' (Plasma + PBMC + unclear 'bio' suffix, possibly biobank sample processing or unspecified mononuclear cell assay) cannot be reliably identified as a specific measurement, and no candidate matches PBMC processing/banking or a Plasma PBMC assay.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6035,
+      "omop_concept_id": "3030793",
+      "omop_concept_name": "Esophageal manometry study",
+      "reasoning": "Esophageal manometry study bcs prefix 'pt-' (Patient study) and 'esopais' (esofaguspaine / esophageal pressure manometry)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4049641",
+          "reason": "SNOMED Esophageal manometry has 28,870 records, though LOINC is preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 6036,
+      "omop_concept_id": "3030793",
+      "omop_concept_name": "Esophageal manometry study",
+      "reasoning": "Esophageal manometry study bcs prefix 'pt-' (Patient study) and 'esozmot' (esophagus impedance + motility/manometry)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No candidate represents combined esophageal impedance and motility/manometry ('z' = impedance); 3030793 covers only manometry/motility"
+        }
+      ]
+    },
+    {
+      "row_id": 6037,
+      "omop_concept_id": "4082814",
+      "omop_concept_name": "Thoracic impedance cardiography",
+      "reasoning": "Thoracic impedance cardiography bcs prefix 'pt-' (Patient study) and 'hembio' (hemodynaaminen bioimpedanssi / hemodynamic bioimpedance)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "21490713",
+          "reason": "Transthoracic impedance is a LOINC concept, though it denotes a single impedance value rather than a hemodynamic bioimpedance study"
+        },
+        {
+          "omop_concept_id": "4098516",
+          "reason": "Impedance plethysmography if pt-hembio denotes peripheral vascular rather than thoracic impedance"
+        }
+      ]
+    },
+    {
+      "row_id": 6038,
+      "omop_concept_id": "4091138",
+      "omop_concept_name": "Speech audiometry",
+      "reasoning": "Speech audiometry bcs 'puheaudio' (puheaudiometria = speech audiometry; no LOINC speech audiometry candidate)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6039,
+      "omop_concept_id": "3026725",
+      "omop_concept_name": "Estradiol (E2) [Moles/volume] in Serum or Plasma",
+      "reasoning": "Estradiol (E2) bcs LongName 'S -Estradioli' and 'e2' ; [Moles/volume] bcs UNIT 'nmol/l' and deciles [0.07..0.97] ; in Serum or Plasma bcs prefix 's-' (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6040,
+      "omop_concept_id": "3026725",
+      "omop_concept_name": "Estradiol (E2) [Moles/volume] in Serum or Plasma",
+      "reasoning": "Estradiol (E2) bcs LongName 'S -Estradioli' and 'e2' ; [Moles/volume] bcs deciles [0.068..0.6] matching nmol/l and pos_neg_p BELOW 74% ; in Serum or Plasma bcs prefix 's-' (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6041,
+      "omop_concept_id": "3026725",
+      "omop_concept_name": "Estradiol (E2) [Moles/volume] in Serum or Plasma",
+      "reasoning": "Estradiol (E2) bcs 'estdio' (estradioli) ; [Moles/volume] bcs UNIT 'nmol/l' and deciles [0.08..0.63] ; in Serum or Plasma bcs prefix 's-' (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6042,
+      "omop_concept_id": "3026725",
+      "omop_concept_name": "Estradiol (E2) [Moles/volume] in Serum or Plasma",
+      "reasoning": "Estradiol (E2) bcs 'estdio' (estradioli) ; [Moles/volume] bcs deciles [0.1..0.5] matching nmol/l and pos_neg_p BELOW 41% ; in Serum or Plasma bcs prefix 's-' (Serum)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6043,
+      "omop_concept_id": "3026725",
+      "omop_concept_name": "Estradiol (E2) [Moles/volume] in Serum or Plasma",
+      "reasoning": "Estradiol (E2) bcs 'estdiol' (estradioli) ; [Moles/volume] bcs UNIT 'nmol/l' and deciles [0.013..0.37] ; in Serum or Plasma bcs prefix 's-' (Serum)",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "43534046",
+          "reason": "Low decile floor (0.013 nmol/l) suggests a sensitive estradiol assay, though 'herkka'/high sensitivity is not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 6044,
+      "omop_concept_id": "3026725",
+      "omop_concept_name": "Estradiol (E2) [Moles/volume] in Serum or Plasma",
+      "reasoning": "Estradiol (E2) bcs 'estdiol' (estradioli) ; [Moles/volume] bcs pos_neg_p ABOVE 2%, BELOW 81% (>50% censored numeric, SI molar units standard in Finland) ; in Serum or Plasma bcs prefix 's-' (Serum)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6045,
+      "omop_concept_id": "21491979",
+      "omop_concept_name": "Prolactin monomeric [Units/volume] in Serum or Plasma",
+      "reasoning": "Prolactin monomeric bcs 'prlbio' (bioactive/monomeric prolactin after PEG precipitation) ; [Units/volume] bcs UNIT 'mu/l' and deciles [126..1284] ; in Serum or Plasma bcs prefix 's-' (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6046,
+      "omop_concept_id": "21491979",
+      "omop_concept_name": "Prolactin monomeric [Units/volume] in Serum or Plasma",
+      "reasoning": "Prolactin monomeric bcs 'prlbio' (bioactive/monomeric prolactin) ; [Units/volume] bcs deciles [113..996] matching mU/l ; in Serum or Plasma bcs prefix 's-' (Serum)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6047,
+      "omop_concept_id": "3017281",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Electron microscopy thin sectiion",
+      "reasoning": "Microscopic observation [Identifier] bcs 'em-valu' (electron microscopy block/casting, no numeric values) ; in Tissue bcs prefix 'ts-' (Tissue) ; by Electron microscopy thin sectiion bcs 'em-valu'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044928",
+          "reason": "Microscopic observation [Identifier] in Specimen by Electron microscopy avoids assuming 'thin sectiion', though it loses the Tissue specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 6048,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code 'ts-vgh-ml' is unidentifiable: 'ts-' indicates Tissue, but 'vgh-ml' is too opaque/truncated to determine the analyte or test, and no candidate matches.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6049,
+      "omop_concept_id": "3011258",
+      "omop_concept_name": "Bilirubin.total [Presence] in Urine",
+      "reasoning": "Bilirubin.total bcs 'bil' in 'u.-bil-o' ; [Presence] bcs suffix '-o' (qualitative) and pos_neg_p POS 21%, NEG 79% ; in Urine bcs 'u.-' (Urine); no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6050,
+      "omop_concept_id": "40763791",
+      "omop_concept_name": "Oxygen content in Venous blood by calculation",
+      "reasoning": "Oxygen content bcs 'o2-vol' with UNIT '%', deciles [7..15.7], and ref range [13,18] (vol%) ; in Venous blood bcs prefix 'vb-' (Venous blood) ; by calculation bcs target_unit '%' matching volume fraction in blood gas analysis",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011648",
+          "reason": "Oxygen content in Venous blood has no method and 1,080,290 records, though its target_unit is mol/L rather than %"
+        }
+      ]
+    },
+    {
+      "row_id": 6051,
+      "omop_concept_id": "3002619",
+      "omop_concept_name": "Bacteria identified in Specimen by Culture",
+      "reasoning": "Bacteria identified bcs 'vi' (viljely) typically denotes bacterial culture when no other organism is named ; in Specimen bcs no specimen stated in 'vi' ; by Culture bcs 'vi' (viljely, UNIT 'form' is non-quantitative)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024461",
+          "reason": "Microorganism identified in Specimen by Culture is broader if 'vi' covers non-bacterial cultures"
+        }
+      ]
+    },
+    {
+      "row_id": 6052,
+      "omop_concept_id": "3002619",
+      "omop_concept_name": "Bacteria identified in Specimen by Culture",
+      "reasoning": "Bacteria identified bcs 'vi' (viljely) typically denotes bacterial culture when no other organism is named ; in Specimen bcs no specimen stated in 'vi' ; by Culture bcs 'vi' (viljely)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024461",
+          "reason": "Microorganism identified in Specimen by Culture is broader if 'vi' covers non-bacterial cultures"
+        }
+      ]
+    },
+    {
+      "row_id": 6053,
+      "omop_concept_id": "1617445",
+      "omop_concept_name": "Oxygen content in Central venous blood",
+      "reasoning": "Oxygen content bcs 'o2-vol' with UNIT '%', deciles [7.3..13.5], and ref range [13,18] ; in Central venous blood bcs prefix 'zb-' (Central blood)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT '%' (vol%, Volume/volume) does not match 1617445 target_unit mol/L; no Central venous blood Oxygen content [Volume/volume] or 'by calculation' concept is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 6054,
+      "omop_concept_id": "1617445",
+      "omop_concept_name": "Oxygen content in Central venous blood",
+      "reasoning": "Oxygen content bcs 'o2-vol' with UNIT 'vol%' ; in Central venous blood bcs prefix 'zb-' (Central blood)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT 'vol%' (Volume/volume) does not match 1617445 target_unit mol/L; no Central venous blood Oxygen content [Volume/volume] concept is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 6055,
+      "omop_concept_id": "1617445",
+      "omop_concept_name": "Oxygen content in Central venous blood",
+      "reasoning": "Oxygen content bcs 'o2-vol' ; in Central venous blood bcs prefix 'zb-' (Central blood)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Missing unit/values on this row, and 1617445 has target_unit mol/L whereas zb-o2-vol is reported in vol%"
+        }
+      ]
+    },
+    {
+      "row_id": 6056,
+      "omop_concept_id": "36305393",
+      "omop_concept_name": "Pure tone threshold audiometry panel",
+      "reasoning": "Pure tone threshold audiometry panel bcs 'äänesaudio' (äänesaudiometria = pure tone audiometry)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4091134",
+          "reason": "SNOMED Pure tone audiometry (459,010 records) does not add 'threshold' or 'panel'"
+        }
+      ]
+    },
+    {
+      "row_id": 6057,
+      "omop_concept_id": "36305393",
+      "omop_concept_name": "Pure tone threshold audiometry panel",
+      "reasoning": "Pure tone threshold audiometry panel bcs 'äänesaudiometria' (pure tone audiometry)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4091134",
+          "reason": "SNOMED Pure tone audiometry (459,010 records) does not add 'threshold' or 'panel'"
+        }
+      ]
+    }
+  ],
+  "reflection": "### Group 131 Summary\n- **Mapped cleanly (high certainty):** 24-hour urine volume (`du-vm`, `du-vmml` -> `3012565`), RDW-CV (`e-rdw(ko)` -> `3002385`), HDL/total cholesterol ratio (`-hdl/kol`, `hdl/kol` with `%` -> `3023884`), serum estradiol (`s-e2`, `s-estdio`, `s-estdiol` with values/units -> `3026725`), serum monomeric/bioactive prolactin (`s-prlbio` with `mu/l` -> `21491979`), urine qualitative bilirubin (`u.-bil-o` -> `3011258`), and speech audiometry (`puheaudio` -> `4091138`).\n- **Mapped with medium/low certainty:**\n  - Oxygen content (`ab-o2-vol`, `mb-o2-vol`, `vb-o2-vol`, `zb-o2-vol`): All report `vol%` (frequently truncated to `%` in Kanta) with reference ranges `13–23`. While LOINC offers `by calculation` (`target_unit = %`) for mixed venous (`40767502`) and venous (`40763791`), the arterial and central venous volume-fraction / `by calculation` concepts were missing from the candidate list, leaving only the `mol/L` concepts (`3017569`, `1617445`).\n  - `b-hbfvol` (`40758859` `Fetal blood [Volume] in Blood`) was identified from `vol` and `BELOW 94%` (Kleihauer-Betke fetomaternal hemorrhage volume), whereas the earlier guess (`Hemoglobin F [Volume] in Blood`) was inaccurate.\n  - `cu-vm` (`Volume of Urine` `3036603`) lacked a LOINC `Volume of Timed urine` candidate.\n  - `pt-esozmot` (`3030793` `Esophageal manometry study`) lacked a combined esophageal impedance and motility concept.\n  - `b-molbiol`, `bm-molbiol`, `bm-molbiot` (`3029547`) and `ks-viabil` (`3045723`) were mapped to the closest general LOINC concepts, though `bm-` lacked a generic bone marrow molecular study concept.\n- **Left unmapped:** `erisopimus` (6026, administrative contract code), `p-pbmcbio` (6034, unclear PBMC/biobank code with no matching candidate), and `ts-vgh-ml` (6048, unidentifiable code)."
+}

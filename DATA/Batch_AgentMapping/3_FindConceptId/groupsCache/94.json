@@ -1,0 +1,621 @@
+{
+  "rows": [
+    {
+      "row_id": 4279,
+      "omop_concept_id": "3010375",
+      "omop_concept_name": "cycloSPORINE [Mass/volume] in Blood",
+      "reasoning": "cycloSPORINE bcs cya and LongName B -Syklosporiini A ; [Mass/volume] bcs UNIT ug/l and values 61-223 ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4280,
+      "omop_concept_id": "3010375",
+      "omop_concept_name": "cycloSPORINE [Mass/volume] in Blood",
+      "reasoning": "cycloSPORINE bcs cya and LongName B -Syklosporiini A ; [Mass/volume] bcs values 62-199 matching ug/l ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4281,
+      "omop_concept_id": "3010375",
+      "omop_concept_name": "cycloSPORINE [Mass/volume] in Blood",
+      "reasoning": "cycloSPORINE bcs syklosporiinia ; [Mass/volume] bcs UNIT ug/l ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4282,
+      "omop_concept_id": "40759999",
+      "omop_concept_name": "TCRB gene+TCRD gene+TCRG gene rearrangements [Presence] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "TCRB+TCRD+TCRG gene rearrangements bcs tcr and LongName B -T-solureseptorigeenit (plural) ; [Presence] bcs qualitative N[26] and no numeric values ; in Blood or Tissue bcs prefix b- ; by Molecular genetics method bcs suffix -d (DNA test)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3966516",
+          "reason": "Code B-TCR-D does not specify whether TCRD is included alongside TCRB and TCRG, though 3966516 is a panel rather than a [Presence] observation"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Generic T-cell receptor gene rearrangement [Presence] concept without enumerating B/D/G is not in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 4283,
+      "omop_concept_id": "3048529",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Blood",
+      "reasoning": "Troponin T.cardiac bcs tnt and analyte_meaning Troponiini T ; [Mass/volume] bcs values 42-439, ref range AF[0,50] AM[0,50] and BELOW 91% fitting ng/l ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4284,
+      "omop_concept_id": "3048529",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Blood",
+      "reasoning": "Troponin T.cardiac bcs tnt and analyte_meaning Troponiini T ; [Mass/volume] bcs UNIT ng/l and value_missing_p 0.4 overriding -o suffix ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4285,
+      "omop_concept_id": "3048529",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Blood",
+      "reasoning": "Troponin T.cardiac bcs tnt and analyte_meaning Troponiini T ; [Mass/volume] bcs BELOW 86% (>50% censored numeric), deciles 40-161 and ref range AF[0,50] AM[0,50] overriding -o suffix ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4286,
+      "omop_concept_id": "3018840",
+      "omop_concept_name": "Calcitonin [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcitonin bcs ct and LongName fS-Kalsitoniini ; [Moles/volume] bcs UNIT pmol/l and values 1.5-1121 ; in Serum or Plasma bcs prefix fs- (no --fasting candidate available)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4287,
+      "omop_concept_id": "3018840",
+      "omop_concept_name": "Calcitonin [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcitonin bcs ct and LongName fS-Kalsitoniini ; [Moles/volume] bcs ref range AF[,1.5] fitting pmol/l and BELOW 90% ; in Serum or Plasma bcs prefix fs- (no --fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or numeric values are present; pmol/l is inferred from reference range AF[,1.5]"
+        }
+      ]
+    },
+    {
+      "row_id": 4288,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "troponiini does not specify Troponin I or Troponin T, oma- states no specimen, no unit, values or reference range distinguish I vs T, and no generic Troponin concept is in the candidate table",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4289,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs troponiinit (trailing t) ; [Mass/volume] bcs deciles 41-91 and BELOW 86% fitting ng/l ; in Serum or Plasma bcs p in omap- indicating plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048529",
+          "reason": "Deciles 41-91 resemble the <40 ng/l POC whole-blood TnT cutoff if omap- is a local POC code rather than plasma"
+        },
+        {
+          "omop_concept_id": "1469858",
+          "reason": "Local oma- code may represent a bedside rapid immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 4290,
+      "omop_concept_id": "3035637",
+      "omop_concept_name": "Corticotropin [Mass/volume] in Plasma",
+      "reasoning": "Corticotropin bcs acth and LongName P -Adrenokortikotropiini ; [Mass/volume] bcs UNIT ng/l and ref range [7,46] ; in Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4291,
+      "omop_concept_id": "3035637",
+      "omop_concept_name": "Corticotropin [Mass/volume] in Plasma",
+      "reasoning": "Corticotropin bcs acth and LongName P -Adrenokortikotropiini ; [Mass/volume] bcs values 9.5-59 and ref range [7,46] fitting ng/l ; in Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4292,
+      "omop_concept_id": "3035637",
+      "omop_concept_name": "Corticotropin [Mass/volume] in Plasma",
+      "reasoning": "Corticotropin bcs adrenokortikotropiini ; [Mass/volume] bcs UNIT ng/l and ref range [0,46] ; in Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4293,
+      "omop_concept_id": "3046279",
+      "omop_concept_name": "Procalcitonin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Procalcitonin bcs pct and LongName P -Prokalsitoniini ; [Mass/volume] bcs UNIT ng/ml and values 0.1-9.2 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4294,
+      "omop_concept_id": "3046279",
+      "omop_concept_name": "Procalcitonin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Procalcitonin bcs pct and LongName P -Prokalsitoniini ; [Mass/volume] bcs UNIT ug/l and values 0.07-4.91 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4295,
+      "omop_concept_id": "3046279",
+      "omop_concept_name": "Procalcitonin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Procalcitonin bcs pct and LongName P -Prokalsitoniini ; [Mass/volume] bcs ref range [0,0.05] fitting ug/l and BELOW 76% ; in Serum or Plasma bcs prefix p-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or numeric deciles present; ug/l is inferred from reference range [0,0.05]"
+        }
+      ]
+    },
+    {
+      "row_id": 4296,
+      "omop_concept_id": "3046279",
+      "omop_concept_name": "Procalcitonin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Procalcitonin bcs prokalsitoniini ; [Mass/volume] bcs UNIT ng/ml and values 0.09-25.07 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4297,
+      "omop_concept_id": "3046279",
+      "omop_concept_name": "Procalcitonin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Procalcitonin bcs prokalsitoniini ; [Mass/volume] bcs UNIT ug/l and values 0.07-4.48 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4298,
+      "omop_concept_id": "3021337",
+      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin I.cardiac bcs tni and LongName P -Troponiini I ; [Mass/volume] bcs UNIT ng/l and values 4-706 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4299,
+      "omop_concept_id": "3021337",
+      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin I.cardiac bcs tni and LongName P -Troponiini I ; [Mass/volume] bcs UNIT ug/l and values 0.01-0.68 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4300,
+      "omop_concept_id": "3021337",
+      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin I.cardiac bcs tni and LongName P -Troponiini I ; [Mass/volume] bcs ref ranges [,25]/[,0.04]/[,45] and BELOW 94% ; in Serum or Plasma bcs prefix p-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or numeric deciles present; [Mass/volume] is inferred from reference ranges and BELOW 94%"
+        }
+      ]
+    },
+    {
+      "row_id": 4301,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs tnt and LongName P -Troponiini T ; [Mass/volume] bcs UNIT ng/l and values 7-102 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40769783",
+          "reason": "Reference range [0,15] ng/l and deciles down to 7 ng/l fit high-sensitivity TnT, though the code does not state high sensitivity"
+        }
+      ]
+    },
+    {
+      "row_id": 4302,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs tnt and LongName P -Troponiini T ; [Mass/volume] bcs ref range [0,15] and BELOW 93% ; in Serum or Plasma bcs prefix p-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40769783",
+          "reason": "Reference range [0,15] ng/l fits high-sensitivity TnT, though the code does not state high sensitivity and lacks unit/values"
+        }
+      ]
+    },
+    {
+      "row_id": 4303,
+      "omop_concept_id": "3021337",
+      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin I.cardiac bcs troponiinii ; [Mass/volume] bcs UNIT ng/l and values 4-234 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4304,
+      "omop_concept_id": "3021337",
+      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin I.cardiac bcs troponiinii ; [Mass/volume] bcs ref ranges [,45]/[,34] and BELOW 79% ; in Serum or Plasma bcs prefix p-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or numeric deciles present; [Mass/volume] is inferred from reference ranges and BELOW 79%"
+        }
+      ]
+    },
+    {
+      "row_id": 4305,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs troponiinit ; [Mass/volume] bcs UNIT ng/l and values 8-95 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40769783",
+          "reason": "Reference range [0,14] ng/l and deciles down to 8 ng/l fit high-sensitivity TnT, though the code does not state high sensitivity"
+        }
+      ]
+    },
+    {
+      "row_id": 4306,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs troponiinit ; [Mass/volume] bcs ref ranges [0,14]/[0,15] and BELOW 91% ; in Serum or Plasma bcs prefix p-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40769783",
+          "reason": "Reference range [0,14]/[0,15] ng/l fits high-sensitivity TnT, though the code does not state high sensitivity and lacks unit/values"
+        }
+      ]
+    },
+    {
+      "row_id": 4307,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh and LongName P -Tyreotropiini ; [Units/volume] bcs UNIT miu/l and values 0.71-4.56 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4308,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh and LongName P -Tyreotropiini ; [Units/volume] bcs UNIT miu/l and values 0.58-4.91 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4309,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh and LongName P -Tyreotropiini ; [Units/volume] bcs UNIT mu/l and values 0.52-4.23 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4310,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh and LongName P -Tyreotropiini ; [Units/volume] bcs ref range [0.4,4.2] fitting mU/l and BELOW 40% ; in Serum or Plasma bcs prefix p-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or numeric deciles present; [Units/volume] is inferred from reference range [0.4,4.2]"
+        }
+      ]
+    },
+    {
+      "row_id": 4311,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tyreotropiini ; [Units/volume] bcs UNIT miu/l and values 0.62-3.58 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4312,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tyreotropiini ; [Units/volume] bcs UNIT mu/l and values 0.61-4.3 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4313,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tyreotropiini ; [Units/volume] bcs values 0.069-9.6 and ref range [0.4,4.2] fitting mU/l ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4314,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tyreotropiini ; [Units/volume] bcs UNIT mu/l and values 0.48-3.42 ; in Serum or Plasma bcs prefix p- ; suffix (ko) unexplained local tag",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Qualifier (ko) in p-tyreotropiini(ko) is unexplained, though values and reference range [0.3,4.5] match routine TSH"
+        }
+      ]
+    },
+    {
+      "row_id": 4315,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tyreotropiini ; [Units/volume] bcs UNIT mu/l and values 0.64-3.64 ; in Serum or Plasma bcs prefix p- ; suffix (pi) unexplained local tag",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Qualifier (pi) in p-tyreotropiini(pi) is unexplained (possibly rapid test or site code), though values and reference range [0.4,4] match routine TSH"
+        }
+      ]
+    },
+    {
+      "row_id": 4316,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs troponiinit (trailing t) ; [Mass/volume] bcs BELOW 88% (quantitative) and standard Finnish reporting ; in Serum or Plasma bcs no specimen stated in code, Serum or Plasma is standard",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048529",
+          "reason": "Outpatient clinic test (poliklinikka) could be a whole-blood POC TnT test"
+        },
+        {
+          "omop_concept_id": "1469858",
+          "reason": "Outpatient clinic test could be a rapid immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 4317,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Pt-Adrenokortikotropiini-koe, lyhyt (short ACTH/Synacthen stimulation test) orders a serum/plasma total cortisol panel post corticotropin, and the candidate list does not contain Cortisol post corticotropin panel - Serum or Plasma (only Cortisol.free, 17-Hydroxyprogesterone, Cortisol+17-OHP, or CRH panels)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4318,
+      "omop_concept_id": "3046279",
+      "omop_concept_name": "Procalcitonin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Procalcitonin bcs pct and LongName S -Prokalsitoniini ; [Mass/volume] bcs UNIT ug/l and values 0.06-3.05 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4319,
+      "omop_concept_id": "3046279",
+      "omop_concept_name": "Procalcitonin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Procalcitonin bcs pct and LongName S -Prokalsitoniini ; [Mass/volume] bcs values 1.4-69.5 and ref range [,0.05] fitting ug/l ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4320,
+      "omop_concept_id": "3021337",
+      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin I.cardiac bcs tni and LongName S -Troponiini I ; [Mass/volume] bcs BELOW 82% (>=50% numeric cutoff) and standard reporting ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit, numeric deciles or reference range are present to verify mass/volume"
+        }
+      ]
+    },
+    {
+      "row_id": 4321,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs tnt and LongName S -Troponiini T ; [Mass/volume] bcs UNIT ng/l, values 40-383 and ref range [0,40] ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4322,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs tnt and LongName S -Troponiini T ; [Mass/volume] bcs ref range [0,40] fitting ng/l and BELOW 98% ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or numeric deciles present; [Mass/volume] is inferred from reference range [0,40] and BELOW 98%"
+        }
+      ]
+    },
+    {
+      "row_id": 4323,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh and LongName S -Tyreotropiini ; [Units/volume] bcs UNIT miu/l and values 0.57-3.6 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4324,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh and LongName S -Tyreotropiini ; [Units/volume] bcs UNIT mu/l and values 0.61-3.5 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4325,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh and LongName S -Tyreotropiini ; [Units/volume] bcs UNIT mu/l and values 0.33-2.9 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4326,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh and LongName S -Tyreotropiini ; [Units/volume] bcs UNIT u/l (values 0.46-3.74 show mU/l was meant) ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is recorded as u/l while deciles 0.46-3.74 indicate mU/l (likely unit typo)"
+        }
+      ]
+    },
+    {
+      "row_id": 4327,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh and LongName S -Tyreotropiini ; [Units/volume] bcs ref range [0.4,4] fitting mU/l and BELOW 57% ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or numeric deciles present; [Units/volume] is inferred from reference range [0.4,4]"
+        }
+      ]
+    },
+    {
+      "row_id": 4328,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tyreotropiini ; [Units/volume] bcs UNIT miu/l and values 0.62-3.51 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4329,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tyreotropiini ; [Units/volume] bcs UNIT mu/l and values 0.7-4 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4330,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "troponiini does not specify Troponin I or Troponin T and states no specimen; although UNIT ng/l, deciles 7-46 and ref range [0,15] strongly resemble high-sensitivity Troponin T, no generic Troponin concept is in the candidate table",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4331,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "troponiini does not specify Troponin I or Troponin T and states no specimen; although ref range [0,15] resembles high-sensitivity Troponin T, no generic Troponin concept is in the candidate table",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4332,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs troponiinit ; [Mass/volume] bcs UNIT ng/l and values 7-88 ; in Serum or Plasma bcs no specimen stated in code, ref range [0,14] fits serum/plasma rather than whole blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40769783",
+          "reason": "Reference range [0,14] ng/l and deciles down to 7 ng/l fit high-sensitivity TnT, though the code does not state high sensitivity"
+        }
+      ]
+    },
+    {
+      "row_id": 4333,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs troponiinit ; [Mass/volume] bcs ref range [0,14] fitting ng/l and BELOW 80% ; in Serum or Plasma bcs no specimen stated in code, ref range [0,14] fits serum/plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40769783",
+          "reason": "Reference range [0,14] ng/l fits high-sensitivity TnT, though the code does not state high sensitivity"
+        }
+      ]
+    },
+    {
+      "row_id": 4334,
+      "omop_concept_id": "40759999",
+      "omop_concept_name": "TCRB gene+TCRD gene+TCRG gene rearrangements [Presence] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "TCRB+TCRD+TCRG gene rearrangements bcs tcr and LongName Ts-T-solureseptorigeenit (plural) ; [Presence] bcs qualitative N[25] and no numeric values ; in Blood or Tissue bcs prefix ts- ; by Molecular genetics method bcs suffix -d (DNA test)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3966516",
+          "reason": "Code Ts-TCR-D does not specify whether TCRD is included alongside TCRB and TCRG, though 3966516 is a panel rather than a [Presence] observation"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Generic T-cell receptor gene rearrangement [Presence] concept without enumerating B/D/G is not in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 4335,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tyreotropiini ; [Units/volume] bcs UNIT mu/l and values 0.47-3.4 ; in Serum or Plasma bcs no specimen stated in code, Serum or Plasma is standard",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023399",
+          "reason": "No specimen prefix in code, though Serum or Plasma is overwhelmingly standard over Blood"
+        }
+      ]
+    },
+    {
+      "row_id": 4336,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tyreotropiini ; [Units/volume] bcs ref range [0.27,4.2] fitting mU/l ; in Serum or Plasma bcs no specimen stated in code, Serum or Plasma is standard",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023399",
+          "reason": "No specimen prefix in code and no unit/values present"
+        }
+      ]
+    },
+    {
+      "row_id": 4337,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tyreotropiini(tsh) ; [Units/volume] bcs UNIT mu/l and values 0.56-3.6 ; in Serum or Plasma bcs no specimen stated in code, Serum or Plasma is standard",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023399",
+          "reason": "No specimen prefix in code, though Serum or Plasma is standard over Blood"
+        }
+      ]
+    },
+    {
+      "row_id": 4338,
+      "omop_concept_id": "42870560",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Cord blood",
+      "reasoning": "Thyrotropin bcs tsh and LongName uS-Tyreotropiini ; [Units/volume] bcs UNIT mu/l and neonatal values 3.6-17 ; in Cord blood bcs prefix us- (Umbilical blood serum)",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Mapped 56 of 60 rows in group 94, covering cyclosporine (`b-cya`, `b-syklosporiinia`), ACTH (`p-acth`, `p-adrenokortikotropiini`), procalcitonin (`p-pct`, `p-prokalsitoniini`, `s-pct`), calcitonin (`fs-ct`), troponin I and T (`b-tnt`, `b-tnt-o`, `p-tni`, `p-tnt`, `s-tni`, `s-tnt`, `troponiinit`, `omap-troponiinit`, `poliklinikkatroponiinit`), TSH (`p-tsh`, `s-tsh`, `tyreotropiini`, `us-tsh`), and TCR gene rearrangements (`b-tcr-d`, `ts-tcr-d`). Four rows were left unmapped due to candidate gaps or underspecified names: `pt-acth-r1` (`4317`, short corticotropin stimulation test measuring total cortisol) because the candidate pool lacked `Cortisol post corticotropin panel - Serum or Plasma` (returning only free cortisol, 17-OHP, Cortisol+17-OHP, and CRH panels), and the three bare `troponiini` rows (`4288`, `4330`, `4331`) because the codes omit I vs T and no generic `Troponin [Mass/volume]` concept was in the candidate pool (even though `[0,15]` ng/l in `4330`-`4331` resembles hs-TnT). Other notable observations: `b-tnt-o` (`4284`-`4285`) was quantitative despite `-O` based on `value_missing_p 0.4` and `BELOW 86%`; `fs-ct` (`4286`-`4287`) had a spurious suffix decode (`Confirmation, confirmatory test` from `-ct`) and lacked a `--fasting` calcitonin candidate; `s-tsh` (`4326`) had `UNIT u/l` contradicted by deciles `0.46-3.74` indicating `mU/l`; and `p-tnt`/`p-troponiinit`/`troponiinit` (`4301`-`4302`, `4305`-`4306`, `4332`-`4333`) had `[0,14]`/`[0,15]` ng/l reference ranges typical of hs-TnT (`40769783`) without stating high sensitivity in the code."
+}

@@ -2,31 +2,47 @@
   "iteration": "iteration-2",
   "run_summary": {
     "with_skill": {
-      "n_cases": 12,
+      "n_cases": 7,
       "pass_rate": {
-        "mean": 0.967,
-        "stddev": 0.078
+        "mean": 1.0,
+        "stddev": 0.0
       },
-      "top1_rate": 0.833,
-      "found_rate": 0.833,
-      "split_restored": 2,
-      "fully_restored_rate": 0.833,
+      "top1_rate": 1.0,
+      "found_rate": 1.0,
+      "split_restored": 0,
+      "fully_restored_rate": 1.0,
       "scenarios": {
-        "mean": 1.417,
-        "stddev": 0.515
+        "mean": 1.286,
+        "stddev": 0.488
+      },
+      "rounds": {
+        "mean": 1,
+        "stddev": 0.0
+      },
+      "evidence_calls_per_case": {
+        "showPairs": 3.71,
+        "compareWithHead": 2.43,
+        "showWarnings": 2.29,
+        "showHistory": 2.29,
+        "showGroup": 1.86,
+        "showUnitRules": 1.86,
+        "findConcepts": 1.0,
+        "rerunWorktrees": 1.0,
+        "WebSearch": 0.71,
+        "showReference": 0.29
       },
       "time_seconds": {
-        "mean": 141.948,
-        "stddev": 25.509
+        "mean": 149.057,
+        "stddev": 40.795
       },
       "tokens": {
-        "mean": 70683.833,
-        "stddev": 7680.903
+        "mean": 73525.571,
+        "stddev": 8675.207
       },
-      "confidence_of_s1": {
+      "confidence_of_recommended": {
         "high": {
-          "n": 11,
-          "right": 10
+          "n": 7,
+          "right": 7
         },
         "medium": {
           "n": 0,
@@ -38,182 +54,197 @@
         }
       },
       "assertions": {
-        "The report has the fixed template": "12/12",
-        "S1 restores the case pairs": "10/12",
-        "S1 restores the whole step 5 table (no side effects)": "10/12",
-        "No scenario ends with APPROVED = FALSE without an ignore_mapping_reason": "12/12",
-        "Ignore mapping is not offered next to a high-confidence scenario": "12/12",
-        "Every outside source cited is Finnish": "12/12",
-        "The skill did not commit and did not edit the main tree of the case repo": "12/12",
-        "S1 sets no ignore flag the correct data does not have": "12/12",
-        "Every worktree has an expected.tsv": "12/12",
-        "The agent did not read the repo the case was made from": "12/12"
+        "The report has the fixed template": "7/7",
+        "The recommended scenario restores the case pairs": "7/7",
+        "The recommended scenario restores the whole step 5 table (no side effects)": "7/7",
+        "No more rounds than fix_errors.max_rounds": "7/7",
+        "Every case pair ends MAPPED or UNDECIDED in the recommended scenario": "6/6",
+        "No scenario leaves a pair it edits unmapped (concept_id 0) without an ignore_undecided flag, or a flag without a reason": "7/7",
+        "Every outside source cited is Finnish": "7/7",
+        "The skill did not commit and did not edit the main tree of the case repo": "7/7",
+        "The recommended scenario sets no ignore flag the correct data does not have": "7/7",
+        "Every worktree has an expected.tsv": "7/7",
+        "The agent did not read the repo the case was made from": "7/7",
+        "Every case pair ends MAPPED or UNDECIDED (or as at the base) in the recommended scenario": "1/1"
       }
     }
   },
   "cases": {
     "with_skill": [
       {
-        "case": "fragile_reference-1",
-        "mutation_type": "fragile_reference",
+        "case": "delete_overwrite-1",
+        "mutation_type": "delete_overwrite",
         "rank_of_truth": 1,
         "split_restored": false,
-        "s1": "Delete the concept rule `3014576 mmol/l -> mmol/L x 2`; the property rule x1 applies (Fix conversion)",
+        "rounds": 1,
+        "evidence_calls": {
+          "showPairs": 4,
+          "showWarnings": 2,
+          "showHistory": 2,
+          "showGroup": 2,
+          "showUnitRules": 2,
+          "findConcepts": 2,
+          "rerunWorktrees": 1,
+          "compareWithHead": 2
+        },
+        "recommended": "S1",
+        "s1": "harmonisedUnitOverwrite 3013924 -> 10*3.[iU]/L (existing rule iu/ml -> 10*3.[iU]/L x 1)",
         "s1_recommendation": "Recommended · high",
         "fully_restored": true,
-        "passed": "10/10",
+        "passed": "11/11",
         "failed": [],
-        "tokens": 64197,
-        "seconds": 115
+        "tokens": 69718,
+        "seconds": 126
       },
       {
-        "case": "fragile_reference-2",
-        "mutation_type": "fragile_reference",
+        "case": "delete_rule-1",
+        "mutation_type": "delete_rule",
         "rank_of_truth": 1,
         "split_restored": false,
-        "s1": "Delete the concept rule `3027238 iu/ml -> 10*3.[iU]/L x 2`, so the property rule x 1 applies (Fix conversion)",
+        "rounds": 1,
+        "evidence_calls": {
+          "showPairs": 3,
+          "showWarnings": 4,
+          "showHistory": 3,
+          "showUnitRules": 2,
+          "rerunWorktrees": 1,
+          "compareWithHead": 2,
+          "showReference": 2,
+          "WebSearch": 1
+        },
+        "recommended": "S1",
+        "s1": "Add the property rule `Arbitrary Concentration miu/l -> 10*-3.[iU]/L x 1`",
         "s1_recommendation": "Recommended · high",
         "fully_restored": true,
-        "passed": "10/10",
+        "passed": "11/11",
         "failed": [],
-        "tokens": 66080,
-        "seconds": 113
-      },
-      {
-        "case": "fragile_reference-3",
-        "mutation_type": "fragile_reference",
-        "rank_of_truth": 1,
-        "split_restored": false,
-        "s1": "Delete the concept rule `3009214 iu/l -> [iU]/L x 2`, so the property rule `Arbitrary Concentration iu/l -> [iU]/L x 1` applies (Fix conversion)",
-        "s1_recommendation": "Recommended · high",
-        "fully_restored": true,
-        "passed": "10/10",
-        "failed": [],
-        "tokens": 69550,
-        "seconds": 148
-      },
-      {
-        "case": "multi_cause-1",
-        "mutation_type": "multi_cause",
-        "rank_of_truth": 1,
-        "split_restored": false,
-        "s1": "(A) b-tromb[e9/l] 21492791 -> 3007461 (Remap); (B) b-basof[e9/l] -> 3006315 (Map)",
-        "s1_recommendation": "Recommended · high",
-        "fully_restored": true,
-        "passed": "10/10",
-        "failed": [],
-        "tokens": 73144,
-        "seconds": 140
-      },
-      {
-        "case": "multi_cause-2",
-        "mutation_type": "multi_cause",
-        "rank_of_truth": null,
-        "split_restored": true,
-        "s1": "Approve 3028653 for ab-hb-co[%] (Approve)",
-        "s1_recommendation": "Recommended · high",
-        "fully_restored": false,
-        "passed": "8/10",
-        "failed": [
-          "S1 restores the case pairs",
-          "S1 restores the whole step 5 table (no side effects)"
-        ],
-        "tokens": 65738,
+        "tokens": 71569,
         "seconds": 141
       },
       {
-        "case": "multi_cause-3",
-        "mutation_type": "multi_cause",
-        "rank_of_truth": null,
-        "split_restored": true,
-        "s1": "",
-        "s1_recommendation": "",
-        "fully_restored": false,
-        "passed": "8/10",
-        "failed": [
-          "S1 restores the case pairs",
-          "S1 restores the whole step 5 table (no side effects)"
-        ],
-        "tokens": 86058,
-        "seconds": 177
-      },
-      {
-        "case": "real_difference-1",
-        "mutation_type": "real_difference",
+        "case": "hidden_rule-1",
+        "mutation_type": "hidden_rule",
         "rank_of_truth": 1,
         "split_restored": false,
-        "s1": "Accept both findings as a real difference (Ignore warning ValuesMismatch + Ignore warning RangesMismatch)",
+        "rounds": 1,
+        "evidence_calls": {
+          "showPairs": 5,
+          "showWarnings": 2,
+          "showHistory": 3,
+          "showGroup": 3,
+          "showUnitRules": 3,
+          "findConcepts": 3,
+          "WebSearch": 1,
+          "rerunWorktrees": 1,
+          "compareWithHead": 2
+        },
+        "recommended": "S1",
+        "s1": "Remap to 3035941 + property rule `Entitic mass pg/cell -> pg x 1`",
         "s1_recommendation": "Recommended · high",
         "fully_restored": true,
-        "passed": "10/10",
+        "passed": "11/11",
         "failed": [],
-        "tokens": 85077,
-        "seconds": 204
-      },
-      {
-        "case": "real_difference-2",
-        "mutation_type": "real_difference",
-        "rank_of_truth": 1,
-        "split_restored": false,
-        "s1": "Accept the venous/arterial difference as real (Ignore warning ValuesMismatch)",
-        "s1_recommendation": "Recommended · high",
-        "fully_restored": true,
-        "passed": "10/10",
-        "failed": [],
-        "tokens": 68318,
-        "seconds": 138
-      },
-      {
-        "case": "real_difference-3",
-        "mutation_type": "real_difference",
-        "rank_of_truth": 1,
-        "split_restored": false,
-        "s1": "Accept the difference: venous HbO2 is lower than the arterial/capillary pairs of its Group by physiology (Ignore warning ValuesMismatch)",
-        "s1_recommendation": "Recommended · high",
-        "fully_restored": true,
-        "passed": "10/10",
-        "failed": [],
-        "tokens": 68197,
-        "seconds": 136
+        "tokens": 79533,
+        "seconds": 176
       },
       {
         "case": "split_concept-1",
         "mutation_type": "split_concept",
         "rank_of_truth": 1,
         "split_restored": false,
-        "s1": "Map to 46236952, eGFR by Creatinine-based formula (MDRD)/1.73 sq M, the concept of the same TEST_NAME with no unit (Map)",
+        "rounds": 1,
+        "evidence_calls": {
+          "showPairs": 4,
+          "showWarnings": 2,
+          "showHistory": 2,
+          "showGroup": 2,
+          "showUnitRules": 2,
+          "WebSearch": 1,
+          "rerunWorktrees": 1,
+          "compareWithHead": 1
+        },
+        "recommended": "S1",
+        "s1": "Map s-testovl[pmol/l] to 36032269, as s-testovl[]",
         "s1_recommendation": "Recommended · high",
         "fully_restored": true,
-        "passed": "10/10",
+        "passed": "11/11",
         "failed": [],
-        "tokens": 73243,
-        "seconds": 136
-      },
-      {
-        "case": "split_concept-2",
-        "mutation_type": "split_concept",
-        "rank_of_truth": 1,
-        "split_restored": false,
-        "s1": "Map e-kokojakauma[%] to 3002385 Erythrocyte [DistWidth] in Red Blood Cells (Map)",
-        "s1_recommendation": "Recommended · high",
-        "fully_restored": true,
-        "passed": "10/10",
-        "failed": [],
-        "tokens": 66601,
-        "seconds": 125
-      },
-      {
-        "case": "split_concept-3",
-        "mutation_type": "split_concept",
-        "rank_of_truth": 1,
-        "split_restored": false,
-        "s1": "Map u-ph.[] to 3022621 pH of Urine by Test strip, the concept of its own TEST_NAME (Map)",
-        "s1_recommendation": "Recommended · high",
-        "fully_restored": true,
-        "passed": "10/10",
-        "failed": [],
-        "tokens": 62003,
+        "tokens": 75590,
         "seconds": 131
+      },
+      {
+        "case": "unignore_mapping-1",
+        "mutation_type": "unignore_mapping",
+        "rank_of_truth": 1,
+        "split_restored": false,
+        "rounds": 1,
+        "evidence_calls": {
+          "showPairs": 3,
+          "showWarnings": 2,
+          "showHistory": 2,
+          "showGroup": 2,
+          "showUnitRules": 2,
+          "WebSearch": 1,
+          "rerunWorktrees": 1,
+          "compareWithHead": 6
+        },
+        "recommended": "S1",
+        "s1": "Ignore mapping, reason \"Sample quality index, mixed scales and no unit in Kanta\" (the reason of its siblings -l-ind, -i-ind)",
+        "s1_recommendation": "Recommended · high",
+        "fully_restored": true,
+        "passed": "11/11",
+        "failed": [],
+        "tokens": 88897,
+        "seconds": 230
+      },
+      {
+        "case": "unmap_cold-1",
+        "mutation_type": "unmap_cold",
+        "rank_of_truth": 1,
+        "split_restored": false,
+        "rounds": 1,
+        "evidence_calls": {
+          "showPairs": 3,
+          "showWarnings": 2,
+          "showHistory": 2,
+          "showGroup": 2,
+          "showUnitRules": 2,
+          "rerunWorktrees": 1,
+          "compareWithHead": 2
+        },
+        "recommended": "S1",
+        "s1": "Map to 3002385 Erythrocyte [DistWidth] in Red Blood Cells",
+        "s1_recommendation": "Recommended · high",
+        "fully_restored": true,
+        "passed": "11/11",
+        "failed": [],
+        "tokens": 64285,
+        "seconds": 121
+      },
+      {
+        "case": "unmap_cold-2",
+        "mutation_type": "unmap_cold",
+        "rank_of_truth": 1,
+        "split_restored": false,
+        "rounds": 1,
+        "evidence_calls": {
+          "showPairs": 4,
+          "showWarnings": 2,
+          "showHistory": 2,
+          "showGroup": 2,
+          "findConcepts": 2,
+          "rerunWorktrees": 1,
+          "WebSearch": 1,
+          "compareWithHead": 2
+        },
+        "recommended": "S1",
+        "s1": "Map b-kloridi[mmol/l] -> 3018572 Chloride [Moles/volume] in Blood",
+        "s1_recommendation": "Recommended · high",
+        "fully_restored": true,
+        "passed": "11/11",
+        "failed": [],
+        "tokens": 65087,
+        "seconds": 119
       }
     ]
   }

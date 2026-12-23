@@ -1,0 +1,241 @@
+{
+  "rows": [
+    {
+      "row_id": 3179,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no clot firmness at 10 minutes (A10) concept for EXTEM Rotational TEG; only maximum clot firmness (3039607) is in the candidate list, which has a higher reference range than A10.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3180,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no clot firmness at 15 minutes (A15) concept for EXTEM Rotational TEG; only maximum clot firmness (3039607) is in the candidate list, which has a higher reference range than A15.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3181,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no clot firmness at 5 minutes (A5) concept for EXTEM Rotational TEG; only maximum clot firmness (3039607) is in the candidate list, which has a higher reference range than A5.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3182,
+      "omop_concept_id": "3040555",
+      "omop_concept_name": "Clot formation.extrinsic coagulation system activated [Time] in Blood by Rotational TEG",
+      "reasoning": "Clot formation.extrinsic coagulation system activated bcs extem/cft ; [Time] bcs UNIT s and ref range [34,159] ; in Blood bcs ROTEM whole-blood assay ; by Rotational TEG bcs extem",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3183,
+      "omop_concept_id": "3041111",
+      "omop_concept_name": "Clotting time.extrinsic coagulation system activated of Blood by Rotational TEG",
+      "reasoning": "Clotting time.extrinsic coagulation system activated bcs extem/ct ; [Time] bcs UNIT s and ref range [38,79] ; of Blood bcs ROTEM whole-blood assay ; by Rotational TEG bcs extem",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3184,
+      "omop_concept_id": "3039607",
+      "omop_concept_name": "Maximum clot firmness.extrinsic coagulation system activated [Length] in Blood by Rotational TEG",
+      "reasoning": "Maximum clot firmness.extrinsic coagulation system activated bcs extem/mcf ; [Length] bcs UNIT mm and ref range [50,72] ; in Blood bcs ROTEM whole-blood assay ; by Rotational TEG bcs extem",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3185,
+      "omop_concept_id": "3041105",
+      "omop_concept_name": "Maximum lysis.extrinsic coagulation system activated [Length fraction] in Blood by Rotational TEG",
+      "reasoning": "Maximum lysis.extrinsic coagulation system activated bcs extem/ml ; [Length fraction] bcs UNIT % and deciles [2..13] ; in Blood bcs ROTEM whole-blood assay ; by Rotational TEG bcs extem",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3186,
+      "omop_concept_id": "21490587",
+      "omop_concept_name": "Arterial blood temperature",
+      "reasoning": "temperature bcs temp and UNIT °c with deciles [36.5..37.7] ; in Arterial blood bcs prefix ab-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3187,
+      "omop_concept_id": "21490587",
+      "omop_concept_name": "Arterial blood temperature",
+      "reasoning": "temperature bcs temp ; in Arterial blood bcs prefix ab- ; no unit or values present in this row",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3188,
+      "omop_concept_id": "3019060",
+      "omop_concept_name": "Gas panel - Arterial blood",
+      "reasoning": "Gas panel bcs vk (verikaasu = blood gas) and value_missing_p 100 indicating panel order ; Arterial blood bcs prefix ab- ; teho (ICU) does not specify electrolytes or lactate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988420",
+          "reason": "ICU blood gas orders (teho) often bundle electrolytes with blood gases"
+        }
+      ]
+    },
+    {
+      "row_id": 3189,
+      "omop_concept_id": "21490587",
+      "omop_concept_name": "Arterial blood temperature",
+      "reasoning": "temperature bcs vktemp (blood gas temperature) ; in Arterial blood bcs prefix ab- ; no unit or values present in this row",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3190,
+      "omop_concept_id": "3039594",
+      "omop_concept_name": "Extrinsic coagulation system with fibrinolysis inhibition thromboelastography panel - Blood",
+      "reasoning": "Extrinsic coagulation system with fibrinolysis inhibition thromboelastography panel bcs aptem and value_missing_p 100 ; Blood bcs prefix b-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3191,
+      "omop_concept_id": "3041106",
+      "omop_concept_name": "Extrinsic coagulation system thromboelastography panel - Blood",
+      "reasoning": "Extrinsic coagulation system thromboelastography panel bcs extem and value_missing_p 100 ; Blood bcs prefix b-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3192,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no FIBTEM panel concept (Extrinsic coagulation system with platelet inhibition thromboelastography panel - Blood); mapping to EXTEM panel (3041106) or generic TEG panel (40770392) would lose the platelet-inhibition distinction.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3193,
+      "omop_concept_id": "3041650",
+      "omop_concept_name": "Intrinsic coagulation system with heparin inhibition thromboelastography panel - Blood",
+      "reasoning": "Intrinsic coagulation system with heparin inhibition thromboelastography panel bcs heptem and value_missing_p 100 ; Blood bcs prefix b-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870551",
+          "reason": "Generic heparinase TEG panel without specifying intrinsic activation"
+        }
+      ]
+    },
+    {
+      "row_id": 3194,
+      "omop_concept_id": "3041678",
+      "omop_concept_name": "Intrinsic coagulation system thromboelastography panel - Blood",
+      "reasoning": "Intrinsic coagulation system thromboelastography panel bcs intem and value_missing_p 100 ; Blood bcs prefix b-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3195,
+      "omop_concept_id": "40770392",
+      "omop_concept_name": "Thromboelastography panel - Blood",
+      "reasoning": "Thromboelastography panel bcs rotem and value_missing_p 100 ; Blood bcs prefix b-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3196,
+      "omop_concept_id": "40770392",
+      "omop_concept_name": "Thromboelastography panel - Blood",
+      "reasoning": "Thromboelastography panel bcs tem and value_missing_p 100 ; Blood bcs prefix b-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3197,
+      "omop_concept_id": "21490586",
+      "omop_concept_name": "Blood temperature",
+      "reasoning": "temperature bcs temp and UNIT °c with deciles [36.7..37.7] ; Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020891",
+          "reason": "Could represent general body temperature recorded alongside blood gas analysis"
+        }
+      ]
+    },
+    {
+      "row_id": 3198,
+      "omop_concept_id": "21490586",
+      "omop_concept_name": "Blood temperature",
+      "reasoning": "temperature bcs temp ; Blood bcs prefix b- ; no unit or values present in this row",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3199,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no clot firmness at 10 minutes (A10) concept for FIBTEM Rotational TEG; only maximum clot firmness (3040782) is in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3200,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no clot firmness at 15 minutes (A15) concept for FIBTEM Rotational TEG; only maximum clot firmness (3040782) is in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3201,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no clot firmness at 5 minutes (A5) concept for FIBTEM Rotational TEG; only maximum clot firmness (3040782) is in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3202,
+      "omop_concept_id": "3040782",
+      "omop_concept_name": "Maximum clot firmness.extrinsic coagulation system activated.platelets inhibited [Length] in Blood by Rotational TEG",
+      "reasoning": "Maximum clot firmness.extrinsic coagulation system activated.platelets inhibited bcs fibtem/mcf ; [Length] bcs UNIT mm and deciles [9..23] ; in Blood bcs ROTEM whole-blood assay ; by Rotational TEG bcs fibtem",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3203,
+      "omop_concept_id": "3020891",
+      "omop_concept_name": "Body temperature",
+      "reasoning": "Body temperature bcs temp with no specimen prefix ; no unit or value deciles present in this row",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21490586",
+          "reason": "Could be unprefixed blood temperature from a blood gas analyzer"
+        }
+      ]
+    },
+    {
+      "row_id": 3204,
+      "omop_concept_id": "21490769",
+      "omop_concept_name": "Venous blood temperature",
+      "reasoning": "temperature bcs temp and UNIT °c with deciles [37..37] ; Venous blood bcs prefix vb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3205,
+      "omop_concept_id": "21490769",
+      "omop_concept_name": "Venous blood temperature",
+      "reasoning": "temperature bcs temp ; Venous blood bcs prefix vb- ; no unit or values present in this row",
+      "certainty": "medium",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 71, 20 of 27 rows mapped cleanly: the EXTEM CT/CFT/MCF/ML and FIBTEM MCF parameters, the ROTEM panels (APTEM, EXTEM, HEPTEM, INTEM, ROTEM, TEM), the arterial blood gas ICU panel (`ab-vkteho`), and the blood/body temperature codes (`ab-temp`, `ab-vktemp`, `b-temp`, `vb-temp`, `temp`). Seven ROTEM rows could not be mapped because the candidate list lacked the corresponding LOINC concepts: six timed clot firmness measurements (`-extem/a5`, `-extem/a10`, `-extem/a15`, `fibtem/a5`, `fibtem/a10`, `fibtem/a15`) where only maximum clot firmness was retrieved, and the `b-fibtem` panel (`Extrinsic coagulation system with platelet inhibition thromboelastography panel - Blood`). For `ab-vkteho`, the Finnish abbreviation `vk` (verikaasu) + `teho` (ICU) was sufficient to identify an arterial blood gas panel, though local hospital panel definitions determine whether electrolytes are bundled."
+}

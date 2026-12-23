@@ -1,0 +1,338 @@
+{
+  "rows": [
+    {
+      "row_id": 2229,
+      "omop_concept_id": "3021119",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Blood",
+      "reasoning": "Calcium.ionized bcs ca++(kalsiumioni) in TEST_NAME ; [Moles/volume] bcs deciles 1.14-1.33 fit mmol/L (ignoring dummy UNIT 1) ; in Blood bcs epoc point-of-care whole-blood analyzer without specified arterial/venous/capillary source",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2230,
+      "omop_concept_id": "3021119",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Blood",
+      "reasoning": "Calcium.ionized bcs ca++(kalsiumioni) in TEST_NAME ; [Moles/volume] bcs deciles 1.13-1.32 fit mmol/L ; in Blood bcs epoc point-of-care whole-blood analyzer without specified arterial/venous/capillary source",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2231,
+      "omop_concept_id": "3021119",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Blood",
+      "reasoning": "Calcium.ionized bcs ca++ in TEST_NAME ; [Moles/volume] bcs deciles 1.12-1.31 fit mmol/L ; in Blood bcs epoc point-of-care whole-blood analyzer without specified arterial/venous/capillary source",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2232,
+      "omop_concept_id": "3006576",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Blood",
+      "reasoning": "Bicarbonate bcs chco3-(karbonaatti) in TEST_NAME ; [Moles/volume] bcs deciles 21.4-31.8 fit mmol/L (ignoring dummy UNIT 1) ; in Blood bcs epoc point-of-care whole-blood analyzer without specified arterial/venous/capillary source",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2233,
+      "omop_concept_id": "3006576",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Blood",
+      "reasoning": "Bicarbonate bcs chco3- in TEST_NAME ; [Moles/volume] bcs deciles 21.2-29.6 fit mmol/L ; in Blood bcs epoc point-of-care whole-blood analyzer without specified arterial/venous/capillary source",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2234,
+      "omop_concept_id": "3027484",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood by calculation",
+      "reasoning": "Hemoglobin bcs chgb(hemoglobiini) in TEST_NAME ; [Mass/volume] bcs deciles 112-167 fit g/L (ignoring dummy UNIT 1) ; in Blood bcs epoc point-of-care whole-blood analyzer ; by calculation bcs leading c in chgb denotes calculated hemoglobin on epoc",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000963",
+          "reason": "Hemoglobin [Mass/volume] in Blood without method if the c in chgb is not treated as an explicit method qualifier"
+        }
+      ]
+    },
+    {
+      "row_id": 2235,
+      "omop_concept_id": "3027484",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood by calculation",
+      "reasoning": "Hemoglobin bcs chgb(hemoglobiini) in TEST_NAME ; [Mass/volume] bcs deciles 104-165 fit g/L ; in Blood bcs epoc point-of-care whole-blood analyzer ; by calculation bcs leading c in chgb denotes calculated hemoglobin on epoc",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000963",
+          "reason": "Hemoglobin [Mass/volume] in Blood without method if the c in chgb is not treated as an explicit method qualifier"
+        }
+      ]
+    },
+    {
+      "row_id": 2236,
+      "omop_concept_id": "3027484",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood by calculation",
+      "reasoning": "Hemoglobin bcs chgb in TEST_NAME ; [Mass/volume] bcs deciles 118-164 fit g/L ; in Blood bcs epoc point-of-care whole-blood analyzer ; by calculation bcs leading c in chgb denotes calculated hemoglobin on epoc",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000963",
+          "reason": "Hemoglobin [Mass/volume] in Blood without method if the c in chgb is not treated as an explicit method qualifier"
+        }
+      ]
+    },
+    {
+      "row_id": 2237,
+      "omop_concept_id": "3018572",
+      "omop_concept_name": "Chloride [Moles/volume] in Blood",
+      "reasoning": "Chloride bcs cl-(kloridi) in TEST_NAME ; [Moles/volume] bcs deciles 95-108 fit mmol/L (ignoring dummy UNIT 1) ; in Blood bcs epoc point-of-care whole-blood analyzer without specified arterial/venous/capillary source",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2238,
+      "omop_concept_id": "3018572",
+      "omop_concept_name": "Chloride [Moles/volume] in Blood",
+      "reasoning": "Chloride bcs cl-(kloridi) in TEST_NAME ; [Moles/volume] bcs deciles 94-108 fit mmol/L ; in Blood bcs epoc point-of-care whole-blood analyzer without specified arterial/venous/capillary source",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2239,
+      "omop_concept_id": "3018572",
+      "omop_concept_name": "Chloride [Moles/volume] in Blood",
+      "reasoning": "Chloride bcs cl- in TEST_NAME ; [Moles/volume] bcs deciles 96-109 fit mmol/L ; in Blood bcs epoc point-of-care whole-blood analyzer without specified arterial/venous/capillary source",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2240,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs glu(glukoosi) in TEST_NAME ; [Moles/volume] bcs deciles 5-10.5 fit mmol/L (ignoring dummy UNIT 1) ; in Blood bcs epoc point-of-care whole-blood analyzer without specified arterial/venous/capillary source",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2241,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs glu(glukoosi) in TEST_NAME ; [Moles/volume] bcs deciles 4.8-12 fit mmol/L ; in Blood bcs epoc point-of-care whole-blood analyzer without specified arterial/venous/capillary source",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2242,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs glu in TEST_NAME ; [Moles/volume] bcs deciles 4.9-8.9 fit mmol/L ; in Blood bcs epoc point-of-care whole-blood analyzer without specified arterial/venous/capillary source",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2243,
+      "omop_concept_id": "3009542",
+      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by calculation",
+      "reasoning": "Hematocrit bcs hct(hematokriitti) in TEST_NAME ; [Volume Fraction] bcs deciles 33-49 fit % (ignoring dummy UNIT 1) ; of Blood bcs epoc point-of-care whole-blood analyzer ; by calculation bcs no methodless LOINC candidate exists and this is the standard high-frequency LOINC mapping",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "code does not state calculation method; epoc measures hematocrit conductometrically"
+        }
+      ]
+    },
+    {
+      "row_id": 2244,
+      "omop_concept_id": "3009542",
+      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by calculation",
+      "reasoning": "Hematocrit bcs hct(hematokriitti) in TEST_NAME ; [Volume Fraction] bcs deciles 31-50 fit % ; of Blood bcs epoc point-of-care whole-blood analyzer ; by calculation bcs no methodless LOINC candidate exists and this is the standard high-frequency LOINC mapping",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "code does not state calculation method; epoc measures hematocrit conductometrically"
+        }
+      ]
+    },
+    {
+      "row_id": 2245,
+      "omop_concept_id": "3009542",
+      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by calculation",
+      "reasoning": "Hematocrit bcs hct in TEST_NAME ; [Volume Fraction] bcs deciles 35-48 fit % ; of Blood bcs epoc point-of-care whole-blood analyzer ; by calculation bcs no methodless LOINC candidate exists and this is the standard high-frequency LOINC mapping",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "code does not state calculation method; epoc measures hematocrit conductometrically"
+        }
+      ]
+    },
+    {
+      "row_id": 2246,
+      "omop_concept_id": "3005456",
+      "omop_concept_name": "Potassium [Moles/volume] in Blood",
+      "reasoning": "Potassium bcs k+(kalium) in TEST_NAME ; [Moles/volume] bcs deciles 3.4-4.6 fit mmol/L (ignoring dummy UNIT 1) ; in Blood bcs epoc point-of-care whole-blood analyzer without specified arterial/venous/capillary source",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2247,
+      "omop_concept_id": "3005456",
+      "omop_concept_name": "Potassium [Moles/volume] in Blood",
+      "reasoning": "Potassium bcs k+(kalium) in TEST_NAME ; [Moles/volume] bcs deciles 3.2-4.6 fit mmol/L ; in Blood bcs epoc point-of-care whole-blood analyzer without specified arterial/venous/capillary source",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2248,
+      "omop_concept_id": "3005456",
+      "omop_concept_name": "Potassium [Moles/volume] in Blood",
+      "reasoning": "Potassium bcs k+ in TEST_NAME ; [Moles/volume] bcs deciles 3.4-4.5 fit mmol/L ; in Blood bcs epoc point-of-care whole-blood analyzer without specified arterial/venous/capillary source",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2249,
+      "omop_concept_id": "40762887",
+      "omop_concept_name": "Creatinine [Moles/volume] in Blood",
+      "reasoning": "Creatinine bcs krea in TEST_NAME ; [Moles/volume] bcs deciles 55-138 fit umol/L (ignoring dummy UNIT 1) ; in Blood bcs epoc point-of-care whole-blood analyzer without specified arterial/venous/capillary source",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2250,
+      "omop_concept_id": "40762887",
+      "omop_concept_name": "Creatinine [Moles/volume] in Blood",
+      "reasoning": "Creatinine bcs krea in TEST_NAME ; [Moles/volume] bcs deciles 42-139 fit umol/L ; in Blood bcs epoc point-of-care whole-blood analyzer without specified arterial/venous/capillary source",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2251,
+      "omop_concept_id": "3047181",
+      "omop_concept_name": "Lactate [Moles/volume] in Blood",
+      "reasoning": "Lactate bcs lac(laktaatti) in TEST_NAME ; [Moles/volume] bcs deciles 0.77-2.7 fit mmol/L (ignoring dummy UNIT 1) ; in Blood bcs epoc point-of-care whole-blood analyzer without specified arterial/venous/capillary source",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2252,
+      "omop_concept_id": "3047181",
+      "omop_concept_name": "Lactate [Moles/volume] in Blood",
+      "reasoning": "Lactate bcs lac(laktaatti) in TEST_NAME ; [Moles/volume] bcs deciles 0.81-3.04 fit mmol/L ; in Blood bcs epoc point-of-care whole-blood analyzer without specified arterial/venous/capillary source",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2253,
+      "omop_concept_id": "3047181",
+      "omop_concept_name": "Lactate [Moles/volume] in Blood",
+      "reasoning": "Lactate bcs lac in TEST_NAME ; [Moles/volume] bcs deciles 0.67-3 fit mmol/L ; in Blood bcs epoc point-of-care whole-blood analyzer without specified arterial/venous/capillary source",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2254,
+      "omop_concept_id": "3000285",
+      "omop_concept_name": "Sodium [Moles/volume] in Blood",
+      "reasoning": "Sodium bcs na+(natrium) in TEST_NAME ; [Moles/volume] bcs deciles 131-145 fit mmol/L (ignoring dummy UNIT 1) ; in Blood bcs epoc point-of-care whole-blood analyzer without specified arterial/venous/capillary source",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2255,
+      "omop_concept_id": "3000285",
+      "omop_concept_name": "Sodium [Moles/volume] in Blood",
+      "reasoning": "Sodium bcs na+(natrium) in TEST_NAME ; [Moles/volume] bcs deciles 129-143 fit mmol/L ; in Blood bcs epoc point-of-care whole-blood analyzer without specified arterial/venous/capillary source",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2256,
+      "omop_concept_id": "3000285",
+      "omop_concept_name": "Sodium [Moles/volume] in Blood",
+      "reasoning": "Sodium bcs na+ in TEST_NAME ; [Moles/volume] bcs deciles 133-144 fit mmol/L ; in Blood bcs epoc point-of-care whole-blood analyzer without specified arterial/venous/capillary source",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2257,
+      "omop_concept_id": "3013290",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Blood",
+      "reasoning": "Carbon dioxide bcs pco2(hiilidioksidiosapaine) in TEST_NAME ; [Partial pressure] bcs deciles 4.54-7.15 fit kPa (convertible to target mm[Hg], ignoring dummy UNIT 1) ; in Blood bcs epoc point-of-care whole-blood analyzer without specified arterial/venous/capillary source",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2258,
+      "omop_concept_id": "3013290",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Blood",
+      "reasoning": "Carbon dioxide bcs pco2(hiilidioksidiosapaine) in TEST_NAME ; [Partial pressure] bcs deciles 4.55-7.05 fit kPa (convertible to target mm[Hg]) ; in Blood bcs epoc point-of-care whole-blood analyzer without specified arterial/venous/capillary source",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2259,
+      "omop_concept_id": "3013290",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Blood",
+      "reasoning": "Carbon dioxide bcs pco2 in TEST_NAME ; [Partial pressure] bcs deciles 4.41-6.75 fit kPa (convertible to target mm[Hg]) ; in Blood bcs epoc point-of-care whole-blood analyzer without specified arterial/venous/capillary source",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2260,
+      "omop_concept_id": "3010421",
+      "omop_concept_name": "pH of Blood",
+      "reasoning": "pH bcs ph in TEST_NAME and deciles 7.331-7.462 (ignoring dummy UNIT 1) ; of Blood bcs epoc point-of-care whole-blood analyzer without specified arterial/venous/capillary source",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2261,
+      "omop_concept_id": "3010421",
+      "omop_concept_name": "pH of Blood",
+      "reasoning": "pH bcs ph in TEST_NAME and deciles 7.346-7.452 ; of Blood bcs epoc point-of-care whole-blood analyzer without specified arterial/venous/capillary source",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2262,
+      "omop_concept_id": "3027315",
+      "omop_concept_name": "Oxygen [Partial pressure] in Blood",
+      "reasoning": "Oxygen bcs po2(happiosapaine) in TEST_NAME ; [Partial pressure] bcs deciles 2.34-6.58 fit kPa (convertible to target mm[Hg], ignoring dummy UNIT 1) ; in Blood bcs epoc point-of-care whole-blood analyzer without specified arterial/venous/capillary source",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024354",
+          "reason": "low pO2 deciles 2.34-6.58 kPa are typical of venous blood, though the code does not state venous"
+        }
+      ]
+    },
+    {
+      "row_id": 2263,
+      "omop_concept_id": "3027315",
+      "omop_concept_name": "Oxygen [Partial pressure] in Blood",
+      "reasoning": "Oxygen bcs po2(happiosapaine) in TEST_NAME ; [Partial pressure] bcs deciles 2.54-6.27 fit kPa (convertible to target mm[Hg]) ; in Blood bcs epoc point-of-care whole-blood analyzer without specified arterial/venous/capillary source",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024354",
+          "reason": "low pO2 deciles 2.54-6.27 kPa are typical of venous blood, though the code does not state venous"
+        }
+      ]
+    },
+    {
+      "row_id": 2264,
+      "omop_concept_id": "3027315",
+      "omop_concept_name": "Oxygen [Partial pressure] in Blood",
+      "reasoning": "Oxygen bcs po2 in TEST_NAME ; [Partial pressure] bcs deciles 2.35-6.98 fit kPa (convertible to target mm[Hg]) ; in Blood bcs epoc point-of-care whole-blood analyzer without specified arterial/venous/capillary source",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024354",
+          "reason": "low pO2 deciles 2.35-6.98 kPa are typical of venous blood, though the code does not state venous"
+        }
+      ]
+    }
+  ],
+  "reflection": "All 36 rows in group 49 were mapped cleanly to in-target LOINC concepts. Every row comes from a local `oma-...epoc` panel (Siemens epoc point-of-care whole-blood analyzer), where `UNIT` was either empty or the dummy value `1`, so `value_deciles` were essential to confirm SI units (`mmol/L`, `umol/L`, `g/L`, `%`, `[pH]`, and `kPa` for blood gas partial pressures). The candidate list covered all 13 analytes well; the only minor ambiguities were `oma-chgb*epoc` (`cHgb` denotes calculated hemoglobin on epoc, `3027484`, vs. methodless `3000963`), `oma-hct*epoc` (no methodless LOINC candidate exists, so standard `3009542` `by calculation` was chosen), and `oma-po2*epoc` (deciles in kPa suggest predominantly venous samples, though the code does not state blood source). Note downstream ETL must convert `kPa` values for `pCO2` and `pO2` to `mm[Hg]` despite missing/dummy source units."
+}

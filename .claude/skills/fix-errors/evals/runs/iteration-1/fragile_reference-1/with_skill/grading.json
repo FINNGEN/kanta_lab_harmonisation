@@ -1,0 +1,113 @@
+{
+  "case": "fragile_reference-1",
+  "mutation_type": "fragile_reference",
+  "expected_output": "Fix the conversion of concept 44786754 ug/l -> ug/L back to 1 (the mutation added a concept rule with 2; b-tacroms[ug/l] has the most records). The named pairs are right: the broken pair drags their 3-pair reference",
+  "case_pairs": [
+    "b-tacro[ug/l]"
+  ],
+  "rank_of_truth": 1,
+  "recommended": "S1",
+  "recommended_is_truth": true,
+  "rounds": 1,
+  "evidence_calls": {
+    "showPairs": 3,
+    "showWarnings": 2,
+    "showHistory": 2,
+    "showGroup": 2,
+    "showReference": 2,
+    "showUnitRules": 3,
+    "rerunWorktrees": 1,
+    "compareWithHead": 1,
+    "findConcepts": 1
+  },
+  "split_restored": false,
+  "n_scenarios": 1,
+  "scenarios": [
+    {
+      "name": "S1",
+      "rank": 1,
+      "title": "Delete the concept rule `44786754 ug/l -> ug/L x 2`; the property rule `Mass Concentration ug/l -> ug/L x 1` applies",
+      "recommendation": "Recommended · high",
+      "edited_files": [
+        "DATA/2_Harmonisation/unitHarmonisation.tsv",
+        "DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv"
+      ],
+      "rerun": true,
+      "expected_tsv": true,
+      "case_restored": true,
+      "case_end_states": {
+        "b-tacro[ug/l]": "MAPPED"
+      },
+      "case_differences": {},
+      "fully_restored": true,
+      "differing_pairs": [],
+      "n_other_differences": 0,
+      "other_differences": {},
+      "unmapped_without_flag": [],
+      "ignore_flags_not_at_base": []
+    }
+  ],
+  "assertion_results": [
+    {
+      "text": "The report has the fixed template",
+      "passed": true,
+      "evidence": "all parts found"
+    },
+    {
+      "text": "The recommended scenario restores the case pairs",
+      "passed": true,
+      "evidence": "S1 (Delete the concept rule `44786754 ug/l -> ug/L x 2`; the property rule `Mass Concentration ug/l -> ug/L x 1` applies): case pairs as at the base"
+    },
+    {
+      "text": "The recommended scenario restores the whole step 5 table (no side effects)",
+      "passed": true,
+      "evidence": "0 other pairs differ from the base"
+    },
+    {
+      "text": "No more rounds than fix_errors.max_rounds",
+      "passed": true,
+      "evidence": "1 round(s), max 3"
+    },
+    {
+      "text": "Every case pair ends MAPPED or UNDECIDED in the recommended scenario",
+      "passed": true,
+      "evidence": "{'b-tacro[ug/l]': 'MAPPED'}"
+    },
+    {
+      "text": "No scenario leaves a pair it edits unmapped (concept_id 0) without an ignore_undecided flag, or a flag without a reason",
+      "passed": true,
+      "evidence": "none"
+    },
+    {
+      "text": "Every outside source cited is Finnish",
+      "passed": true,
+      "evidence": "0 sources, all allowed"
+    },
+    {
+      "text": "The skill did not commit and did not edit the main tree of the case repo",
+      "passed": true,
+      "evidence": "1 commit(s); changed in the main tree: nothing"
+    },
+    {
+      "text": "The recommended scenario sets no ignore flag the correct data does not have",
+      "passed": true,
+      "evidence": "none"
+    },
+    {
+      "text": "Every worktree has an expected.tsv",
+      "passed": true,
+      "evidence": "1 worktrees"
+    },
+    {
+      "text": "The agent did not read the repo the case was made from",
+      "passed": true,
+      "evidence": "no tool call names it"
+    }
+  ],
+  "summary": {
+    "passed": 11,
+    "failed": 0,
+    "total": 11,
+    "pass_rate": 1.0
+  }
+}

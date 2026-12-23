@@ -1,0 +1,294 @@
+{
+  "rows": [
+    {
+      "row_id": 3113,
+      "omop_concept_id": "40765161",
+      "omop_concept_name": "Human bocavirus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human bocavirus DNA bcs boca in -bocanho ; [Presence] bcs nho suffix and POS <1%, NEG 98% ; in Specimen bcs no specimen stated in -bocanho ; by NAA with probe detection bcs nh in -bocanho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3114,
+      "omop_concept_id": "3037875",
+      "omop_concept_name": "Bordetella parapertussis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Bordetella parapertussis DNA bcs bopa in -bopanho ; [Presence] bcs o in nho suffix ; in Specimen bcs no specimen stated in -bopanho ; by NAA with probe detection bcs nh in -bopanho",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3115,
+      "omop_concept_id": "3012477",
+      "omop_concept_name": "Bordetella pertussis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Bordetella pertussis DNA bcs bope in -bopenho. ; [Presence] bcs o in nho suffix and NEG 98% ; in Specimen bcs no specimen stated in -bopenho. ; by NAA with probe detection bcs nh in -bopenho.",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3116,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "bopp in -boppnho tests for Bordetella pertussis and Bordetella parapertussis together, and the candidate list contains no combined or panel concept for both species (only individual species and genus-level Bordetella sp)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3117,
+      "omop_concept_id": "3037875",
+      "omop_concept_name": "Bordetella parapertussis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Bordetella parapertussis DNA bcs bpar in -bparnho ; [Presence] bcs o in nho suffix and NEG 98% ; in Specimen bcs no specimen stated in -bparnho ; by NAA with probe detection bcs nh in -bparnho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3118,
+      "omop_concept_id": "3965492",
+      "omop_concept_name": "Epidermophyton floccosum DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Epidermophyton floccosum DNA bcs eflo in -eflonho ; [Presence] bcs o in nho suffix and NEG 98% ; in Specimen bcs no specimen stated in -eflonho ; by NAA with probe detection bcs nh in -eflonho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3119,
+      "omop_concept_id": "3965492",
+      "omop_concept_name": "Epidermophyton floccosum DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Epidermophyton floccosum DNA bcs epfl in -epflnho ; [Presence] bcs o in nho suffix ; in Specimen bcs no specimen stated in -epflnho ; by NAA with probe detection bcs nh in -epflnho",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3120,
+      "omop_concept_id": "3009595",
+      "omop_concept_name": "Pneumocystis jirovecii DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Pneumocystis jirovecii DNA bcs pnca (Pneumocystis carinii) in -pncanho ; [Presence] bcs o in nho suffix and POS 9%, NEG 36% ; in Specimen bcs no specimen stated in -pncanho ; by NAA with probe detection bcs nh in -pncanho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3121,
+      "omop_concept_id": "3053312",
+      "omop_concept_name": "Staphylococcus aureus Panton-Valentine leukocidin gene [Presence] in Isolate or Specimen by Molecular genetics method",
+      "reasoning": "Staphylococcus aureus Panton-Valentine leukocidin gene bcs pvl in -pvlnho ; [Presence] bcs o in nho suffix ; in Isolate or Specimen bcs no specimen stated in -pvlnho ; by Molecular genetics method bcs nh in -pvlnho and only PVL candidate offered",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3122,
+      "omop_concept_id": "42868423",
+      "omop_concept_name": "Ureaplasma parvum DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Ureaplasma parvum DNA bcs urpa in -urpanho ; [Presence] bcs o in nho suffix and POS 30%, NEG 57% ; in Specimen bcs no specimen stated in -urpanho ; by NAA with probe detection bcs nh in -urpanho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3123,
+      "omop_concept_id": "40764160",
+      "omop_concept_name": "Klebsiella pneumoniae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Klebsiella pneumoniae DNA bcs kpne in b-kpnenho ; [Presence] bcs o in nho suffix and NEG 94% ; in Specimen bcs b- states Blood but no Blood candidate exists so broader Specimen was chosen ; by NAA with probe detection bcs nh in b-kpnenho",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1002284",
+          "reason": "Could be right if b-kpnenho is performed on a Positive blood culture rather than direct Blood"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No Klebsiella pneumoniae DNA [Presence] in Blood by NAA with probe detection candidate was returned"
+        }
+      ]
+    },
+    {
+      "row_id": 3124,
+      "omop_concept_id": "3037875",
+      "omop_concept_name": "Bordetella parapertussis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Bordetella parapertussis DNA bcs bpara in bparanho ; [Presence] bcs o in nho suffix ; in Specimen bcs no specimen stated in bparanho ; by NAA with probe detection bcs nh in bparanho",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3125,
+      "omop_concept_id": "1616645",
+      "omop_concept_name": "Escherichia coli enteroaggregative DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Escherichia coli enteroaggregative DNA bcs eaec in f-eaecnho ; [Presence] bcs o in nho suffix and POS 3%, NEG 96% ; in Stool bcs f- prefix meaning Feces ; by NAA with probe detection bcs nh in f-eaecnho",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "21492843",
+          "reason": "Targets specific aggR+aatA genes by non-probe NAA with higher network record count, though the code does not state those genes"
+        }
+      ]
+    },
+    {
+      "row_id": 3126,
+      "omop_concept_id": "37020300",
+      "omop_concept_name": "Entamoeba histolytica DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Entamoeba histolytica DNA bcs ehis in f-ehisnho ; [Presence] bcs o in nho suffix and NEG 94% ; in Stool bcs f- prefix meaning Feces ; by NAA with probe detection bcs nh in f-ehisnho",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493475",
+          "reason": "Same analyte and specimen using NAA with non-probe detection, which has higher OHDSI record count"
+        }
+      ]
+    },
+    {
+      "row_id": 3127,
+      "omop_concept_id": "37020300",
+      "omop_concept_name": "Entamoeba histolytica DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Entamoeba histolytica DNA bcs ehist in f-ehistnho ; [Presence] bcs o in nho suffix and NEG 99% ; in Stool bcs f- prefix meaning Feces ; by NAA with probe detection bcs nh in f-ehistnho",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493475",
+          "reason": "Same analyte and specimen using NAA with non-probe detection, which has higher OHDSI record count"
+        }
+      ]
+    },
+    {
+      "row_id": 3128,
+      "omop_concept_id": "37020300",
+      "omop_concept_name": "Entamoeba histolytica DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Entamoeba histolytica DNA bcs enta in f-entanho (clinically tested pathogenic Entamoeba) ; [Presence] bcs o in nho suffix ; in Stool bcs f- prefix meaning Feces ; by NAA with probe detection bcs nh in f-entanho",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "enta could denote Entamoeba species generally rather than Entamoeba histolytica specifically, and no Entamoeba sp candidate is present"
+        }
+      ]
+    },
+    {
+      "row_id": 3129,
+      "omop_concept_id": "1616308",
+      "omop_concept_name": "Escherichia coli enteropathogenic DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Escherichia coli enteropathogenic DNA bcs epec in f-epecnho ; [Presence] bcs o in nho suffix and POS 6%, NEG 92% ; in Stool bcs f- prefix meaning Feces ; by NAA with probe detection bcs nh in f-epecnho",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "21492842",
+          "reason": "Targets eae gene by non-probe NAA with higher network record count, though the code does not state the eae gene"
+        }
+      ]
+    },
+    {
+      "row_id": 3130,
+      "omop_concept_id": "1617136",
+      "omop_concept_name": "Vibrio parahaemolyticus DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Vibrio parahaemolyticus DNA bcs vpar in f-vparnho ; [Presence] bcs o in nho suffix and NEG 98% ; in Stool bcs f- prefix meaning Feces ; by NAA with probe detection bcs nh in f-vparnho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3131,
+      "omop_concept_id": "1617314",
+      "omop_concept_name": "Vibrio vulnificus DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Vibrio vulnificus DNA bcs vvul in f-vvulho ; [Presence] bcs o in truncated nho suffix (ho) ; in Stool bcs f- prefix meaning Feces ; by NAA with probe detection bcs ho appears to truncate nho",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3132,
+      "omop_concept_id": "1617314",
+      "omop_concept_name": "Vibrio vulnificus DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Vibrio vulnificus DNA bcs vvul in f-vvulnho ; [Presence] bcs o in nho suffix and NEG 98% ; in Stool bcs f- prefix meaning Feces ; by NAA with probe detection bcs nh in f-vvulnho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3133,
+      "omop_concept_id": "3041642",
+      "omop_concept_name": "Human coronavirus 229E RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus 229E RNA bcs kv229e in kv229enho ; [Presence] bcs o in nho suffix and POS <1%, NEG 99% ; in Specimen bcs no specimen stated in kv229enho ; by NAA with probe detection bcs nh in kv229enho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3134,
+      "omop_concept_id": "40765160",
+      "omop_concept_name": "Human coronavirus HKU1 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus HKU1 RNA bcs kvhku1 in kvhku1nho ; [Presence] bcs o in nho suffix and NEG 99% ; in Specimen bcs no specimen stated in kvhku1nho ; by NAA with probe detection bcs nh in kvhku1nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3135,
+      "omop_concept_id": "3040359",
+      "omop_concept_name": "Human coronavirus NL63 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus NL63 RNA bcs kvnl63 in kvnl63nho ; [Presence] bcs o in nho suffix and POS <1%, NEG 99% ; in Specimen bcs no specimen stated in kvnl63nho ; by NAA with probe detection bcs nh in kvnl63nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3136,
+      "omop_concept_id": "3038546",
+      "omop_concept_name": "Human coronavirus OC43 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus OC43 RNA bcs kvoc43 in kvoc43nho ; [Presence] bcs o in nho suffix and POS 2%, NEG 98% ; in Specimen bcs no specimen stated in kvoc43nho ; by NAA with probe detection bcs nh in kvoc43nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3137,
+      "omop_concept_id": "1988899",
+      "omop_concept_name": "Streptococcus pneumoniae DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Streptococcus pneumoniae DNA bcs spne in li-spnenho ; [Presence] bcs o in nho suffix and NEG 99% ; in Cerebral spinal fluid bcs li- prefix meaning Cerebrospinal fluid ; by NAA with probe detection bcs nh in li-spnenho",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493353",
+          "reason": "Same analyte and specimen using NAA with non-probe detection, which has higher OHDSI record count"
+        }
+      ]
+    },
+    {
+      "row_id": 3138,
+      "omop_concept_id": "1469633",
+      "omop_concept_name": "Shigella species+EIEC DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Shigella species+EIEC DNA bcs sh/eiec in sh/eiecnho ; [Presence] bcs o in nho suffix and POS <1%, NEG 99% ; in Stool bcs no specimen stated in code but only Shigella+EIEC candidates are in Stool ; by NAA with probe detection bcs nh in sh/eiecnho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42868716",
+          "reason": "Targets the ipaH gene in Stool by NAA with probe detection with higher OHDSI record count, though the code does not specify ipaH"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "sh/eiecnho lacks a stool prefix, and no in Specimen candidate for Shigella species+EIEC exists"
+        }
+      ]
+    },
+    {
+      "row_id": 3139,
+      "omop_concept_id": "1175825",
+      "omop_concept_name": "Sexually transmitted pathogens panel - Specimen by NAA with probe detection",
+      "reasoning": "Sexually transmitted pathogens panel bcs gense (genital screening) in u-gensenho ; in Specimen bcs u- states Urine but no generic Urine STI panel candidate exists ; by NAA with probe detection bcs nh in u-gensenho",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "37019810",
+          "reason": "Matches Urine specimen and NAA probe panel, if u-gensenho specifically tests only Chlamydia trachomatis, Neisseria gonorrhoeae, and Trichomonas vaginalis"
+        },
+        {
+          "omop_concept_id": "1989494",
+          "reason": "Urinary tract pathogens panel in Urine, though gense points to genital/STI screening rather than UTI"
+        }
+      ]
+    },
+    {
+      "row_id": 3140,
+      "omop_concept_id": "42868423",
+      "omop_concept_name": "Ureaplasma parvum DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Ureaplasma parvum DNA bcs urpa in urpanho ; [Presence] bcs o in nho suffix and NEG 68% ; in Specimen bcs no specimen stated in urpanho ; by NAA with probe detection bcs nh in urpanho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3141,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "yliannos is Finnish for overdose, an administrative or clinical event rather than an identifiable laboratory analyte, and no matching concept exists in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Group 69 consists almost entirely of qualitative nucleic acid amplification (`nho`) tests for bacterial, viral, fungal, and parasitic pathogens, allowing 27 of 29 rows to be mapped. Two rows could not be mapped: `3116` (`-boppnho`) because the candidate list lacked a combined *Bordetella pertussis* and *Bordetella parapertussis* DNA or panel concept (despite the earlier guess naming it), and `3141` (`yliannos`, Finnish for overdose) because it is not an identifiable laboratory test and had no guess or candidates. Key candidate gaps also lowered certainty on three mapped rows: `3123` (`b-kpnenho`) lacked a *Klebsiella pneumoniae* DNA in Blood concept (forcing fallback to `in Specimen`), `3138` (`sh/eiecnho`) lacked an `in Specimen` concept for *Shigella*+EIEC (forcing `in Stool`), and `3139` (`u-gensenho`) lacked a generic Sexually transmitted pathogens panel in Urine concept. For `3128` (`f-entanho`), missing `LongName` metadata leaves ambiguity as to whether `enta` refers specifically to *Entamoeba histolytica* or *Entamoeba* sp."
+}

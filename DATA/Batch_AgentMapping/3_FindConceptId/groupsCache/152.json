@@ -1,0 +1,304 @@
+{
+  "rows": [
+    {
+      "row_id": 6847,
+      "omop_concept_id": "40761025",
+      "omop_concept_name": "Borrelia burgdorferi C6 Ab [Presence] in Serum",
+      "reasoning": "Borrelia burgdorferi C6 Ab bcs TEST_NAME contains borreliaburgdorferi,c6vasta-aineet ; [Presence] bcs pos_neg_p has POS 12%, NEG 8% with no ABOVE/BELOW and test_outcome has A[78] ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031270",
+          "reason": "Evidence_level is name only and pos_neg_p covers 20% of records, so quantitative index units could be used in the remaining records"
+        },
+        {
+          "omop_concept_id": "3033987",
+          "reason": "Quantitative immunoassay form if C6 antibody index values are reported numerically without units"
+        }
+      ]
+    },
+    {
+      "row_id": 6848,
+      "omop_concept_id": "3016888",
+      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgG Ab bcs TEST_NAME contains borreliaburgdorferi,iggvasta-aineet ; [Units/volume] bcs pos_neg_p has ABOVE 2%, BELOW 48% (50% limit-censored numeric results) ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020518",
+          "reason": "pos_neg_p also shows NEG 30%, so some laboratories may report this code qualitatively"
+        }
+      ]
+    },
+    {
+      "row_id": 6849,
+      "omop_concept_id": "3008230",
+      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgM Ab bcs TEST_NAME contains borreliaburgdorferi,igmvasta-aineet ; [Units/volume] bcs pos_neg_p has BELOW 44% indicating quantitative results censored at a detection limit and test_outcome N[25] ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021623",
+          "reason": "pos_neg_p has NEG 33% and BELOW 44% is just under 50%, so qualitative Presence is plausible"
+        }
+      ]
+    },
+    {
+      "row_id": 6850,
+      "omop_concept_id": "3004072",
+      "omop_concept_name": "Borrelia burgdorferi Ab [Presence] in Serum",
+      "reasoning": "Borrelia burgdorferi Ab bcs TEST_NAME contains borreliaburgdorferi,jatkotutkimus (follow-up confirmatory test for Borrelia) ; [Presence] bcs pos_neg_p has POS 2% and no ABOVE/BELOW ; in Serum bcs s- prefix and prefix_meaning Serum ; no method chosen bcs jatkotutkimus does not explicitly state immunoblot",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024784",
+          "reason": "jatkotutkimus is a confirmatory follow-up study which may be reported as an interpretation"
+        },
+        {
+          "omop_concept_id": "3007442",
+          "reason": "Finnish Borrelia confirmatory testing is commonly performed by IgG+IgM immunoblot, though the code does not state it"
+        }
+      ]
+    },
+    {
+      "row_id": 6851,
+      "omop_concept_id": "3004072",
+      "omop_concept_name": "Borrelia burgdorferi Ab [Presence] in Serum",
+      "reasoning": "Borrelia burgdorferi Ab bcs TEST_NAME contains borreliaburgdorferi,vasta-aineet ; [Presence] bcs total Borrelia antibody screening in Finland is typically qualitative and no unit or values are present ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025090",
+          "reason": "No unit or pos_neg_p is available, so quantitative Units/volume cannot be excluded"
+        }
+      ]
+    },
+    {
+      "row_id": 6852,
+      "omop_concept_id": "3004072",
+      "omop_concept_name": "Borrelia burgdorferi Ab [Presence] in Serum",
+      "reasoning": "Borrelia burgdorferi Ab bcs TEST_NAME contains borreliaburgdorferi,vasta-aineet(lyme) ; [Presence] bcs total Borrelia antibody screening is typically qualitative and no unit or values are present ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025090",
+          "reason": "No unit or pos_neg_p is available, so quantitative Units/volume cannot be excluded"
+        }
+      ]
+    },
+    {
+      "row_id": 6853,
+      "omop_concept_id": "3004072",
+      "omop_concept_name": "Borrelia burgdorferi Ab [Presence] in Serum",
+      "reasoning": "Borrelia burgdorferi Ab bcs TEST_NAME contains borreliaburgdorferi,vasta-aineet,jatkotutkim ; [Presence] bcs confirmatory antibody test without units or values ; in Serum bcs s- prefix and prefix_meaning Serum ; no method chosen bcs jatkotutkim does not state immunoblot",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3007442",
+          "reason": "Confirmatory Borrelia antibody testing is often performed by IgG+IgM immunoblot, though the code omits the method"
+        },
+        {
+          "omop_concept_id": "3024784",
+          "reason": "Follow-up confirmatory test may be reported as an antibody interpretation"
+        }
+      ]
+    },
+    {
+      "row_id": 6854,
+      "omop_concept_id": "3020518",
+      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Presence] in Serum",
+      "reasoning": "Borrelia burgdorferi IgG Ab bcs TEST_NAME contains borreliaburgdorferii,iggvasta-aineet ; [Presence] bcs pos_neg_p shows NEG 79% with 0% ABOVE/BELOW and test_outcome N[74] ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016888",
+          "reason": "NEG is 79% (just below 80%), so quantitative Units/volume could exist in the remaining records"
+        }
+      ]
+    },
+    {
+      "row_id": 6855,
+      "omop_concept_id": "3021623",
+      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Presence] in Serum",
+      "reasoning": "Borrelia burgdorferi IgM Ab bcs TEST_NAME contains borreliaburgdorferii,igmvasta-aineet ; [Presence] bcs pos_neg_p shows NEG 77% with 0% ABOVE/BELOW and test_outcome N[74] ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008230",
+          "reason": "NEG is 77% (just below 80%), so quantitative Units/volume is possible if remaining records are numeric"
+        }
+      ]
+    },
+    {
+      "row_id": 6856,
+      "omop_concept_id": "3004072",
+      "omop_concept_name": "Borrelia burgdorferi Ab [Presence] in Serum",
+      "reasoning": "Borrelia burgdorferi Ab bcs TEST_NAME contains borreliaburgdorferii,vasta-aineet ; [Presence] bcs total Borrelia antibody screening is typically qualitative and test_outcome has N[62] with no units or values ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025090",
+          "reason": "No unit or pos_neg_p is available, so quantitative Units/volume cannot be excluded"
+        }
+      ]
+    },
+    {
+      "row_id": 6857,
+      "omop_concept_id": "40759843",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear Ab bcs TEST_NAME contains sjögreninsyndroma,a(ro),vasta-aineet ; [Presence] bcs pos_neg_p is POS 5%, NEG 95% ; in Serum bcs s- prefix and prefix_meaning Serum ; by Immunoblot bcs TEST_NAME ends in truncated ,immun",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015154",
+          "reason": "Because ,immun is truncated, leaving out the method avoids assuming immunoblot over immunoassay"
+        },
+        {
+          "omop_concept_id": "3019633",
+          "reason": "Truncated ,immun could theoretically stand for immunoassay rather than immunoblot"
+        }
+      ]
+    },
+    {
+      "row_id": 6858,
+      "omop_concept_id": "3023939",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear Ab bcs TEST_NAME contains sjögreninsyndroma,a(ro)-vasta-aineet ; [Units/volume] bcs pos_neg_p has ABOVE 2%, BELOW 21% with 0% POS/NEG and Finnish SS-A antibodies are reported in U/ml ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015154",
+          "reason": "Evidence_level is name only and ABOVE+BELOW is 23%, so qualitative reporting is possible if unrecorded"
+        }
+      ]
+    },
+    {
+      "row_id": 6859,
+      "omop_concept_id": "3041067",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear 52kD Ab [Units/volume] in Serum",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear 52kD Ab bcs TEST_NAME contains sjögreninsyndroma,a(ro52)-vasta-aineet ; [Units/volume] bcs pos_neg_p has ABOVE 3%, BELOW 16% with 0% POS/NEG and test_outcome N[508];A[44] ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766175",
+          "reason": "Ro52 antibodies are sometimes reported qualitatively on immunoblot if the remaining records lack numeric values"
+        }
+      ]
+    },
+    {
+      "row_id": 6860,
+      "omop_concept_id": "3041423",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear 60kD Ab [Units/volume] in Serum",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear 60kD Ab bcs TEST_NAME contains sjögreninsyndroma,a(ro60)-vasta-aineet ; [Units/volume] bcs pos_neg_p has ABOVE 3%, BELOW 18% with 0% POS/NEG and test_outcome N[531];A[49] ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40762107",
+          "reason": "Ro60 antibodies are sometimes reported qualitatively on immunoblot if the remaining records lack numeric values"
+        }
+      ]
+    },
+    {
+      "row_id": 6861,
+      "omop_concept_id": "40759844",
+      "omop_concept_name": "Sjogrens syndrome-B extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Sjogrens syndrome-B extractable nuclear Ab bcs TEST_NAME contains sjögreninsyndroma,b(la),vasta-aineet ; [Presence] bcs immunoblot tests are reported qualitatively ; in Serum bcs s- prefix and prefix_meaning Serum ; by Immunoblot bcs TEST_NAME ends in truncated ,immun",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008914",
+          "reason": "Because ,immun is truncated and no pos_neg_p is shown, the methodless Presence concept is safer if the truncation is uncertain"
+        },
+        {
+          "omop_concept_id": "3005307",
+          "reason": "Truncated ,immun could stand for immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 6862,
+      "omop_concept_id": "3027450",
+      "omop_concept_name": "Sjogrens syndrome-B extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Sjogrens syndrome-B extractable nuclear Ab bcs TEST_NAME contains sjögreninsyndroma,b(la)-vasta-aineet ; [Units/volume] bcs pos_neg_p has BELOW 22% with 0% POS/NEG and test_outcome N[100] ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008914",
+          "reason": "Evidence_level is name only and BELOW is 22%, so qualitative reporting is possible"
+        }
+      ]
+    },
+    {
+      "row_id": 6863,
+      "omop_concept_id": "3023939",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear Ab bcs TEST_NAME contains sjögreninsyndromaavasta-aineet ; [Units/volume] bcs pos_neg_p has BELOW 7% with 0% POS/NEG and Finnish SS-A assays report U/ml ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015154",
+          "reason": "Evidence_level is name only and BELOW is only 7%, so qualitative Presence is possible"
+        }
+      ]
+    },
+    {
+      "row_id": 6864,
+      "omop_concept_id": "3027450",
+      "omop_concept_name": "Sjogrens syndrome-B extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Sjogrens syndrome-B extractable nuclear Ab bcs TEST_NAME contains sjögreninsyndromabvasta-aineet ; [Units/volume] bcs pos_neg_p has BELOW 7% with 0% POS/NEG and Finnish SS-B assays report U/ml ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008914",
+          "reason": "Evidence_level is name only and BELOW is only 7%, so qualitative Presence is possible"
+        }
+      ]
+    },
+    {
+      "row_id": 6865,
+      "omop_concept_id": "3023939",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear Ab bcs TEST_NAME s-ssaab and LongName S -Sjögrenin syndroma, A (Ro)-vasta-aineet ; [Units/volume] bcs UNIT u/ml, value_deciles [0.6..149] and reference_ranges AF[,7] AM[,7] ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6866,
+      "omop_concept_id": "3023939",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear Ab bcs TEST_NAME s-ssaab and LongName S -Sjögrenin syndroma, A (Ro)-vasta-aineet ; [Units/volume] bcs value_deciles [0.4..105], reference_ranges [,7], and pos_neg_p ABOVE 10%, BELOW 44% ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6867,
+      "omop_concept_id": "3027450",
+      "omop_concept_name": "Sjogrens syndrome-B extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Sjogrens syndrome-B extractable nuclear Ab bcs TEST_NAME s-ssbab and LongName S -Sjögrenin syndroma, B (La)-vasta-aineet ; [Units/volume] bcs UNIT u/ml, value_deciles [0.5..150] and reference_ranges AF[,7] AM[,7] ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6868,
+      "omop_concept_id": "3027450",
+      "omop_concept_name": "Sjogrens syndrome-B extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Sjogrens syndrome-B extractable nuclear Ab bcs TEST_NAME s-ssbab and LongName S -Sjögrenin syndroma, B (La)-vasta-aineet ; [Units/volume] bcs value_deciles [0.4..71], reference_ranges [,7], and pos_neg_p ABOVE 2%, BELOW 47% ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6869,
+      "omop_concept_id": "3027450",
+      "omop_concept_name": "Sjogrens syndrome-B extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Sjogrens syndrome-B extractable nuclear Ab bcs TEST_NAME contains sjögreninsyndroma,b(la)vasta-aineet ; [Units/volume] bcs pos_neg_p has BELOW 18% with 0% POS/NEG and Finnish SS-B assays report U/ml ; in Serum bcs TEST_NAME ends in ,seerumista",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008914",
+          "reason": "Evidence_level is name only and BELOW is 18%, so qualitative Presence is possible"
+        }
+      ]
+    }
+  ],
+  "reflection": "All 23 rows in group 152 (10 *Borrelia burgdorferi* antibody rows and 13 Sjögren syndrome SS-A/Ro and SS-B/La antibody rows) could be mapped to in-target LOINC concepts. The strongest mappings (`high` certainty) were `s-ssaab` (rows 6865–6866) and `s-ssbab` (rows 6867–6868), where `LongName`, `u/ml` units or `value_deciles`, `[,7]` reference ranges, and `ABOVE`/`BELOW` shares agreed. Several rows (`s-borreliaburgdorferi,jatkotutkimus` and `s-borreliaburgdorferi,vasta-aineet,jatkotutkim`, rows 6850 and 6853) had earlier guesses that assumed `by Immunoblot`, even though `jatkotutkimus` only means follow-up/confirmatory test and the candidate list lacked a generic `Borrelia burgdorferi Ab [Presence] in Serum by Immunoblot`; these were mapped conservatively to the methodless `Borrelia burgdorferi Ab [Presence] in Serum` (`3004072`) with alternatives noted. Similarly, the source `TEST_NAME` strings appear truncated around 44–46 characters (e.g. `,immun` in rows 6857 and 6861, `,jatkotutkim` in row 6853), which introduces uncertainty about whether `immun` was `immunoblot` or `immunoassay` (settled towards `Immunoblot` for row 6857 by `POS 5%, NEG 95%`). Many `Borrelia` rows had mixed `NEG` and `BELOW` percentages in `pos_neg_p` (rows 6848–6849) with `value_missing_p` = 100, reflecting laboratory reporting of censored numeric cutoffs alongside qualitative flags."
+}

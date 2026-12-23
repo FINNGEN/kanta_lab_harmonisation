@@ -1,0 +1,89 @@
+{
+  "rows": [
+    {
+      "row_id": 11796,
+      "loinc_name_guess": "Surgical pathology study"
+    },
+    {
+      "row_id": 11797,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Skin by Light microscopy"
+    },
+    {
+      "row_id": 11798,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Tissue by Light microscopy"
+    },
+    {
+      "row_id": 11799,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Tissue by Light microscopy"
+    },
+    {
+      "row_id": 11800,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Tissue by Light microscopy"
+    },
+    {
+      "row_id": 11801,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Tissue by Light microscopy"
+    },
+    {
+      "row_id": 11802,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Tissue by Light microscopy"
+    },
+    {
+      "row_id": 11803,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Skin by Light microscopy"
+    },
+    {
+      "row_id": 11804,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Skin by Light microscopy"
+    },
+    {
+      "row_id": 11805,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Mouth by Light microscopy"
+    },
+    {
+      "row_id": 11806,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Tissue by Light microscopy"
+    },
+    {
+      "row_id": 11807,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Tissue by Special stain"
+    },
+    {
+      "row_id": 11808,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Tissue by Light microscopy"
+    },
+    {
+      "row_id": 11809,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Tissue by Light microscopy"
+    },
+    {
+      "row_id": 11810,
+      "loinc_name_guess": "Surgical pathology study"
+    },
+    {
+      "row_id": 11811,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Tissue by Light microscopy"
+    },
+    {
+      "row_id": 11812,
+      "loinc_name_guess": "Surgical pathology study"
+    },
+    {
+      "row_id": 11813,
+      "loinc_name_guess": "Surgical pathology study"
+    },
+    {
+      "row_id": 11814,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Tissue by Light microscopy"
+    },
+    {
+      "row_id": 11815,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Tissue by Light microscopy"
+    },
+    {
+      "row_id": 11816,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Tissue by Electron microscopy"
+    }
+  ],
+  "reflection": "All 21 rows in this group are anatomic/surgical pathology histology orders (`evidence_level` = `name`, 100% missing numeric values because pathology results are narrative/diagnostic). A key ambiguity is that Finnish laboratory codes split histological tissue examinations into billing/workload tiers by specimen count and size (e.g., `1-3biopsiaa`, `1-3pientänäytepurkkia`, `4taiusea`, `pieni`, `suppealei`, `laajaleik`, `makropreparaatti`), distinctions that LOINC does not model. In addition, LOINC splits pathology concepts between document/study terms (`Surgical pathology study` / `Pathology report`) and observation terms (`Microscopic observation [Identifier] in Tissue by Light microscopy`), so search queries must balance capturing specific specimens (`Skin`, `Mouth`, `Tissue`) and methods (`Special stain`, `Electron microscopy`) against retrieving general surgical pathology report concepts. Several local names are also truncated (`laajaleik`, `suppealei`, `suppeaprepar`, `histologinentutkimus4`, leading hyphen in `-kudosnäytteenhistologinentutkimus,makropreparaatti`) or lack specimen prefixes (`ihottumanäytteenhistologinentutkimus`, `suunnäytteenhistologinentutkimus`). Knowing whether downstream mapping targets LOINC pathology document codes or microscopic observation codes would resolve the main systematic ambiguity here."
+}

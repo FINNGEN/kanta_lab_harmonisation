@@ -1,0 +1,137 @@
+{
+  "rows": [
+    {
+      "row_id": 10119,
+      "loinc_name_guess": "Kt/V [Ratio] by Daugirdas formula"
+    },
+    {
+      "row_id": 10120,
+      "loinc_name_guess": "t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript/control transcript [Ratio] in Blood by Molecular genetics method"
+    },
+    {
+      "row_id": 10121,
+      "loinc_name_guess": "t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript in Blood by Molecular genetics method"
+    },
+    {
+      "row_id": 10122,
+      "loinc_name_guess": "t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript in Blood by Molecular genetics method"
+    },
+    {
+      "row_id": 10123,
+      "loinc_name_guess": "t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript in Blood by Molecular genetics method"
+    },
+    {
+      "row_id": 10124,
+      "loinc_name_guess": "Basophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 10125,
+      "loinc_name_guess": "Basophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 10126,
+      "loinc_name_guess": "CBC W Differential panel - Blood"
+    },
+    {
+      "row_id": 10127,
+      "loinc_name_guess": "CBC W Differential panel - Blood"
+    },
+    {
+      "row_id": 10128,
+      "loinc_name_guess": "CBC W Differential panel - Blood"
+    },
+    {
+      "row_id": 10129,
+      "loinc_name_guess": "t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript in Bone marrow by Molecular genetics method"
+    },
+    {
+      "row_id": 10130,
+      "loinc_name_guess": "inv(16)(p13.1;q22)(MYH11,CBFB) fusion transcript in Bone marrow by Molecular genetics method"
+    },
+    {
+      "row_id": 10131,
+      "loinc_name_guess": "Body plethysmography panel"
+    },
+    {
+      "row_id": 10132,
+      "loinc_name_guess": "Hematocrit [Volume Fraction] of Blood"
+    },
+    {
+      "row_id": 10133,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 10134,
+      "loinc_name_guess": "Creatinine [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 10135,
+      "loinc_name_guess": "Chronic kidney disease risk [Interpretation]"
+    },
+    {
+      "row_id": 10136,
+      "loinc_name_guess": "Chronic kidney disease risk [Interpretation]"
+    },
+    {
+      "row_id": 10137,
+      "loinc_name_guess": "Hemolysis, icterus and lipemia panel - Serum or Plasma"
+    },
+    {
+      "row_id": 10138,
+      "loinc_name_guess": "Peak expiratory flow"
+    },
+    {
+      "row_id": 10139,
+      "loinc_name_guess": "Actigraphy panel"
+    },
+    {
+      "row_id": 10140,
+      "loinc_name_guess": "Actigraphy panel"
+    },
+    {
+      "row_id": 10141,
+      "loinc_name_guess": "Electromyography guidance for botulinum toxin injection"
+    },
+    {
+      "row_id": 10142,
+      "loinc_name_guess": "Electromyography guidance for botulinum toxin injection"
+    },
+    {
+      "row_id": 10143,
+      "loinc_name_guess": "Lipid panel - Serum or Plasma"
+    },
+    {
+      "row_id": 10144,
+      "loinc_name_guess": "Levetiracetam [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 10145,
+      "loinc_name_guess": "Tricyclic antidepressants [Presence] in Urine"
+    },
+    {
+      "row_id": 10146,
+      "loinc_name_guess": "KRAS gene targeted mutation analysis in Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 10147,
+      "loinc_name_guess": "NRAS gene targeted mutation analysis in Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 10148,
+      "loinc_name_guess": "CBC W Differential panel - Blood"
+    },
+    {
+      "row_id": 10149,
+      "loinc_name_guess": "Tricyclic antidepressants [Presence] in Urine"
+    },
+    {
+      "row_id": 10150,
+      "loinc_name_guess": "Tricyclic antidepressants [Presence] in Urine"
+    },
+    {
+      "row_id": 10151,
+      "loinc_name_guess": "Polysomnography panel"
+    }
+  ],
+  "reflection": "Several specific ambiguities and data quirks appeared in this group: (1) Under `b-tvk` (rows 10124-10125), small subsets of records arrive with `%` and `e9/l` units and reference ranges (`[0,1]` and `[0.01,0.09]`) matching basophils, indicating single differential components reported under the panel code; however, the 90th percentile of `40%` in row 10124 suggests multiple different differential cell types may be mixed under that same code/unit pair. (2) Row 10120 carries a non-standard unit `form` for `b-bcr-qr`, likely representing a structured report/form rather than a true physical unit, while the LongName specifies a quantitative test. (3) Several entries are procedures, physiological studies, or risk scores rather than laboratory analytes (`pt-enmgbo1/2`, `pt-aktig`, `bodypl`, `uniapneatutkimus(yöpolygrafia)`, `pef-kotiseuranta`, `krooninenmunuaistenvajaatoimintariski`), and text-only/categorical result samples would be helpful to confirm whether `näyteenlaatu,lipehemoikte,advia` and the CKD risk rows are reported as structured panels or single summary strings."
+}

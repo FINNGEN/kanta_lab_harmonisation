@@ -1,0 +1,668 @@
+{
+  "rows": [
+    {
+      "row_id": 9919,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "aikuistyypindiabetes,vuosikontrolli is a clinical annual checkup bundle for type 2 diabetes rather than a laboratory measurement, and no candidate matches.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9920,
+      "omop_concept_id": "4151768",
+      "omop_concept_name": "Pack years",
+      "reasoning": "Pack years bcs TEST_NAME askivuosia means pack-years and value_deciles 0 to 30 fit smoking pack-years while UNIT u/24h is contradicted by the name and values",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "903650",
+          "reason": "Cigarettes pack-years smoked during life is more specific to cigarettes, though askivuosia does not explicitly name cigarettes and record_count is 0"
+        }
+      ]
+    },
+    {
+      "row_id": 9921,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-pseudomonasaeruginosa indicates qualitative Pseudomonas aeruginosa in Blood (NEG 96%), but all Blood candidates add unstated DNA, NAA with probe or non-probe detection, and Positive blood culture qualifiers.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9922,
+      "omop_concept_id": "3036472",
+      "omop_concept_name": "Blood group antibodies identified in Serum or Plasma",
+      "reasoning": "Blood group antibodies identified bcs TEST_NAME punasoluvasta-aineidentunnistus means red cell antibody identification ; in Serum or Plasma bcs standard blood bank specimen despite b- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9923,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-stenotrophomonasmaltophilia indicates Stenotrophomonas maltophilia in Blood, but candidates only offer DNA by NAA in Positive blood culture, multidrug resistant culture, or a specimenless culture concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9924,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs analyte_meaning Veriryhmavasta-aineet, seulonta ; [Presence] bcs suffix -o and NEG 89% ; in Serum or Plasma bcs standard blood bank specimen despite b- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9925,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "biopseerum is too ambiguous to identify a specific laboratory analyte and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9926,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs TEST_NAME c-reakt.prot ; [Mass/volume] bcs BELOW 58% indicates quantitative assay and Finnish CRP is reported in mg/L ; in Serum or Plasma bcs standard CRP specimen though no specimen is stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Serum, Plasma or Blood covers whole blood if oma refers to a point-of-care test, though record_count is 0"
+        }
+      ]
+    },
+    {
+      "row_id": 9927,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs TEST_NAME crp ; [Mass/volume] bcs UNIT mg/l and value_deciles 5 to 45 ; in Serum or Plasma bcs standard plain CRP concept as no capillary specimen or rapid method is stated in crpvastaanotolla",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469985",
+          "reason": "Serum, Plasma or Blood by Rapid immunoassay could fit an outpatient office test (vastaanotolla), though the method is not stated and record_count is 0"
+        },
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Serum, Plasma or Blood covers whole-blood office testing if not serum/plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 9928,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs TEST_NAME crp ; [Mass/volume] bcs value_deciles 6 to 56 and BELOW 40% match mg/L ; in Serum or Plasma bcs standard plain CRP concept as no capillary specimen or rapid method is stated in crpvastaanotolla",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469985",
+          "reason": "Serum, Plasma or Blood by Rapid immunoassay could fit an outpatient office test (vastaanotolla), though not stated in code"
+        },
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Serum, Plasma or Blood covers whole-blood office testing if not serum/plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 9929,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "diabeetikonvuosikontrolli is a clinical annual checkup code for diabetes rather than a laboratory measurement, and no candidate matches.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9930,
+      "omop_concept_id": "3023030",
+      "omop_concept_name": "Cortisol Free [Moles/time] in 24 hour Urine",
+      "reasoning": "Cortisol Free bcs LongName dU-Kortisoli, vapaa and suffix -v ; [Moles/time] bcs UNIT nmol/24h and reference_ranges 30 to 144 ; in 24 hour Urine bcs prefix du- and prefix_meaning 24-hour urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9931,
+      "omop_concept_id": "3023030",
+      "omop_concept_name": "Cortisol Free [Moles/time] in 24 hour Urine",
+      "reasoning": "Cortisol Free bcs LongName dU-Kortisoli, vapaa and suffix -v ; [Moles/time] bcs value_deciles 25 to 221 and reference_ranges 30 to 144 matching nmol/24h ; in 24 hour Urine bcs prefix du-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9932,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs TEST_NAME ekg,hoitoyksikonottama names an ECG without specifying 12 leads",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "12 lead EKG panel is standard for care-unit ECGs clinically, though 12-lead is not stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 9933,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs TEST_NAME ekgasiakkaanottama names an ECG taken by the client without specifying 12 leads",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9934,
+      "omop_concept_id": "3003327",
+      "omop_concept_name": "Ova and parasites identified in Stool by Light microscopy",
+      "reasoning": "Ova and parasites identified bcs TEST_NAME parasiitit(madot,madonmunat,toukat) and NEG 74% ; in Stool bcs prefix f- ; by Light microscopy bcs no methodless Stool O&P candidate exists and microscopy adds least",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020389",
+          "reason": "by Concentration has higher record_count (1.96M) and is standard in stool O&P preparation, though not stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 9935,
+      "omop_concept_id": "3009471",
+      "omop_concept_name": "Fatty acids.nonesterified [Moles/volume] in Serum or Plasma",
+      "reasoning": "Fatty acids.nonesterified bcs LongName fS-Rasvahapot, vapaat and ffa ; [Moles/volume] bcs UNIT mmol/l and value_deciles 0.17 to 0.9 ; in Serum or Plasma bcs prefix fs- (fasting qualifier omitted as no plain fasting candidate exists)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9936,
+      "omop_concept_id": "1761868",
+      "omop_concept_name": "Lipid panel - Serum or Plasma",
+      "reasoning": "Lipid panel bcs TEST_NAME lipidit,paketti(kol,hdl,trigly,ldl) ; in Serum or Plasma bcs prefix fs- (fasting qualifier and direct LDL not stated/available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010946",
+          "reason": "Lipid 1996 panel - Serum or Plasma has 483,130 records, though 1996 is not stated in code"
+        },
+        {
+          "omop_concept_id": "40760809",
+          "reason": "Lipid panel with direct LDL - Serum or Plasma has 919,580 records, though direct LDL is not stated"
+        }
+      ]
+    },
+    {
+      "row_id": 9937,
+      "omop_concept_id": "40768797",
+      "omop_concept_name": "Stomach Pathology biopsy report",
+      "reasoning": "Stomach bcs gastroskopia ; Pathology biopsy report bcs koepalat (biopsy specimens)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "648335",
+          "reason": "Histopathological diagnosis Stomach Endoscopy matches gastroscopy biopsies closely, though in_target is FALSE"
+        },
+        {
+          "omop_concept_id": "3045178",
+          "reason": "Pathology report final diagnosis is widely used (247k records) if site-specific concept is not desired"
+        }
+      ]
+    },
+    {
+      "row_id": 9938,
+      "omop_concept_id": "3013502",
+      "omop_concept_name": "Oxygen saturation in Blood",
+      "reasoning": "Oxygen saturation bcs TEST_NAME happisaturaatio ; in Blood bcs no arterial blood specimen or pulse oximetry method is stated in happisaturaatiovastaanotolla",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40762499",
+          "reason": "Oxygen saturation in Arterial blood by Pulse oximetry is clinically typical for an office saturation measurement (vastaanotolla), though not stated in code"
+        }
+      ]
+    },
+    {
+      "row_id": 9939,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "ikar.paketti(lipa,s-gt,s-alat,fs-gluk,pvk) bundles lipid panel, GGT, ALT, fasting glucose, and CBC; no candidate panel covers all components.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9940,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "ikariski,trisomia does not specify which trisomy (21, 18, or 13) is assessed, and candidates only offer specific trisomy 21, 18, or 13 risk concepts.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9941,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "keuhkoahtaumatautiriski(tupakoivilla) is a COPD risk assessment in smokers, whereas candidates only offer COPD screening or COPD symptom questionnaires.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9942,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "keuhkoahtaumatautiriski(tupakoivilla),vertailu is a COPD risk comparison, whereas candidates only offer COPD screening or COPD symptom questionnaires.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9943,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "keuhkosyopariski(tupakoivilla) is a lung cancer risk assessment in smokers, whereas candidates only offer specific named calculators (QCancer, PLCOm2012, MyLungRisk) not stated in the code.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9944,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "keuhkosyopariski(tupakoivilla),vertailu is a lung cancer risk comparison, whereas candidates only offer specific named calculators (QCancer, PLCOm2012, MyLungRisk) not stated in the code.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9945,
+      "omop_concept_id": "646837",
+      "omop_concept_name": "Histopathological diagnosis Colon Endoscopy",
+      "reasoning": "Histopathological diagnosis bcs koepalat (biopsies) ; Colon Endoscopy bcs kolonoskopia ; chosen despite in_target FALSE because no in_target colon biopsy concept is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045178",
+          "reason": "Pathology report final diagnosis is in_target TRUE, though it omits colon endoscopy"
+        }
+      ]
+    },
+    {
+      "row_id": 9946,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "lisavastaus,patologia is a pathology addendum/additional report with no matching addendum concept in the candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9947,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs TEST_NAME osastonottamaekg names an ECG taken by the ward without specifying 12 leads",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "12 lead EKG panel is standard for ward ECGs clinically, though 12-lead is not stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 9948,
+      "omop_concept_id": "3042943",
+      "omop_concept_name": "Fatty acid essential (C12-C22) panel - Serum or Plasma",
+      "reasoning": "Fatty acid essential (C12-C22) panel bcs LongName P -Rasvahapot, valttamattomat and value_missing_p 100 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9949,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs TEST_NAME psa ; [Mass/volume] bcs UNIT ug/l and value_deciles 0.007 to 0.046 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9950,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs TEST_NAME psa ; [Mass/volume] bcs BELOW 100% confirms quantitative assay and ug/L is standard in Finland ; in Serum or Plasma bcs prefix p-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9951,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs TEST_NAME psa ; [Mass/volume] bcs value_deciles 0.016 to 0.47 matching ug/L ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9952,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs TEST_NAME psavapaanosuustotaalista, UNIT %, and value_deciles 10 to 36 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9953,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs punasoluvasta-aineet with POS 4% and NEG 96% typical of screening ; [Presence] bcs POS/NEG ; in Serum or Plasma bcs prefix p-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9954,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs LongName P -Punasoluvasta-aineet, seulonta (kval) ; [Presence] bcs suffix -o and (kval) while UNIT estimate is ignored as a low-share artifact ; in Serum or Plasma bcs prefix p-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9955,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs LongName P -Punasoluvasta-aineet, seulonta (kval) ; [Presence] bcs suffix -o, (kval), and POS 3%/NEG 65% ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9956,
+      "omop_concept_id": "3018418",
+      "omop_concept_name": "pH of Serum or Plasma",
+      "reasoning": "pH bcs TEST_NAME paastoplasmanph and value_deciles 7.3 to 7.45 ; of Serum or Plasma bcs plasman (fasting qualifier omitted as no fasting pH candidate exists)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9957,
+      "omop_concept_id": "3018418",
+      "omop_concept_name": "pH of Serum or Plasma",
+      "reasoning": "pH bcs TEST_NAME paastoseeruminph and value_deciles 7.35 to 7.45 ; of Serum or Plasma bcs seerumin (fasting qualifier omitted as no fasting pH candidate exists)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9958,
+      "omop_concept_id": "3003327",
+      "omop_concept_name": "Ova and parasites identified in Stool by Light microscopy",
+      "reasoning": "Ova and parasites identified bcs TEST_NAME parasiitit...(alkuelaintenkystat,madot,madonmunat,toukat) and NEG 77% ; in Stool bcs ulosteesta ; by Light microscopy bcs no methodless Stool O&P candidate exists and microscopy adds least",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020389",
+          "reason": "by Concentration has higher record_count (1.96M) and is standard in stool O&P preparation, though not stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 9959,
+      "omop_concept_id": "4087260",
+      "omop_concept_name": "Peak expiratory flow rate",
+      "reasoning": "Peak expiratory flow rate bcs TEST_NAME pef-seurantavastaanotolla with numeric values present in 39% of records",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4106714",
+          "reason": "Peak expiratory flow measurement (3.37M records) could fit the monitoring/procedure framing of pef-seuranta"
+        }
+      ]
+    },
+    {
+      "row_id": 9960,
+      "omop_concept_id": "3018418",
+      "omop_concept_name": "pH of Serum or Plasma",
+      "reasoning": "pH bcs TEST_NAME ph and value_deciles 7.37 to 7.45 ; of Serum or Plasma bcs seerumista",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9961,
+      "omop_concept_id": "3018418",
+      "omop_concept_name": "pH of Serum or Plasma",
+      "reasoning": "pH bcs TEST_NAME ph, value_deciles 7.37 to 7.47, and reference_ranges 7.35 to 7.45 ; of Serum or Plasma bcs seerumista",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9962,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs TEST_NAME psa-vapaa/totaali-suhde, UNIT %, and value_deciles 8 to 40 ; in Serum or Plasma bcs plasmasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9963,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs TEST_NAME psa-vapaa/totaali-suhde (% standard in Finland though unit is absent) ; in Serum or Plasma bcs plasmasta",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055410",
+          "reason": "Pure mass fraction if reported as a decimal fraction rather than percentage, though 0 records"
+        }
+      ]
+    },
+    {
+      "row_id": 9964,
+      "omop_concept_id": "3039443",
+      "omop_concept_name": "Prostate specific Ag panel - Serum or Plasma",
+      "reasoning": "Prostate specific Ag panel bcs TEST_NAME psatotaali+vapaa and value_missing_p 100 ; in Serum or Plasma bcs standard specimen for PSA though not stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9965,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs TEST_NAME psavapaanjatotaalinsuhde (% standard in Finland) ; in Serum or Plasma bcs standard specimen though not stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055410",
+          "reason": "Pure mass fraction if reported as a decimal fraction rather than percentage"
+        }
+      ]
+    },
+    {
+      "row_id": 9966,
+      "omop_concept_id": "40768440",
+      "omop_concept_name": "Muscle Pathology biopsy report",
+      "reasoning": "Muscle bcs LongName Pt-Lihasbiopsia ; Pathology biopsy report bcs biopsia and NEG 92%",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032885",
+          "reason": "Biopsy [Interpretation] in Muscle Narrative is an alternative if reported strictly as narrative interpretation"
+        }
+      ]
+    },
+    {
+      "row_id": 9967,
+      "omop_concept_id": "4089159",
+      "omop_concept_name": "Grip strength",
+      "reasoning": "Grip strength bcs TEST_NAME puristusvoima literally means grip strength (no unit or values present)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9968,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "rasvahappoprofiili (UNIT paketti) is a generic fatty acid panel without specifying specimen (serum/plasma vs erythrocytes) or subtype (comprehensive C8-C26 vs essential vs omega-3/6 vs very long chain); no plain Fatty acids panel candidate exists.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9969,
+      "omop_concept_id": "1761868",
+      "omop_concept_name": "Lipid panel - Serum or Plasma",
+      "reasoning": "Lipid panel bcs TEST_NAME rasvapaketti(6027fp-lipidit) ; in Serum or Plasma bcs fp- (fasting qualifier omitted as no fasting lipid panel candidate exists)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010946",
+          "reason": "Lipid 1996 panel - Serum or Plasma has 483,130 records, though 1996 is not stated"
+        },
+        {
+          "omop_concept_id": "40760809",
+          "reason": "Lipid panel with direct LDL - Serum or Plasma has 919,580 records, though direct LDL is not stated"
+        }
+      ]
+    },
+    {
+      "row_id": 9970,
+      "omop_concept_id": "1761868",
+      "omop_concept_name": "Lipid panel - Serum or Plasma",
+      "reasoning": "Lipid panel bcs TEST_NAME rasvapaketti(fp-lipidit) ; in Serum or Plasma bcs fp- (fasting qualifier omitted as no fasting lipid panel candidate exists)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010946",
+          "reason": "Lipid 1996 panel - Serum or Plasma has 483,130 records, though 1996 is not stated"
+        },
+        {
+          "omop_concept_id": "40760809",
+          "reason": "Lipid panel with direct LDL - Serum or Plasma has 919,580 records, though direct LDL is not stated"
+        }
+      ]
+    },
+    {
+      "row_id": 9971,
+      "omop_concept_id": "1761868",
+      "omop_concept_name": "Lipid panel - Serum or Plasma",
+      "reasoning": "Lipid panel bcs TEST_NAME rasvapaketti(lipidit) ; in Serum or Plasma bcs standard specimen for lipid panel though not stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010946",
+          "reason": "Lipid 1996 panel - Serum or Plasma has 483,130 records, though 1996 is not stated"
+        },
+        {
+          "omop_concept_id": "40760809",
+          "reason": "Lipid panel with direct LDL - Serum or Plasma has 919,580 records, though direct LDL is not stated"
+        }
+      ]
+    },
+    {
+      "row_id": 9972,
+      "omop_concept_id": "3009471",
+      "omop_concept_name": "Fatty acids.nonesterified [Moles/volume] in Serum or Plasma",
+      "reasoning": "Fatty acids.nonesterified bcs analyte_meaning Rasvahapot, vapaat and ffa ; [Moles/volume] bcs UNIT mmol/l and value_deciles 0.03 to 0.75 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9973,
+      "omop_concept_id": "3019145",
+      "omop_concept_name": "Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin.beta subunit free bcs TEST_NAME hcgb-alayksikko,vapaa ; [Mass/volume] bcs UNIT ug/l and value_deciles 18.94 to 111.1 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9974,
+      "omop_concept_id": "3020630",
+      "omop_concept_name": "Protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "Protein bcs TEST_NAME pro.seer ; [Mass/volume] bcs standard g/L reporting for serum total protein in Finland ; in Serum or Plasma bcs prefix s- and seer",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9975,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs TEST_NAME psavapaanjatotaalinsuhde, UNIT %, and value_deciles 11 to 32 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9976,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs TEST_NAME psavapaanjatotaalinsuhde (% standard in Finland though unit absent) ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055410",
+          "reason": "Pure mass fraction if reported as a decimal fraction rather than percentage"
+        }
+      ]
+    },
+    {
+      "row_id": 9977,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-rasvahappotasapaino (values 52 to 89) represents an unspecified fatty acid balance/ratio index, and no matching fatty acid ratio or index concept is in the candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9978,
+      "omop_concept_id": "3036940",
+      "omop_concept_name": "DNA ploidy [Interpretation] in Specimen by Flow cytometry (FC) Narrative",
+      "reasoning": "DNA ploidy [Interpretation] Narrative bcs LongName Ts-DNA, virtaussytometria with value_missing_p 100 and no numeric DNA index values ; in Specimen bcs prefix ts- (Tissue) ; by Flow cytometry (FC) bcs virtaussytometria and fc",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019766",
+          "reason": "DNA ploidy [Identifier] in Specimen by Flow cytometry (FC) Nominal if reported as coded diploid/aneuploid category"
+        },
+        {
+          "omop_concept_id": "3004540",
+          "reason": "DNA index in Specimen by Flow cytometry (FC) if quantitative index is reported on other rows"
+        }
+      ]
+    },
+    {
+      "row_id": 9979,
+      "omop_concept_id": "3043821",
+      "omop_concept_name": "Protein and Glucose panel - Urine by Test strip",
+      "reasoning": "Protein and Glucose panel bcs TEST_NAME protjagluk ; in Urine bcs virtsan ; by Test strip bcs occupational health screening (tth:ssa) uses dipstick though not stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40481341",
+          "reason": "SNOMED Measurement of protein and glucose in urine specimen using reagent test strip is equivalent, though LOINC is preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 9980,
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs TEST_NAME punasolut ; [Presence] bcs value_missing_p 93.81, ordinal values 1-3, and POS 39%/NEG 28% ; in Urine bcs prefix u- (by Test strip from stix omitted as no [Presence] in Urine by Test strip candidate exists for Erythrocytes)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009105",
+          "reason": "Erythrocytes [#/volume] in Urine by Test strip captures stix method, though [#/volume] conflicts with POS/NEG and 93.81% missing numeric values"
+        },
+        {
+          "omop_concept_id": "3011397",
+          "reason": "Hemoglobin [Presence] in Urine by Test strip is clinically what urine dipsticks detect, though code explicitly states punasolut (erythrocytes)"
+        }
+      ]
+    },
+    {
+      "row_id": 9981,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "ultramaxtutkimusvastaanotolla is unidentifiable as to analyte or test from the name and has no unit or values.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9982,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "verenpainetauti,laajakontrolli is a clinical hypertension checkup code rather than a laboratory measurement, and no candidate matches.",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 225, 48 of 64 rows could be mapped, mainly covering routine chemistry (CRP, pH, PSA and PSA ratios, free hCG-beta, serum protein, free fatty acids, 24h urine free cortisol), blood bank antibody screening/identification, lipid/PSA/urine panels, and clinical measurements (ECG, PEF, grip strength, pack-years, oxygen saturation). Sixteen rows were left unmapped: three clinical visit/checkup codes (`9919`, `9929`, `9982`), two unidentifiable local names (`9925` `biopseerum`, `9981` `ultramaxtutkimusvastaanotolla`), one custom multi-system package (`9939`), one pathology addendum (`9946`), one unspecified trisomy age risk (`9940`), one unspecified fatty acid balance (`9977`), one generic fatty acid profile (`9968`), four COPD/lung cancer risk rows (`9941`–`9944`) where candidates only offered screening, symptom questionnaires, or specific named calculators (`QCancer`, `PLCOm2012`), and two blood bacteria rows (`9921`, `9923`) where candidates only offered NAA DNA in positive blood culture rather than plain blood presence/culture. Notable candidate gaps included a plain `Erythrocytes [Presence] in Urine by Test strip` for `9980` (`u-punasolutstix`), a plain `Ova and parasites identified in Stool` without a method for `9934`/`9958`, and an `in_target` colon endoscopy biopsy concept for `9945` (forcing selection of out-of-target `646837`). Earlier guesses occasionally injected unstated qualifiers such as `12 lead EKG panel` (`9932`, `9947`) and `Pulse oximetry` / `Arterial blood` (`9938`), which were corrected to plainer concepts (`3013512` `EKG study` and `3013502` `Oxygen saturation in Blood`)."
+}

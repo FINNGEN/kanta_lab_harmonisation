@@ -1,0 +1,695 @@
+{
+  "rows": [
+    {
+      "row_id": 3336,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "not a laboratory test bcs -vainajansäilytys denotes mortuary storage of a deceased person",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3337,
+      "omop_concept_id": "3015579",
+      "omop_concept_name": "Color of Body fluid",
+      "reasoning": "Color bcs väri ; in Body fluid bcs no specimen prefix is present before the hyphen in -väri so generic Body fluid is chosen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4094913",
+          "reason": "SNOMED generic fluid color without committing to Body fluid"
+        }
+      ]
+    },
+    {
+      "row_id": 3338,
+      "omop_concept_id": "1988420",
+      "omop_concept_name": "Gas and electrolytes panel - Arterial blood",
+      "reasoning": "Gas and electrolytes panel bcs vklaaja (extended blood gas analysis) with value_missing_p 100 ; in Arterial blood bcs ab- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1001509",
+          "reason": "extended blood gas panels in Finland sometimes include CO-oximetry"
+        },
+        {
+          "omop_concept_id": "3019060",
+          "reason": "simpler arterial blood gas panel if electrolytes are not included"
+        }
+      ]
+    },
+    {
+      "row_id": 3339,
+      "omop_concept_id": "37172964",
+      "omop_concept_name": "6-TGN (thioguanine nucleotide) molar concentration in red blood cells",
+      "reasoning": "6-TGN bcs 6-tgn ; molar concentration bcs UNIT pmol/02ml and deciles 77-363 ; in red blood cells bcs 6-TGN is intracellular in erythrocytes despite b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030951",
+          "reason": "LOINC concept for 6-TGN with entitic substance property, used when reported per 8e8 RBC rather than per 0.2 ml"
+        }
+      ]
+    },
+    {
+      "row_id": 3340,
+      "omop_concept_id": "37172964",
+      "omop_concept_name": "6-TGN (thioguanine nucleotide) molar concentration in red blood cells",
+      "reasoning": "6-TGN bcs 6-tgn ; molar concentration bcs UNIT umol/l and deciles 1.5-6.1 ; in red blood cells bcs 6-TGN is intracellular in erythrocytes despite b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "44812020",
+          "reason": "property-unspecified SNOMED 6-TGN measurement in red blood cells"
+        }
+      ]
+    },
+    {
+      "row_id": 3341,
+      "omop_concept_id": "3030951",
+      "omop_concept_name": "6-Thioguanine [Entitic substance] in Red Blood Cells",
+      "reasoning": "6-Thioguanine bcs 6-tgn ; [Entitic substance] bcs deciles 79-386 match pmol/8e8 RBC scale with no unit given ; in Red Blood Cells bcs 6-TGN is intracellular in erythrocytes despite b- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "37172964",
+          "reason": "SNOMED molar concentration in RBC if the missing unit is pmol/0.2 ml packed RBC"
+        }
+      ]
+    },
+    {
+      "row_id": 3342,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs verensokeri ; [Moles/volume] bcs deciles 5.9-17.3 fit mmol/l ; in Blood bcs b- prefix ; no specific POCT method stated beyond pikatesti",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055143",
+          "reason": "pikatesti indicates rapid POCT testing, often by automated test strip"
+        },
+        {
+          "omop_concept_id": "3001501",
+          "reason": "rapid blood glucose tests are often performed on capillary blood by glucometer"
+        }
+      ]
+    },
+    {
+      "row_id": 3343,
+      "omop_concept_id": "3023368",
+      "omop_concept_name": "Bacteria identified in Blood by Culture",
+      "reasoning": "Bacteria identified bcs vervi1 (veriviljely 1) and pos_neg_p NEG 93% ; in Blood bcs b- prefix ; by Culture bcs vervi (veriviljely)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3344,
+      "omop_concept_id": "3023368",
+      "omop_concept_name": "Bacteria identified in Blood by Culture",
+      "reasoning": "Bacteria identified bcs vervi2 (veriviljely 2) and pos_neg_p NEG 95% ; in Blood bcs b- prefix ; by Culture bcs vervi (veriviljely)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3345,
+      "omop_concept_id": "3004592",
+      "omop_concept_name": "Major crossmatch [Interpretation]",
+      "reasoning": "Major crossmatch bcs b-xveri (blood crossmatch / sopivuuskoe) ; [Interpretation] bcs compatibility result with value_missing_p 100 ; no specific crossmatch method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3038350",
+          "reason": "electronic crossmatch is widely used when antibody screen is negative"
+        },
+        {
+          "omop_concept_id": "3003488",
+          "reason": "immediate spin crossmatch is a common serologic crossmatch method"
+        }
+      ]
+    },
+    {
+      "row_id": 3346,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs vklaaja (blood gas panel) with value_missing_p 100 ; in Capillary blood bcs cb- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "vklaaja denotes an extended blood gas panel including electrolytes, which Gas panel - Capillary blood lacks; no Gas and electrolytes panel - Capillary blood candidate exists"
+        }
+      ]
+    },
+    {
+      "row_id": 3347,
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group [Type] bcs vr-ty2 (veriryhmätyypitys 2) ; in Blood bcs e- (Erythrocyte) prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46236098",
+          "reason": "ty2 may represent the second confirmatory blood group typing"
+        }
+      ]
+    },
+    {
+      "row_id": 3348,
+      "omop_concept_id": "46236098",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood by Confirmatory method",
+      "reasoning": "ABO and Rh group [Type] bcs vr (veriryhmä) ; in Blood bcs e- (Erythrocyte) prefix ; by Confirmatory method bcs tark (tarkistus = verification/confirmatory check)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003694",
+          "reason": "confirmatory ABO and Rh check is often mapped to plain ABO and Rh group [Type] in Blood"
+        }
+      ]
+    },
+    {
+      "row_id": 3349,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb- prefix ; [Mass/volume] bcs deciles 97-152 and AF[117,168] fit g/l ; in Blood bcs whole-blood Hb and no capillary or oximetry qualifier in hb-vieri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3350,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search returned no general Virus Ab panel in Cerebral spinal fluid for li-vireia; candidates only cover single viruses (HHV-6, CMV, Arbovirus, La Crosse, Mumps, Enterovirus, HSV-1)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3351,
+      "omop_concept_id": "3038077",
+      "omop_concept_name": "Color of Cerebral spinal fluid",
+      "reasoning": "Color bcs väri ; in Cerebral spinal fluid bcs li- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3352,
+      "omop_concept_id": "3038077",
+      "omop_concept_name": "Color of Cerebral spinal fluid",
+      "reasoning": "Color bcs väri ; in Cerebral spinal fluid bcs li- prefix and nat (native/unspun) requires unspun CSF color",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3353,
+      "omop_concept_id": "3007101",
+      "omop_concept_name": "Color of Spun Cerebral spinal fluid",
+      "reasoning": "Color bcs väri ; Spun Cerebral spinal fluid bcs li- prefix and sup (supernatant)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3354,
+      "omop_concept_id": "3000809",
+      "omop_concept_name": "Color of Pleural fluid",
+      "reasoning": "Color bcs väri ; in Pleural fluid bcs pf- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3355,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "not a laboratory test bcs pt-vainaja denotes a deceased patient administrative or mortuary/autopsy code",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3356,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "not a laboratory measurement bcs pt-vitrif denotes fertility clinic vitrification (cryopreservation) procedure and no candidate fits",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3357,
+      "omop_concept_id": "3031203",
+      "omop_concept_name": "Blood pressure panel",
+      "reasoning": "Blood pressure panel bcs LongName Verenpaine, rr (Riva-Rocci), and value_missing_p 100 indicating panel/order",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4326744",
+          "reason": "SNOMED general Blood pressure concept if not modeled as a panel"
+        }
+      ]
+    },
+    {
+      "row_id": 3358,
+      "omop_concept_id": "3027231",
+      "omop_concept_name": "Wheat IgE Ab [Units/volume] in Serum",
+      "reasoning": "Wheat IgE Ab bcs vehnjae (vehnä IgE) and ref range 0-0.35 ; [Units/volume] bcs UNIT u/ml and deciles 0.02-3.13 ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3359,
+      "omop_concept_id": "3027231",
+      "omop_concept_name": "Wheat IgE Ab [Units/volume] in Serum",
+      "reasoning": "Wheat IgE Ab bcs vehnjae (vehnä IgE) ; [Units/volume] bcs BELOW 38%, H[17], and ref range 0-0.35 ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3360,
+      "omop_concept_id": "3004501",
+      "omop_concept_name": "Glucose [Mass/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs verensokeri ; [Mass/volume] bcs deciles 74-95 fit mg/dl rather than mmol/l ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3361,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search returned no combined Hepatitis B and C and HIV panel in Serum for s-verialt (blood exposure screening panel); candidates only cover single viruses or Hep A+B+C / prenatal HBV+HCV",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3362,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search returned no combined Hepatitis B and C and HIV panel in Serum for s-verikoh (blood exposure recipient/target panel); candidates lack a combined HBV+HCV+HIV panel",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3363,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search returned no combined Hepatitis B and C and HIV panel in Serum for s-veriläh (blood exposure source panel); candidates lack a combined HBV+HCV+HIV panel",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3364,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search returned no combined Hepatitis B and C and HIV panel in Serum for s-vet-koh (blood exposure target panel); candidates lack a combined HBV+HCV+HIV panel",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3365,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search returned no general Virus Ab panel in Serum for s-vireia; candidates only cover individual viruses (Echovirus, HSV, EBV, SARS-CoV-2, Influenza A)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3366,
+      "omop_concept_id": "1091284",
+      "omop_concept_name": "Glucose [Moles/volume] in Interstitial fluid",
+      "reasoning": "Glucose bcs sensori (continuous glucose monitoring sensor) with diabetic glucose deciles 5.6-13.9 ; [Moles/volume] bcs UNIT mmol/l ; in Interstitial fluid bcs CGM sensor measures interstitial fluid",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091681",
+          "reason": "if sensori records represent reporting-period mean CGM glucose rather than point measurements"
+        }
+      ]
+    },
+    {
+      "row_id": 3367,
+      "omop_concept_id": "1091284",
+      "omop_concept_name": "Glucose [Moles/volume] in Interstitial fluid",
+      "reasoning": "Glucose bcs sensori (CGM sensor) ; [Moles/volume] bcs Finnish SI routine for glucose (no unit or values in row) ; in Interstitial fluid bcs CGM sensor measures interstitial fluid",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091681",
+          "reason": "if sensori represents a reporting-period mean CGM summary"
+        }
+      ]
+    },
+    {
+      "row_id": 3368,
+      "omop_concept_id": "3010739",
+      "omop_concept_name": "Spermatozoa Viable/Spermatozoa in Semen",
+      "reasoning": "Spermatozoa Viable/Spermatozoa bcs vital (vitality/viability) ; in Semen bcs sp- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3369,
+      "omop_concept_id": "3001729",
+      "omop_concept_name": "Color of Synovial fluid",
+      "reasoning": "Color bcs väri ; in Synovial fluid bcs sy- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3370,
+      "omop_concept_id": "3021269",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Other stain",
+      "reasoning": "Microscopic observation [Identifier] bcs värj (histological staining) ; in Tissue bcs ts- prefix ; by Other stain bcs no specific stain named and no method-free tissue stain candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011173",
+          "reason": "Hematoxylin and eosin stain is the standard routine tissue stain if ts-värj includes routine H&E"
+        }
+      ]
+    },
+    {
+      "row_id": 3371,
+      "omop_concept_id": "1092452",
+      "omop_concept_name": "Blood [Presence] in Urine",
+      "reasoning": "Blood bcs veri ; [Presence] bcs -0 (for -O qualitative) and pos_neg_p POS 19% NEG 81% ; in Urine bcs u- prefix ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045424",
+          "reason": "urine dipstick blood tests are commonly mapped to Erythrocytes [Presence] in Urine"
+        },
+        {
+          "omop_concept_id": "3003344",
+          "reason": "urine dipstick blood tests are alternatively mapped to Hemoglobin [Presence] in Urine"
+        }
+      ]
+    },
+    {
+      "row_id": 3372,
+      "omop_concept_id": "1092452",
+      "omop_concept_name": "Blood [Presence] in Urine",
+      "reasoning": "Blood bcs veri ; [Presence] bcs -ou qualitative suffix and pos_neg_p NEG 72% ; in Urine bcs u- prefix ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045424",
+          "reason": "urine dipstick blood tests are commonly mapped to Erythrocytes [Presence] in Urine"
+        },
+        {
+          "omop_concept_id": "3003344",
+          "reason": "urine dipstick blood tests are alternatively mapped to Hemoglobin [Presence] in Urine"
+        }
+      ]
+    },
+    {
+      "row_id": 3373,
+      "omop_concept_id": "1091356",
+      "omop_concept_name": "Transitional cells [#/area] in Urine sediment",
+      "reasoning": "Transitional cells bcs väliepi (väliepiteelisolut) ; [#/area] bcs UNIT u/field and deciles 0-2 ; in Urine sediment bcs u- prefix and per-field sediment count ; no HPF/LPF stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035851",
+          "reason": "Finnish urine sediment u/field counts are typically high power field (400x)"
+        },
+        {
+          "omop_concept_id": "3046266",
+          "reason": "epithelial cell counts in urine sediment are sometimes reported per low power field"
+        }
+      ]
+    },
+    {
+      "row_id": 3374,
+      "omop_concept_id": "1091356",
+      "omop_concept_name": "Transitional cells [#/area] in Urine sediment",
+      "reasoning": "Transitional cells bcs välimep (välimuotoinen epiteeli) ; [#/area] bcs UNIT u/field and deciles 1-2 ; in Urine sediment bcs u- prefix and per-field sediment count ; no HPF/LPF stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035851",
+          "reason": "Finnish urine sediment u/field counts are typically high power field (400x)"
+        },
+        {
+          "omop_concept_id": "3046266",
+          "reason": "epithelial cell counts in urine sediment are sometimes reported per low power field"
+        }
+      ]
+    },
+    {
+      "row_id": 3375,
+      "omop_concept_id": "3033705",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Venous blood",
+      "reasoning": "Calcium.ionized bcs ica ; [Moles/volume] bcs deciles 1.08-1.27 fit mmol/l ; in Venous blood bcs v- prefix in blood-gas/POCT shorthand",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021119",
+          "reason": "if v- stands for veri (unspecified blood) rather than venous blood"
+        },
+        {
+          "omop_concept_id": "3041671",
+          "reason": "if the assay reports ionized calcium adjusted to pH 7.4"
+        }
+      ]
+    },
+    {
+      "row_id": 3376,
+      "omop_concept_id": "3041473",
+      "omop_concept_name": "Sodium [Moles/volume] in Venous blood",
+      "reasoning": "Sodium bcs na (Natrium) ; [Moles/volume] bcs deciles 130-142 fit mmol/l ; in Venous blood bcs v- prefix in blood-gas/POCT shorthand",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000285",
+          "reason": "if v- stands for veri (unspecified blood) rather than venous blood"
+        }
+      ]
+    },
+    {
+      "row_id": 3377,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "not a laboratory test bcs vainaja denotes a deceased person / mortuary administrative code",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3378,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "not a laboratory measurement bcs varanäytepyyntö,likvori is a backup CSF sample storage request without an analyte",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3379,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "not a laboratory measurement bcs varanäytepyyntö,seerumi is a backup serum sample storage request without an analyte",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3380,
+      "omop_concept_id": "3966454",
+      "omop_concept_name": "Gas and electrolytes panel - Venous blood",
+      "reasoning": "Gas and electrolytes panel bcs vklaaja (extended blood gas analysis) with value_missing_p 100 ; in Venous blood bcs vb- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3964699",
+          "reason": "if vb-vklaaja specifically denotes point-of-care venous blood gas and electrolytes"
+        }
+      ]
+    },
+    {
+      "row_id": 3381,
+      "omop_concept_id": "3027231",
+      "omop_concept_name": "Wheat IgE Ab [Units/volume] in Serum",
+      "reasoning": "Wheat IgE Ab bcs vehnä,ruok (food allergen wheat) and BELOW 90% indicating quantitative allergy cutoff ; [Units/volume] bcs quantitative allergen reporting ; in Serum bcs standard specimen for food allergen testing (not explicitly stated)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026097",
+          "reason": "vehnä,ruok does not explicitly specify IgE versus IgG, though routine food allergy testing is IgE"
+        }
+      ]
+    },
+    {
+      "row_id": 3382,
+      "omop_concept_id": "40760140",
+      "omop_concept_name": "CBC W Auto Differential panel - Blood",
+      "reasoning": "CBC W Auto Differential panel bcs verenkuva+konediffi (blood count + automated differential) and value_missing_p 100 ; in Blood bcs verenkuva (veri = blood)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3383,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs verensokeri ; [Moles/volume] bcs deciles 5.1-10.8 fit mmol/l ; in Blood bcs veren- (veri = blood) and tk:ntekemä (health center POCT without specific method named)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3384,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs valkosolut ; [#/volume] bcs UNIT e9/l, deciles 4.7-11.2, and ref range 3.4-8.2 ; in Blood bcs veren- (veri = blood) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3385,
+      "omop_concept_id": "3041891",
+      "omop_concept_name": "Gross blood [Presence] of Body fluid Qualitative",
+      "reasoning": "Gross blood bcs veri (adds Gross qualifier not in code) ; [Presence] bcs pos_neg_p POS 6% NEG 77% ; of Body fluid bcs no specimen stated in veri",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092452",
+          "reason": "bare veri dipstick results in primary care often come from urine"
+        }
+      ]
+    },
+    {
+      "row_id": 3386,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "not a laboratory measurement bcs veri-toim denotes a blood/transfusion procedure code and no candidate fits",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3387,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search returned no combined Hepatitis B and C and HIV panel for veritapaturma,kohde (blood exposure accident target panel); candidates lack a combined HBV+HCV+HIV panel",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3388,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search returned no combined Hepatitis B and C and HIV panel for veritapaturma,lähde (blood exposure accident source panel); candidates lack a combined HBV+HCV+HIV panel",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3389,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search returned no combined Hepatitis B and C and HIV panel for veritapaturmatutk,kohde (blood exposure accident investigation target panel); candidates lack a combined HBV+HCV+HIV panel",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3390,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search returned no combined Hepatitis B and C and HIV panel for veritartunnankohde (blood-borne infection exposure target panel); candidates lack a combined HBV+HCV+HIV panel",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3391,
+      "omop_concept_id": "1091617",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
+      "reasoning": "C reactive protein bcs crp ; [Mass/volume] bcs deciles 2-77 and BELOW 11% fit mg/l (ordinary CRP, not high-sensitivity) ; in Serum, Plasma or Blood bcs vieri (POCT CRP uses whole/capillary blood)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469985",
+          "reason": "vieri indicates POCT rapid testing, though many Finnish POCT CRP analyzers use immunoturbidimetry rather than rapid immunoassay"
+        },
+        {
+          "omop_concept_id": "3051387",
+          "reason": "POCT CRP is frequently sampled from capillary blood"
+        }
+      ]
+    },
+    {
+      "row_id": 3392,
+      "omop_concept_id": "3032080",
+      "omop_concept_name": "INR in Blood by Coagulation assay",
+      "reasoning": "INR bcs inr and UNIT inr and deciles 0.9-1.4 ; in Blood bcs vieri (POCT INR uses whole blood) ; by Coagulation assay bcs standard INR method",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051593",
+          "reason": "POCT INR is frequently performed on capillary blood"
+        }
+      ]
+    },
+    {
+      "row_id": 3393,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "too ambiguous to identify bcs virtaus (flow) has no specimen, unit, or values to distinguish urinary, respiratory, or oxygen/gas flow rate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3394,
+      "omop_concept_id": "3012565",
+      "omop_concept_name": "Volume of 24 hour Urine",
+      "reasoning": "Volume bcs virtsam. (virtsamäärä) and UNIT ml ; of 24 hour Urine bcs virtsa (urine) and deciles 460-2900 ml (median 1500 ml) fit a 24h collection",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026434",
+          "reason": "collection duration is not explicitly stated in virtsam., so shorter timed collections (e.g. 12h) cannot be excluded"
+        }
+      ]
+    },
+    {
+      "row_id": 3395,
+      "omop_concept_id": "3012565",
+      "omop_concept_name": "Volume of 24 hour Urine",
+      "reasoning": "Volume bcs virtsam. (virtsamäärä) and deciles 300-2400 ml ; of 24 hour Urine bcs virtsa (urine) and 24h collection is standard, though no unit or duration is stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026434",
+          "reason": "median 700 ml and absent duration could reflect a 12-hour or other timed urine collection"
+        }
+      ]
+    },
+    {
+      "row_id": 3396,
+      "omop_concept_id": "3012565",
+      "omop_concept_name": "Volume of 24 hour Urine",
+      "reasoning": "Volume bcs virtsamärä? (typo for virtsamäärä) and UNIT ml ; of 24 hour Urine bcs virtsa (urine) and deciles 1050-3000 ml (median 2000 ml) fit a 24h collection",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "24-hour collection duration is inferred from the ml values rather than explicitly stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 3397,
+      "omop_concept_id": "3012565",
+      "omop_concept_name": "Volume of 24 hour Urine",
+      "reasoning": "Volume bcs virtsamäärä and UNIT ml ; of 24 hour Urine bcs virtsa (urine) and deciles 1100-3160 ml (median 2000 ml) fit a 24h collection",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "24-hour collection duration is inferred from the ml values rather than explicitly stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 3398,
+      "omop_concept_id": "1616796",
+      "omop_concept_name": "Gas panel - Central venous blood",
+      "reasoning": "Gas panel bcs vklaaja (blood gas panel) with value_missing_p 100 ; in Central venous blood bcs zb- prefix (Central blood)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3966454",
+          "reason": "vklaaja includes electrolytes, which Gas panel - Central venous blood lacks; no Gas and electrolytes panel - Central venous blood candidate exists"
+        }
+      ]
+    }
+  ],
+  "reflection": "In group 76, 44 of 63 rows could be mapped to target OMOP concepts (mostly LOINC, with SNOMED used for `b-6-tgn` molar concentration in red blood cells because no LOINC `[Moles/volume]` candidate exists for 6-TGN). Nine administrative, mortuary, specimen-storage, or non-measurement procedure codes (`-vainajansäilytys`, `pt-vainaja`, `pt-vitrif`, `vainaja`, `varanäytepyyntö,likvori`, `varanäytepyyntö,seerumi`, `veri-toim`) and one completely ambiguous code (`virtaus` without specimen, unit, or values) were appropriately left unmapped. Key candidate gaps prevented mapping 10 valid clinical panel rows: eight blood-exposure / needlestick screening panels (`s-verialt`, `s-verikoh`, `s-veriläh`, `s-vet-koh`, `veritapaturma,kohde`, `veritapaturma,lähde`, `veritapaturmatutk,kohde`, `veritartunnankohde`) lack a combined Hepatitis B + Hepatitis C + HIV panel in the candidate table, and two general viral EIA antibody panels (`li-vireia`, `s-vireia`) only retrieved single-virus panels. Additionally, `cb-vklaaja` and `zb-vklaaja` had to fall back to `Gas panel` without electrolytes because `Gas and electrolytes panel` candidates were only retrieved for arterial and venous blood. One notable observation in the data is `s-verensokeri` having deciles `[74..95]` (clearly `mg/dl`, whereas Finnish routine glucose is `mmol/l`) and `v-na` having a misdecoded `prefix_meaning` (`Native preparation` instead of venous blood)."
+}

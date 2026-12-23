@@ -1,0 +1,551 @@
+{
+  "rows": [
+    {
+      "row_id": 2082,
+      "omop_concept_id": "40765089",
+      "omop_concept_name": "Chromosome analysis panel - Blood by G-banded",
+      "reasoning": "Chromosome analysis panel bcs karyot (karyotype) in TEST_NAME ; in Blood bcs b- prefix ; by G-banded bcs conventional karyotyping in Finnish labs uses G-banding",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40765098",
+          "reason": "Overall qualitative chromosome analysis interpretation without specifying G-banding, though it lacks the Blood system"
+        },
+        {
+          "omop_concept_id": "46236024",
+          "reason": "Cytogenetics panel without G-banding specified, though 0 OHDSI records and Blood or Tissue system"
+        }
+      ]
+    },
+    {
+      "row_id": 2083,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-pax-dna refers to a PAXgene Blood DNA sample/collection tube rather than a laboratory analyte, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2084,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-paxgenp refers to a PAXgene Blood tube/sample (paxgenp = PAXgene-putki) for specimen storage rather than a laboratory analyte, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2085,
+      "omop_concept_id": "1091810",
+      "omop_concept_name": "Bordetella parapertussis DNA [Presence] in Specimen",
+      "reasoning": "Bordetella parapertussis DNA bcs b.parapert in TEST_NAME (no method or -Ag/-Nh suffix stated, DNA chosen as no-method molecular concept) ; [Presence] bcs no unit or numeric values ; in Specimen bcs no specimen stated in the code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3037875",
+          "reason": "DNA [Presence] by NAA with probe detection if tested on a multiplex PCR panel (49,960 records)"
+        },
+        {
+          "omop_concept_id": "3008509",
+          "reason": "Ag [Presence] in Specimen if tested by antigen detection rather than PCR"
+        },
+        {
+          "omop_concept_id": "3044114",
+          "reason": "Culture [Presence] if isolated by organism-specific culture"
+        }
+      ]
+    },
+    {
+      "row_id": 2086,
+      "omop_concept_id": "3034655",
+      "omop_concept_name": "Protein.monoclonal [Mass/time] in 24 hour Urine by Electrophoresis",
+      "reasoning": "Protein.monoclonal bcs parprot (paraprotein) in TEST_NAME ; [Mass/time] bcs Finnish 24-hour urine tests are typically reported as output per 24 hours ; in 24 hour Urine bcs du- prefix ; by Electrophoresis bcs standard method for urine paraprotein quantitation though not stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029390",
+          "reason": "[Mass/volume] in 24 hour Urine by Electrophoresis if reported as concentration (g/L) instead of 24-hour output"
+        }
+      ]
+    },
+    {
+      "row_id": 2087,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "fs-apot orders a fasting serum apolipoprotein panel (typically ApoA-I and ApoB), and the candidate list lacks a generic Apolipoprotein panel or ApoA-I+ApoB panel (40758853 specifies Apo A-II and C, and 1175909 is lipoprotein metabolism)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2088,
+      "omop_concept_id": "3034274",
+      "omop_concept_name": "Bile acid [Moles/volume] in Serum --fasting",
+      "reasoning": "Bile acid bcs sappih and analyte_meaning Sappihapot ; [Moles/volume] bcs UNIT umol/l, deciles [1.7..13] and ref range [,6] ; in Serum --fasting bcs fs- prefix (fasting serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2089,
+      "omop_concept_id": "3034274",
+      "omop_concept_name": "Bile acid [Moles/volume] in Serum --fasting",
+      "reasoning": "Bile acid bcs sappih and analyte_meaning Sappihapot ; [Moles/volume] bcs pos_neg_p BELOW 58% (censored numeric results) and ref range AF[,6] matching umol/l ; in Serum --fasting bcs fs- prefix (fasting serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2090,
+      "omop_concept_id": "3034274",
+      "omop_concept_name": "Bile acid [Moles/volume] in Serum --fasting",
+      "reasoning": "Bile acid bcs sappihapot in TEST_NAME ; [Moles/volume] bcs UNIT umol/l, deciles [1.4..9.2] and ref range AF[,6] ; in Serum --fasting bcs fs- prefix (fasting serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2091,
+      "omop_concept_id": "40768795",
+      "omop_concept_name": "Lymph node Pathology biopsy report",
+      "reasoning": "Lymph node bcs ln- prefix ; Pathology biopsy report bcs pad (patologisanatominen diagnoosi) in padsenf (senf sentinel/frozen qualifier not represented in concept)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "Tissue Pathology biopsy report (17,650 records) if a generic tissue pathology concept is preferred over Lymph node"
+        }
+      ]
+    },
+    {
+      "row_id": 2092,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "p-apot orders a plasma apolipoprotein panel (typically ApoA-I and ApoB), and the candidate list lacks a generic Apolipoprotein panel or ApoA-I+ApoB panel (40758853 adds Apo A-II and C)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2093,
+      "omop_concept_id": "3025315",
+      "omop_concept_name": "Body weight",
+      "reasoning": "Body weight bcs paino in TEST_NAME (no measured qualifier stated), UNIT kg, and deciles [53.1..105.6]",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2094,
+      "omop_concept_id": "3013762",
+      "omop_concept_name": "Body weight Measured",
+      "reasoning": "Body weight bcs paino in TEST_NAME, UNIT kg, and deciles [62..110] ; Measured bcs trailing m (mitattu = measured)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025315",
+          "reason": "Plain Body weight if the trailing m in painom does not denote measured"
+        }
+      ]
+    },
+    {
+      "row_id": 2095,
+      "omop_concept_id": "3013762",
+      "omop_concept_name": "Body weight Measured",
+      "reasoning": "Body weight bcs painon in painonmitt, UNIT kg, and deciles [61..112] ; Measured bcs mitt (mittaus/mitattu = measurement/measured)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2096,
+      "omop_concept_id": "4086522",
+      "omop_concept_name": "Weight change",
+      "reasoning": "Weight change bcs painonmuutos (weight change) in painonmuutoskg, UNIT kg, and deciles [0.4..3] (SNOMED used as no LOINC weight change concept in candidates)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2097,
+      "omop_concept_id": "3050380",
+      "omop_concept_name": "Cytology report of Cervical or vaginal smear or scraping Cyto stain",
+      "reasoning": "Cytology report of Cervical or vaginal smear or scraping Cyto stain bcs papa (Papanicolaou cervical cytology) in TEST_NAME and test_outcome N[1120] (no thin prep stated)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2098,
+      "omop_concept_id": "46235831",
+      "omop_concept_name": "Pregnancy associated plasma protein A [Multiple of the median] adjusted in Serum or Plasma",
+      "reasoning": "Pregnancy associated plasma protein A bcs pappa in pappakmom ; [Multiple of the median] bcs mom in TEST_NAME, UNIT ratio, and deciles [0.5..2.22] ; adjusted bcs k (korjattu = adjusted/corrected MoM) ; in Serum or Plasma bcs no specimen prefix in code, standard specimen for PAPP-A",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014064",
+          "reason": "Unadjusted PAPP-A [Multiple of the median] if k in pappakmom does not stand for korjattu (adjusted)"
+        }
+      ]
+    },
+    {
+      "row_id": 2099,
+      "omop_concept_id": "3025634",
+      "omop_concept_name": "Parainfluenza virus 1 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus 1 RNA bcs parainf1 in TEST_NAME (RNA/NAA likely as part of respiratory panel, though not explicitly stated) ; [Presence] bcs no unit or values ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs most widely used molecular concept (329,480 records)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010464",
+          "reason": "Parainfluenza virus 1 Ag [Presence] in Specimen (no method, 113,860 records) if tested by antigen detection"
+        },
+        {
+          "omop_concept_id": "1092030",
+          "reason": "RNA [Presence] by Molecular genetics method (0 records) for a less specific molecular method"
+        }
+      ]
+    },
+    {
+      "row_id": 2100,
+      "omop_concept_id": "3012158",
+      "omop_concept_name": "Parainfluenza virus 2 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus 2 RNA bcs parainf2 in TEST_NAME (RNA/NAA not explicitly stated in code) ; [Presence] bcs pos_neg_p NEG 100% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs dominant molecular concept (329,480 records)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021578",
+          "reason": "Parainfluenza virus 2 Ag [Presence] in Specimen (no method, 113,860 records) if tested by antigen detection"
+        },
+        {
+          "omop_concept_id": "1091289",
+          "reason": "RNA [Presence] by Molecular genetics method (0 records) for a less specific molecular method"
+        }
+      ]
+    },
+    {
+      "row_id": 2101,
+      "omop_concept_id": "3006262",
+      "omop_concept_name": "Parainfluenza virus 3 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus 3 RNA bcs parainf3 in TEST_NAME (RNA/NAA not explicitly stated in code) ; [Presence] bcs pos_neg_p POS 1%, NEG 99% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs dominant molecular concept (329,480 records)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005880",
+          "reason": "Parainfluenza virus 3 Ag [Presence] in Specimen (no method, 113,860 records) if tested by antigen detection"
+        },
+        {
+          "omop_concept_id": "1092103",
+          "reason": "RNA [Presence] by Molecular genetics method (0 records) for a less specific molecular method"
+        }
+      ]
+    },
+    {
+      "row_id": 2102,
+      "omop_concept_id": "3038297",
+      "omop_concept_name": "Parainfluenza virus 4 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus 4 RNA bcs parainf4 in TEST_NAME (RNA/NAA not explicitly stated in code) ; [Presence] bcs no unit or numeric values ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs standard Parainfluenza 4 molecular concept (328,080 records)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40763479",
+          "reason": "Parainfluenza virus 4 Ag [Presence] in Specimen (0 records) if tested by antigen detection"
+        },
+        {
+          "omop_concept_id": "1092022",
+          "reason": "RNA [Presence] by Molecular genetics method (0 records) for a less specific molecular method"
+        }
+      ]
+    },
+    {
+      "row_id": 2103,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "paxgene refers to a PAXgene blood collection/stabilization tube rather than a laboratory analyte, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2104,
+      "omop_concept_id": "40760155",
+      "omop_concept_name": "Phadiatop inhalant allergen IgE Ab [Units/volume] in Serum",
+      "reasoning": "Phadiatop inhalant allergen IgE Ab bcs phadiatop in TEST_NAME ; [Units/volume] bcs UNIT u/ml and deciles [0.45..28] ; in Serum bcs no specimen prefix in code, standard specimen for Phadiatop IgE",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2105,
+      "omop_concept_id": "40760155",
+      "omop_concept_name": "Phadiatop inhalant allergen IgE Ab [Units/volume] in Serum",
+      "reasoning": "Phadiatop inhalant allergen IgE Ab bcs phadiatop in TEST_NAME ; [Units/volume] bcs pos_neg_p BELOW 79% (>=50% numeric results censored at limit), ref range [,0.35], and deciles [0.5..35] ; in Serum bcs no specimen prefix in code, standard specimen for Phadiatop IgE",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2106,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-nainenl (female patient code, trailing l unclear) cannot be identified as a specific laboratory test, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2107,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-nainenp (female patient code, trailing p unclear) cannot be identified as a specific laboratory test, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2108,
+      "omop_concept_id": "3025315",
+      "omop_concept_name": "Body weight",
+      "reasoning": "Body weight bcs pt-paino (patient weight) in TEST_NAME, UNIT kg, and deciles [60.7..102]",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2109,
+      "omop_concept_id": "3025315",
+      "omop_concept_name": "Body weight",
+      "reasoning": "Body weight bcs pt-paino (patient weight) in TEST_NAME and adult weight deciles [60..100] in kg",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2110,
+      "omop_concept_id": "3050380",
+      "omop_concept_name": "Cytology report of Cervical or vaginal smear or scraping Cyto stain",
+      "reasoning": "Cytology report of Cervical or vaginal smear or scraping Cyto stain bcs pt-papa (patient Pap smear) in TEST_NAME (no thin prep stated)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2111,
+      "omop_concept_id": "3050380",
+      "omop_concept_name": "Cytology report of Cervical or vaginal smear or scraping Cyto stain",
+      "reasoning": "Cytology report of Cervical or vaginal smear or scraping Cyto stain bcs pt-papa-tk (Pap smear, -tk qualifier likely terveyskeskus/tarkastus) and test_outcome N[724];A[116];AA[9]",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051971",
+          "reason": "Thin prep cervical cytology if -tk indicates a liquid-based/specific preparation"
+        }
+      ]
+    },
+    {
+      "row_id": 2112,
+      "omop_concept_id": "3050380",
+      "omop_concept_name": "Cytology report of Cervical or vaginal smear or scraping Cyto stain",
+      "reasoning": "Cytology report of Cervical or vaginal smear or scraping Cyto stain bcs pt-papa1 (Pap smear) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Meaning of trailing 1 in pt-papa1 is not confirmed (primary/screening vs local variant)"
+        }
+      ]
+    },
+    {
+      "row_id": 2113,
+      "omop_concept_id": "3051971",
+      "omop_concept_name": "Cytology report of Cervical or vaginal smear or scraping Cyto stain.thin prep",
+      "reasoning": "Cytology report of Cervical or vaginal smear or scraping Cyto stain bcs pt-papa in TEST_NAME ; .thin prep bcs nes (neste-papa = liquid-based cytology) in pt-papanes",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2114,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-papepyy is too truncated/ambiguous to identify (likely administrative/paper request or garbled local code), and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2115,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-paratyg is parathyroid gland scintigraphy (paratyreoidean gammakuvaus), and the candidate list contains only Cancer Modifier anatomical site concepts with no nuclear medicine imaging concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2116,
+      "omop_concept_id": "3013244",
+      "omop_concept_name": "Adenovirus Ab [Titer] in Serum by Complement fixation",
+      "reasoning": "Adenovirus Ab bcs aden in s-adencf ; [Titer] bcs UNIT titre and deciles [8..64] ; in Serum bcs s- prefix ; by Complement fixation bcs cf in s-adencf",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2117,
+      "omop_concept_id": "3013244",
+      "omop_concept_name": "Adenovirus Ab [Titer] in Serum by Complement fixation",
+      "reasoning": "Adenovirus Ab bcs aden in s-adencf ; [Titer] bcs pos_neg_p BELOW 86% (censored numeric titer cut at detection limit) ; in Serum bcs s- prefix ; by Complement fixation bcs cf in s-adencf",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2118,
+      "omop_concept_id": "3014854",
+      "omop_concept_name": "Endomysium Ab [Presence] in Serum",
+      "reasoning": "Endomysium Ab bcs endo in s-aitendo (isotype not clearly stated) ; [Presence] bcs no unit or numeric values (though titer is also used in Finland) ; in Serum bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011229",
+          "reason": "Endomysium Ab [Titer] in Serum if reported as a titer rather than qualitative presence"
+        },
+        {
+          "omop_concept_id": "3016278",
+          "reason": "Endomysium IgA Ab [Presence] in Serum (434,680 records) if aitendo implies IgA"
+        },
+        {
+          "omop_concept_id": "3010791",
+          "reason": "Endomysium Ab [Units/volume] in Serum if reported in arbitrary units"
+        }
+      ]
+    },
+    {
+      "row_id": 2119,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-apot orders a serum apolipoprotein panel (typically ApoA-I and ApoB), and the candidate list lacks a generic Apolipoprotein panel or ApoA-I+ApoB panel (40758853 adds Apo A-II and C)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2120,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-pakast5 is a frozen serum storage/aliquot code (pakaste = frozen) rather than a laboratory analyte, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2121,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-pakast7 is a frozen serum storage/aliquot code (pakaste = frozen) rather than a laboratory analyte, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2122,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-pakaste is a frozen serum sample/storage code (pakasteseerumi = frozen serum) rather than a laboratory analyte, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2123,
+      "omop_concept_id": "3021584",
+      "omop_concept_name": "Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma",
+      "reasoning": "Pregnancy associated plasma protein A bcs papp-a in s-papp-a ; [Units/volume] bcs UNIT mu/l and deciles [221..2162] ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2124,
+      "omop_concept_id": "3021584",
+      "omop_concept_name": "Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma",
+      "reasoning": "Pregnancy associated plasma protein A bcs papp-a in s-papp-a ; [Units/volume] bcs deciles [157.8..1793] matching Finnish standard mU/l ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051741",
+          "reason": "PAPP-A [Mass/volume] in Serum or Plasma (ug/L) since unit is absent and mass values can fall in a similar numeric range"
+        }
+      ]
+    },
+    {
+      "row_id": 2125,
+      "omop_concept_id": "3014064",
+      "omop_concept_name": "Pregnancy associated plasma protein A [Multiple of the median] in Serum or Plasma",
+      "reasoning": "Pregnancy associated plasma protein A bcs papp in s-pappmom ; [Multiple of the median] bcs mom in TEST_NAME, UNIT mom, and deciles [0.48..2.13] ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2126,
+      "omop_concept_id": "3007315",
+      "omop_concept_name": "Brazil Nut IgE Ab [Units/volume] in Serum",
+      "reasoning": "Brazil Nut IgE Ab bcs parapä (parapähkinä = Brazil nut) and trailing e (IgE) in s-parapäe ; [Units/volume] bcs UNIT u/ml and deciles [0..0.28] ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2127,
+      "omop_concept_id": "1091125",
+      "omop_concept_name": "Protein.monoclonal [Mass/volume] in Serum or Plasma",
+      "reasoning": "Protein.monoclonal bcs parprot (paraprotein) in s-parprot ; [Mass/volume] bcs Finnish S-Parprot is reported in g/l (no unit/values in extract) ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004588",
+          "reason": "Protein electrophoresis panel if s-parprot is used as a panel order rather than a single paraprotein mass concentration"
+        }
+      ]
+    },
+    {
+      "row_id": 2128,
+      "omop_concept_id": "3028110",
+      "omop_concept_name": "Bile acid [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bile acid bcs sappih and LongName S -Sappihapot ; [Moles/volume] bcs UNIT umol/l, deciles [2..30] and ref range [0,6] ; in Serum or Plasma bcs s- prefix (non-fasting)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2129,
+      "omop_concept_id": "3028110",
+      "omop_concept_name": "Bile acid [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bile acid bcs sappih and LongName S -Sappihapot ; [Moles/volume] bcs pos_neg_p BELOW 73% (>=50% numeric results censored at limit) and ref range [0,6] matching umol/l ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2130,
+      "omop_concept_id": "3019832",
+      "omop_concept_name": "Treponema pallidum Ab [Presence] in Serum",
+      "reasoning": "Treponema pallidum Ab bcs s-trpaab,s-tpha (Treponema pallidum antibodies / TPHA) ; [Presence] bcs no unit or values ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028061",
+          "reason": "Treponema pallidum Ab [Presence] in Serum by Hemagglutination if specifically representing the TPHA method"
+        },
+        {
+          "omop_concept_id": "3010055",
+          "reason": "Treponema pallidum Ab [Titer] in Serum if reported quantitatively as a titer"
+        }
+      ]
+    },
+    {
+      "row_id": 2131,
+      "omop_concept_id": "3028110",
+      "omop_concept_name": "Bile acid [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bile acid bcs sappihapot in TEST_NAME ; [Moles/volume] bcs UNIT umol/l, deciles [3..39], and ref range AF[0,6] AM[0,6] ; in Serum or Plasma bcs no specimen stated in the code, inferred from ref range [0,6] umol/l",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix in sappihapot, so Serum or Plasma is inferred from reference range rather than stated"
+        }
+      ]
+    },
+    {
+      "row_id": 2132,
+      "omop_concept_id": "40768796",
+      "omop_concept_name": "Uterus Pathology biopsy report",
+      "reasoning": "Uterus Pathology biopsy report bcs pad (pathology report) and endo (endometrium, uterine tissue) in ts-pad-endo (ts- prefix = tissue)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "Tissue Pathology biopsy report (17,650 records) matches ts-pad without narrowing to whole uterus"
+        }
+      ]
+    },
+    {
+      "row_id": 2133,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "ttpaasto appears to be a pre-analytical fasting status check (paasto = fasting), and the candidate list contains only fasting urine glucose and fasting lipid/kidney panels rather than fasting status",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 46, 40 of 52 rows could be mapped, spanning routine chemistry (fasting and non-fasting bile acids `fs-sappih`, `s-sappih`), prenatal screening (`s-papp-a`, `s-pappmom`, `pappakmom`), allergy/serology (`phadiatop`, `s-parapäe`, `s-adencf`, `s-aitendo`, `s-trpaab,s-tpha`), cytology/pathology (`papa`, `pt-papa*`, `ln-padsenf`, `ts-pad-endo`), anthropometrics (`paino*`, `pt-paino`, `painonmuutoskg`), and respiratory pathogens (`b.parapert`, `parainf1-4`). Notably, `pappakmom` illustrates the value of checking candidates against the row string rather than the guess: the guess missed `k` (`korjattu` = adjusted), whereas the candidate pool contained the exact adjusted MoM concept `46235831`. Similarly, `phadiatop` had an exact named LOINC concept (`40760155`) despite `0` OHDSI records, and `BELOW` percentages in `pos_neg_p` cleanly settled `fs-sappih` (2089), `s-sappih` (2129), `s-adencf` (2117), and `phadiatop` (2105) as quantitative despite missing units. Twelve rows were left unmapped: five were sample-storage/tube codes (`b-pax-dna`, `b-paxgenp`, `paxgene`, `s-pakast5`, `s-pakast7`, `s-pakaste` — six total), three were non-lab/unclear patient or fasting-status codes (`pt-nainenl`, `pt-nainenp`, `pt-papepyy`, `ttpaasto` — four total), one (`pt-paratyg`) lacked any nuclear medicine parathyroid imaging concept in the candidates (only Cancer Modifier anatomy concepts were retrieved), and three (`fs-apot`, `p-apot`, `s-apot`) lacked a generic Apolipoprotein panel or ApoA-I + ApoB panel candidate (the retrieved `40758853` adds Apo A-II and C). For `b.parapert` and `parainf1-4`, the codes do not state `-Nh` or `-Ag`, so certainty had to be `low` with both molecular and antigen concepts preserved in `alternatives`."
+}

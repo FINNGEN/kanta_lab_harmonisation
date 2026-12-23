@@ -1,0 +1,244 @@
+{
+  "rows": [
+    {
+      "row_id": 2845,
+      "omop_concept_id": "3019060",
+      "omop_concept_name": "Gas panel - Arterial blood",
+      "reasoning": "Gas panel bcs ab-laaj-he has no unit or values (100% missing) and laaj indicates an extended blood gas panel (suffix_meaning Antibiotic sensitivity is a false decode of -he) ; in Arterial blood bcs prefix ab-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988420",
+          "reason": "laaj (broad/extended) could indicate inclusion of electrolytes alongside arterial blood gases"
+        },
+        {
+          "omop_concept_id": "1259511",
+          "reason": "Extended arterial blood gas panels often include lactate"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "The meaning of the -he suffix in ab-laaj-he is ambiguous without LongName"
+        }
+      ]
+    },
+    {
+      "row_id": 2846,
+      "omop_concept_id": "3007771",
+      "omop_concept_name": "Amphetamines [Presence] in Specimen",
+      "reasoning": "Amphetamines bcs amp denotes amphetamine screening ; [Presence] bcs pos_neg_p is POS 11%, NEG 79% (90% POS+NEG) ; in Specimen bcs no specimen prefix is stated in amp",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027944",
+          "reason": "Drug screens named amp are commonly performed on urine even when the prefix is omitted"
+        },
+        {
+          "omop_concept_id": "1091049",
+          "reason": "If the assay detects amphetamine specifically in urine rather than the amphetamines class"
+        }
+      ]
+    },
+    {
+      "row_id": 2847,
+      "omop_concept_id": "3042234",
+      "omop_concept_name": "Platelet aggregation ADP induced [Units/volume] in Blood",
+      "reasoning": "Platelet aggregation ADP induced bcs adp in b-adp with suppressed values on antiplatelet therapy (L[243]) ; [Units/volume] bcs UNIT auc and deciles 9-83 match Multiplate arbitrary aggregation units ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2848,
+      "omop_concept_id": "3039998",
+      "omop_concept_name": "Platelet aggregation arachidonate induced [Units/volume] in Blood",
+      "reasoning": "Platelet aggregation arachidonate induced bcs aspi in b-aspi is the Multiplate aspirin/arachidonic acid test ; [Units/volume] bcs UNIT auc and deciles 7-105 match Multiplate arbitrary aggregation units ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2849,
+      "omop_concept_id": "3042111",
+      "omop_concept_name": "Morphology [Interpretation] in Bone marrow Narrative",
+      "reasoning": "Morphology [Interpretation] Narrative bcs aspir denotes bone marrow aspirate evaluation with 98.66% missing numeric values ; in Bone marrow bcs prefix bm-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760874",
+          "reason": "Bone marrow aspirate (bm-aspir) specifically undergoes cytologic microscopic examination"
+        }
+      ]
+    },
+    {
+      "row_id": 2850,
+      "omop_concept_id": "3005136",
+      "omop_concept_name": "Cladosporium herbarum IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cladosporium herbarum IgE Ab bcs cladosp.he and ref range [,0.35] ; [Units/volume] bcs pos_neg_p BELOW 94% (>=50%) and ref range [,0.35] show quantitative allergen IgE ; in Serum bcs no specimen stated in code, Serum is standard for IgE",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix is stated in cladosp.he and no unit is recorded in the extract"
+        }
+      ]
+    },
+    {
+      "row_id": 2851,
+      "omop_concept_id": "3020716",
+      "omop_concept_name": "Inhaled oxygen concentration",
+      "reasoning": "Inhaled oxygen concentration bcs happi means oxygen ; concentration (%) bcs UNIT % and deciles 26-85 match FiO2 percentage",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2852,
+      "omop_concept_id": "3005629",
+      "omop_concept_name": "Inhaled oxygen flow rate",
+      "reasoning": "Inhaled oxygen flow rate bcs happi means oxygen ; flow rate bcs UNIT l and deciles 1-6 match supplemental oxygen flow in L/min",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2853,
+      "omop_concept_id": "3020716",
+      "omop_concept_name": "Inhaled oxygen concentration",
+      "reasoning": "Inhaled oxygen concentration bcs happi means oxygen ; property uncertain bcs no UNIT and 93.54% missing values so most common oxygen concept chosen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005629",
+          "reason": "Without unit or values, happi could record supplemental oxygen flow rate instead of FiO2"
+        },
+        {
+          "omop_concept_id": "3000022",
+          "reason": "Missing numeric values (93.54%) could reflect text entries of oxygen delivery mechanism"
+        }
+      ]
+    },
+    {
+      "row_id": 2854,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs psa in p-psasäde (post-radiotherapy follow-up PSA, deciles 0.08-1.73) ; [Mass/volume] bcs UNIT ug/l ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2855,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs psa in p-psasäde ; [Mass/volume] bcs pos_neg_p BELOW 99% confirms quantitative limit-censored PSA and ug/L is standard in Finland ; in Serum or Plasma bcs prefix p-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit is recorded in the extract so mass concentration is inferred from Finnish PSA convention"
+        }
+      ]
+    },
+    {
+      "row_id": 2856,
+      "omop_concept_id": "3035995",
+      "omop_concept_name": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase bcs afos in s-afospit and ref range AF[35,105] AM[40,130] ; [Enzymatic activity/volume] bcs UNIT u/l ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The suffix pit (likely pitoisuus) is non-standard, though reference ranges match total serum alkaline phosphatase"
+        }
+      ]
+    },
+    {
+      "row_id": 2857,
+      "omop_concept_id": "3015916",
+      "omop_concept_name": "Alpha-1-Fetoprotein [Units/volume] in Serum or Plasma",
+      "reasoning": "Alpha-1-Fetoprotein bcs afp in s-afp/d (Down screening maternal serum AFP, deciles 15.1-39.4) ; [Units/volume] bcs UNIT u/ml ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2858,
+      "omop_concept_id": "3007015",
+      "omop_concept_name": "Cashew nut IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cashew nut IgE Ab bcs cas (cashew) + päh (nut) + e (IgE) in s-caspähe ; [Units/volume] bcs UNIT u/ml ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2859,
+      "omop_concept_id": "3007015",
+      "omop_concept_name": "Cashew nut IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cashew nut IgE Ab bcs cas + päh + e in s-caspähe ; [Units/volume] bcs pos_neg_p ABOVE 5%, BELOW 65% (70%>=50%) shows quantitative limit-censored IgE ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit is recorded in the extract so [Units/volume] is inferred from standard serum IgE reporting"
+        }
+      ]
+    },
+    {
+      "row_id": 2860,
+      "omop_concept_id": "36304010",
+      "omop_concept_name": "Dehydroaripiprazole [Mass/volume] in Serum or Plasma by Confirmatory method",
+      "reasoning": "Dehydroaripiprazole bcs dh + aripi in s-dharipi and deciles 38-175 ; [Mass/volume] bcs UNIT ug/l ; in Serum or Plasma bcs prefix s- ; by Confirmatory method bcs only Dehydroaripiprazole candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code s-dharipi does not explicitly specify a confirmatory method, though no unmethoded candidate exists"
+        }
+      ]
+    },
+    {
+      "row_id": 2861,
+      "omop_concept_id": "3012932",
+      "omop_concept_name": "Hazelnut IgE Ab [Units/volume] in Serum",
+      "reasoning": "Hazelnut IgE Ab bcs hass (hazelnut) + pä (nut) + e (IgE) in s-hasspäe and ref range [,0.35] ; [Units/volume] bcs UNIT u/ml ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2862,
+      "omop_concept_id": "645233",
+      "omop_concept_name": "Penicillium mold IgE Ab [Units/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Penicillium mold IgE Ab bcs pen + spp (species) + e (IgE) in s-pensppe ; [Units/volume] bcs UNIT u/ml ; in Serum or Plasma bcs prefix s- ; by Immunoassay bcs only genus-level Penicillium IgE candidate (note in_target=FALSE)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013101",
+          "reason": "If s-pensppe represents ImmunoCAP m1 (Penicillium notatum/chrysogenum) rather than a genus-level mix; 3013101 is in_target=TRUE"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Chosen concept 645233 is out of target (in_target=FALSE) and adds by Immunoassay; Penicillium sp IgE Ab [Units/volume] in Serum is missing from candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 2863,
+      "omop_concept_id": "3006451",
+      "omop_concept_name": "Walnut IgE Ab [Units/volume] in Serum",
+      "reasoning": "Walnut IgE Ab bcs saks (saksanpähkinä = walnut) + pä (nut) + e (IgE) in s-sakspäe ; [Units/volume] bcs UNIT u/ml ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2864,
+      "omop_concept_id": "3000571",
+      "omop_concept_name": "Amphetamine [Mass/volume] in Urine",
+      "reasoning": "Amphetamine bcs amp in u-amp ; [Mass/volume] bcs no -O suffix and no POS/NEG evidence so quantitative form chosen ; in Urine bcs prefix u-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027944",
+          "reason": "If local code u-amp is a qualitative urine amphetamines screen omitting the -O suffix"
+        },
+        {
+          "omop_concept_id": "1091049",
+          "reason": "If local code u-amp is a qualitative presence test for amphetamine specifically"
+        }
+      ]
+    }
+  ],
+  "reflection": "All 20 rows in group 61 could be mapped, though several required careful reading beyond the automated pre-decoding and guesses. Notably, `ab-laaj-he` (row 2845) had `suffix_meaning` misdecoded as Antibiotic sensitivity from `-he`, whereas `ab-` points to an extended arterial blood gas panel (`3019060`). For `s-pensppe` (row 2862), no `in_target=TRUE` genus-level *Penicillium* IgE concept was present in the candidates (`Penicillium sp IgE Ab [Units/volume] in Serum` was missing, with only `Penicillium sp IgG Ab` and specific species like *P. notatum* in target), forcing selection of `in_target=FALSE` concept `645233` (`Penicillium mold IgE Ab [Units/volume] in Serum or Plasma by Immunoassay`). Similarly, `s-dharipi` (row 2860) had only a confirmatory-method concept (`36304010`) available for dehydroaripiprazole. Two rows without units or numeric values (`happi` row 2853 and `u-amp` row 2864) remain inherently ambiguous between concentration/flow rate and quantitative/qualitative scale."
+}

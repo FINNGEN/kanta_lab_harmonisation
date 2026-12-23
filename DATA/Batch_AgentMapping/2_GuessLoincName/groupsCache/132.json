@@ -1,0 +1,121 @@
+{
+  "rows": [
+    {
+      "row_id": 6058,
+      "loinc_name_guess": "Hematocrit [Volume Fraction] of Blood"
+    },
+    {
+      "row_id": 6059,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Vaginal fluid by Wet preparation"
+    },
+    {
+      "row_id": 6060,
+      "loinc_name_guess": "Cholesterol in HDL [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 6061,
+      "loinc_name_guess": "Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 6062,
+      "loinc_name_guess": "Cholesterol non HDL [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 6063,
+      "loinc_name_guess": "Cholesterol in HDL/Cholesterol.total [Molar ratio] in Serum or Plasma"
+    },
+    {
+      "row_id": 6064,
+      "loinc_name_guess": "Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma"
+    },
+    {
+      "row_id": 6065,
+      "loinc_name_guess": "Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma"
+    },
+    {
+      "row_id": 6066,
+      "loinc_name_guess": "Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma"
+    },
+    {
+      "row_id": 6067,
+      "loinc_name_guess": "Cholesterol non HDL [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 6068,
+      "loinc_name_guess": "Cholesterol non HDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6069,
+      "loinc_name_guess": "Chloride [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6070,
+      "loinc_name_guess": "Potassium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6071,
+      "loinc_name_guess": "Cholesterol in HDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6072,
+      "loinc_name_guess": "Sodium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6073,
+      "loinc_name_guess": "Cholesterol non HDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6074,
+      "loinc_name_guess": "Troponin T.cardiac [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6075,
+      "loinc_name_guess": "Troponin T.cardiac [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6076,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 6077,
+      "loinc_name_guess": "Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma"
+    },
+    {
+      "row_id": 6078,
+      "loinc_name_guess": "Salmonella paratyphi A H Ab [Titer] in Serum by Agglutination"
+    },
+    {
+      "row_id": 6079,
+      "loinc_name_guess": "Salmonella paratyphi B H Ab [Titer] in Serum by Agglutination"
+    },
+    {
+      "row_id": 6080,
+      "loinc_name_guess": "Salmonella paratyphi B H Ab [Titer] in Serum by Agglutination"
+    },
+    {
+      "row_id": 6081,
+      "loinc_name_guess": "Salmonella typhi H Ab [Titer] in Serum by Agglutination"
+    },
+    {
+      "row_id": 6082,
+      "loinc_name_guess": "Salmonella typhi H Ab [Titer] in Serum by Agglutination"
+    },
+    {
+      "row_id": 6083,
+      "loinc_name_guess": "Salmonella enteritidis H Ab [Titer] in Serum by Agglutination"
+    },
+    {
+      "row_id": 6084,
+      "loinc_name_guess": "Salmonella enteritidis H Ab [Titer] in Serum by Agglutination"
+    },
+    {
+      "row_id": 6085,
+      "loinc_name_guess": "Salmonella typhimurium H Ab [Titer] in Serum by Agglutination"
+    },
+    {
+      "row_id": 6086,
+      "loinc_name_guess": "Salmonella typhimurium H Ab [Titer] in Serum by Agglutination"
+    }
+  ],
+  "reflection": "In this group, `LongName` and `analyte_meaning` were empty for all 29 rows, so interpretation relied heavily on local Finnish suffixes and value distributions. Two main patterns emerged: (1) Point-of-care / ward codes ending in `hoi` (`b-hkrhoi`, `p-clhoi`, `p-khoi`, `p-nahoi`, `p-tnt-hoi`, `p-tnthoi`, `pt-ekghoi`, `fl-gyn-hoi`), where `fl-gyn-hoi` lacks values or units and could represent either a wet-mount microscopic observation or a broader gynecological fluor panel, and `p-tnthoi` mixes `NEG` (50%) and `BELOW` (45%) cutoff strings, making it ambiguous between qualitative presence and quantitative censored mass concentration. (2) Lipid ratios and Widal serology (`s-w-h:*`): `kol-hdl/kol` (row 6063) carried a clearly erroneous `mmol/l` unit despite ratio deciles of 0.20 to 0.44, while `s-w-h:a/b/d/g.m/i` split across paired rows—one with explicit `titre` values and one censored below the detection limit (`BELOW` 92%-98%) with `AF[,320]` reference ranges—confirming both represent Widal Salmonella H agglutination titers. Recognizing the `-hoi` suffix in `suffix_meaning` and resolving `s-w-h` subcodes in `LongName` would reduce ambiguity here."
+}

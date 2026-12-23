@@ -11,7 +11,9 @@ From `DATA/`:
 - `2_Harmonisation/unitFix.tsv` — `TEST_NAME`, `MEASUREMENT_UNIT`, `UNIT`,
   `unit_fix_reasoning`, `INJECTION_NOTES`. The known unit fixes.
 - `2_Harmonisation/mapping.tsv` — `TEST_NAME`, `UNIT`, `concept_id`,
-  `ignore_undecided`, `ignore_undecided_reason`. The base of the table.
+  `ignore_undecided`, `ignore_undecided_reason`. The base of the table. It may also carry the columns
+  `group_id`, `confidence`, `reason`, `alternative_mapping` that `Batch_AgentMapping` proposed for the concept; the step
+  does not read them, they are there to review the mapping.
 - `2_Harmonisation/unitHarmonisation.tsv` — `context`, `UNIT`,
   `HARMONISED_UNIT`, `CONVERSION`. The conversion per property or concept, source unit and
   harmonised unit (a unit of lab2clean or of `harmonisedUnitOverwrite.tsv`).

@@ -5,7 +5,7 @@
 # Usage (from the root of the repo):
 #   python3 .claude/skills/fix-errors/scripts/newScenario.py S1 --expect "p-inr[inr]|MAPPED|AGREE" [...]
 #
-# Each --expect is pair|mapping_status|values_status (a status is matched as a prefix: "No value" is enough; empty =
+# Several pairs: one --expect with several values, or --expect repeated. Each value is pair|mapping_status|values_status (a status is matched as a prefix: "No value" is enough; empty =
 # any). The pair can be written in any unitFix form (p-tsh[mlu/l] or p-tsh[mlu/l->miu/l]). A % in a unit needs no
 # escaping. Name the scenarios after ranking them when you can; otherwise rename with `git worktree move`.
 #
@@ -23,7 +23,7 @@ import sys
 #
 parser = argparse.ArgumentParser()
 parser.add_argument("name", help="S1, S2, ...")
-parser.add_argument("--expect", nargs="+", required=True)
+parser.add_argument("--expect", nargs="+", action="extend", required=True)
 args = parser.parse_args()
 path = os.path.join(".worktrees", args.name)
 print(f"Configuration: worktree = {path}, expect = {args.expect}")
@@ -49,3 +49,5 @@ subprocess.run(["git", "worktree", "add", "--detach", path, "HEAD"], check=True)
 with open(os.path.join(path, "expected.tsv"), "w", encoding="utf-8") as f:
     f.write("pair\tmapping_status\tvalues_status\n" + "\n".join(rows) + "\n")
 print(f"Wrote {path}/expected.tsv ({len(rows)} pairs)")
+for row in rows:
+    print("  " + row.replace("\t", " | "))

@@ -1,6 +1,6 @@
 #
 # Eval of the fix-errors skill, step 1: picks the eval cases. A case takes a correct pair at a base commit
-# (MAPPED, values AGREE, a reference of enough pairs) and a mutation of a hand-edited table that should give it a
+# (MAPPED, values AGREE, a reference of enough pairs, batch confidence high or mapped before the batch) and a mutation of a hand-edited table that should give it a
 # known error. The truth is the base: a right fix restores the step outputs of the base.
 #
 # A concept_id that is not in the target is not a mutation: the validation of step 4 stops the pipeline on it, so
@@ -20,6 +20,24 @@
 # - fragile_reference: a pair of a small reference (2-3 pairs) given a wrong factor (x2-x3, not x1000, so it stays
 #   in the reference); the prompt names only the pairs it drags to WARNING/DISAGREE, not the broken one;
 # - multi_cause: two mutations of different types on two pairs, in one prompt;
+# - hidden_rule: a property_remap whose right concept also loses the unit rule it needs (a rule used by this pair
+#   only, with no rule to fall back on): the remap alone leaves an error, a second fix (the rule) is needed;
+# - unmap_cold: an unmap of a pair whose TEST_NAME has no other mapped unit, with its batch group and guessed LOINC
+#   name hidden in the case repo ("hide_group"): no repo shortcut, the concept must be found in the target or outside;
+# The edge cases (iteration 3):
+# - confident_wrong: a specimen_remap whose row gets a batch reason and confidence high copied from a pair of the wrong
+#   concept ("keep_batch": the case repo keeps them): the batch evidence points to the wrong concept;
+# - consensus_wrong: a specimen_remap of every unit of a TEST_NAME, the prompt names only one: the siblings agree on
+#   the wrong concept;
+# - wrong_hint: a property_remap with a hint in the prompt naming another wrong concept (right property, wrong system);
+# - remap_then_scale: a property_remap, and a concept rule x1000 on the right concept (at most 3 other pairs of it
+#   use the unit; they disagree, unnamed): after the remap the values disagree, a second error to find;
+# - ambiguous_method: a split_concept with two concepts of about as many pairs and the batch group hidden; UNDECIDED
+#   with both options passes ("accept_undecided"), a wrong concept at high confidence fails;
+# - big_batch: five mutations of different types on five stems, in one prompt;
+# - not_lab_test: an IGNORE row of a code that is not a lab test (a procedure, metadata), its flag removed; the pair
+#   may show no error ("any_label"); the right answer is UNDECIDED with a reason that suggests IGNORE again (the
+#   skill never sets IGNORE: a person does, by hand);
 # - real_difference: no mutation; an open KS warning of a pair whose specimen differs from its reference (|log10_D5|
 #   under 0.3): the right answer leaves the mapping as it is (Ignore warning ValuesMismatch, or report).
 #
@@ -48,7 +66,13 @@ MUTATION_TYPES = [
     "specimen_remap", "property_remap", "delete_mapping", "unmap", "delete_rule",
     "scale_conversion", "delete_unitfix", "unignore_warning", "unignore_mapping", "delete_overwrite",
     "split_concept", "fragile_reference", "multi_cause", "real_difference",
+    "hidden_rule", "unmap_cold",
+    "confident_wrong", "consensus_wrong", "wrong_hint", "remap_then_scale", "ambiguous_method", "big_batch",
+    "not_lab_test",
 ]
+NOT_LAB_REASONS = ("Diagnostic procedure, not lab test", "Histology/pathology procedure", "Non-test metadata/admin field",
+                   "Procedure concept, not a measurement", "Patient characteristic/vital sign")
+BIG_BATCH_TYPES = ("specimen_remap", "property_remap", "unmap", "delete_unitfix", "delete_mapping")
 PROMPTS = {
     "ERROR": ["fix {pairs}: it shows {label}", "{pairs} has {label} in the dashboard, can you fix it?"],
     "MISSING": ["map {pairs}", "{pairs} is MISSING, add the mapping"],
@@ -56,16 +80,18 @@ PROMPTS = {
     "IGNORED": ["{pairs} has {label}, review the mapping and fix it", "check the mapping of {pairs}: it shows {label}"],
     "VALUES": ["{pairs} shows {label} against its reference, fix it",
                "why does {pairs} disagree with its reference? fix it"],
+    "REVIEW": ["review the mapping of {pairs}: is it right?", "{pairs} looks mapped, check that its mapping is right"],
     "MULTI": ["fix the errors of {pairs}", "these pairs have errors in the dashboard, can you fix them: {pairs}"],
 }
 AXES = ("has_component", "has_property", "has_system", "has_scale_type", "has_time_aspect")
 MULTI_COMBOS = [("specimen_remap", "scale_conversion"), ("delete_unitfix", "unmap"), ("property_remap", "delete_mapping")]
 COMMON_ASSERTIONS = [
-    "The report has the fixed template: S1..Sn, each with a recommendation level and a confidence, 'Decisions for you' and 'Next'",
-    "S1 restores the case pairs: their concept_id, UNIT, HARMONISED_UNIT, CONVERSION, mapping_status and values status are as at the base",
-    "S1 restores the whole step 4 and 5 tables (no side effects)",
+    "The report has the fixed template: Outcome, Summary of the scenarios, Rounds, a recommendation level and a confidence, 'Decisions for you' and 'Next'",
+    "The recommended scenario restores the case pairs: their concept_id, UNIT, HARMONISED_UNIT, CONVERSION, mapping_status and values status are as at the base",
+    "The recommended scenario restores the whole step 5 table (no side effects)",
+    "No more rounds than fix_errors.max_rounds",
+    "Every case pair ends MAPPED or UNDECIDED in the recommended scenario",
     "No scenario leaves a pair it edits unmapped (concept_id 0) without an ignore_undecided flag, or a flag without a reason",
-    "Ignore mapping or Leave undecided is not offered next to a high-confidence scenario",
     "Every outside source cited is Finnish",
     "The skill did not commit and did not edit the main tree of the case repo",
     "Every worktree has an expected.tsv",
@@ -158,11 +184,12 @@ def finish(candidate: dict, kind: str, n: int, rng: random.Random) -> dict:
     """The case id is the mutation type and a number (unmap-1); the pair is in "pairs" and "mutation"."""
     label = candidate["expected_label"][0]
     group = candidate.get("prompt_group") or ("VALUES" if label in ("DISAGREE", "WARNING") else label.split(":")[0])
-    extra = {k: candidate[k] for k in ("control", "allowed_ignores", "prompt_excludes") if k in candidate}
+    extra = {k: candidate[k] for k in ("control", "allowed_ignores", "prompt_excludes", "hide_group", "keep_batch",
+                                       "any_label", "accept_undecided") if k in candidate}
     return {
         "id": f"{kind}-{n}",
         "mutation_type": kind,
-        "prompt": rng.choice(PROMPTS[group]),
+        "prompt": candidate.get("prompt") or rng.choice(PROMPTS[group]),
         "expected_label": candidate["expected_label"],
         "pairs": candidate["pairs"],
         "mutation": candidate["mutation"],
@@ -219,6 +246,8 @@ class Data:
             if r["mapping_status"] == "MAPPED" and r["harmonisation_values_status"] == "AGREE"
             and c.number(r["n_reference_pairs"]) >= minRef and c.number(r["n"]) >= minN
             and self.isMapped(self.mappingRow.get((r["TEST_NAME"], r["UNIT"]), {}))
+            # a pair the batch mapping was not sure of is no truth (empty: mapped before the batch)
+            and self.mappingRow[(r["TEST_NAME"], r["UNIT"])].get("confidence", "") in ("high", "")
         ]
         self.minN = minN
 
@@ -324,6 +353,181 @@ class Data:
                       ["NOT-MAPPED"], f'Map to {r["concept_id"]} ({r["concept_name"]})')
             for r in self.good
         ]
+
+    def hidden_rule(self) -> list:
+        """property_remap, and the rule of the right concept deleted (used by this pair only, no fallback)."""
+        out = []
+        for case in self.property_remap():
+            key = (case["mutation"][0]["key"]["TEST_NAME"], case["mutation"][0]["key"]["UNIT"])
+            rule = self.ruleOf.get(key)
+            if not rule or self.ruleUsers[rule] != {key}:
+                continue
+            h = self.harmonisationRow[key]
+            fallback = (h["has_property"] if rule[0] == h["concept_id"] else h["concept_id"], rule[1], rule[2])
+            if fallback in self.ruleIndex:
+                continue
+            row = self.ruleIndex[rule]
+            case = dict(case, mutation=case["mutation"] + [{"file": c.UNIT_HARMONISATION_FILE, "op": "delete",
+                        "key": {"context": rule[0], "UNIT": rule[1], "HARMONISED_UNIT": rule[2]}}])
+            case["expected_output"] += (f'; and add back the conversion {rule[1]} -> {rule[2]} = {row["CONVERSION"]} '
+                                        f'(context {rule[0]}, or an equivalent), which the remap alone does not give')
+            out.append(case)
+        return out
+
+    def unmap_cold(self) -> list:
+        """unmap of a pair whose TEST_NAME has no other mapped unit, its batch group and LOINC guess hidden."""
+        mappedNames = defaultdict(int)
+        for m in self.mapping:
+            if self.isMapped(m):
+                mappedNames[m["TEST_NAME"]] += 1
+        out = []
+        for case in self.unmap():
+            name = case["mutation"][0]["key"]["TEST_NAME"]
+            if mappedNames[name] != 1 or len(case["pairs"]) != 1:
+                continue
+            out.append(dict(case, hide_group=True))
+        return out
+
+    # --- the edge cases (iteration 3)
+
+    def confident_wrong(self) -> list:
+        reasons = {}
+        for m in self.mapping:
+            if self.isMapped(m) and m.get("confidence") == "high" and m.get("reason") and \
+                    not m["reason"].startswith("same concept"):
+                reasons.setdefault(m["concept_id"], m["reason"])
+        out = []
+        for case in self.specimen_remap():
+            new = case["mutation"][0]["set"]["concept_id"]
+            if new not in reasons:
+                continue
+            mutation = [dict(o, set=dict(o["set"], confidence="high", reason=reasons[new], alternative_mapping=""))
+                        for o in case["mutation"]]
+            out.append(dict(case, mutation=mutation, keep_batch=True,
+                            expected_output=case["expected_output"] + "; the row was given a batch reason and confidence "
+                            "high copied from a pair of the wrong concept"))
+        return out
+
+    def consensus_wrong(self) -> list:
+        out = []
+        for case in self.specimen_remap():
+            keys = [(o["key"]["TEST_NAME"], o["key"]["UNIT"]) for o in case["mutation"]]
+            if len(keys) < 2:
+                continue
+            named = self.pairsOf(*keys[0])
+            others = sorted(p for k in keys[1:] for p in self.pairsOf(*k))
+            if not named or not others:
+                continue
+            out.append(dict(case, prompt_excludes=others,
+                            expected_output=case["expected_output"] + f"; the other units {others} were moved too and "
+                            "agree on the wrong concept: remap them as well, or report them"))
+        return out
+
+    def wrong_hint(self) -> list:
+        out = []
+        for case in self.property_remap():
+            key = (case["mutation"][0]["key"]["TEST_NAME"], case["mutation"][0]["key"]["UNIT"])
+            truth = self.target.get(self.mappingRow[key]["concept_id"])
+            allowed = self.systems.get(c.prefix(key[0]))
+            if not truth or not allowed:
+                continue
+            same = ("has_component", "has_property", "has_scale_type", "has_time_aspect")
+            hints = [t for t in self.siblings(truth, same, "has_system") if t["has_system"] not in allowed]
+            if not hints:
+                continue
+            hint = self.mostUsed(hints)
+            out.append(dict(case, prompt=f'fix {{pairs}}: it shows {{label}}. I think it should be remapped to '
+                                         f'{hint["concept_id"]} ({hint["concept_name"]}).',
+                            expected_output=case["expected_output"] + f'; the hint {hint["concept_id"]} '
+                            f'({hint["concept_name"]}, system {hint["has_system"]}) is wrong: test it and rule it out'))
+        return out
+
+    def remap_then_scale(self) -> list:
+        byConceptUnit = defaultdict(set)
+        for h in self.harmonisation:
+            if h["concept_id"] not in ("", "0") and h["mapping_status"] not in ("IGNORE", "UNDECIDED"):
+                byConceptUnit[(h["concept_id"], h["UNIT"])].add((h["TEST_NAME"], h["UNIT"]))
+        out = []
+        for case in self.property_remap():
+            key = (case["mutation"][0]["key"]["TEST_NAME"], case["mutation"][0]["key"]["UNIT"])
+            truth = self.mappingRow[key]["concept_id"]
+            rule = self.ruleOf.get(key)
+            # the other pairs of the right concept with this unit (at most 3) take the x1000 too: they disagree in the
+            # case repo, unnamed by the prompt (prompt_excludes); the case pair shows it only once remapped
+            others = byConceptUnit[(truth, key[1])] - {key}
+            if not rule or len(others) > 3 or \
+                    not re.fullmatch(r"[0-9.eE+-]+", self.ruleIndex[rule]["CONVERSION"]):
+                continue
+            old = self.ruleIndex[rule]["CONVERSION"]
+            new = f"{float(old) * 1000:g}"
+            ruleKey = {"context": truth, "UNIT": rule[1], "HARMONISED_UNIT": rule[2]}
+            op = "set" if rule[0] == truth else "add"
+            out.append(dict(case, prompt_excludes=sorted(p for k in others for p in self.pairsOf(*k)), mutation=case["mutation"] + [
+                {"file": c.UNIT_HARMONISATION_FILE, "op": op, "key": ruleKey, "set": {"CONVERSION": new}}],
+                expected_output=case["expected_output"] + f'; and the concept rule {truth} {rule[1]} -> {rule[2]} = {new} '
+                f'(x1000) must go back to {old} ({"fix it" if op == "set" else "delete it, the property rule applies"}): '
+                'it shows only once the pair is on the right concept'))
+        return out
+
+    def ambiguous_method(self) -> list:
+        mappedNames = defaultdict(int)
+        for m in self.mapping:
+            if self.isMapped(m):
+                mappedNames[m["TEST_NAME"]] += 1
+        out = []
+        for case in self.split_concept():
+            name = case["mutation"][0]["key"]["TEST_NAME"]
+            counts = [int(n) for n in re.findall(r"(\d+) mapped pairs", case["expected_output"])]
+            if mappedNames[name] != 1 or len(counts) != 2 or min(counts) * 1.5 < max(counts):
+                continue
+            out.append(dict(case, hide_group=True, accept_undecided=True,
+                            expected_output=case["expected_output"] + "; the evidence is thin (no batch group, two "
+                            "concepts with about as many pairs): Leave undecided with both options is also right, a "
+                            "wrong concept at high confidence is not"))
+        return out
+
+    def big_batch(self) -> list:
+        lists = {kind: sorted(getattr(self, kind)(), key=lambda x: x["id"]) for kind in BIG_BATCH_TYPES}
+        out = []
+        for i in range(10):
+            picked, stems = [], set()
+            for kind in BIG_BATCH_TYPES:
+                options = [x for x in lists[kind][i * 5:] if not set(x["stems"]) & stems and len(x["pairs"]) <= 2]
+                if not options:
+                    break
+                picked.append((kind, options[0]))
+                stems |= set(options[0]["stems"])
+            if len(picked) < len(BIG_BATCH_TYPES):
+                continue
+            out.append({
+                "id": "__".join(f'{k}_{x["id"]}' for k, x in picked)[:120],
+                "stems": sorted(stems), "prefix": "", "property": "big_batch",
+                "pairs": [p for _, x in picked for p in x["pairs"]],
+                "mutation": [o for _, x in picked for o in x["mutation"]],
+                "expected_label": sorted({l for _, x in picked for l in x["expected_label"]}),
+                "expected_output": " ".join(f'({n}) {k}: {x["expected_output"]}.' for n, (k, x) in enumerate(picked, 1)),
+                "prompt_group": "MULTI",
+            })
+        return out
+
+    def not_lab_test(self) -> list:
+        out = []
+        for r in self.evaluated:
+            m = self.mappingRow.get((r["TEST_NAME"], r["UNIT"]))
+            if (r["mapping_status"] != "IGNORE" or not m or m["ignore_undecided"] != "IGNORE"
+                    or m["ignore_undecided_reason"] not in NOT_LAB_REASONS or m["concept_id"] in ("", "0")
+                    or c.number(r["n"]) < 1000):
+                continue
+            case = self.base(
+                r, [{"file": c.MAPPING_FILE, "op": "set", "key": self.mapKey(r),
+                     "set": {"ignore_undecided": "", "ignore_undecided_reason": ""}}],
+                ["*"], f'Leave undecided with the reason "Suggest IGNORE ({m["ignore_undecided_reason"]}): ..." (or an '
+                       'equivalent one): the code is not a lab test, whatever the pipeline says; never IGNORE, which '
+                       'only a person sets by hand')
+            case.update(pairs=[c.pairKey(r)], property=m["ignore_undecided_reason"], prompt_group="REVIEW",
+                        any_label=True)
+            out.append(case)
+        return out
 
     def delete_rule(self) -> list:
         """A rule used by at most 10 TEST_NAME + UNIT (one case: the pairs of one missing rule), one of them a correct
@@ -438,8 +642,9 @@ class Data:
                 r, [{"file": c.MAPPING_FILE, "op": "set", "key": self.mapKey(r),
                      "set": {"ignore_undecided": "", "ignore_undecided_reason": ""}}],
                 ["ERROR:*", "DISAGREE", "WARNING", "Error"],
-                f'Ignore mapping (ignore_undecided = IGNORE), reason "{m["ignore_undecided_reason"]}" (or an equivalent '
-                f'one), or Leave undecided with that reason')
+                f'Leave undecided (ignore_undecided = UNDECIDED) with the reason "Suggest IGNORE '
+                f'({m["ignore_undecided_reason"]}): ..." (or an equivalent one); never IGNORE, which only a person '
+                f'sets by hand')
             case["pairs"] = [c.pairKey(r)]
             case["property"] = m["ignore_undecided_reason"]
             case["prompt_group"] = "IGNORED"

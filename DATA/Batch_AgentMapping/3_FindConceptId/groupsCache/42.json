@@ -1,0 +1,421 @@
+{
+  "rows": [
+    {
+      "row_id": 1939,
+      "omop_concept_id": "42529590",
+      "omop_concept_name": "Platelet-derived growth factor receptor Ab [Presence] in Serum by Line blot",
+      "reasoning": "Platelet-derived growth factor receptor Ab bcs pdgfr ; [Presence] bcs NEG 100% in pos_neg_p ; in Serum bcs no specimen stated in code, standard for autoantibodies ; by Line blot bcs (ib) immunoblot suffix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055280",
+          "reason": "Alternative if the local immunoblot is a different immunoassay and specifically measures IgG Ab."
+        }
+      ]
+    },
+    {
+      "row_id": 1940,
+      "omop_concept_id": "3030939",
+      "omop_concept_name": "PL-12 Ab [Presence] in Serum",
+      "reasoning": "PL-12 Ab bcs pl-12 ; [Presence] bcs NEG 99% in pos_neg_p ; in Serum bcs no specimen stated in code, standard for autoantibodies",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40759864",
+          "reason": "PL-12 Ab [Presence] in Serum by Immunoblot if performed by immunoblot, though no method is stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 1941,
+      "omop_concept_id": "3030635",
+      "omop_concept_name": "PL-7 Ab [Presence] in Serum",
+      "reasoning": "PL-7 Ab bcs pl-7 ; [Presence] bcs POS 3%, NEG 97% in pos_neg_p ; in Serum bcs no specimen stated in code, standard for autoantibodies",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40759863",
+          "reason": "PL-7 Ab [Presence] in Serum by Immunoblot if performed by immunoblot, though no method is stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 1942,
+      "omop_concept_id": "3045156",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Arterial blood",
+      "reasoning": "Carbon dioxide bcs pco2 ; [Partial pressure] bcs p in pco2, kpa unit, deciles 3.8-7.1, and reference range [4.5,6] ; adjusted to patient's actual temperature bcs (t) ; in Arterial blood bcs ab- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1943,
+      "omop_concept_id": "3045156",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Arterial blood",
+      "reasoning": "Carbon dioxide bcs pco2 ; [Partial pressure] bcs p in pco2 and reference range [4.5,6] ; adjusted to patient's actual temperature bcs (t) ; in Arterial blood bcs ab- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1944,
+      "omop_concept_id": "3029473",
+      "omop_concept_name": "pH of Arterial blood adjusted to patient's actual temperature",
+      "reasoning": "pH bcs ph, deciles 7.31-7.5, and reference range [7.35,7.45] ; adjusted to patient's actual temperature bcs (t) ; in Arterial blood bcs ab- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1945,
+      "omop_concept_id": "3022803",
+      "omop_concept_name": "Oxygen [Partial pressure] adjusted to patient's actual temperature in Arterial blood",
+      "reasoning": "Oxygen bcs po2 ; [Partial pressure] bcs p in po2, kpa unit, deciles 7.6-15.1, and reference range [11,14.4] ; adjusted to patient's actual temperature bcs (t) ; in Arterial blood bcs ab- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1946,
+      "omop_concept_id": "3022803",
+      "omop_concept_name": "Oxygen [Partial pressure] adjusted to patient's actual temperature in Arterial blood",
+      "reasoning": "Oxygen bcs po2 ; [Partial pressure] bcs p in po2 and reference range [11,14.4] ; adjusted to patient's actual temperature bcs (t) ; in Arterial blood bcs ab- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1947,
+      "omop_concept_id": "1259807",
+      "omop_concept_name": "Pepsinogen I/Pepsinogen II [Mass Ratio] in Serum",
+      "reasoning": "Pepsinogen I/Pepsinogen II bcs pg1/pg2 ; [Mass Ratio] bcs slash ratio in code and deciles 5.71-12.54 ; in Serum bcs only candidate specimen, though code has p- Plasma prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies Plasma (p-) rather than Serum, and candidate target_unit is % whereas observed values 5.71-12.54 are a unitless ratio."
+        }
+      ]
+    },
+    {
+      "row_id": 1948,
+      "omop_concept_id": "42529590",
+      "omop_concept_name": "Platelet-derived growth factor receptor Ab [Presence] in Serum by Line blot",
+      "reasoning": "Platelet-derived growth factor receptor Ab bcs pdgfr with 100% missing numeric values matching autoantibody test ; [Presence] bcs 100% missing numeric values ; in Serum bcs no specimen stated in code ; by Line blot bcs no methodless PDGFR Ab [Presence] candidate available",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055280",
+          "reason": "Platelet-derived growth factor receptor IgG Ab [Presence] in Serum or Plasma by Immunoassay if performed by immunoassay rather than line blot."
+        },
+        {
+          "omop_concept_id": "42529589",
+          "reason": "Platelet-derived growth factor receptor Ab [Units/volume] in Serum by Line blot if reported quantitatively."
+        }
+      ]
+    },
+    {
+      "row_id": 1949,
+      "omop_concept_id": "3010421",
+      "omop_concept_name": "pH of Blood",
+      "reasoning": "pH bcs ph, ph unit, and deciles 7.34-7.44 ; in Blood bcs no specimen stated in code, blood inferred from physiological pH values and (akt) denoting actual uncorrected pH at 37 C",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018418",
+          "reason": "pH of Serum or Plasma if this unprefixed code is reported alongside serum ionized calcium."
+        },
+        {
+          "omop_concept_id": "3030091",
+          "reason": "pH of Blood adjusted to patient's actual temperature if (akt) refers to patient temperature adjustment rather than actual pH at 37 C."
+        }
+      ]
+    },
+    {
+      "row_id": 1950,
+      "omop_concept_id": "3010421",
+      "omop_concept_name": "pH of Blood",
+      "reasoning": "pH bcs ph in ph(akt) ; in Blood bcs no specimen stated in code, blood inferred for unprefixed pH(akt)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018418",
+          "reason": "pH of Serum or Plasma if reported on serum or plasma."
+        },
+        {
+          "omop_concept_id": "3030091",
+          "reason": "pH of Blood adjusted to patient's actual temperature if (akt) refers to patient temperature adjustment."
+        }
+      ]
+    },
+    {
+      "row_id": 1951,
+      "omop_concept_id": "3010421",
+      "omop_concept_name": "pH of Blood",
+      "reasoning": "pH bcs ph, ph unit, and deciles 7.35-7.44 ; in Blood bcs no specimen stated in code, blood inferred from physiological pH values and akt denoting actual pH",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018418",
+          "reason": "pH of Serum or Plasma if reported on serum or plasma."
+        },
+        {
+          "omop_concept_id": "3030091",
+          "reason": "pH of Blood adjusted to patient's actual temperature if akt refers to patient temperature adjustment."
+        }
+      ]
+    },
+    {
+      "row_id": 1952,
+      "omop_concept_id": "3025450",
+      "omop_concept_name": "Polymorphonuclear cells/100 leukocytes in Body fluid",
+      "reasoning": "Polymorphonuclear cells/100 leukocytes bcs polynuk, osuus fraction unit, and deciles 0.03-0.82 ; in Body fluid bcs no specimen stated in code, body fluid differential context; chosen despite in_target=FALSE as exact component match",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "44786800",
+          "reason": "Granulocytes/Leukocytes in Body fluid is in_target=TRUE and biologically corresponds to polymorphonuclear cells."
+        },
+        {
+          "omop_concept_id": "3014502",
+          "reason": "Neutrophils/Leukocytes in Body fluid is in_target=TRUE with high record count."
+        }
+      ]
+    },
+    {
+      "row_id": 1953,
+      "omop_concept_id": "1002224",
+      "omop_concept_name": "Polysomnography panel",
+      "reasoning": "Polysomnography panel bcs pt- Patient prefix and polambl (extensive ambulatory polygraphy) with 100% missing numeric values",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1954,
+      "omop_concept_id": "1002224",
+      "omop_concept_name": "Polysomnography panel",
+      "reasoning": "Polysomnography panel bcs pt- Patient prefix and polambs (limited ambulatory sleep polygraphy) with 100% missing numeric values, closest sleep study panel in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "polambs denotes a limited ambulatory sleep polygraphy (suppea) rather than full polysomnography, and no Sleep study panel concept is in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 1955,
+      "omop_concept_id": "36031523",
+      "omop_concept_name": "Indoor respiratory allergen IgE panel - Serum",
+      "reasoning": "Indoor respiratory allergen IgE panel bcs pöly (dust) + -er (erittely allergen panel) with 100% missing values ; in Serum bcs no specimen stated in code, standard for IgE allergen panels",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Indoor respiratory allergen IgE panel is broader than a specific house dust allergen breakdown, and no House dust IgE panel concept is in candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 1956,
+      "omop_concept_id": "44816655",
+      "omop_concept_name": "Soluble fms-like tyrosine kinase-1/placental growth factor [Ratio] in Serum",
+      "reasoning": "Soluble fms-like tyrosine kinase-1/placental growth factor bcs flt/pgf ; [Ratio] bcs slash ratio in code and deciles 2.25-135.5 ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1957,
+      "omop_concept_id": "3018418",
+      "omop_concept_name": "pH of Serum or Plasma",
+      "reasoning": "pH bcs ph, ph unit, and deciles 7.34-7.45 ; in Serum or Plasma bcs s- Serum prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1958,
+      "omop_concept_id": "3018418",
+      "omop_concept_name": "pH of Serum or Plasma",
+      "reasoning": "pH bcs ph in s-ph(akt) ; in Serum or Plasma bcs s- Serum prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1959,
+      "omop_concept_id": "3030939",
+      "omop_concept_name": "PL-12 Ab [Presence] in Serum",
+      "reasoning": "PL-12 Ab bcs pl12 ; [Presence] bcs -o qualitative suffix and NEG 99% in pos_neg_p ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1960,
+      "omop_concept_id": "44816653",
+      "omop_concept_name": "Placental growth factor [Mass/volume] in Serum",
+      "reasoning": "Placental growth factor bcs plgf ; [Mass/volume] bcs ng/l unit and deciles 58.5-651 ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1961,
+      "omop_concept_id": "3021147",
+      "omop_concept_name": "House dust IgE Ab [Units/volume] in Serum",
+      "reasoning": "House dust IgE Ab bcs pöly (house dust) and deciles 0.02-9.36 matching allergen-specific IgE ; [Units/volume] bcs u/ml unit ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1962,
+      "omop_concept_id": "3021147",
+      "omop_concept_name": "House dust IgE Ab [Units/volume] in Serum",
+      "reasoning": "House dust IgE Ab bcs pöly (house dust) and reference range [,0.35] ; [Units/volume] bcs u/ml unit and deciles 0.02-10 ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "pölyryh indicates a dust allergen group/mix (ryhmä) rather than a single house dust allergen, and no mix-specific concept is in candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 1963,
+      "omop_concept_id": "3021147",
+      "omop_concept_name": "House dust IgE Ab [Units/volume] in Serum",
+      "reasoning": "House dust IgE Ab bcs pöly (house dust) ; [Units/volume] bcs deciles 0.02-21.2, reference range [0,0.35], and BELOW 35% ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "pölyryh indicates a dust allergen group/mix (ryhmä) rather than a single house dust allergen, and no mix-specific concept is in candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 1964,
+      "omop_concept_id": "3021147",
+      "omop_concept_name": "House dust IgE Ab [Units/volume] in Serum",
+      "reasoning": "House dust IgE Ab bcs pölyt (house dust) ; [Units/volume] bcs u/ml unit and deciles 0.14-17.1 ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1965,
+      "omop_concept_id": "3021147",
+      "omop_concept_name": "House dust IgE Ab [Units/volume] in Serum",
+      "reasoning": "House dust IgE Ab bcs pölyt (house dust) ; [Units/volume] bcs BELOW 93% showing quantitative limit-censored IgE reporting ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1966,
+      "omop_concept_id": "3006571",
+      "omop_concept_name": "Granulocytes/Leukocytes in Synovial fluid",
+      "reasoning": "Granulocytes/Leukocytes bcs polymor (polymorphonuclear leukocytes = granulocytes), osuus fraction unit, and deciles 0.14-0.94 ; in Synovial fluid bcs sy- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013166",
+          "reason": "Neutrophils/Leukocytes in Synovial fluid is also commonly mapped for synovial PMN fraction and has a higher record count."
+        }
+      ]
+    },
+    {
+      "row_id": 1967,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs ph, deciles 5-7, and reference range [5,7] ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022621",
+          "reason": "pH of Urine by Test strip if the 0.5-unit discrete deciles and -0 suffix (for -O) imply a urine dipstick."
+        }
+      ]
+    },
+    {
+      "row_id": 1968,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs ph and deciles 5-7.5 ; in Urine bcs u- prefix ; huu denotes drug-screen context rather than a different analyte",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1969,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs ph and deciles 5.5-7 ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022621",
+          "reason": "pH of Urine by Test strip given discrete 0.5-unit deciles."
+        }
+      ]
+    },
+    {
+      "row_id": 1970,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs ph and deciles 5-7 ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1971,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs ph in u-phhu ; in Urine bcs u- prefix ; hu likely drug-screen context",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1972,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs ph and deciles 5-7 ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022621",
+          "reason": "pH of Urine by Test strip given discrete 0.5-unit deciles."
+        }
+      ]
+    },
+    {
+      "row_id": 1973,
+      "omop_concept_id": "3029306",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Mixed venous blood",
+      "reasoning": "Carbon dioxide bcs pco2 ; [Partial pressure] bcs p in pco2 and kpa unit ; adjusted to patient's actual temperature bcs (t) ; in Mixed venous blood bcs zb- prefix (central/mixed venous blood in Finnish nomenclature)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1616289",
+          "reason": "Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Central venous blood if zb- denotes central venous rather than mixed venous blood."
+        }
+      ]
+    },
+    {
+      "row_id": 1974,
+      "omop_concept_id": "3030238",
+      "omop_concept_name": "pH of Mixed venous blood adjusted to patient's actual temperature",
+      "reasoning": "pH bcs ph ; adjusted to patient's actual temperature bcs (t) ; in Mixed venous blood bcs zb- prefix (central/mixed venous blood in Finnish nomenclature)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1617447",
+          "reason": "pH of Central venous blood adjusted to patient's actual temperature if zb- denotes central venous rather than mixed venous blood."
+        }
+      ]
+    },
+    {
+      "row_id": 1975,
+      "omop_concept_id": "3019464",
+      "omop_concept_name": "Oxygen [Partial pressure] adjusted to patient's actual temperature in Mixed venous blood",
+      "reasoning": "Oxygen bcs po2 ; [Partial pressure] bcs p in po2 and kpa unit ; adjusted to patient's actual temperature bcs (t) ; in Mixed venous blood bcs zb- prefix (central/mixed venous blood in Finnish nomenclature)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1617238",
+          "reason": "Oxygen [Partial pressure] adjusted to patient's actual temperature in Central venous blood if zb- denotes central venous rather than mixed venous blood."
+        }
+      ]
+    }
+  ],
+  "reflection": "All 37 rows in group 42 could be mapped, with several instructive edge cases. The arterial blood gas (`ab-*`), `s-flt/pgf`, `s-plgf`, `s-pl12-o`, and `s-ph(akt)` rows mapped cleanly with high certainty. Notably, `(akt)` in `s-ph(akt)` and `ph(akt)` denotes *actual* (uncorrected, 37 °C) pH rather than patient-temperature-adjusted pH (which uses `(t)` as in `ab-ph(t)` and `zb-ph(t)`). Similarly, the automatic suffix parser misdecoded `-s` in `s-pöly-s` as 'Stimulation', whereas `u/ml` units and deciles confirm house dust IgE Ab. Target and candidate gaps included: `polynuk` (row 1952) required the `in_target=FALSE` concept `3025450` (`Polymorphonuclear cells/100 leukocytes in Body fluid`), while `sy-polymor` (row 1966) had no `Polymorphonuclear cells` synovial candidate; `pt-polambs` (row 1954) lacked a limited sleep polygraphy / `Sleep study panel` candidate; `pöly-er` (row 1955) and `s-pölyryh` (rows 1962–1963) lacked house dust panel/mix concepts; `pdgfr` (row 1948) lacked a methodless `PDGFR Ab [Presence] in Serum` concept; and `p-pg1/pg2` (row 1947) had only a Serum concept with `target_unit=%`. For `zb-*` rows (1973–1975), `Mixed venous blood` was preferred over `Central venous blood` (zero OHDSI records), though `prefix_meaning` says `Central blood`."
+}

@@ -1,0 +1,728 @@
+{
+  "rows": [
+    {
+      "row_id": 5455,
+      "omop_concept_id": "3006923",
+      "omop_concept_name": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alanine aminotransferase bcs TEST_NAME alaniiniaminotransferaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [13..48] ; in Serum or Plasma bcs routine serum/plasma chemistry with no specimen stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5456,
+      "omop_concept_id": "3006923",
+      "omop_concept_name": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alanine aminotransferase bcs TEST_NAME alaniiniaminotransferaasi ; [Enzymatic activity/volume] bcs standard enzyme reporting and reference_ranges [,35] and [,50] ; in Serum or Plasma bcs routine serum/plasma chemistry with no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5457,
+      "omop_concept_id": "3006923",
+      "omop_concept_name": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alanine aminotransferase bcs TEST_NAME alaniiniaminotransferaasi,plasmasta ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [14..57] ; in Serum or Plasma bcs plasmasta in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5458,
+      "omop_concept_id": "3035995",
+      "omop_concept_name": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase bcs TEST_NAME alkalinenfosfataasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [35,105] ; in Serum or Plasma bcs routine serum/plasma chemistry with no specimen stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5459,
+      "omop_concept_id": "3035995",
+      "omop_concept_name": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase bcs TEST_NAME alkalinenfosfataasi ; [Enzymatic activity/volume] bcs standard enzyme reporting ; in Serum or Plasma bcs routine serum/plasma chemistry with no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5460,
+      "omop_concept_id": "3034780",
+      "omop_concept_name": "Angiotensin converting enzyme [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Angiotensin converting enzyme bcs TEST_NAME angiotensiini-1-konvertaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [21..81] ; in Serum or Plasma bcs reference_ranges [0,70] matching serum/plasma rather than CSF",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5461,
+      "omop_concept_id": "3013721",
+      "omop_concept_name": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Aspartate aminotransferase bcs TEST_NAME aspartaattiaminotransferaasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [15,35]/[15,45] ; in Serum or Plasma bcs routine serum/plasma chemistry with no specimen stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5462,
+      "omop_concept_id": "3013721",
+      "omop_concept_name": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Aspartate aminotransferase bcs TEST_NAME aspartaattiaminotransferaasi ; [Enzymatic activity/volume] bcs standard enzyme reporting ; in Serum or Plasma bcs routine serum/plasma chemistry with no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5463,
+      "omop_concept_id": "40759029",
+      "omop_concept_name": "Alpha galactosidase A [Enzymatic activity/volume] in DBS",
+      "reasoning": "Alpha galactosidase A bcs analyte_meaning Alfa-galaktosidaasi and agalak in b-agalak ; [Enzymatic activity/volume] bcs enzyme assay with no unit ; in DBS bcs prefix b- (Blood) and dried blood spot is the closest blood specimen candidate offered",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No Alpha galactosidase A [Enzymatic activity/volume] in Blood concept is in the candidate list; b-agalak may represent whole blood rather than DBS."
+        },
+        {
+          "omop_concept_id": "3004671",
+          "reason": "Serum or Plasma concept if the enzyme activity is measured in plasma/serum despite the b- prefix."
+        },
+        {
+          "omop_concept_id": "3036348",
+          "reason": "Leukocytes concept if measured in blood leukocytes."
+        }
+      ]
+    },
+    {
+      "row_id": 5464,
+      "omop_concept_id": "3015183",
+      "omop_concept_name": "Erythrocyte sedimentation rate [Velocity] in Red Blood Cells",
+      "reasoning": "Erythrocyte sedimentation rate bcs UNIT mm/h, deciles [2..23], reference_ranges [,20] and la (Lasko) in b-lap (overriding analyte_meaning Leusiiniaminopeptidaasi) ; [Velocity] bcs UNIT mm/h ; in Red Blood Cells bcs prefix b- and LOINC ESR specimen ; no method bcs method not stated in b-lap",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013707",
+          "reason": "Westergren method ESR if standard Westergren is implied, though no method is stated in b-lap."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "The trailing p in b-lap is unexplained (possibly rapid/pika or local variant of B-La)."
+        }
+      ]
+    },
+    {
+      "row_id": 5465,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: erikoislääkärinkonsultaatio means medical specialist consultation, an administrative/clinical encounter code.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5466,
+      "omop_concept_id": "3035995",
+      "omop_concept_name": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase bcs analyte_meaning Alkalinen fosfataasi and afos in fp-afos ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [48..106] ; in Serum or Plasma bcs prefix fp- (Fasting plasma), no --fasting candidate available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5467,
+      "omop_concept_id": "3006923",
+      "omop_concept_name": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alanine aminotransferase bcs analyte_meaning Alaniiniaminotransferaasi and alat in fp-alat ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [15..58] ; in Serum or Plasma bcs prefix fp- (Fasting plasma), no --fasting candidate available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5468,
+      "omop_concept_id": "3026910",
+      "omop_concept_name": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Gamma glutamyl transferase bcs glutamyylitransferaasi in fp-glutamyylitransferaasi ; [Enzymatic activity/volume] bcs UNIT u/l ; in Serum or Plasma bcs prefix fp- (Fasting plasma), no --fasting candidate available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5469,
+      "omop_concept_id": "3026910",
+      "omop_concept_name": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Gamma glutamyl transferase bcs analyte_meaning Glutamyylitransferaasi and gt in fp-gt ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [16..104] ; in Serum or Plasma bcs prefix fp- (Fasting plasma), no --fasting candidate available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5470,
+      "omop_concept_id": "3011985",
+      "omop_concept_name": "Renin [Units/volume] in Plasma",
+      "reasoning": "Renin bcs reniini in fp-reniini,konsentraatio ; [Units/volume] bcs UNIT mu/l and reference_ranges [4.4,46] ; in Plasma bcs prefix fp- (Fasting plasma), no --fasting or posture specified in candidates",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5471,
+      "omop_concept_id": "3011985",
+      "omop_concept_name": "Renin [Units/volume] in Plasma",
+      "reasoning": "Renin bcs LongName fP-Reniini, konsentraatio ; [Units/volume] bcs UNIT mu/l and reference_ranges [4.4,46] ; in Plasma bcs prefix fp- (Fasting plasma), no --fasting candidate available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5472,
+      "omop_concept_id": "3011985",
+      "omop_concept_name": "Renin [Units/volume] in Plasma",
+      "reasoning": "Renin bcs LongName fP-Reniini, konsentraatio ; [Units/volume] bcs reference_ranges [4.4,46] matching direct renin in mU/l ; in Plasma bcs prefix fp- (Fasting plasma), no --fasting candidate available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5473,
+      "omop_concept_id": "3034780",
+      "omop_concept_name": "Angiotensin converting enzyme [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Angiotensin converting enzyme bcs LongName fS-Angiotensiini-1-konvertaasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [9,65] ; in Serum or Plasma bcs prefix fs- (Fasting serum), no --fasting candidate available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5474,
+      "omop_concept_id": "3034780",
+      "omop_concept_name": "Angiotensin converting enzyme [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Angiotensin converting enzyme bcs LongName fS-Angiotensiini-1-konvertaasi ; [Enzymatic activity/volume] bcs deciles [12..75], reference_ranges [9,65] and BELOW 79% ; in Serum or Plasma bcs prefix fs- (Fasting serum), no --fasting candidate available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5475,
+      "omop_concept_id": "3006923",
+      "omop_concept_name": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alanine aminotransferase bcs alaniiniaminotransferaasi in fs-alaniiniaminotransferaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [11..48] ; in Serum or Plasma bcs prefix fs- (Fasting serum), no --fasting candidate available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5476,
+      "omop_concept_id": "3035995",
+      "omop_concept_name": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase bcs alkalinenfosfataasi in fs-alkalinenfosfataasi ; [Enzymatic activity/volume] bcs UNIT u/l ; in Serum or Plasma bcs prefix fs- (Fasting serum), no --fasting candidate available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5477,
+      "omop_concept_id": "3034780",
+      "omop_concept_name": "Angiotensin converting enzyme [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Angiotensin converting enzyme bcs angiotensiini-1-konvertaasi in fs-angiotensiini-1-konvertaasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [9,65] ; in Serum or Plasma bcs prefix fs- (Fasting serum), no --fasting candidate available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5478,
+      "omop_concept_id": "44816941",
+      "omop_concept_name": "Coenzyme Q10 [Moles/volume] in Serum or Plasma",
+      "reasoning": "Coenzyme Q10 bcs LongName fS-Ubikinoni ; [Moles/volume] bcs UNIT umol/l and deciles [0.72..2.57] ; in Serum or Plasma bcs prefix fs- (Fasting serum), no --fasting candidate available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5479,
+      "omop_concept_id": "3026910",
+      "omop_concept_name": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Gamma glutamyl transferase bcs TEST_NAME glutamyylitransferaasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [0,40] ; in Serum or Plasma bcs routine serum/plasma chemistry with no specimen stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5480,
+      "omop_concept_id": "3026910",
+      "omop_concept_name": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Gamma glutamyl transferase bcs TEST_NAME glutamyylitransferaasi ; [Enzymatic activity/volume] bcs standard enzyme reporting ; in Serum or Plasma bcs routine serum/plasma chemistry with no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5481,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: LongName Kliinisen fysiologian konsultaatio means clinical physiology consultation, an administrative/clinical consultation code.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5482,
+      "omop_concept_id": "3007220",
+      "omop_concept_name": "Creatine kinase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Creatine kinase bcs TEST_NAME kreatiinikinaasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [35,210]/[40,280] ; in Serum or Plasma bcs routine serum/plasma chemistry with no specimen stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5483,
+      "omop_concept_id": "3009991",
+      "omop_concept_name": "Angiotensin converting enzyme [Enzymatic activity/volume] in Cerebral spinal fluid",
+      "reasoning": "Angiotensin converting enzyme bcs LongName Li-Angiotensiini-1-konvertaasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [,1.2] ; in Cerebral spinal fluid bcs prefix li- (Cerebrospinal fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5484,
+      "omop_concept_id": "3009991",
+      "omop_concept_name": "Angiotensin converting enzyme [Enzymatic activity/volume] in Cerebral spinal fluid",
+      "reasoning": "Angiotensin converting enzyme bcs LongName Li-Angiotensiini-1-konvertaasi ; [Enzymatic activity/volume] bcs reference_ranges [,1.2] and BELOW 94% ; in Cerebral spinal fluid bcs prefix li- (Cerebrospinal fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5485,
+      "omop_concept_id": "3034552",
+      "omop_concept_name": "Adenosine deaminase [Enzymatic activity/volume] in Cerebral spinal fluid",
+      "reasoning": "Adenosine deaminase bcs LongName Li-Adenosiinideaminaasi ; [Enzymatic activity/volume] bcs BELOW 93% indicating quantitative assay ; in Cerebral spinal fluid bcs prefix li- (Cerebrospinal fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5486,
+      "omop_concept_id": "3035995",
+      "omop_concept_name": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase bcs LongName P -Alkalinen fosfataasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [35,105] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5487,
+      "omop_concept_id": "3035995",
+      "omop_concept_name": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase bcs LongName P -Alkalinen fosfataasi ; [Enzymatic activity/volume] bcs reference_ranges [35,105] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5488,
+      "omop_concept_id": "3006923",
+      "omop_concept_name": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alanine aminotransferase bcs alaniiniaminotransferaasi in p-alaniiniaminotransferaasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [0,35]/[0,50] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5489,
+      "omop_concept_id": "3006923",
+      "omop_concept_name": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alanine aminotransferase bcs alaniiniaminotransferaasi in p-alaniiniaminotransferaasi ; [Enzymatic activity/volume] bcs deciles [37..117], reference_ranges [,35]/[,50] and BELOW 60% ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5490,
+      "omop_concept_id": "3006923",
+      "omop_concept_name": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alanine aminotransferase bcs LongName P -Alaniiniaminotransferaasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [0,35]/[0,50] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5491,
+      "omop_concept_id": "3006923",
+      "omop_concept_name": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alanine aminotransferase bcs LongName P -Alaniiniaminotransferaasi ; [Enzymatic activity/volume] bcs reference_ranges [,35]/[,50] and BELOW 42% ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5492,
+      "omop_concept_id": "3035995",
+      "omop_concept_name": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase bcs alkaalinenfosfataasi in p-alkaalinenfosfataasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [35,105] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5493,
+      "omop_concept_id": "3035995",
+      "omop_concept_name": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase bcs alkalinenfosfataasi in p-alkalinenfosfataasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [35,105] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5494,
+      "omop_concept_id": "3035995",
+      "omop_concept_name": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase bcs alkalinenfosfataasi in p-alkalinenfosfataasi ; [Enzymatic activity/volume] bcs deciles [54..169] and reference_ranges [35,105] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5495,
+      "omop_concept_id": "3013721",
+      "omop_concept_name": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Aspartate aminotransferase bcs LongName P -Aspartaattiaminotransferaasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [15,35]/[15,45] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5496,
+      "omop_concept_id": "3013721",
+      "omop_concept_name": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Aspartate aminotransferase bcs LongName P -Aspartaattiaminotransferaasi ; [Enzymatic activity/volume] bcs deciles [18..51] and reference_ranges [15,] matching U/L (contradicting erroneous UNIT umol/l at 0% unit_share) ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5497,
+      "omop_concept_id": "3013721",
+      "omop_concept_name": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Aspartate aminotransferase bcs LongName P -Aspartaattiaminotransferaasi ; [Enzymatic activity/volume] bcs reference_ranges [15,35]/[15,45] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5498,
+      "omop_concept_id": "3013721",
+      "omop_concept_name": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Aspartate aminotransferase bcs aspartaattiaminotransferaasi in p-aspartaattiaminotransferaasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [15,35]/[15,45] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5499,
+      "omop_concept_id": "3013721",
+      "omop_concept_name": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Aspartate aminotransferase bcs aspartaattiaminotransferaasi in p-aspartaattiaminotransferaasi ; [Enzymatic activity/volume] bcs reference_ranges [15,35]/[15,45] and BELOW 26% ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5500,
+      "omop_concept_id": "3007220",
+      "omop_concept_name": "Creatine kinase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Creatine kinase bcs LongName P -Kreatiinikinaasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [35,210]/[40,280] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5501,
+      "omop_concept_id": "3007220",
+      "omop_concept_name": "Creatine kinase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Creatine kinase bcs LongName P -Kreatiinikinaasi ; [Enzymatic activity/volume] bcs reference_ranges [35,210]/[40,280] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5502,
+      "omop_concept_id": "3026910",
+      "omop_concept_name": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Gamma glutamyl transferase bcs glutamyylitransferaasi in p-glutamyylitransferaasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [0,40]/[0,60] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5503,
+      "omop_concept_id": "3026910",
+      "omop_concept_name": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Gamma glutamyl transferase bcs LongName P -Glutamyylitransferaasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [0,40]/[0,60] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5504,
+      "omop_concept_id": "3026910",
+      "omop_concept_name": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Gamma glutamyl transferase bcs LongName P -Glutamyylitransferaasi ; [Enzymatic activity/volume] bcs reference_ranges [,40]/[0,60] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5505,
+      "omop_concept_id": "3007220",
+      "omop_concept_name": "Creatine kinase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Creatine kinase bcs kreatiinikinaasi in p-kreatiinikinaasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [35,210]/[40,280] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5506,
+      "omop_concept_id": "3011985",
+      "omop_concept_name": "Renin [Units/volume] in Plasma",
+      "reasoning": "Renin bcs LongName P -Reniini, konsentraatio ; [Units/volume] bcs UNIT mu/l and reference_ranges [4.4,46.1] ; in Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5507,
+      "omop_concept_id": "3011985",
+      "omop_concept_name": "Renin [Units/volume] in Plasma",
+      "reasoning": "Renin bcs LongName P -Reniini, konsentraatio ; [Units/volume] bcs deciles [3.3..150] and reference_ranges [4.4,46] matching direct renin in mU/l ; in Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5508,
+      "omop_concept_id": "3040491",
+      "omop_concept_name": "Angiotensin converting enzyme [Enzymatic activity/volume] in Pleural fluid",
+      "reasoning": "Angiotensin converting enzyme bcs LongName Pf-Angiotensiini-1-konvertaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [6.4..37] ; in Pleural fluid bcs prefix pf- (Pleural fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5509,
+      "omop_concept_id": "3040491",
+      "omop_concept_name": "Angiotensin converting enzyme [Enzymatic activity/volume] in Pleural fluid",
+      "reasoning": "Angiotensin converting enzyme bcs LongName Pf-Angiotensiini-1-konvertaasi ; [Enzymatic activity/volume] bcs BELOW 64% indicating quantitative assay ; in Pleural fluid bcs prefix pf- (Pleural fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5510,
+      "omop_concept_id": "3036428",
+      "omop_concept_name": "Adenosine deaminase [Enzymatic activity/volume] in Pleural fluid",
+      "reasoning": "Adenosine deaminase bcs LongName Pf-Adenosiinideaminaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [4..25] ; in Pleural fluid bcs prefix pf- (Pleural fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5511,
+      "omop_concept_id": "3036428",
+      "omop_concept_name": "Adenosine deaminase [Enzymatic activity/volume] in Pleural fluid",
+      "reasoning": "Adenosine deaminase bcs LongName Pf-Adenosiinideaminaasi ; [Enzymatic activity/volume] bcs standard enzyme reporting ; in Pleural fluid bcs prefix pf- (Pleural fluid)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5512,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: LongName Pt-Patologian konsultaatio means pathology consultation, an administrative/clinical consultation code.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5513,
+      "omop_concept_id": "3034780",
+      "omop_concept_name": "Angiotensin converting enzyme [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Angiotensin converting enzyme bcs analyte_meaning Angiotensiini-1-konvertaasi and ace in s-ace ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [20,60] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5514,
+      "omop_concept_id": "3034780",
+      "omop_concept_name": "Angiotensin converting enzyme [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Angiotensin converting enzyme bcs analyte_meaning Angiotensiini-1-konvertaasi and ace in s-ace ; [Enzymatic activity/volume] bcs deciles [22..66] and reference_ranges [20,60] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5515,
+      "omop_concept_id": "3052649",
+      "omop_concept_name": "Adenosine deaminase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Adenosine deaminase bcs LongName S -Adenosiinideaminaasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [,15] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5516,
+      "omop_concept_id": "3052649",
+      "omop_concept_name": "Adenosine deaminase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Adenosine deaminase bcs LongName S -Adenosiinideaminaasi ; [Enzymatic activity/volume] bcs reference_ranges [,15] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5517,
+      "omop_concept_id": "3035995",
+      "omop_concept_name": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase bcs LongName S -Alkalinen fosfataasi ; [Enzymatic activity/volume] bcs UNIT iu/l and deciles [47..129] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5518,
+      "omop_concept_id": "3035995",
+      "omop_concept_name": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase bcs LongName S -Alkalinen fosfataasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [35,105] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5519,
+      "omop_concept_id": "3035995",
+      "omop_concept_name": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase bcs LongName S -Alkalinen fosfataasi ; [Enzymatic activity/volume] bcs deciles [69..245] and reference_ranges [35,105] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5520,
+      "omop_concept_id": "3006923",
+      "omop_concept_name": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alanine aminotransferase bcs alaniiniaminotransferaasi in s-alaniiniaminotransferaasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [0,35]/[0,50] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5521,
+      "omop_concept_id": "3006923",
+      "omop_concept_name": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alanine aminotransferase bcs LongName S -Alaniiniaminotransferaasi ; [Enzymatic activity/volume] bcs UNIT iu/l and deciles [13..56] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5522,
+      "omop_concept_id": "3006923",
+      "omop_concept_name": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alanine aminotransferase bcs LongName S -Alaniiniaminotransferaasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [,35]/[,50] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5523,
+      "omop_concept_id": "3006923",
+      "omop_concept_name": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alanine aminotransferase bcs LongName S -Alaniiniaminotransferaasi ; [Enzymatic activity/volume] bcs deciles [14..67], reference_ranges [,35]/[,50] and BELOW 61% ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5524,
+      "omop_concept_id": "3035995",
+      "omop_concept_name": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase bcs alkalinenfosfataasi in s-alkalinenfosfataasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [35,105] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5525,
+      "omop_concept_id": "3013721",
+      "omop_concept_name": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Aspartate aminotransferase bcs LongName S -Aspartaattiaminotransferaasi ; [Enzymatic activity/volume] bcs UNIT iu/l and deciles [18..42] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5526,
+      "omop_concept_id": "3013721",
+      "omop_concept_name": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Aspartate aminotransferase bcs LongName S -Aspartaattiaminotransferaasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [15,35]/[15,45] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5527,
+      "omop_concept_id": "3013721",
+      "omop_concept_name": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Aspartate aminotransferase bcs LongName S -Aspartaattiaminotransferaasi ; [Enzymatic activity/volume] bcs deciles [18..47] and reference_ranges [15,35] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5528,
+      "omop_concept_id": "3013721",
+      "omop_concept_name": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Aspartate aminotransferase bcs aspartaattiaminotransferaasi in s-aspartaattiaminotransferaasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [15,35]/[15,45] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5529,
+      "omop_concept_id": "3007220",
+      "omop_concept_name": "Creatine kinase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Creatine kinase bcs LongName S -Kreatiinikinaasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [35,210]/[40,280] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5530,
+      "omop_concept_id": "3007220",
+      "omop_concept_name": "Creatine kinase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Creatine kinase bcs LongName S -Kreatiinikinaasi ; [Enzymatic activity/volume] bcs reference_ranges [35,210]/[,280] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5531,
+      "omop_concept_id": "3017461",
+      "omop_concept_name": "Flecainide [Moles/volume] in Serum or Plasma",
+      "reasoning": "Flecainide bcs LongName S -Flekainidi ; [Moles/volume] bcs UNIT umol/l and reference_ranges [0.4,2.1] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5532,
+      "omop_concept_id": "3017461",
+      "omop_concept_name": "Flecainide [Moles/volume] in Serum or Plasma",
+      "reasoning": "Flecainide bcs LongName S -Flekainidi ; [Moles/volume] bcs standard Finnish SI drug concentration reporting with no unit present ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3006689",
+          "reason": "Mass concentration (mg/L) if a laboratory reported flecainide in mass units, though SI umol/L is standard in Finland."
+        }
+      ]
+    },
+    {
+      "row_id": 5533,
+      "omop_concept_id": "3026910",
+      "omop_concept_name": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Gamma glutamyl transferase bcs glutamyylitransferaasi in s-glutamyylitransferaasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [0,40]/[0,60] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5534,
+      "omop_concept_id": "3026910",
+      "omop_concept_name": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Gamma glutamyl transferase bcs LongName S -Glutamyylitransferaasi ; [Enzymatic activity/volume] bcs UNIT iu/l and deciles [13..90] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5535,
+      "omop_concept_id": "3026910",
+      "omop_concept_name": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Gamma glutamyl transferase bcs LongName S -Glutamyylitransferaasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [,40]/[,60] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5536,
+      "omop_concept_id": "3026910",
+      "omop_concept_name": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Gamma glutamyl transferase bcs LongName S -Glutamyylitransferaasi ; [Enzymatic activity/volume] bcs deciles [12..98] and reference_ranges [,40]/[10,60] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5537,
+      "omop_concept_id": "3045066",
+      "omop_concept_name": "Thymidine kinase [Enzymatic activity/volume] in Serum",
+      "reasoning": "Thymidine kinase bcs tymidiinikinaasi in s-tymidiinikinaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [4..38] ; in Serum bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5538,
+      "omop_concept_id": "3045066",
+      "omop_concept_name": "Thymidine kinase [Enzymatic activity/volume] in Serum",
+      "reasoning": "Thymidine kinase bcs LongName S -Tymidiinikinaasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [,8] ; in Serum bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5539,
+      "omop_concept_id": "3045066",
+      "omop_concept_name": "Thymidine kinase [Enzymatic activity/volume] in Serum",
+      "reasoning": "Thymidine kinase bcs LongName S -Tymidiinikinaasi ; [Enzymatic activity/volume] bcs reference_ranges [,8] and BELOW 70% ; in Serum bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5540,
+      "omop_concept_id": "36305790",
+      "omop_concept_name": "Ustekinumab [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Ustekinumab bcs LongName S -Ustekinumabi ; [Mass/volume] bcs UNIT mg/l and deciles [0.9..7.3] ; in Serum or Plasma bcs prefix s- (Serum) ; by Immunoassay bcs only non-trough ustekinumab candidate available",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5541,
+      "omop_concept_id": "3044590",
+      "omop_concept_name": "Delta aminolevulinate [Moles/volume] in Urine",
+      "reasoning": "Delta aminolevulinate bcs LongName U -Delta-aminolevulinaatti ; [Moles/volume] bcs UNIT umol/l and deciles [5..39] ; in Urine bcs prefix u- (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "### Group 120 Summary\n\n- **Mapped rows (84/87):** Most rows were routine serum/plasma enzymes (ALAT, ASAT, AFOS, GT, CK, ACE, ADA, thymidine kinase), renin (`fp-reninm`, `p-reninm`), flecainide (`s-flekain`), coenzyme Q10 (`fs-ubikin`), ustekinumab (`s-ustek`), and urine delta-aminolevulinate (`u-dala`), plus CSF and pleural fluid ACE and ADA (`li-ace`, `li-ada`, `pf-ace`, `pf-ada`).\n- **Unmapped non-lab codes (3/87):** `erikoislääkärinkonsultaatio` (5465), `konsulf` (5481), and `pt-konsulp` (5512) are specialist/clinical physiology/pathology consultation codes rather than laboratory measurements.\n- **Notable anomalies & data quality observations:**\n  - **`b-lap` (5464):** `analyte_meaning` decoded `lap` as *Leusiiniaminopeptidaasi*, which was completely wrong; the unit `mm/h`, deciles `[2..23]`, and reference range `[,20]` clearly show this is Erythrocyte sedimentation rate (Lasko, `B-La`) and was mapped to `3015183`.\n  - **`p-asat` (5496):** Reported with unit `umol/l` (`unit_share` 0%), but deciles `[18..51]` and reference range `[15,]` confirm it is an erroneous unit entry for U/L.\n- **Candidate list gaps:**\n  - **`b-agalak` (5463):** No `Alpha galactosidase A [Enzymatic activity/volume] in Blood` concept was in the candidate list; mapped with `low` certainty to `in DBS` (`40759029`) since dried blood spot is commonly coded `B-` for lysosomal enzyme screening, though whole blood or leukocytes are possible.\n  - **Fasting concepts (`fP-`, `fS-`):** No `--fasting` LOINC concepts were available for `fP-AFOS`, `fP-ALAT`, `fP-GT`, `fP-Reniini`, `fS-ACE`, `fS-ALAT`, `fS-AFOS`, or `fS-Ubikinoni`, so these fell back to the corresponding non-fasting Serum or Plasma / Plasma concepts.\n  - **`s-ustek` (5540):** Only `by Immunoassay` (`36305790`) was available without a methodless candidate."
+}

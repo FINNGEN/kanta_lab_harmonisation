@@ -1,0 +1,511 @@
+{
+  "rows": [
+    {
+      "row_id": 5078,
+      "omop_concept_id": "42870366",
+      "omop_concept_name": "Fibrin D-dimer [Mass/volume] in Blood by Rapid immunoassay",
+      "reasoning": "Fibrin D-dimer bcs -fidd- ; [Mass/volume] bcs numeric deciles 0.14-1.5 consistent with mg/L ; in Blood bcs no specimen stated in -fidd-vt, inferred as blood POC ; by Rapid immunoassay bcs -vt suffix (vieritutkimus)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051714",
+          "reason": "Could be Platelet poor plasma if the missing prefix was P- rather than B-, and captures FEU specifically"
+        },
+        {
+          "omop_concept_id": "37209010",
+          "reason": "Captures D-dimer FEU in whole blood without method if rapid immunoassay is not desired"
+        }
+      ]
+    },
+    {
+      "row_id": 5079,
+      "omop_concept_id": "37209010",
+      "omop_concept_name": "D-dimer FEU (fibrinogen equivalent units) mass concentration in whole blood",
+      "reasoning": "D-dimer FEU bcs b-fidd, B -Fibriinin D-dimeerit, and 0.5 mg/L upper ref limit ; mass concentration bcs mg/l unit and deciles 0.16-1.4 ; in whole blood bcs b- prefix (Blood) ; no method bcs none stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870366",
+          "reason": "LOINC equivalent in Blood, but adds Rapid immunoassay which is not stated in b-fidd"
+        },
+        {
+          "omop_concept_id": "3051714",
+          "reason": "Standard LOINC D-dimer FEU concept, though in Platelet poor plasma rather than Blood"
+        }
+      ]
+    },
+    {
+      "row_id": 5080,
+      "omop_concept_id": "37209010",
+      "omop_concept_name": "D-dimer FEU (fibrinogen equivalent units) mass concentration in whole blood",
+      "reasoning": "D-dimer FEU bcs b-fidd, B -Fibriinin D-dimeerit, and [0,0.5] ref range ; mass concentration bcs quantitative deciles 0.17-1.98 and [0,0.5] mg/L ref range ; in whole blood bcs b- prefix (Blood) ; no method bcs none stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870366",
+          "reason": "LOINC concept in Blood, but adds Rapid immunoassay which is not stated in b-fidd"
+        }
+      ]
+    },
+    {
+      "row_id": 5081,
+      "omop_concept_id": "37209010",
+      "omop_concept_name": "D-dimer FEU (fibrinogen equivalent units) mass concentration in whole blood",
+      "reasoning": "D-dimer FEU bcs b-fidd-o, Fibriinin D-dimeerit, and [0.1,0.5] ref range ; mass concentration bcs mg/l unit and 0% missing values despite -o suffix ; in whole blood bcs b- prefix (Blood) ; no method bcs none stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870366",
+          "reason": "LOINC concept in Blood, but adds Rapid immunoassay which is not stated in b-fidd-o"
+        }
+      ]
+    },
+    {
+      "row_id": 5082,
+      "omop_concept_id": "37209010",
+      "omop_concept_name": "D-dimer FEU (fibrinogen equivalent units) mass concentration in whole blood",
+      "reasoning": "D-dimer FEU bcs b-fidd-o, Fibriinin D-dimeerit, and [0,0.4] ref range ; mass concentration bcs 32.91% missing values (<=80%) and deciles 0.1-1.77 despite -o suffix ; in whole blood bcs b- prefix (Blood) ; no method bcs none stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870366",
+          "reason": "LOINC concept in Blood, but adds Rapid immunoassay which is not stated in b-fidd-o"
+        }
+      ]
+    },
+    {
+      "row_id": 5083,
+      "omop_concept_id": "42870366",
+      "omop_concept_name": "Fibrin D-dimer [Mass/volume] in Blood by Rapid immunoassay",
+      "reasoning": "Fibrin D-dimer bcs b-fidd-vt and B -Fibriinin D-dimeerit ; [Mass/volume] bcs mg/l unit and [,0.5] ref range ; in Blood bcs b- prefix (Blood) ; by Rapid immunoassay bcs -vt and vieritutkimus in LongName",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "37209010",
+          "reason": "Specifies FEU (matching [,0.5] mg/L ref range) in whole blood, but lacks the rapid/POC method"
+        }
+      ]
+    },
+    {
+      "row_id": 5084,
+      "omop_concept_id": "42870366",
+      "omop_concept_name": "Fibrin D-dimer [Mass/volume] in Blood by Rapid immunoassay",
+      "reasoning": "Fibrin D-dimer bcs b-fidd-vt and B -Fibriinin D-dimeerit ; [Mass/volume] bcs 63.99% missing values (<=80%), ABOVE+BELOW 62% (>=50%), and [,0.5] ref range ; in Blood bcs b- prefix (Blood) ; by Rapid immunoassay bcs -vt and vieritutkimus in LongName",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "37209010",
+          "reason": "Specifies FEU (matching [,0.5] mg/L ref range) in whole blood, but lacks the rapid/POC method"
+        }
+      ]
+    },
+    {
+      "row_id": 5085,
+      "omop_concept_id": "3032080",
+      "omop_concept_name": "INR in Blood by Coagulation assay",
+      "reasoning": "INR bcs inr in b-inrvieri ; dimensionless ratio bcs INR is always a unitless ratio ; in Blood bcs b- prefix (Blood) ; by Coagulation assay bcs standard LOINC method for INR (vieri indicates POC)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5086,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in crp-vieri ; [Mass/volume] bcs deciles 6-103 and AF[0,10] ref range (standard mg/L CRP, not high sensitivity) ; in Serum, Plasma or Blood bcs no specimen stated in code ; by Rapid immunoassay bcs vieri (vieritutkimus POC rapid test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Same component, property and specimen without Rapid immunoassay method"
+        },
+        {
+          "omop_concept_id": "3020460",
+          "reason": "High-count routine CRP in Serum or Plasma, though POC CRP is commonly whole blood"
+        }
+      ]
+    },
+    {
+      "row_id": 5087,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in crpvieri ; [Mass/volume] bcs mg/l unit and deciles 4-94 (standard CRP, not high sensitivity) ; in Serum, Plasma or Blood bcs no specimen stated in code ; by Rapid immunoassay bcs vieri (vieritutkimus POC rapid test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Same component, property and specimen without Rapid immunoassay method"
+        },
+        {
+          "omop_concept_id": "3020460",
+          "reason": "High-count routine CRP in Serum or Plasma, though POC CRP is commonly whole blood"
+        }
+      ]
+    },
+    {
+      "row_id": 5088,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in crpvieri ; [Mass/volume] bcs ABOVE+BELOW 82% (>=50%) showing limit-censored numeric results and deciles 1.3-24 in mg/L ; in Serum, Plasma or Blood bcs no specimen stated in code ; by Rapid immunoassay bcs vieri (vieritutkimus POC rapid test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Same component, property and specimen without Rapid immunoassay method"
+        },
+        {
+          "omop_concept_id": "3020460",
+          "reason": "High-count routine CRP in Serum or Plasma, though POC CRP is commonly whole blood"
+        }
+      ]
+    },
+    {
+      "row_id": 5089,
+      "omop_concept_id": "723477",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ag bcs cv19 in cv19vieri (antigen is typical for POC rapid test, though Ag vs RNA unstated) ; [Presence] bcs NEG 97% ; in Respiratory system specimen bcs no specimen stated in code ; by Rapid immunoassay bcs vieri (vieritutkimus POC rapid test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1259611",
+          "reason": "If cv19vieri represents rapid POC SARS-CoV-2 RNA rather than antigen"
+        },
+        {
+          "omop_concept_id": "706163",
+          "reason": "If cv19vieri represents a rapid molecular NAA test"
+        }
+      ]
+    },
+    {
+      "row_id": 5090,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs ekg in ekgvieri ; no 12-lead qualifier bcs lead count is not stated in ekgvieri",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "12 lead EKG panel if Finnish POC EKG codes are always standard 12-lead recordings"
+        }
+      ]
+    },
+    {
+      "row_id": 5091,
+      "omop_concept_id": "42870366",
+      "omop_concept_name": "Fibrin D-dimer [Mass/volume] in Blood by Rapid immunoassay",
+      "reasoning": "Fibrin D-dimer bcs fibriinind-dimeerit ; [Mass/volume] bcs mg/l unit and deciles 0.2-1.2 ; in Blood bcs veri in code name ; by Rapid immunoassay bcs pikatesti in code name",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5092,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c in hba1c-vieri ; IFCC molar ratio bcs mmol/mol unit, deciles 38-77, and [20,42] ref range ; in Blood bcs no specimen stated in code, standard HbA1c specimen ; by IFCC protocol bcs mmol/mol is the IFCC HbA1c unit",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Note that candidate target_unit is % while source UNIT is mmol/mol, requiring IFCC-NGSP conversion if harmonized to %"
+        }
+      ]
+    },
+    {
+      "row_id": 5093,
+      "omop_concept_id": "3004410",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c in hba1cvieri ; mass/substance fraction bcs % unit and deciles 5.6-8.3 ; in Blood bcs no specimen stated in code, standard HbA1c specimen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5094,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c in hba1cvieri ; IFCC molar ratio bcs mmol/mol unit and deciles 38-72 ; in Blood bcs no specimen stated in code, standard HbA1c specimen ; by IFCC protocol bcs mmol/mol is the IFCC HbA1c unit",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Note that candidate target_unit is % while source UNIT is mmol/mol, requiring IFCC-NGSP conversion if harmonized to %"
+        }
+      ]
+    },
+    {
+      "row_id": 5095,
+      "omop_concept_id": "3004410",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c in hba1cvieri ; fraction property bcs plain HbA1c ratio chosen as no unit or values exist ; in Blood bcs no specimen stated in code, standard HbA1c specimen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40762352",
+          "reason": "Could be IFCC protocol (mmol/mol) since Finnish labs now predominantly report HbA1c in mmol/mol"
+        }
+      ]
+    },
+    {
+      "row_id": 5096,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in hbvieri ; [Mass/volume] bcs g/l unit and deciles 96-149 ; in Blood bcs no specific blood subtype (capillary/venous) stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5097,
+      "omop_concept_id": "3032080",
+      "omop_concept_name": "INR in Blood by Coagulation assay",
+      "reasoning": "INR bcs inr in inr-vieri ; dimensionless ratio bcs deciles 1.8-3.4 and [0.8,3.5] ref range ; in Blood bcs no specimen stated in inr-vieri, standard POC INR specimen ; by Coagulation assay bcs standard LOINC method for INR",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042605",
+          "reason": "Platelet poor plasma or blood fits when specimen is unstated in inr-vieri"
+        }
+      ]
+    },
+    {
+      "row_id": 5098,
+      "omop_concept_id": "3032080",
+      "omop_concept_name": "INR in Blood by Coagulation assay",
+      "reasoning": "INR bcs inr in inrvieri ; dimensionless ratio bcs inr unit and deciles 1.8-3.3 ; in Blood bcs no specimen stated in inrvieri, standard POC INR specimen ; by Coagulation assay bcs standard LOINC method for INR",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042605",
+          "reason": "Platelet poor plasma or blood fits when specimen is unstated in inrvieri"
+        }
+      ]
+    },
+    {
+      "row_id": 5099,
+      "omop_concept_id": "3029937",
+      "omop_concept_name": "Albumin [Presence] in Urine by Test strip",
+      "reasoning": "Albumin bcs alb in multistix-vieri,alb ; [Presence] bcs POS 37%, NEG 63% (100% POS+NEG) ; in Urine by Test strip bcs multistix (urine dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5100,
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs eryt in multistix-vieri,eryt ; [Presence] bcs POS 48%, NEG 52% (100% POS+NEG) ; in Urine bcs multistix (urine dipstick); no Test strip candidate for Erythrocytes [Presence] in table",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011397",
+          "reason": "Dipstick RBC pads chemically detect hemoglobin/pseudoperoxidase by Test strip, though the code names eryt"
+        }
+      ]
+    },
+    {
+      "row_id": 5101,
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "Glucose bcs gluk in multistix-vieri,gluk ; [Presence] bcs POS 15%, NEG 85% (100% POS+NEG) ; in Urine by Test strip bcs multistix (urine dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5102,
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs keto in multistix-vieri,keto ; [Presence] bcs POS 10%, NEG 90% (100% POS+NEG) ; in Urine by Test strip bcs multistix (urine dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5103,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs leuk in multistix-vieri,leuk ; [Presence] bcs POS 39%, NEG 61% (100% POS+NEG) ; in Urine bcs multistix (urine dipstick); no Test strip candidate for Leukocytes [Presence] in table",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000348",
+          "reason": "Dipstick leukocyte pads measure leukocyte esterase by Test strip, though the code names leuk"
+        }
+      ]
+    },
+    {
+      "row_id": 5104,
+      "omop_concept_id": "3021601",
+      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
+      "reasoning": "Nitrite bcs nitr in multistix-vieri,nitr ; [Presence] bcs POS 13%, NEG 87% (100% POS+NEG) ; in Urine by Test strip bcs multistix (urine dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5105,
+      "omop_concept_id": "3022621",
+      "omop_concept_name": "pH of Urine by Test strip",
+      "reasoning": "pH bcs ph in multistix-vieri,ph ; [pH] scale bcs numeric deciles 5-7 ; in Urine by Test strip bcs multistix (urine dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5106,
+      "omop_concept_id": "3000285",
+      "omop_concept_name": "Sodium [Moles/volume] in Blood",
+      "reasoning": "Sodium bcs na in na-hepveri ; [Moles/volume] bcs standard Finnish SI electrolyte reporting (no unit/values in row) ; in Blood bcs hepveri (heparinized blood, not Nail as prefix_meaning misdecoded)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235784",
+          "reason": "Covers Serum, Plasma or Blood if heparinized specimen is analyzed as plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 5107,
+      "omop_concept_id": "3051714",
+      "omop_concept_name": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+      "reasoning": "Fibrin D-dimer FEU bcs fibriinidimeerit and AF/AM[0,0.5] ref range ; [Mass/volume] bcs mg/l unit and deciles 0.2-2.3 ; in Platelet poor plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5108,
+      "omop_concept_id": "3051714",
+      "omop_concept_name": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+      "reasoning": "Fibrin D-dimer FEU bcs fibriinind-dimeerit and [,0.5] ref range ; [Mass/volume] bcs mg/l unit and deciles 0.3-3.8 ; in Platelet poor plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5109,
+      "omop_concept_id": "3051714",
+      "omop_concept_name": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+      "reasoning": "Fibrin D-dimer FEU bcs fibriinind-dimeerit and [0,0.5] ref range ; [Mass/volume] bcs BELOW 91% (>=50%) limit-censored quantitative results and [0,0.5] ref range ; in Platelet poor plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5110,
+      "omop_concept_id": "3051714",
+      "omop_concept_name": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+      "reasoning": "Fibrin D-dimer FEU bcs fibriinind-dimeerit and deciles 0.2-1.9 ; [Mass/volume] bcs mg/l unit ; in Platelet poor plasma bcs p- prefix (Plasma); no rapid plasma D-dimer candidate in table for vierit.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870366",
+          "reason": "Captures the rapid POC method (vierit.) in Blood, though code prefix is p- (Plasma)"
+        }
+      ]
+    },
+    {
+      "row_id": 5111,
+      "omop_concept_id": "3051714",
+      "omop_concept_name": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+      "reasoning": "Fibrin D-dimer FEU bcs fibriinind-dimeerit and deciles 0.16-1.22 ; [Mass/volume] bcs mg/l unit ; in Platelet poor plasma bcs p- prefix (Plasma); no rapid plasma D-dimer candidate in table for pika",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870366",
+          "reason": "Captures the rapid POC method (pika) in Blood, though code prefix is p- (Plasma)"
+        }
+      ]
+    },
+    {
+      "row_id": 5112,
+      "omop_concept_id": "3051714",
+      "omop_concept_name": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+      "reasoning": "Fibrin D-dimer FEU bcs p-fidd, P -Fibriinin D-dimeerit, and [0,0.5] ref range ; [Mass/volume] bcs mg/l unit and deciles 0.22-4.3 ; in Platelet poor plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5113,
+      "omop_concept_id": "3051714",
+      "omop_concept_name": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+      "reasoning": "Fibrin D-dimer FEU bcs p-fidd, P -Fibriinin D-dimeerit, and [0,0.5] ref range ; [Mass/volume] bcs ABOVE+BELOW 92% (>=50%) limit-censored quantitative results and [0,0.5] ref range ; in Platelet poor plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5114,
+      "omop_concept_id": "3051714",
+      "omop_concept_name": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+      "reasoning": "Fibrin D-dimer FEU bcs p-fidd-o, P -Fibriinin D-dimeerit, and [0,0.5] ref range ; [Mass/volume] bcs mg/l unit and 0% missing values despite -o suffix ; in Platelet poor plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5115,
+      "omop_concept_id": "3051714",
+      "omop_concept_name": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+      "reasoning": "Fibrin D-dimer FEU bcs p-fidd-o, P -Fibriinin D-dimeerit, and [,0.5] ref range ; [Mass/volume] bcs 77.52% missing values (<=80%), ABOVE+BELOW 65% (>=50%), and deciles 0.2-1.6 ; in Platelet poor plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5116,
+      "omop_concept_id": "3051714",
+      "omop_concept_name": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+      "reasoning": "Fibrin D-dimer FEU bcs p-fidd-vt, Fibriinin D-dimeerit, and deciles 0.16-2 ; [Mass/volume] bcs mg/l unit ; in Platelet poor plasma bcs p- prefix (Plasma); no rapid plasma D-dimer candidate in table for -vt",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870366",
+          "reason": "Captures the rapid POC method (-vt) in Blood, though code prefix is p- (Plasma)"
+        }
+      ]
+    },
+    {
+      "row_id": 5117,
+      "omop_concept_id": "3051714",
+      "omop_concept_name": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+      "reasoning": "Fibrin D-dimer FEU bcs p-fidd-vt, Fibriinin D-dimeerit, and [,0.5] ref range ; [Mass/volume] bcs 25% missing values and deciles 0.14-1.83 ; in Platelet poor plasma bcs p- prefix (Plasma); no rapid plasma D-dimer candidate in table for -vt",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870366",
+          "reason": "Captures the rapid POC method (-vt) in Blood, though code prefix is p- (Plasma)"
+        }
+      ]
+    },
+    {
+      "row_id": 5118,
+      "omop_concept_id": "3043649",
+      "omop_concept_name": "Fibrin monomer [Presence] in Platelet poor plasma by Hemagglutination",
+      "reasoning": "Fibrin monomer bcs p-fimo-o and P -Fibriinimonomeerit (kval) ; [Presence] bcs -o suffix, 100% missing values, and NEG 87% ; in Platelet poor plasma bcs p- prefix (Plasma) ; by Hemagglutination bcs only qualitative candidate in table, though method unstated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5119,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Analyte aspvere in s-aspvere cannot be reliably identified from the truncated/obscure local code and no candidate in the table matches a serum analyte measured in u/ml at 0-0.03",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5120,
+      "omop_concept_id": "3022008",
+      "omop_concept_name": "Streptococcus agalactiae Ag [Presence] in Specimen",
+      "reasoning": "Streptococcus agalactiae Ag bcs strb in strbvieri (rapid POC test typically antigen) ; [Presence] bcs NEG 82% and 100% missing values ; in Specimen bcs no specimen stated in strbvieri",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048882",
+          "reason": "If strbvieri is a rapid POC molecular NAA test (DNA) rather than antigen"
+        }
+      ]
+    },
+    {
+      "row_id": 5121,
+      "omop_concept_id": "1469858",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "Troponin T.cardiac bcs tnt in tntvieri ; [Mass/volume] bcs BELOW 86% (>=50%) showing limit-censored numeric results ; in Serum, Plasma or Blood bcs no specimen stated in code ; by Rapid immunoassay bcs vieri (vieritutkimus POC rapid test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048529",
+          "reason": "Plain Troponin T.cardiac in Blood without Rapid immunoassay method"
+        }
+      ]
+    }
+  ],
+  "reflection": "43 of 44 rows in group 113 were mapped; only row 5119 (`s-aspvere` in `u/ml`) could not be mapped because the analyte name is obscure and the search had no guess and retrieved no relevant candidate. Candidate gaps included: no plain LOINC `Fibrin D-dimer FEU [Mass/volume] in Blood` without `Rapid immunoassay` (requiring SNOMED `37209010` for `b-fidd` / `b-fidd-o`), no `Fibrin D-dimer [Mass/volume] in Platelet poor plasma by Rapid immunoassay` for `p-fidd-vt` / `p-fibriinind-dimeeritpika`, no `Erythrocytes [Presence] in Urine by Test strip` or `Leukocytes [Presence] in Urine by Test strip` for `multistix-vieri,eryt` and `,leuk`, and no methodless `Fibrin monomer [Presence] in Platelet poor plasma` for `p-fimo-o`. The earlier guesses were mostly helpful, though for `ekgvieri` (row 5090) the guess over-specified `12 lead EKG panel` when `EKG study` fits the unstated lead count better, and `prefix_meaning` misdecoded `na-hepveri` (row 5106) as `Nail` instead of heparinized whole blood sodium."
+}

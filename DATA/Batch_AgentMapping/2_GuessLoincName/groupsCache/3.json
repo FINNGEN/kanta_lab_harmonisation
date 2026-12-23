@@ -1,0 +1,169 @@
+{
+  "rows": [
+    {
+      "row_id": 115,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 116,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 117,
+      "loinc_name_guess": "Osmolality of Urine"
+    },
+    {
+      "row_id": 118,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 119,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 120,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 121,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 122,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 123,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 124,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 125,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 126,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 127,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 128,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 129,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 130,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 131,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 132,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 133,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 134,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 135,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 136,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 137,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 138,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 139,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 140,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 141,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 142,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 143,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 144,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 145,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 146,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 147,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 148,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 149,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 150,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 151,
+      "loinc_name_guess": "Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood"
+    },
+    {
+      "row_id": 152,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 153,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 154,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 155,
+      "loinc_name_guess": ""
+    }
+  ],
+  "reflection": "All 41 rows in Group 3 have bare 5-digit numeric codes in `TEST_NAME` (`11736` through `23583`) with empty `LongName`, `analyte_meaning`, `prefix_meaning`, and `suffix_meaning` columns. Only two rows could be named because their units uniquely identify the component: row 117 (`11821`, `mosm/kgh2o` with deciles 295-670 pointing to urine osmolality) and row 151 (`21904`, `ml/min/173m2` pointing to predicted eGFR). Even for rows with units and value deciles (`21585`, `21622`, `21623` in `ug/l`; `21741`, `21767` in `u/ml`; `21777` in `mg/l`; `21792` in `mg`; `21816` in `u/l`), generic units cannot disambiguate the analyte without a code lookup. Resolving these 5-digit Kuntaliitto/local numeric IDs against the national code table (or providing `LongName` / local order names and `reference_ranges`, which are completely empty across this group) would immediately unlock the remaining 39 rows, including apparent multi-analyte panels like `21665`-`21669`/`21674` (all n=134, n_subjects=126) and `21819`-`21822` (all n=457, n_subjects=429)."
+}

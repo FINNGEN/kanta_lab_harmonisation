@@ -1,0 +1,486 @@
+{
+  "rows": [
+    {
+      "row_id": 5783,
+      "omop_concept_id": "40481511",
+      "omop_concept_name": "Asthma control test",
+      "reasoning": "Asthma control test bcs TEST_NAME 'astmatesti' and values [14..24] match the 5-25 Asthma Control Test (ACT) score scale ; unit 'u' represents score points",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5784,
+      "omop_concept_id": "40481511",
+      "omop_concept_name": "Asthma control test",
+      "reasoning": "Asthma control test bcs TEST_NAME 'astmatesti' and values [12..25] match the 5-25 Asthma Control Test (ACT) score scale",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5785,
+      "omop_concept_id": "40481511",
+      "omop_concept_name": "Asthma control test",
+      "reasoning": "Asthma control test bcs TEST_NAME 'astmatesti,tk' ('astmatesti' + 'tk' health center) and values [13..24] match the 5-25 ACT score scale",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5786,
+      "omop_concept_id": "40481511",
+      "omop_concept_name": "Asthma control test",
+      "reasoning": "Asthma control test bcs TEST_NAME 'omaastmat' (Oma astmatesti) and values [13..24] match the 5-25 ACT score scale",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5787,
+      "omop_concept_id": "40481511",
+      "omop_concept_name": "Asthma control test",
+      "reasoning": "Asthma control test bcs TEST_NAME 'omaastmatesti' (Oma astmatesti) and values [11..24] match the 5-25 ACT score scale",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5788,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "Osmolality bcs TEST_NAME 'osmolaliteetinestimaatti' and UNIT 'mosm/kgh2o' ; in Urine bcs values [197..656] and reference_ranges [50,1200] fit urine osmolality ; no method bcs 'estimaatti' denotes estimation (typically by conductivity/specific gravity) rather than sum of electrolytes",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051698",
+          "reason": "Explicitly includes a calculated method, though 'by calculated by sum of electrolytes' is more specific than Finnish 'estimaatti'."
+        }
+      ]
+    },
+    {
+      "row_id": 5789,
+      "omop_concept_id": "3028160",
+      "omop_concept_name": "Osmolality of Specimen",
+      "reasoning": "Osmolality bcs TEST_NAME 'osmolaliteetinestimaatti' ; in Specimen bcs no specimen is stated in the code and no values or reference_ranges are present ; quantitative scale supported by pos_neg_p 'BELOW 46%'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026782",
+          "reason": "In Finnish practice 'osmolaliteetinestimaatti' is a urine test, though Urine is not stated in this row's code or evidence."
+        },
+        {
+          "omop_concept_id": "4218581",
+          "reason": "SNOMED concept 'Osmolality measurement, calculated' captures the 'estimaatti' aspect without assuming a specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 5790,
+      "omop_concept_id": "3008295",
+      "omop_concept_name": "Osmolality of Serum or Plasma",
+      "reasoning": "Osmolality bcs TEST_NAME 'osmolaliteetti,seerumi' and UNIT 'mosm/kgh2o' and values [254..303] ; in Serum or Plasma bcs 'seerumi' in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5791,
+      "omop_concept_id": "3008295",
+      "omop_concept_name": "Osmolality of Serum or Plasma",
+      "reasoning": "Osmolality bcs TEST_NAME 'osmolaliteetti,seerumista' and UNIT 'mosm/kgh2o' and values [246..299] ; in Serum or Plasma bcs 'seerumista' in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5792,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "Osmolality bcs TEST_NAME 'osmolaliteetti,virtsa' and UNIT 'mosm/kgh2o' and values [190..600] ; in Urine bcs 'virtsa' in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5793,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "Osmolality bcs TEST_NAME 'osmolaliteetti,virtsasta' and UNIT 'mosm/kgh2o' and values [167..564] ; in Urine bcs 'virtsasta' in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5794,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "Osmolality bcs TEST_NAME 'osmolaliteettiestimoitu' and UNIT 'mosm/kgh2o' ; in Urine bcs values [410..1000] fit urine osmolality ; no method bcs 'estimoitu' denotes estimation rather than sum of electrolytes",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051698",
+          "reason": "Includes a calculated method, though 'by calculated by sum of electrolytes' does not match conductivity/SG estimation."
+        }
+      ]
+    },
+    {
+      "row_id": 5795,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 'p-fs-mix' is factor-sensitive (lupus-insensitive) aPTT 1:1 mix with normal plasma in seconds (values [28.6..37.6]), and the candidate list did not return an aPTT.lupus insensitive or plain aPTT.factor substitution 1:1 PNP mix concept in seconds",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5796,
+      "omop_concept_id": "46235123",
+      "omop_concept_name": "aPTT.lupus sensitive with 1:1 PNP (LA mix)",
+      "reasoning": "aPTT.lupus sensitive bcs 'fsl' in TEST_NAME 'p-fsl-mix' ; with 1:1 PNP (LA mix) bcs '-mix' in TEST_NAME and values [27.7..34] s ; in Plasma bcs 'p-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5797,
+      "omop_concept_id": "46235126",
+      "omop_concept_name": "dRVVT with 1:1 PNP (LA mix)",
+      "reasoning": "dRVVT bcs 'la1' (dRVVT screen) in TEST_NAME 'p-la1-mix' ; with 1:1 PNP (LA mix) bcs '-mix' in TEST_NAME and values [37..47] s ; in Plasma bcs 'p-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5798,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 'p-la2-mix' is dRVVT confirm (excess phospholipid) 1:1 mix with normal plasma in seconds (values [33.9..50]), and the candidate list did not return a dRVVT.excess phospholipid 1:1 PNP mix concept in seconds",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5799,
+      "omop_concept_id": "3008295",
+      "omop_concept_name": "Osmolality of Serum or Plasma",
+      "reasoning": "Osmolality bcs TEST_NAME 'p-osmol', LongName 'P -Osmolaliteetti', UNIT 'mosm/kgh2o', and values [255..321] ; in Serum or Plasma bcs 'p-' prefix and prefix_meaning 'Plasma'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5800,
+      "omop_concept_id": "3008295",
+      "omop_concept_name": "Osmolality of Serum or Plasma",
+      "reasoning": "Osmolality bcs TEST_NAME 'p-osmol', LongName 'P -Osmolaliteetti', values [252..299], and reference_ranges [285,300] ; in Serum or Plasma bcs 'p-' prefix and prefix_meaning 'Plasma'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5801,
+      "omop_concept_id": "3024316",
+      "omop_concept_name": "Viscosity of Plasma",
+      "reasoning": "Viscosity bcs TEST_NAME 'p-viskos', LongName 'P -Viskositeetti', UNIT 'mpas' (equivalent to cP), and values [1.29..3.27] ; in Plasma bcs 'p-' prefix and prefix_meaning 'Plasma'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5802,
+      "omop_concept_id": "3008295",
+      "omop_concept_name": "Osmolality of Serum or Plasma",
+      "reasoning": "Osmolality bcs TEST_NAME 's-osmol', LongName 'S -Osmolaliteetti', UNIT 'mosm/kgh2o', values [254..302], and reference_ranges [285,300] ; in Serum or Plasma bcs 's-' prefix and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5803,
+      "omop_concept_id": "3008295",
+      "omop_concept_name": "Osmolality of Serum or Plasma",
+      "reasoning": "Osmolality bcs TEST_NAME 's-osmol', LongName 'S -Osmolaliteetti', values [255..297], and reference_ranges [280,300] ; in Serum or Plasma bcs 's-' prefix and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5804,
+      "omop_concept_id": "3008295",
+      "omop_concept_name": "Osmolality of Serum or Plasma",
+      "reasoning": "Osmolality bcs TEST_NAME 's-osmolaliteetti', UNIT 'mosm/kgh2o', and values [257..305] ; in Serum or Plasma bcs 's-' prefix and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5805,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test; TEST_NAME 'sisäilmayhteydenotto' is a local administrative/occupational health code for an indoor air quality contact",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5806,
+      "omop_concept_id": "3029937",
+      "omop_concept_name": "Albumin [Presence] in Urine by Test strip",
+      "reasoning": "Albumin bcs 'alb' in TEST_NAME 'u-alb-stix' ; [Presence] bcs value_missing_p 84.68 (>80%) and pos_neg_p 'POS 34%, NEG 42%' ; in Urine bcs 'u-' prefix ; by Test strip bcs 'stix' in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5807,
+      "omop_concept_id": "3029937",
+      "omop_concept_name": "Albumin [Presence] in Urine by Test strip",
+      "reasoning": "Albumin bcs 'alb' in TEST_NAME 'u-albstix' ; [Presence] bcs pos_neg_p 'POS 32%, NEG 46%' and ordinal dipstick grades [1..5] with no quantitative test strip concept ; in Urine bcs 'u-' prefix ; by Test strip bcs 'stix' in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5808,
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "Glucose bcs 'gluk' in TEST_NAME 'u-glukstix' ; [Presence] bcs value_missing_p 92.05 (>80%) and pos_neg_p 'POS 13%, NEG 56%' ; in Urine bcs 'u-' prefix ; by Test strip bcs 'stix' in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5809,
+      "omop_concept_id": "3000348",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine by Test strip",
+      "reasoning": "Leukocyte esterase bcs 'leuk' in TEST_NAME 'u-leukstix' (urine test strips detect leukocyte esterase) ; [Presence] bcs pos_neg_p 'POS 48%, NEG 38%' (86% POS+NEG) ; in Urine bcs 'u-' prefix ; by Test strip bcs 'stix' in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5810,
+      "omop_concept_id": "3021601",
+      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
+      "reasoning": "Nitrite bcs 'nitr' in TEST_NAME 'u-nitrstix' ; [Presence] bcs value_missing_p 100 and pos_neg_p 'POS 19%, NEG 67%' (86% POS+NEG) ; in Urine bcs 'u-' prefix ; by Test strip bcs 'stix' in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5811,
+      "omop_concept_id": "3021601",
+      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
+      "reasoning": "Nitrite bcs 'nitur' (nitrite variant) in TEST_NAME 'u-niturstix' ; [Presence] bcs value_missing_p 100 and pos_neg_p 'POS 16%, NEG 52%' ; in Urine bcs 'u-' prefix ; by Test strip bcs 'stix' in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5812,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "Osmolality bcs 'osm' in TEST_NAME 'u-osmest', UNIT 'mosm/kgh2o', values [262..768], and reference_ranges [50,1200] ; in Urine bcs 'u-' prefix ; no method bcs 'est' denotes estimation rather than sum of electrolytes",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051698",
+          "reason": "Includes a calculated method, though 'by calculated by sum of electrolytes' does not match conductivity/SG estimation."
+        }
+      ]
+    },
+    {
+      "row_id": 5813,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "Osmolality bcs 'osm' in TEST_NAME 'u-osmest', reference_ranges [50,1200], and pos_neg_p 'BELOW 30%' ; in Urine bcs 'u-' prefix ; no method bcs 'est' denotes estimation rather than sum of electrolytes",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051698",
+          "reason": "Includes a calculated method, though 'by calculated by sum of electrolytes' does not match conductivity/SG estimation."
+        }
+      ]
+    },
+    {
+      "row_id": 5814,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "Osmolality bcs 'osmo' in TEST_NAME 'u-osmoe', UNIT 'mosm/kgh2o', values [309..848], and reference_ranges [100,900] ; in Urine bcs 'u-' prefix ; no method bcs 'e' denotes estimation rather than sum of electrolytes",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051698",
+          "reason": "Includes a calculated method, though 'by calculated by sum of electrolytes' does not match conductivity/SG estimation."
+        }
+      ]
+    },
+    {
+      "row_id": 5815,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "Osmolality bcs 'osmo' in TEST_NAME 'u-osmoest', values [330..920], and reference_ranges [500,] (distrusting UNIT 'e6/l' at 5% unit_share as contradictory) ; in Urine bcs 'u-' prefix ; no method bcs 'est' denotes estimation rather than sum of electrolytes",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051698",
+          "reason": "Includes a calculated method, though 'by calculated by sum of electrolytes' does not match conductivity/SG estimation."
+        }
+      ]
+    },
+    {
+      "row_id": 5816,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "Osmolality bcs 'osmo' in TEST_NAME 'u-osmoest', UNIT 'mosm/kgh2o', values [335..1000], and reference_ranges [500,] ; in Urine bcs 'u-' prefix ; no method bcs 'est' denotes estimation rather than sum of electrolytes",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051698",
+          "reason": "Includes a calculated method, though 'by calculated by sum of electrolytes' does not match conductivity/SG estimation."
+        }
+      ]
+    },
+    {
+      "row_id": 5817,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "Osmolality bcs 'osmo' in TEST_NAME 'u-osmoest', UNIT 'mosm/kgh2o', values [170..840], and reference_ranges [400,] ; in Urine bcs 'u-' prefix ; no method bcs 'est' denotes estimation rather than sum of electrolytes",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051698",
+          "reason": "Includes a calculated method, though 'by calculated by sum of electrolytes' does not match conductivity/SG estimation."
+        }
+      ]
+    },
+    {
+      "row_id": 5818,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "Osmolality bcs 'osmo' in TEST_NAME 'u-osmoest', reference_ranges [400,]/[500,], and pos_neg_p 'BELOW <1%' ; in Urine bcs 'u-' prefix ; no method bcs 'est' denotes estimation rather than sum of electrolytes",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051698",
+          "reason": "Includes a calculated method, though 'by calculated by sum of electrolytes' does not match conductivity/SG estimation."
+        }
+      ]
+    },
+    {
+      "row_id": 5819,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "Osmolality bcs 'osmo' in TEST_NAME 'u-osmoet', UNIT 'mosm/kgh2o', values [170..800], and reference_ranges [400,] ; in Urine bcs 'u-' prefix ; no method bcs 'et' denotes estimation rather than sum of electrolytes",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051698",
+          "reason": "Includes a calculated method, though 'by calculated by sum of electrolytes' does not match conductivity/SG estimation."
+        }
+      ]
+    },
+    {
+      "row_id": 5820,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "Osmolality bcs 'osmo' in TEST_NAME 'u-osmoie', UNIT 'mosm/kgh2o', and values [284..721] ; in Urine bcs 'u-' prefix ; no method bcs 'e' denotes estimation rather than sum of electrolytes",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051698",
+          "reason": "Includes a calculated method, though 'by calculated by sum of electrolytes' does not match conductivity/SG estimation."
+        }
+      ]
+    },
+    {
+      "row_id": 5821,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "Osmolality bcs 'osmo' in TEST_NAME 'u-osmoie', values [402..944], and reference_ranges [300,900] ; in Urine bcs 'u-' prefix ; no method bcs 'e' denotes estimation rather than sum of electrolytes",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051698",
+          "reason": "Includes a calculated method, though 'by calculated by sum of electrolytes' does not match conductivity/SG estimation."
+        }
+      ]
+    },
+    {
+      "row_id": 5822,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "Osmolality bcs TEST_NAME 'u-osmol', LongName 'U -Osmolaliteetti', UNIT 'mosm/kgh2o', values [172..642], and reference_ranges [50,1200] ; in Urine bcs 'u-' prefix and prefix_meaning 'Urine'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5823,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "Osmolality bcs TEST_NAME 'u-osmol', LongName 'U -Osmolaliteetti', and reference_ranges [50,1200] ; in Urine bcs 'u-' prefix and prefix_meaning 'Urine'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5824,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "Osmolality bcs TEST_NAME 'u-osmolaliteetti', UNIT 'mosm/kgh2o', values [226..653], and reference_ranges [50,1200] ; in Urine bcs 'u-' prefix and prefix_meaning 'Urine'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5825,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "Osmolality bcs TEST_NAME 'u-osmolaliteetti', values [243..649], reference_ranges [50,1200], and pos_neg_p 'BELOW 16%' ; in Urine bcs 'u-' prefix and prefix_meaning 'Urine'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5826,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "Osmolality bcs TEST_NAME 'u-osmolaliteetti,estimoitu', UNIT 'mosm/kgh2o', and values [388..913] ; in Urine bcs 'u-' prefix ; no method bcs 'estimoitu' denotes estimation rather than sum of electrolytes",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051698",
+          "reason": "Includes a calculated method, though 'by calculated by sum of electrolytes' does not match conductivity/SG estimation."
+        }
+      ]
+    },
+    {
+      "row_id": 5827,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "Osmolality bcs TEST_NAME 'u-osmole', UNIT 'mosm/kgh2o', values [347..869], and reference_ranges [100,900] ; in Urine bcs 'u-' prefix ; no method bcs 'e' denotes estimation rather than sum of electrolytes",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051698",
+          "reason": "Includes a calculated method, though 'by calculated by sum of electrolytes' does not match conductivity/SG estimation."
+        }
+      ]
+    },
+    {
+      "row_id": 5828,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "Osmolality bcs TEST_NAME 'u-osmole', reference_ranges [100,900], and pos_neg_p 'BELOW <1%' ; in Urine bcs 'u-' prefix ; no method bcs 'e' denotes estimation rather than sum of electrolytes",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051698",
+          "reason": "Includes a calculated method, though 'by calculated by sum of electrolytes' does not match conductivity/SG estimation."
+        }
+      ]
+    },
+    {
+      "row_id": 5829,
+      "omop_concept_id": "3022621",
+      "omop_concept_name": "pH of Urine by Test strip",
+      "reasoning": "pH bcs 'ph' in TEST_NAME 'u-phstix' and values [5..7] in 0.5 increments ; in Urine bcs 'u-' prefix ; by Test strip bcs 'stix' in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5830,
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "Glucose bcs 'sokeri' (sugar/glucose) in TEST_NAME 'u-sokeristix' ; [Presence] bcs value_missing_p 97.24 (>80%) and pos_neg_p 'POS 11%, NEG 56%' ; in Urine bcs 'u-' prefix ; by Test strip bcs 'stix' in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5831,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs TEST_NAME 'u-stix' with value_missing_p 100 and no unit ; Urine bcs 'u-' prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029361",
+          "reason": "If the dipstick bundle is run on an automated test strip analyzer."
+        }
+      ]
+    }
+  ],
+  "reflection": "In group 127, 46 of 49 rows could be mapped: the Asthma Control Test codes (`5783`–`5787`) mapped cleanly to SNOMED `40481511` (`Asthma control test`) as no LOINC ACT score concept was in the candidate set; plasma viscosity (`5801`) and serum/plasma osmolality (`5790`–`5791`, `5799`–`5800`, `5802`–`5804`) mapped directly; urine dipstick tests and the dipstick panel (`5806`–`5811`, `5829`–`5831`) mapped cleanly, including resolving `u-leukstix` (`5809`) to `Leukocyte esterase [Presence] in Urine by Test strip` via its 86% POS/NEG distribution; and measured/estimated urine osmolality rows (`5788`, `5792`–`5794`, `5812`–`5828`) mapped to `Osmolality of Urine` (`3026782`)—including `5815` where the contradictory `e6/l` unit at 5% share was overridden by the osmolality values—with `3051698` (`by calculated by sum of electrolytes`) noted as an alternative because Finnish estimated urine osmolality (`U-OsmolE`) is typically estimated from conductivity/specific gravity rather than electrolyte summation. Three rows were left unmapped: `5805` (`sisäilmayhteydenotto`) is a non-laboratory administrative indoor-air contact code, while `5795` (`p-fs-mix`, lupus-insensitive/factor-sensitive aPTT 1:1 mix) and `5798` (`p-la2-mix`, dRVVT confirm/excess phospholipid 1:1 mix) could not be mapped because the candidate search did not retrieve those specific 1:1 PNP mixing concepts in seconds."
+}

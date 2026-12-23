@@ -1,0 +1,530 @@
+{
+  "rows": [
+    {
+      "row_id": 10636,
+      "omop_concept_id": "3032836",
+      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma --fasting",
+      "reasoning": "C peptide bcs TEST_NAME c-peptidi,proinsuliinin ; [Moles/volume] bcs UNIT nmol/l and deciles 0.38-1.76 ; in Serum or Plasma bcs no specimen stated in the code (routine chemistry default) ; --fasting bcs TEST_NAME paastonaikainen",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10637,
+      "omop_concept_id": "3010600",
+      "omop_concept_name": "Phosphate [Moles/time] in 24 hour Urine",
+      "reasoning": "Phosphate bcs LongName Fosfaatti, epäorgaaninen ; [Moles/time] bcs UNIT mmol over 24h collection, deciles 14-51.8, and reference_ranges [20,50] ; in 24 hour Urine bcs prefix dU and LongName prefix_meaning 24-hour urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10638,
+      "omop_concept_id": "3010600",
+      "omop_concept_name": "Phosphate [Moles/time] in 24 hour Urine",
+      "reasoning": "Phosphate bcs LongName Fosfaatti, epäorgaaninen ; [Moles/time] bcs Finnish 24-hour urine excretion standard (no unit or values present) ; in 24 hour Urine bcs prefix dU and prefix_meaning 24-hour urine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021916",
+          "reason": "Could be [Moles/volume] in 24 hour Urine if reported as concentration mmol/l rather than 24h amount."
+        }
+      ]
+    },
+    {
+      "row_id": 10639,
+      "omop_concept_id": "3003458",
+      "omop_concept_name": "Phosphate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Phosphate bcs TEST_NAME fosfaatti,epäorgaaninen ; [Moles/volume] bcs UNIT mmol/l, deciles 0.82-1.45, and reference_ranges AF[0.76,1.41] ; in Serum or Plasma bcs no specimen stated in the code (routine chemistry default)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10640,
+      "omop_concept_id": "3032836",
+      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma --fasting",
+      "reasoning": "C peptide bcs LongName C-peptidi, proinsuliinin ; [Moles/volume] bcs UNIT nmol/l, deciles 0.29-1.78, and reference_ranges [0.37,1.47] ; in Serum or Plasma bcs prefix fP and prefix_meaning Fasting plasma ; --fasting bcs prefix fP",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10641,
+      "omop_concept_id": "3032836",
+      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma --fasting",
+      "reasoning": "C peptide bcs LongName C-peptidi, proinsuliinin ; [Moles/volume] bcs deciles 0.25-2 and reference_ranges [0.37,1.47] matching nmol/l ; in Serum or Plasma bcs prefix fP and prefix_meaning Fasting plasma ; --fasting bcs prefix fP",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10642,
+      "omop_concept_id": "3003458",
+      "omop_concept_name": "Phosphate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Phosphate bcs TEST_NAME fosfaatti,epäorgaaninen ; [Moles/volume] bcs UNIT mmol/l, deciles 0.83-1.95, and reference_ranges AF[0.76,1.41] AM[0.71,1.23] ; in Serum or Plasma bcs prefix fp and prefix_meaning Fasting plasma (no --fasting phosphate concept in candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The fp prefix specifies fasting plasma, which is omitted because no --fasting phosphate candidate exists."
+        }
+      ]
+    },
+    {
+      "row_id": 10643,
+      "omop_concept_id": "3003458",
+      "omop_concept_name": "Phosphate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Phosphate bcs LongName Fosfaatti, epäorgaaninen ; [Moles/volume] bcs UNIT mmol/l, deciles 0.78-1.84, and reference_ranges AF[0.76,1.41] AM[0.71,1.23] ; in Serum or Plasma bcs prefix fP and prefix_meaning Fasting plasma (no --fasting phosphate concept in candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The fP prefix specifies fasting plasma, which is omitted because no --fasting phosphate candidate exists."
+        }
+      ]
+    },
+    {
+      "row_id": 10644,
+      "omop_concept_id": "3003458",
+      "omop_concept_name": "Phosphate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Phosphate bcs LongName Fosfaatti, epäorgaaninen ; [Moles/volume] bcs reference_ranges AF[0.76,1.41] AM[0.71,1.23] matching mmol/l ; in Serum or Plasma bcs prefix fP and prefix_meaning Fasting plasma (no --fasting phosphate concept in candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The fP prefix specifies fasting plasma, which is omitted because no --fasting phosphate candidate exists."
+        }
+      ]
+    },
+    {
+      "row_id": 10645,
+      "omop_concept_id": "3032836",
+      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma --fasting",
+      "reasoning": "C peptide bcs LongName C-peptidi, proinsuliinin ; [Moles/volume] bcs UNIT nmol/l, deciles 0.24-1.905, and reference_ranges [0.26,1.72] ; in Serum or Plasma bcs prefix fS and prefix_meaning Fasting serum ; --fasting bcs prefix fS",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10646,
+      "omop_concept_id": "3032836",
+      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma --fasting",
+      "reasoning": "C peptide bcs LongName C-peptidi, proinsuliinin ; [Moles/volume] bcs reference_ranges AF[0.2,1] MF[0.26,1.72] matching nmol/l ; in Serum or Plasma bcs prefix fS and prefix_meaning Fasting serum ; --fasting bcs prefix fS",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10647,
+      "omop_concept_id": "3003458",
+      "omop_concept_name": "Phosphate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Phosphate bcs LongName Fosfaatti, epäorgaaninen ; [Moles/volume] bcs UNIT mmol/l, deciles 0.91-1.38, and reference_ranges AF[0.85,1.5] AM[0.75,1.35] ; in Serum or Plasma bcs prefix fS and prefix_meaning Fasting serum (no --fasting phosphate concept in candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The fS prefix specifies fasting serum, which is omitted because no --fasting phosphate candidate exists."
+        }
+      ]
+    },
+    {
+      "row_id": 10648,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs TEST_NAME huumeseulonta,kvalitatiivinen ; in Urine bcs TEST_NAME virtsasta ; by Screen method bcs TEST_NAME seulonta (screening)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4192939",
+          "reason": "SNOMED concept Drugs of abuse urine screening test if a non-panel screening concept is preferred over LOINC."
+        },
+        {
+          "omop_concept_id": "3021257",
+          "reason": "LOINC Drugs of abuse 5 panel - Urine, though the code does not state a 5-drug panel."
+        }
+      ]
+    },
+    {
+      "row_id": 10649,
+      "omop_concept_id": "3042009",
+      "omop_concept_name": "Drugs identified in Urine by Confirmatory method",
+      "reasoning": "Drugs identified bcs TEST_NAME laajahuumeseulonta (broad drug screen) ; in Urine bcs TEST_NAME virtsasta ; by Confirmatory method bcs TEST_NAME varmistustasoinen (confirmatory level)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36305828",
+          "reason": "Drugs of abuse screen W Reflex confirm panel - Urine, if modeled as a reflex panel rather than confirmatory drug identification."
+        }
+      ]
+    },
+    {
+      "row_id": 10650,
+      "omop_concept_id": "3016417",
+      "omop_concept_name": "Amylase.pancreatic [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Amylase.pancreatic bcs TEST_NAME amylaasi,haimaperäinen ; [Enzymatic activity/volume] bcs UNIT u/l, deciles 23-76, and reference_ranges [0,65] ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10651,
+      "omop_concept_id": "3016417",
+      "omop_concept_name": "Amylase.pancreatic [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Amylase.pancreatic bcs TEST_NAME amylaasi,haimaperäinen ; [Enzymatic activity/volume] bcs reference_ranges AF[0,65] AM[0,65] matching U/L ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10652,
+      "omop_concept_id": "3016417",
+      "omop_concept_name": "Amylase.pancreatic [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Amylase.pancreatic bcs LongName Amylaasi, haimaperäinen ; [Enzymatic activity/volume] bcs UNIT u/l, deciles 15-83, and reference_ranges [10,65] ; in Serum or Plasma bcs prefix P and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10653,
+      "omop_concept_id": "3016417",
+      "omop_concept_name": "Amylase.pancreatic [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Amylase.pancreatic bcs LongName Amylaasi, haimaperäinen ; [Enzymatic activity/volume] bcs reference_ranges AF[0,65] AM[0,65] and pos_neg_p BELOW 98% confirming quantitative U/L censored at detection limit ; in Serum or Plasma bcs prefix P and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10654,
+      "omop_concept_id": "3027923",
+      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma",
+      "reasoning": "C peptide bcs analyte_meaning C-peptidi, proinsuliinin ; [Moles/volume] bcs UNIT nmol/l, deciles 0.39-3.8, and reference_ranges [0.3,0.8] ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10655,
+      "omop_concept_id": "3027923",
+      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma",
+      "reasoning": "C peptide bcs analyte_meaning C-peptidi, proinsuliinin ; [Moles/volume] bcs deciles 0.39-3 matching nmol/l ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10656,
+      "omop_concept_id": "40759040",
+      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma --post meal",
+      "reasoning": "C peptide bcs LongName C-peptidi, proinsuliinin ; [Moles/volume] bcs UNIT nmol/l, deciles 0.58-3.11, and reference_ranges [0.7,1.6] ; in Serum or Plasma bcs prefix P and prefix_meaning Plasma ; --post meal bcs LongName aterianjälkeinen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10657,
+      "omop_concept_id": "40759040",
+      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma --post meal",
+      "reasoning": "C peptide bcs LongName C-peptidi, proinsuliinin ; [Moles/volume] bcs deciles 0.38-3.74 and reference_ranges [0.7,1.6] matching nmol/l ; in Serum or Plasma bcs prefix P and prefix_meaning Plasma ; --post meal bcs LongName aterianjälkeinen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10658,
+      "omop_concept_id": "3020059",
+      "omop_concept_name": "Calcium [Moles/volume] corrected for albumin in Serum or Plasma",
+      "reasoning": "Calcium corrected for albumin bcs TEST_NAME ca-albk(laskennallinentutkimus) ; [Moles/volume] bcs UNIT mmol/l, deciles 2.31-2.53, and reference_ranges [2.15,2.51] ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10659,
+      "omop_concept_id": "3003458",
+      "omop_concept_name": "Phosphate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Phosphate bcs TEST_NAME fosfaatti,epäorgaaninen ; [Moles/volume] bcs UNIT mmol/l and deciles 0.88-1.68 ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10660,
+      "omop_concept_id": "3012413",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post meal",
+      "reasoning": "Glucose bcs TEST_NAME glukoosi ; [Moles/volume] bcs UNIT mmol/l and deciles 5.9-19.1 ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma ; --2 hours post meal bcs TEST_NAME 2tuntiaaterianjälkeen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10661,
+      "omop_concept_id": "3038988",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma by calculation",
+      "reasoning": "Cholesterol in LDL bcs TEST_NAME ldl ; [Moles/volume] bcs UNIT mmol/l, deciles 1.9-4.1, and reference_ranges AF[,3] ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma ; by calculation bcs TEST_NAME laskennallinen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10662,
+      "omop_concept_id": "42868678",
+      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol non HDL bcs TEST_NAME non-hdl,laskennallinen ; [Moles/volume] bcs UNIT mmol/l and deciles 1.5-4 ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10663,
+      "omop_concept_id": "3003458",
+      "omop_concept_name": "Phosphate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Phosphate bcs LongName Fosfaatti, epäorgaaninen ; [Moles/volume] bcs UNIT mmol/l, deciles 0.74-1.78, and reference_ranges AF[0.76,1.41] AM[0.71,1.23] ; in Serum or Plasma bcs prefix P and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10664,
+      "omop_concept_id": "3003458",
+      "omop_concept_name": "Phosphate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Phosphate bcs LongName Fosfaatti, epäorgaaninen ; [Moles/volume] bcs reference_ranges AF[0.76,1.41] AM[0.71,1.23] matching mmol/l ; in Serum or Plasma bcs prefix P and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10665,
+      "omop_concept_id": "3046279",
+      "omop_concept_name": "Procalcitonin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Procalcitonin bcs TEST_NAME prokalsitoniini,kvantitatiivinen ; [Mass/volume] bcs UNIT ug/l and deciles 0.09-8.7 ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10666,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs TEST_NAME troponiinit,kvantitatiivinen ; [Mass/volume] bcs UNIT ng/l and deciles 5-97 ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40769783",
+          "reason": "UNIT ng/l and deciles down to 5 suggest a high-sensitivity Troponin T assay, though the code does not state herkka/high sensitivity."
+        }
+      ]
+    },
+    {
+      "row_id": 10667,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "LongName Pt-Obduktio, aikuinen denotes an adult autopsy procedure/report rather than a laboratory measurement, and the candidate list lacks a primary autopsy report concept (offering only Autopsy review, consultation and report or generic Pathology report concepts).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10668,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME pt-obduktio,aikuinen denotes an adult autopsy procedure/report rather than a laboratory measurement, and the candidate list lacks a primary autopsy report concept (offering only Autopsy review, consultation and report or generic Pathology report concepts).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10669,
+      "omop_concept_id": "3016417",
+      "omop_concept_name": "Amylase.pancreatic [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Amylase.pancreatic bcs LongName Amylaasi, haimaperäinen ; [Enzymatic activity/volume] bcs UNIT u/l, deciles 15-142, and reference_ranges [13,53] ; in Serum or Plasma bcs prefix S and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10670,
+      "omop_concept_id": "3005685",
+      "omop_concept_name": "Amylase.salivary [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Amylase.salivary bcs LongName Amylaasi, sylkiperäinen ; [Enzymatic activity/volume] bcs UNIT u/l, deciles 13-121, and reference_ranges [18,65] ; in Serum or Plasma bcs prefix S and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10671,
+      "omop_concept_id": "40759040",
+      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma --post meal",
+      "reasoning": "C peptide bcs TEST_NAME c-peptidi,proinsuliinin ; [Moles/volume] bcs UNIT nmol/l and deciles 0.32-2.44 ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum ; --post meal bcs TEST_NAME aterianjälkeen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10672,
+      "omop_concept_id": "40759040",
+      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma --post meal",
+      "reasoning": "C peptide bcs TEST_NAME c-peptidi ; [Moles/volume] bcs UNIT nmol/l, deciles 0.5-3.1, and reference_ranges [0.7,1.6] ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum ; --post meal bcs TEST_NAME 1haterianjälkeen (no --1 hour post meal Moles/volume concept in candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3047586",
+          "reason": "Captures the 1-hour timing (--1 hour post XXX challenge) in Moles/volume, though meal is replaced by generic XXX challenge."
+        },
+        {
+          "omop_concept_id": "3048845",
+          "reason": "Captures 1-hour timing in Moles/volume (--1 hour post dose glucose), though the code states meal (aterian jälkeen) rather than glucose."
+        }
+      ]
+    },
+    {
+      "row_id": 10673,
+      "omop_concept_id": "40759040",
+      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma --post meal",
+      "reasoning": "C peptide bcs TEST_NAME c-peptidi ; [Moles/volume] bcs UNIT nmol/l, deciles 0.4-2.7, and reference_ranges [0.7,1.6] ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum ; --post meal bcs TEST_NAME aterianjälkeen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10674,
+      "omop_concept_id": "40759040",
+      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma --post meal",
+      "reasoning": "C peptide bcs TEST_NAME c-peptidi ; [Moles/volume] bcs UNIT nmol/l and deciles 0.26-2.17 ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum ; --post meal bcs TEST_NAME kaksituntiaaterianjälkeen (no --2 hours post meal Moles/volume concept in candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051148",
+          "reason": "Captures the 2-hour timing (--2 hours post XXX challenge) in Moles/volume, though meal is replaced by generic XXX challenge."
+        },
+        {
+          "omop_concept_id": "3049479",
+          "reason": "Captures 2-hour timing in Moles/volume (--2 hours post dose glucose), though the code states meal rather than glucose."
+        }
+      ]
+    },
+    {
+      "row_id": 10675,
+      "omop_concept_id": "3048529",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Blood",
+      "reasoning": "Troponin T.cardiac bcs TEST_NAME troponiinit ; [Mass/volume] bcs pos_neg_p BELOW 93% (>=50% threshold-cut numeric results despite kvalitatiivinen in name) ; in Blood bcs TEST_NAME verestä",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME includes kvalitatiivinen and UNIT is empty, though BELOW 93% indicates quantitative threshold-censored reporting."
+        }
+      ]
+    },
+    {
+      "row_id": 10676,
+      "omop_concept_id": "1091049",
+      "omop_concept_name": "Amphetamine [Presence] in Urine",
+      "reasoning": "Amphetamine bcs TEST_NAME amfetamiini (singular) ; [Presence] bcs TEST_NAME kvalitatiivinen and value_missing_p 100 ; in Urine bcs prefix u- and prefix_meaning Urine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027944",
+          "reason": "Amphetamines [Presence] in Urine (plural class, 9M records) is often used for urine amphetamine group screens."
+        },
+        {
+          "omop_concept_id": "3000144",
+          "reason": "Amphetamine [Presence] in Urine by Screen method, if immunoassay screening is implied."
+        }
+      ]
+    },
+    {
+      "row_id": 10677,
+      "omop_concept_id": "3019396",
+      "omop_concept_name": "Amylase.pancreatic [Enzymatic activity/volume] in Urine",
+      "reasoning": "Amylase.pancreatic bcs LongName Amylaasi, haimaperäinen ; [Enzymatic activity/volume] bcs UNIT u/l, deciles 33-558, and reference_ranges AM[,380] ; in Urine bcs prefix U and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10678,
+      "omop_concept_id": "3030458",
+      "omop_concept_name": "Arsenic.inorganic [Moles/volume] in Urine",
+      "reasoning": "Arsenic.inorganic bcs LongName Arseeni, epäorgaaninen ; [Moles/volume] bcs pos_neg_p BELOW 50% (>=50% threshold-cut quantitative) and Finnish SI unit convention ; in Urine bcs prefix U and prefix_meaning Urine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013494",
+          "reason": "Arsenic.inorganic [Mass/volume] in Urine if reported in ug/L instead of nmol/L or umol/L."
+        }
+      ]
+    },
+    {
+      "row_id": 10679,
+      "omop_concept_id": "3007463",
+      "omop_concept_name": "Buprenorphine [Presence] in Urine",
+      "reasoning": "Buprenorphine bcs TEST_NAME buprenorfiini ; [Presence] bcs TEST_NAME kvalitatiivinen and pos_neg_p NEG 87% ; in Urine bcs prefix u- and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10680,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs TEST_NAME huumeseulonta,kvalitatiivinen ; in Urine bcs prefix u- and prefix_meaning Urine ; by Screen method bcs TEST_NAME seulonta (screening)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4192939",
+          "reason": "SNOMED concept Drugs of abuse urine screening test if a non-panel concept is preferred."
+        },
+        {
+          "omop_concept_id": "3021257",
+          "reason": "LOINC Drugs of abuse 5 panel - Urine, though the code does not specify 5 drugs."
+        }
+      ]
+    },
+    {
+      "row_id": 10681,
+      "omop_concept_id": "3042009",
+      "omop_concept_name": "Drugs identified in Urine by Confirmatory method",
+      "reasoning": "Drugs identified bcs TEST_NAME huumeseulonta,laaja (broad drug screen) ; in Urine bcs prefix u- and prefix_meaning Urine ; by Confirmatory method bcs TEST_NAME lc-tof-ms",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36305828",
+          "reason": "Drugs of abuse screen W Reflex confirm panel - Urine, if modeled as a screen-and-confirm panel."
+        }
+      ]
+    },
+    {
+      "row_id": 10682,
+      "omop_concept_id": "3028300",
+      "omop_concept_name": "Cannabinoids [Presence] in Urine",
+      "reasoning": "Cannabinoids bcs TEST_NAME kannabis ; [Presence] bcs TEST_NAME kvalitatiivinen and pos_neg_p NEG 89% ; in Urine bcs prefix u- and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10683,
+      "omop_concept_id": "3027008",
+      "omop_concept_name": "Opiates [Presence] in Urine",
+      "reasoning": "Opiates bcs TEST_NAME opiaatit ; [Presence] bcs TEST_NAME kvalitatiivinen and value_missing_p 100 ; in Urine bcs prefix u- and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10684,
+      "omop_concept_id": "3018363",
+      "omop_concept_name": "Organic acids [Presence] in Urine",
+      "reasoning": "Organic acids bcs LongName Orgaaniset hapot ; [Presence] bcs LongName semikvantitatiivinen and value_missing_p 100 ; in Urine bcs prefix U and prefix_meaning Urine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030613",
+          "reason": "Organic acids pattern [Interpretation] in Urine if reported as an interpretive chromatographic pattern."
+        },
+        {
+          "omop_concept_id": "3049233",
+          "reason": "Organic acids panel - Urine if used as a panel order/report."
+        }
+      ]
+    },
+    {
+      "row_id": 10685,
+      "omop_concept_id": "3051698",
+      "omop_concept_name": "Osmolality of Urine by calculated by sum of electrolytes",
+      "reasoning": "Osmolality bcs TEST_NAME osmolaliteetti, UNIT mosm/kgh2o, and deciles 327-733 ; of Urine bcs prefix u- and prefix_meaning Urine ; by calculated by sum of electrolytes bcs TEST_NAME laskennallinen (calculated)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026782",
+          "reason": "Plain Osmolality of Urine if the calculation formula does not use sum of electrolytes."
+        }
+      ]
+    },
+    {
+      "row_id": 10686,
+      "omop_concept_id": "3022229",
+      "omop_concept_name": "Phosphate [Moles/volume] in Urine",
+      "reasoning": "Phosphate bcs LongName Fosfaatti, epäorgaaninen ; [Moles/volume] bcs UNIT mmol/l and deciles 5.1-40 ; in Urine bcs prefix U and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10687,
+      "omop_concept_id": "1092280",
+      "omop_concept_name": "Pregabalin [Presence] in Urine",
+      "reasoning": "Pregabalin bcs TEST_NAME pregabaliini ; [Presence] bcs TEST_NAME kvalitatiivinen and pos_neg_p NEG 98% ; in Urine bcs prefix u- and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "50 of the 52 rows in group 248 were mapped; the two unmapped rows (`10667` `pt-obd-1` and `10668` `pt-obduktio,aikuinen`) represent adult autopsy procedures/reports, for which the Measurement-domain candidate list only contained autopsy review/consultation SNOMED concepts (`4239190`, `4313003`, `4263852`) and generic pathology report LOINC concepts.\n\nSeveral candidate-list gaps lowered certainty on otherwise clear rows:\n- **Fasting phosphate**: `10642`, `10643`, `10644`, and `10647` (`fP`/`fS` inorganic phosphate) had to fall back to the plain `Phosphate [Moles/volume] in Serum or Plasma` (`3003458`) because no `--fasting` phosphate concept was available.\n- **Timed post-meal C-peptide in Moles/volume**: `10672` (`1h aterian jälkeen`) and `10674` (`kaksi tuntia aterian jälkeen`) had `--1 hour post meal` and `--2 hours post meal` candidates only in `[Mass/volume]`, forcing fallback to `C peptide [Moles/volume] in Serum or Plasma --post meal` (`40759040`).\n- **Quantitative censoring cues**: `pos_neg_p` (`BELOW 93%` on `10675` `troponiinit,kvalitatiivinen,verestä`, and `BELOW 50%` on `10678` `u-as-i`) cleanly resolved rows without units as quantitative threshold-censored measurements rather than qualitative presence tests."
+}

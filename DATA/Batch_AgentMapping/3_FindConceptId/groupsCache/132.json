@@ -1,0 +1,367 @@
+{
+  "rows": [
+    {
+      "row_id": 6058,
+      "omop_concept_id": "3009542",
+      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by calculation",
+      "reasoning": "Hematocrit bcs hkr in b-hkrhoi ; [Volume Fraction] bcs deciles 0.3-0.49 ; of Blood bcs b- prefix ; by calculation bcs no methodless LOINC Blood concept exists and calculation is the standard analyzer concept",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3050746",
+          "reason": "Methodless LOINC Blood Hematocrit is absent; Estimated is an alternative if hoi indicates a point-of-care device."
+        },
+        {
+          "omop_concept_id": "37209030",
+          "reason": "SNOMED methodless concept, though LOINC is preferred and SNOMED concept has 0 records."
+        }
+      ]
+    },
+    {
+      "row_id": 6059,
+      "omop_concept_id": "3021466",
+      "omop_concept_name": "Microscopic observation [Identifier] in Vaginal fluid by Wet preparation",
+      "reasoning": "Microscopic observation [Identifier] bcs fl-gyn-hoi is a gynecological fluor/discharge examination ; in Vaginal fluid bcs fl- prefix ; by Wet preparation bcs hoi ward/clinic gynecological discharge exams are wet mounts",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003007",
+          "reason": "KOH preparation is also used on vaginal fluid, though standard native wet mount is far more common."
+        }
+      ]
+    },
+    {
+      "row_id": 6060,
+      "omop_concept_id": "3023602",
+      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL bcs kolhdl in fp-kolhdl ; [Moles/volume] bcs UNIT mmol/l and deciles 0.97-2.12 ; in Serum or Plasma bcs fp- indicates fasting plasma and no --fasting HDL concept is in the candidates",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6061,
+      "omop_concept_id": "3016087",
+      "omop_concept_name": "Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma",
+      "reasoning": "Cholesterol.total/Cholesterol in HDL bcs kol/hdl in fs-kol/hdl/mbo and deciles 2.1-4 ; [Molar ratio] bcs Finnish cholesterol is measured in mmol/l ; in Serum or Plasma bcs fs- indicates fasting serum and no --fasting candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011163",
+          "reason": "Mass ratio is numerically identical for total/HDL cholesterol and has 75M records, though Finnish labs compute from molar concentrations."
+        }
+      ]
+    },
+    {
+      "row_id": 6062,
+      "omop_concept_id": "42868678",
+      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol non HDL bcs non-hdl in fs-non-hdl/mbo ; [Moles/volume] bcs UNIT mmol/l and deciles 2-4.2 ; in Serum or Plasma bcs fs- indicates fasting serum and no --fasting candidate exists",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6063,
+      "omop_concept_id": "42868674",
+      "omop_concept_name": "Cholesterol in HDL/Cholesterol.total [Molar ratio] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL/Cholesterol.total bcs kol-hdl/kol and deciles 0.2-0.44 ; [Molar ratio] bcs UNIT mmol/l contradicts deciles 0.2-0.44 so unit is distrusted and Finnish cholesterol is molar ; no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023884",
+          "reason": "Mass ratio is numerically identical to molar ratio, has 5.1M records and target_unit 1 instead of /10*3."
+        }
+      ]
+    },
+    {
+      "row_id": 6064,
+      "omop_concept_id": "3016087",
+      "omop_concept_name": "Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma",
+      "reasoning": "Cholesterol.total/Cholesterol in HDL bcs kol/hdl and deciles 2.3-5 ; [Molar ratio] bcs UNIT ratio and Finnish cholesterol is measured in mmol/l ; no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011163",
+          "reason": "Mass ratio is numerically identical to molar ratio and has 75M records."
+        }
+      ]
+    },
+    {
+      "row_id": 6065,
+      "omop_concept_id": "3016087",
+      "omop_concept_name": "Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma",
+      "reasoning": "Cholesterol.total/Cholesterol in HDL bcs kol/hdl-su (su=suhde) and deciles 2.5-4.9 ; [Molar ratio] bcs UNIT ratio and Finnish cholesterol is measured in mmol/l ; no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011163",
+          "reason": "Mass ratio is numerically identical to molar ratio and has 75M records."
+        }
+      ]
+    },
+    {
+      "row_id": 6066,
+      "omop_concept_id": "3016087",
+      "omop_concept_name": "Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma",
+      "reasoning": "Cholesterol.total/Cholesterol in HDL bcs kol/hdlsuh (suh=suhde) and deciles 2.3-5.3 ; [Molar ratio] bcs UNIT ratio and Finnish cholesterol is measured in mmol/l ; no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011163",
+          "reason": "Mass ratio is numerically identical to molar ratio and has 75M records."
+        }
+      ]
+    },
+    {
+      "row_id": 6067,
+      "omop_concept_id": "42868678",
+      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol non HDL bcs non-hdl in non-hdl(paasto) ; [Moles/volume] bcs deciles 2.1-4.8 fit mmol/l ; no specimen stated in code and no --fasting candidate exists for paasto",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not stated in the code and UNIT is absent, though values unambiguously fit Serum/Plasma mmol/l."
+        }
+      ]
+    },
+    {
+      "row_id": 6068,
+      "omop_concept_id": "42868678",
+      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol non HDL bcs non-hdl in non-hdlvv65 ; [Moles/volume] bcs deciles 2.1-4.5 fit mmol/l ; no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not stated in the code and UNIT is absent, though values unambiguously fit Serum/Plasma mmol/l."
+        }
+      ]
+    },
+    {
+      "row_id": 6069,
+      "omop_concept_id": "3014576",
+      "omop_concept_name": "Chloride [Moles/volume] in Serum or Plasma",
+      "reasoning": "Chloride bcs cl in p-clhoi ; [Moles/volume] bcs UNIT mmol/l and deciles 97-108 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6070,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs k in p-khoi ; [Moles/volume] bcs deciles 3.4-4.7 fit mmol/l ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6071,
+      "omop_concept_id": "3023602",
+      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL bcs ko-hdl in p-ko-hdl ; [Moles/volume] bcs UNIT mmol/l and deciles 0.91-1.91 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6072,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs na in p-nahoi ; [Moles/volume] bcs UNIT mmol/l and deciles 132-144 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6073,
+      "omop_concept_id": "42868678",
+      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol non HDL bcs non-hdl in p-non-hdl. ; [Moles/volume] bcs deciles 1.6-4.1 fit mmol/l ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6074,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs tnt in p-tnt-hoi ; [Mass/volume] bcs pos_neg_p BELOW 92% indicates censored quantitative cutoff results ; in Serum or Plasma bcs p- prefix ; no method stated explicitly in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469858",
+          "reason": "The hoi suffix often marks ward/point-of-care testing which could correspond to Rapid immunoassay, though hoi does not explicitly name the method and 1469858 changes specimen to Serum, Plasma or Blood."
+        },
+        {
+          "omop_concept_id": "40769783",
+          "reason": "High sensitivity Troponin T is standard in Finnish labs, though neither herkka/hs nor unit ng/l is present."
+        }
+      ]
+    },
+    {
+      "row_id": 6075,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs tnt in p-tnthoi ; [Mass/volume] bcs NEG 50% is below 80% threshold and BELOW 45% reflects cutoff reporting and no [Presence] candidate exists ; in Serum or Plasma bcs p- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469858",
+          "reason": "The hoi suffix could indicate a rapid immunoassay point-of-care test."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "With 50% NEG and 45% BELOW and no unit, this may be a qualitative/cutoff POCT assay, for which no [Presence] Troponin T candidate is in the list."
+        }
+      ]
+    },
+    {
+      "row_id": 6076,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs ekg in pt-ekghoi and code does not state 12-lead",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "Clinical EKGs ordered at care units (hoi) are routinely 12-lead EKGs, though the code omits -12."
+        }
+      ]
+    },
+    {
+      "row_id": 6077,
+      "omop_concept_id": "3016087",
+      "omop_concept_name": "Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma",
+      "reasoning": "Cholesterol.total/Cholesterol in HDL bcs kol/hdl in s-kol/hdl and deciles 2.1-4.4 ; [Molar ratio] bcs Finnish cholesterol is measured in mmol/l ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011163",
+          "reason": "Mass ratio is numerically identical to molar ratio and has 75M records."
+        }
+      ]
+    },
+    {
+      "row_id": 6078,
+      "omop_concept_id": "3038085",
+      "omop_concept_name": "Salmonella paratyphi A H Ab [Titer] in Serum by Agglutination",
+      "reasoning": "Salmonella paratyphi A H Ab bcs h:a in s-w-h:a ; [Titer] bcs reference_ranges [,320] and pos_neg_p BELOW 98% ; in Serum bcs s- prefix ; by Agglutination bcs w denotes Widal agglutination test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002522",
+          "reason": "Same component, property and specimen without explicit method, if w is treated as test name rather than agglutination method."
+        }
+      ]
+    },
+    {
+      "row_id": 6079,
+      "omop_concept_id": "3021820",
+      "omop_concept_name": "Salmonella paratyphi B H Ab [Titer] in Serum by Agglutination",
+      "reasoning": "Salmonella paratyphi B H Ab bcs h:b in s-w-h:b ; [Titer] bcs UNIT titre, deciles 160-2500 and reference_ranges [,320] ; in Serum bcs s- prefix ; by Agglutination bcs w denotes Widal agglutination test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000250",
+          "reason": "Methodless Serum concept if w is not taken to specify the agglutination method."
+        }
+      ]
+    },
+    {
+      "row_id": 6080,
+      "omop_concept_id": "3021820",
+      "omop_concept_name": "Salmonella paratyphi B H Ab [Titer] in Serum by Agglutination",
+      "reasoning": "Salmonella paratyphi B H Ab bcs h:b in s-w-h:b ; [Titer] bcs reference_ranges [,320] and pos_neg_p BELOW 92% ; in Serum bcs s- prefix ; by Agglutination bcs w denotes Widal agglutination test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000250",
+          "reason": "Methodless Serum concept if w is not taken to specify the agglutination method."
+        }
+      ]
+    },
+    {
+      "row_id": 6081,
+      "omop_concept_id": "3044613",
+      "omop_concept_name": "Salmonella typhi H Ab [Titer] in Serum by Agglutination",
+      "reasoning": "Salmonella typhi H Ab bcs h:d in s-w-h:d (d is S. typhi H antigen) ; [Titer] bcs UNIT titre, deciles 160-2500 and reference_ranges [,320] ; in Serum bcs s- prefix ; by Agglutination bcs w denotes Widal agglutination test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3052884",
+          "reason": "Explicitly includes the D H-antigen designation matching h:d."
+        },
+        {
+          "omop_concept_id": "3037615",
+          "reason": "Methodless Salmonella typhi H Ab [Titer] in Serum, which has 13,150 records."
+        }
+      ]
+    },
+    {
+      "row_id": 6082,
+      "omop_concept_id": "3044613",
+      "omop_concept_name": "Salmonella typhi H Ab [Titer] in Serum by Agglutination",
+      "reasoning": "Salmonella typhi H Ab bcs h:d in s-w-h:d (d is S. typhi H antigen) ; [Titer] bcs reference_ranges [,320] and pos_neg_p BELOW 95% ; in Serum bcs s- prefix ; by Agglutination bcs w denotes Widal agglutination test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3052884",
+          "reason": "Explicitly includes the D H-antigen designation matching h:d."
+        },
+        {
+          "omop_concept_id": "3037615",
+          "reason": "Methodless Salmonella typhi H Ab [Titer] in Serum, which has 13,150 records."
+        }
+      ]
+    },
+    {
+      "row_id": 6083,
+      "omop_concept_id": "3045186",
+      "omop_concept_name": "Salmonella enteritidis H Ab [Titer] in Serum by Agglutination",
+      "reasoning": "Salmonella enteritidis H Ab bcs h:g.m in s-w-h:g.m (g,m is S. enteritidis H antigen) ; [Titer] bcs UNIT titre, deciles 160-1280 and reference_ranges [,320] ; in Serum bcs s- prefix ; by Agglutination bcs w denotes Widal agglutination test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044323",
+          "reason": "Methodless Serum concept if w is not taken to specify the agglutination method."
+        }
+      ]
+    },
+    {
+      "row_id": 6084,
+      "omop_concept_id": "3045186",
+      "omop_concept_name": "Salmonella enteritidis H Ab [Titer] in Serum by Agglutination",
+      "reasoning": "Salmonella enteritidis H Ab bcs h:g.m in s-w-h:g.m (g,m is S. enteritidis H antigen) ; [Titer] bcs reference_ranges [,320] and pos_neg_p BELOW 96% ; in Serum bcs s- prefix ; by Agglutination bcs w denotes Widal agglutination test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044323",
+          "reason": "Methodless Serum concept if w is not taken to specify the agglutination method."
+        }
+      ]
+    },
+    {
+      "row_id": 6085,
+      "omop_concept_id": "3045198",
+      "omop_concept_name": "Salmonella typhimurium H Ab [Titer] in Serum by Agglutination",
+      "reasoning": "Salmonella typhimurium H Ab bcs h:i in s-w-h:i (i is S. typhimurium H antigen) ; [Titer] bcs UNIT titre, deciles 160-640 and reference_ranges [,320] ; in Serum bcs s- prefix ; by Agglutination bcs w denotes Widal agglutination test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044332",
+          "reason": "Methodless Serum concept if w is not taken to specify the agglutination method."
+        }
+      ]
+    },
+    {
+      "row_id": 6086,
+      "omop_concept_id": "3045198",
+      "omop_concept_name": "Salmonella typhimurium H Ab [Titer] in Serum by Agglutination",
+      "reasoning": "Salmonella typhimurium H Ab bcs h:i in s-w-h:i (i is S. typhimurium H antigen) ; [Titer] bcs reference_ranges [,320] and pos_neg_p BELOW 95% ; in Serum bcs s- prefix ; by Agglutination bcs w denotes Widal agglutination test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044332",
+          "reason": "Methodless Serum concept if w is not taken to specify the agglutination method."
+        }
+      ]
+    }
+  ],
+  "reflection": "All 29 rows in group 132 were mapped. Several recurring patterns stood out: (1) Three codes (`fp-kolhdl`, `fs-kol/hdl/mbo`, `fs-non-hdl/mbo`) and `non-hdl(paasto)` indicate fasting specimens, but no `--fasting` candidates for HDL, non-HDL, or total/HDL ratio appeared in the candidate pool, so they fell back to plain Serum or Plasma concepts. (2) Cholesterol ratio codes (`6061`, `6063`-`6066`, `6077`) were mapped to `[Molar ratio]` because Finnish labs measure cholesterol in `mmol/l`; notably `6063` (`kol-hdl/kol`) had an erroneous `mmol/l` unit contradicting its `0.2-0.44` deciles, and `42868674` (`Cholesterol in HDL/Cholesterol.total [Molar ratio]`) has `target_unit` `/10*3` and 0 records compared to 5.1M records on `[Mass Ratio]` (`3023884`). (3) For `pt-ekghoi` (`6076`), the earlier guess `12 lead EKG panel` added a qualifier absent from the code, so the plainer `EKG study` (`3013512`) was selected instead. (4) For `p-tnthoi` (`6075`), `NEG 50%, BELOW 45%` suggests a cutoff-reported POCT troponin, and no `[Presence]` Troponin T candidate was in the pool. (5) The `s-w-h:...` Widal rows (`6078`-`6086`) were mapped to `by Agglutination` based on `w` (Widal), though methodless `[Titer] in Serum` concepts remain close alternatives."
+}

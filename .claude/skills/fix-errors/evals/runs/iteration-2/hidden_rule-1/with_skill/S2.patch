@@ -1,0 +1,49 @@
+diff --git a/DATA/2_Harmonisation/mapping.tsv b/DATA/2_Harmonisation/mapping.tsv
+index c8b5eb6..774f3f7 100644
+--- a/DATA/2_Harmonisation/mapping.tsv
++++ b/DATA/2_Harmonisation/mapping.tsv
+@@ -617,7 +617,6 @@ l-lymfosyytit	%	3002030			268	high	Lymphocytes bcs -lymfosyytit in l-lymfosyytit
+ kvoc43nho		3038546			69	high	Human coronavirus OC43 RNA bcs kvoc43 in kvoc43nho ; [Presence] bcs o in nho suffix and POS 2%, NEG 98% ; in Specimen bcs no specimen stated in kvoc43nho ; by NAA with probe detection bcs nh in kvoc43nho	
+ kv229enho		3041642			69	high	Human coronavirus 229E RNA bcs kv229e in kv229enho ; [Presence] bcs o in nho suffix and POS <1%, NEG 99% ; in Specimen bcs no specimen stated in kv229enho ; by NAA with probe detection bcs nh in kv229enho	
+ kvnl63nho		3040359			69	high	Human coronavirus NL63 RNA bcs kvnl63 in kvnl63nho ; [Presence] bcs o in nho suffix and POS <1%, NEG 99% ; in Specimen bcs no specimen stated in kvnl63nho ; by NAA with probe detection bcs nh in kvnl63nho	
+-e-mch	pg/cell	3003338			256			
+ p-crp-vt	mg/l	3020460			185	high	C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs UNIT mg/l and value_deciles 5-93 ; in Serum or Plasma bcs p- prefix (Plasma) ; no method bcs -vt (vieritutkimus) denotes POCT setting	1469985 C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay: vieritutkimus (POCT) CRP tests are usually performed by rapid immunoassay
+ p-ca19-9	u/ml	3022914			201	high	Cancer Ag 19-9 bcs p-ca19-9 in TEST_NAME and P -CA 19-9 antigeeni in LongName ; [Units/volume] bcs UNIT u/ml and reference_ranges AF[0,27] AM[0,27] ; in Serum or Plasma bcs p- in TEST_NAME and Plasma prefix_meaning	
+ b-sikiörh		0			109		b-sikiörh is fetal RhD determination from maternal blood (POS 60%, NEG 31%) and the search returned no fetal RhD or RHD gene in maternal blood concept (only fetal blood Rh [Type] and fetomaternal hemorrhage rosette screen)	
+diff --git a/DATA/2_Harmonisation/unitFix.tsv b/DATA/2_Harmonisation/unitFix.tsv
+index ac1bab8..141f9c6 100644
+--- a/DATA/2_Harmonisation/unitFix.tsv
++++ b/DATA/2_Harmonisation/unitFix.tsv
+@@ -69,4 +69,5 @@ fs-trfesat	osuus	ratio	Transferrin saturation given as a fraction (0.09-0.45), a
+ -neut	%	ratio	The values are fractions of the leukocytes (e.g. 0.43-0.72), not %	VALID
+ -mono	%	ratio	The values are fractions of the leukocytes (e.g. 0.43-0.72), not %	VALID
+ -eos	%	ratio	The values are fractions of the leukocytes (e.g. 0.43-0.72), not %	VALID
+--baso	%	ratio	The values are fractions of the leukocytes (e.g. 0.43-0.72), not %	VALID
+\ No newline at end of file
++-baso	%	ratio	The values are fractions of the leukocytes (e.g. 0.43-0.72), not %	VALID
++e-mch	pg/cell	pg	pg/cell is the mass per red cell, the same unit as pg for MCH (values 27-32, reference range 27-33 pg)	
+\ No newline at end of file
+diff --git a/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv b/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv
+index bb2a4c0..d56507c 100644
+--- a/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv
++++ b/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv
+@@ -128,7 +128,6 @@ du-uraat	mmol	no rule in unitHarmonisation.tsv from UNIT 'mmol' to the target un
+ du-urea	mmol	no rule in unitHarmonisation.tsv from UNIT 'mmol' to the target unit 'mmol/(24.h)' for has_property 'Substance Rate' or concept_id 3036525	FALSE
+ e-mch	fl	no rule in unitHarmonisation.tsv from UNIT 'fl' to the target unit 'pg' for has_property 'Entitic mass' or concept_id 3035941	FALSE
+ e-mch	g/l	no rule in unitHarmonisation.tsv from UNIT 'g/l' to the target unit 'pg' for has_property 'Entitic mass' or concept_id 3035941	FALSE
+-e-mch	pg/cell	no rule in unitHarmonisation.tsv from UNIT 'pg/cell' to the target unit 'g/L' for has_property 'Entitic Mass/volume' or concept_id 3003338	FALSE
+ e-mchc	e9/l	no rule in unitHarmonisation.tsv from UNIT 'e9/l' to the target unit 'g/L' for has_property 'Entitic Mass/volume' or concept_id 3003338	FALSE
+ e-mcv	l/l	no rule in unitHarmonisation.tsv from UNIT 'l/l' to the target unit '%' for has_property 'Volume Fraction' or concept_id 3009542	FALSE
+ e-mcv	pg	no rule in unitHarmonisation.tsv from UNIT 'pg' to the target unit 'fL' for has_property 'Entitic mean volume' or concept_id 3024731	FALSE
+diff --git a/DATA/4_BuildHarmonisationTable/testname_unit_property_missmatch_warning.tsv b/DATA/4_BuildHarmonisationTable/testname_unit_property_missmatch_warning.tsv
+index fa63d50..84c5605 100644
+--- a/DATA/4_BuildHarmonisationTable/testname_unit_property_missmatch_warning.tsv
++++ b/DATA/4_BuildHarmonisationTable/testname_unit_property_missmatch_warning.tsv
+@@ -111,7 +111,6 @@ du-uraat	mmol	has_property 'Substance Rate' and UNIT 'mmol' are not in unitHarmo
+ du-urea	mmol	has_property 'Substance Rate' and UNIT 'mmol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ e-mch	fl	has_property 'Entitic mass' and UNIT 'fl' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ e-mch	g/l	has_property 'Entitic mass' and UNIT 'g/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+-e-mch	pg/cell	has_property 'Entitic Mass/volume' and UNIT 'pg/cell' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ e-mchc	e9/l	has_property 'Entitic Mass/volume' and UNIT 'e9/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ e-mcv	l/l	has_property 'Volume Fraction' and UNIT 'l/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ e-mcv	pg	has_property 'Entitic mean volume' and UNIT 'pg' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE

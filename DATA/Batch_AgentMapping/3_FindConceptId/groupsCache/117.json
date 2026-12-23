@@ -1,0 +1,374 @@
+{
+  "rows": [
+    {
+      "row_id": 5305,
+      "omop_concept_id": "3025577",
+      "omop_concept_name": "Chromium [Mass/volume] in Blood",
+      "reasoning": "Chromium bcs TEST_NAME b-cr and LongName B -Kromi ; [Mass/volume] bcs UNIT ug/l and deciles 0.7-5.6 ; in Blood bcs b- prefix and LongName B -",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5306,
+      "omop_concept_id": "3025577",
+      "omop_concept_name": "Chromium [Mass/volume] in Blood",
+      "reasoning": "Chromium bcs TEST_NAME b-cr and LongName B -Kromi ; [Mass/volume] bcs deciles 1-3.6 matching ug/l scale and BELOW 84% ; in Blood bcs b- prefix and LongName B -",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005962",
+          "reason": "No unit is recorded, so [Moles/volume] (nmol/L) cannot be completely ruled out if reference range AF[,3.7] was in nmol/L, though deciles match row 5305 ug/l"
+        }
+      ]
+    },
+    {
+      "row_id": 5307,
+      "omop_concept_id": "3025577",
+      "omop_concept_name": "Chromium [Mass/volume] in Blood",
+      "reasoning": "Chromium bcs TEST_NAME b-kromi ; [Mass/volume] bcs UNIT ug/l and deciles 0.7-5.3 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5308,
+      "omop_concept_id": "3027318",
+      "omop_concept_name": "Ethylene glycol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Ethylene glycol bcs TEST_NAME p-etgly and analyte_meaning Etyleeniglykoli ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5309,
+      "omop_concept_id": "3027318",
+      "omop_concept_name": "Ethylene glycol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Ethylene glycol bcs TEST_NAME p-etgly and analyte_meaning Etyleeniglykoli ; [Moles/volume] bcs standard Finnish plasma molar reporting ; in Serum or Plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020475",
+          "reason": "No unit or values are present, so [Mass/volume] cannot be excluded"
+        }
+      ]
+    },
+    {
+      "row_id": 5310,
+      "omop_concept_id": "3015616",
+      "omop_concept_name": "Isopropanol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Isopropanol bcs TEST_NAME p-ipro and analyte_meaning Isopropanoli ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5311,
+      "omop_concept_id": "3015616",
+      "omop_concept_name": "Isopropanol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Isopropanol bcs TEST_NAME p-ipro and analyte_meaning Isopropanoli ; [Moles/volume] bcs standard Finnish plasma molar reporting and BELOW 2% ; in Serum or Plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009710",
+          "reason": "No unit or values are present, so [Mass/volume] cannot be excluded"
+        }
+      ]
+    },
+    {
+      "row_id": 5312,
+      "omop_concept_id": "3002869",
+      "omop_concept_name": "Propylene glycol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Propylene glycol bcs TEST_NAME p-progly and analyte_meaning Propyleeniglykoli ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5313,
+      "omop_concept_id": "3002869",
+      "omop_concept_name": "Propylene glycol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Propylene glycol bcs TEST_NAME p-progly and analyte_meaning Propyleeniglykoli ; [Moles/volume] bcs standard Finnish plasma molar reporting and BELOW 5% ; in Serum or Plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023078",
+          "reason": "No unit or values are present, so [Mass/volume] cannot be excluded"
+        }
+      ]
+    },
+    {
+      "row_id": 5314,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Candidates for propanol were all the wrong specimen (Blood or Urine instead of Serum or Plasma for p-proh) and wrong property (Mass/volume instead of Moles/volume).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5315,
+      "omop_concept_id": "3026493",
+      "omop_concept_name": "Urate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Urate bcs TEST_NAME p-urat ; [Moles/volume] bcs UNIT umol/l and deciles 244-589 and reference_ranges AF[155,400] AM[230,480] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5316,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-punktio denotes a clinical puncture/aspiration procedure rather than a laboratory measurement, and no candidate matches it.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5317,
+      "omop_concept_id": "3031203",
+      "omop_concept_name": "Blood pressure panel",
+      "reasoning": "Blood pressure panel bcs TEST_NAME pt-rrkoti (RR = Riva-Rocci blood pressure, koti = home monitoring) with pt- Patient prefix and no unit or values indicating a bundle order",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4326744",
+          "reason": "SNOMED Blood pressure if recorded as a single general concept rather than a LOINC panel"
+        },
+        {
+          "omop_concept_id": "36031928",
+          "reason": "Home blood pressure monitoring often summarizes mean systolic and diastolic values"
+        }
+      ]
+    },
+    {
+      "row_id": 5318,
+      "omop_concept_id": "4088671",
+      "omop_concept_name": "Time since previous micturition",
+      "reasoning": "Time since previous micturition bcs TEST_NAME rakkoaika (bladder incubation time) and UNIT h and deciles 2-8 h matching urine residence time in bladder before voiding",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016750",
+          "reason": "LOINC Collection duration of Urine has target_unit h and high record_count, though it represents timed collection duration rather than bladder incubation time"
+        }
+      ]
+    },
+    {
+      "row_id": 5319,
+      "omop_concept_id": "4088671",
+      "omop_concept_name": "Time since previous micturition",
+      "reasoning": "Time since previous micturition bcs TEST_NAME rakkoaika (bladder incubation time) ; no unit or values on this row",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016750",
+          "reason": "LOINC Collection duration of Urine if a LOINC concept is preferred despite differing meaning"
+        }
+      ]
+    },
+    {
+      "row_id": 5320,
+      "omop_concept_id": "3027318",
+      "omop_concept_name": "Ethylene glycol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Ethylene glycol bcs TEST_NAME s-etgly and LongName S -Etyleeniglykoli ; [Moles/volume] bcs pos_neg_p BELOW 97% confirming quantitative assay and Finnish routine molar units ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020475",
+          "reason": "No unit or values are present, so [Mass/volume] cannot be ruled out"
+        }
+      ]
+    },
+    {
+      "row_id": 5321,
+      "omop_concept_id": "3015616",
+      "omop_concept_name": "Isopropanol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Isopropanol bcs TEST_NAME s-ipro and LongName S -Isopropanoli ; [Moles/volume] bcs pos_neg_p BELOW 77% (>50% censored numeric) confirming quantitative assay and Finnish molar units ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009710",
+          "reason": "No unit or values are present, so [Mass/volume] cannot be ruled out"
+        },
+        {
+          "omop_concept_id": "3036203",
+          "reason": "21% of results were recorded as NEG"
+        }
+      ]
+    },
+    {
+      "row_id": 5322,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Candidates for propanol were all the wrong specimen (Blood or Urine instead of Serum or Plasma for s-nproh) and wrong property (Mass/volume instead of Moles/volume).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5323,
+      "omop_concept_id": "3020485",
+      "omop_concept_name": "Acetaminophen [Moles/volume] in Serum or Plasma",
+      "reasoning": "Acetaminophen bcs TEST_NAME s-paras and LongName S -Parasetamoli ; [Moles/volume] bcs UNIT umol/l and deciles 16-858 and reference_ranges AF[65,165] ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5324,
+      "omop_concept_id": "3020485",
+      "omop_concept_name": "Acetaminophen [Moles/volume] in Serum or Plasma",
+      "reasoning": "Acetaminophen bcs TEST_NAME s-paras and LongName S -Parasetamoli ; [Moles/volume] bcs pos_neg_p BELOW 96% confirming quantitative assay and Finnish molar units ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002617",
+          "reason": "No unit or values are present, so [Mass/volume] cannot be ruled out"
+        }
+      ]
+    },
+    {
+      "row_id": 5325,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME s-ruoat indicates serum food allergen testing, but no generic food allergen mix IgE candidate was returned and the code does not identify which specific allergen mix (e.g. Mix 5, Mix 74, Mix 75) is tested.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5326,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME s-ruoat indicates serum food allergen testing, but no generic food allergen mix IgE candidate was returned and the code does not identify which specific allergen mix is tested.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5327,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME s-ruokaer indicates serum food allergen testing, but no generic food allergen mix IgE candidate was returned and the code does not identify which specific allergen mix or Multidisk method is used.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5328,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME s-ruokaer indicates serum food allergen testing, but no generic food allergen mix IgE candidate was returned and the code does not identify which specific allergen mix or Multidisk method is used.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5329,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME s-ruokryh indicates a serum food allergen group test, but no generic food allergen mix IgE candidate was returned and the row does not specify which allergens belong to the group.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5330,
+      "omop_concept_id": "3050218",
+      "omop_concept_name": "Voriconazole [Mass/volume] in Serum or Plasma",
+      "reasoning": "Voriconazole bcs TEST_NAME s-vorikon and LongName S -Vorikonatsoli ; [Mass/volume] bcs UNIT mg/l and deciles 0.6-5.5 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5331,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The search returned no Zuclopenthixol concept for s-zuklop (LongName S -Zuklopentiksoli); the closest candidate is Clopenthixol, a distinct INN stereoisomer mixture.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5332,
+      "omop_concept_id": "3039429",
+      "omop_concept_name": "Cortisol [Moles/volume] in Saliva (oral fluid)",
+      "reasoning": "Cortisol bcs TEST_NAME sa-korsol and LongName Sa-Syljen kortisoli ; [Moles/volume] bcs UNIT nmol/l and deciles 0.5-8.6 and reference_ranges [,3] ; in Saliva (oral fluid) bcs sa- prefix and LongName Syljen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5333,
+      "omop_concept_id": "3039429",
+      "omop_concept_name": "Cortisol [Moles/volume] in Saliva (oral fluid)",
+      "reasoning": "Cortisol bcs TEST_NAME sa-korsol and LongName Sa-Syljen kortisoli ; [Moles/volume] bcs deciles 0.5-5.6 and reference_ranges [,3] matching nmol/l ; in Saliva (oral fluid) bcs sa- prefix and LongName Syljen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5334,
+      "omop_concept_id": "3045284",
+      "omop_concept_name": "traMADol [Presence] in Urine",
+      "reasoning": "traMADol bcs TEST_NAME tramadoli ; [Presence] bcs pos_neg_p NEG 91% ; in Urine bcs no specimen stated in the code, assumed urine as standard for qualitative drug screening",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "44786767",
+          "reason": "Oral fluid tramadol screening if sample was saliva (no specimen stated in code)"
+        },
+        {
+          "omop_concept_id": "1260020",
+          "reason": "Serum or plasma tramadol presence if sample was blood/serum (no specimen stated in code)"
+        },
+        {
+          "omop_concept_id": "21492216",
+          "reason": "Blood tramadol screen if sample was whole blood (no specimen stated in code)"
+        }
+      ]
+    },
+    {
+      "row_id": 5335,
+      "omop_concept_id": "3035256",
+      "omop_concept_name": "Chromium [Moles/volume] in Urine",
+      "reasoning": "Chromium bcs TEST_NAME u-cr and LongName U -Kromi ; [Moles/volume] bcs UNIT umol/l and deciles 0.01-0.1 and reference_ranges AM[0,0.01] ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5336,
+      "omop_concept_id": "3035256",
+      "omop_concept_name": "Chromium [Moles/volume] in Urine",
+      "reasoning": "Chromium bcs TEST_NAME u-cr and LongName U -Kromi ; [Moles/volume] bcs Finnish urine chromium molar reporting and BELOW 36% ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3007171",
+          "reason": "No unit or values are present, so [Mass/volume] cannot be excluded"
+        }
+      ]
+    },
+    {
+      "row_id": 5337,
+      "omop_concept_id": "3001526",
+      "omop_concept_name": "Acetaminophen [Presence] in Urine",
+      "reasoning": "Acetaminophen bcs TEST_NAME u-paras-o and LongName U -Parasetamoli (kval) ; [Presence] bcs -o suffix and (kval) and pos_neg_p POS 8%, NEG 72% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5338,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The search returned no 1-Hydroxypyrene concept for u-pyr (LongName U -Pyrenoli (1)).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5339,
+      "omop_concept_id": "4088671",
+      "omop_concept_name": "Time since previous micturition",
+      "reasoning": "Time since previous micturition bcs TEST_NAME u-rakkoai (urine bladder incubation time) and UNIT h and deciles 3-8 h",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016750",
+          "reason": "LOINC Collection duration of Urine has target_unit h and high record_count, though it represents timed collection duration rather than bladder incubation time"
+        }
+      ]
+    },
+    {
+      "row_id": 5340,
+      "omop_concept_id": "3045284",
+      "omop_concept_name": "traMADol [Presence] in Urine",
+      "reasoning": "traMADol bcs TEST_NAME u-trama-o and LongName U -Tramadoli (kval) ; [Presence] bcs -o suffix and (kval) and pos_neg_p POS 6%, NEG 91% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 117, 26 of 36 rows were mapped cleanly, including blood and urine chromium, serum/plasma glycols and isopropanol, urate, acetaminophen (serum quantitative and urine qualitative), salivary cortisol, voriconazole, tramadol, home blood pressure panel (`pt-rrkoti`), and bladder incubation time (`rakkoaika`, `u-rakkoai`, mapped to SNOMED `Time since previous micturition` since LOINC `Collection duration of Urine` denotes timed collection duration rather than bladder residence time). Ten rows could not be mapped due to vocabulary/candidate gaps or non-lab scope: `pt-punktio` is a clinical procedure; `u-pyr` (`1-Hydroxypyrene [Moles/volume] in Urine`) and `s-zuklop` (`Zuclopenthixol [Moles/volume] in Serum or Plasma`, where only parent `Clopenthixol` appeared) had no matching analyte in the candidate table; `p-proh` and `s-nproh` only retrieved `Propanol [Mass/volume]` in Blood or Urine rather than `Serum or Plasma` (`[Moles/volume]`); and the five food allergen rows (`s-ruoat`, `s-ruokaer`, `s-ruokryh`) lacked `LongName` and had no generic `Food allergen mix IgE Ab` candidate—only specific numbered allergen mixes (`Mix 5`, `Mix 74`, `Mix 75`, etc.) or `Miscellaneous allergen IgE Ab`. Expanding the candidate retrieval for `1-hydroxypyrene`, `zuclopenthixol`, `propanol` in serum/plasma, and clarifying local food allergen mix definitions via national code metadata would resolve most remaining gaps."
+}

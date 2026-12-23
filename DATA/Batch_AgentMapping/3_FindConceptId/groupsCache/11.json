@@ -1,0 +1,452 @@
+{
+  "rows": [
+    {
+      "row_id": 498,
+      "omop_concept_id": "3008838",
+      "omop_concept_name": "Granulocytes/Leukocytes in Peritoneal fluid",
+      "reasoning": "Granulocytes/Leukocytes bcs neut+eo combines neutrophils and eosinophils (granulocytes) as a fraction of leukocytes ; [%] bcs UNIT is % and value_deciles are 3-71 ; in Peritoneal fluid bcs prefix as- means ascitic (peritoneal) fluid ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 499,
+      "omop_concept_id": "3008838",
+      "omop_concept_name": "Granulocytes/Leukocytes in Peritoneal fluid",
+      "reasoning": "Granulocytes/Leukocytes bcs neut+eo combines neutrophils and eosinophils (granulocytes) as a fraction of leukocytes ; [%] bcs Finnish body fluid neut+eo differentials are reported as % though UNIT is missing ; in Peritoneal fluid bcs prefix as- means ascitic (peritoneal) fluid ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and values are missing, though neut+eo is consistently a % differential"
+        }
+      ]
+    },
+    {
+      "row_id": 500,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs dextro refers to dextrose/glucose (Dextrostix) ; [Moles/volume] bcs UNIT is mmol/l and value_deciles 5.2-11 fit mmol/l ; in Blood bcs prefix b- means blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3040151",
+          "reason": "dextro originates from Dextrostix point-of-care strips often used on capillary blood, though the b- prefix states Blood"
+        }
+      ]
+    },
+    {
+      "row_id": 501,
+      "omop_concept_id": "3018010",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
+      "reasoning": "Neutrophils/Leukocytes bcs neu means neutrophils and UNIT % with ref range [41,81] indicates differential fraction ; in Blood bcs prefix b- means blood ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 502,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs neu means neutrophils ; [#/volume] bcs UNIT is e9/l and value_deciles 1.97-6.91 with ref range [1.5,6.7] fit 10*9/L ; in Blood bcs prefix b- means blood ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 503,
+      "omop_concept_id": "3018010",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
+      "reasoning": "Neutrophils/Leukocytes bcs neutp means neutrophils percentage (p = prosentti) ; [%] bcs UNIT is % and value_deciles are 41-73 ; in Blood bcs prefix b- means blood ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 504,
+      "omop_concept_id": "3018010",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
+      "reasoning": "Neutrophils/Leukocytes bcs neutr means neutrophils ; [%] bcs UNIT is % with value_deciles 43.1-74.4 and ref range [40,75] ; in Blood bcs prefix b- means blood ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 505,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs neutr means neutrophils ; [#/volume] bcs UNIT is e9/l with value_deciles 2.01-7.11 and ref range [1.5,6.7] ; in Blood bcs prefix b- means blood ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 506,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs neutrof means neutrophils ; [#/volume] bcs UNIT is e9/l with value_deciles 2.2-7.3 and ref range [1.5,6.7] ; in Blood bcs prefix b- means blood ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 507,
+      "omop_concept_id": "3031171",
+      "omop_concept_name": "Neutrophil associated Ab [Presence] in Blood",
+      "reasoning": "Neutrophil associated Ab bcs neuvspr abbreviates neutrofiili (neu) vasta-aineet (vs) on whole blood neutrophils ; [Presence] bcs no unit or numeric values and antibody screening is qualitative ; in Blood bcs prefix b- means blood",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001307",
+          "reason": "Could be indirect neutrophil antibody testing in serum if b- was used loosely for a blood service (SPR) antibody order"
+        }
+      ]
+    },
+    {
+      "row_id": 508,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs pseudtr abbreviates pseudothrombocytopenia (platelet count verification) ; [#/volume] bcs Finnish pseudothrombocytopenia tests typically report platelet counts though unit and values are missing here ; in Blood bcs prefix b- means blood ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "With value_missing_p=100 and test_outcome=N[72], b-pseudtr might be a qualitative check for platelet clumping/pseudothrombocytopenia rather than a numeric platelet count"
+        }
+      ]
+    },
+    {
+      "row_id": 509,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs pseutro abbreviates pseudothrombocytopenia (platelet count verification) ; [#/volume] bcs UNIT is e9/l and value_deciles 53-263 fit 10*9/L platelet counts ; in Blood bcs prefix b- means blood ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010834",
+          "reason": "Pseudothrombocytopenia verification platelet counts are sometimes performed by manual microscopy"
+        }
+      ]
+    },
+    {
+      "row_id": 510,
+      "omop_concept_id": "3010834",
+      "omop_concept_name": "Platelets [#/volume] in Blood by Manual count",
+      "reasoning": "Platelets bcs pseutro abbreviates pseudothrombocytopenia platelet count ; [#/volume] bcs Finnish platelet counts are reported in 10*9/L though unit and values are missing ; in Blood bcs prefix b- means blood ; by Manual count bcs trailing m stands for manuaalinen (manual counting)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031586",
+          "reason": "Trailing m could stand for mikroskopia (smear estimate) rather than manual chamber count"
+        },
+        {
+          "omop_concept_id": "3007461",
+          "reason": "Plain platelet count if m denotes another local qualifier"
+        }
+      ]
+    },
+    {
+      "row_id": 511,
+      "omop_concept_id": "3008342",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Neutrophils/Leukocytes bcs prefix l- (leukocyte) + neut means neutrophils out of leukocytes ; [%] bcs UNIT is % with value_deciles 41-77 and ref range [41,81] ; in Blood bcs l- differential is a blood leukocyte differential ; by Automated count bcs (a) in l-neut(a) states automated count",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 512,
+      "omop_concept_id": "3008342",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Neutrophils/Leukocytes bcs prefix l- (leukocyte) + neut means neutrophils out of leukocytes ; [%] bcs ref range [41,81] confirms percentage though UNIT is missing ; in Blood bcs l- differential is a blood leukocyte differential ; by Automated count bcs (a) in l-neut(a) states automated count",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and numeric values are missing in this row"
+        }
+      ]
+    },
+    {
+      "row_id": 513,
+      "omop_concept_id": "3018010",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
+      "reasoning": "Neutrophils/Leukocytes bcs prefix l- (leukocyte) + neut means neutrophils out of leukocytes ; [%] bcs UNIT is % and value_deciles are 47-81 ; in Blood bcs l- differential is a blood leukocyte differential ; no method stated in code (-hy is an unexplained local suffix)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The -hy suffix is unexplained (likely a laboratory identifier rather than a method)"
+        }
+      ]
+    },
+    {
+      "row_id": 514,
+      "omop_concept_id": "3018010",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
+      "reasoning": "Neutrophils/Leukocytes bcs prefix l- (leukocyte) + neut means neutrophils out of leukocytes ; [%] bcs UNIT is % and ref range is [40,75] ; in Blood bcs l- differential is a blood leukocyte differential ; no method stated in code (-kd is an unexplained local suffix)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The -kd suffix is unexplained (likely a laboratory identifier rather than a method)"
+        }
+      ]
+    },
+    {
+      "row_id": 515,
+      "omop_concept_id": "3027368",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood by Manual count",
+      "reasoning": "Neutrophils/Leukocytes bcs prefix l- (leukocyte) + neut means neutrophils out of leukocytes ; [%] bcs UNIT is % with value_deciles 20-82 and ref range [35,72] ; in Blood bcs l- differential is a blood leukocyte differential ; by Manual count bcs -m in l-neut-m means manuaalinen (manual differential, overriding the automated supine decoding of -m)",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028108",
+          "reason": "If this lab separates band neutrophils from segmented neutrophils in manual differentials, l-neut-m with ref range [35,72] could correspond to segmented neutrophils"
+        }
+      ]
+    },
+    {
+      "row_id": 516,
+      "omop_concept_id": "3027368",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood by Manual count",
+      "reasoning": "Neutrophils/Leukocytes bcs prefix l- (leukocyte) + neut means neutrophils out of leukocytes ; [%] bcs value_deciles 10-78 and ref range [35,72] confirm percentage despite missing UNIT ; in Blood bcs l- differential is a blood leukocyte differential ; by Manual count bcs -m in l-neut-m means manuaalinen (manual differential, overriding the automated supine decoding of -m)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028108",
+          "reason": "Could be segmented neutrophils if bands are reported separately in manual differentials"
+        }
+      ]
+    },
+    {
+      "row_id": 517,
+      "omop_concept_id": "3018010",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
+      "reasoning": "Neutrophils/Leukocytes bcs prefix l- (leukocyte) + neutr means neutrophils out of leukocytes ; [%] bcs UNIT is % with value_deciles 44-76 and ref range [41,81] ; in Blood bcs l- differential is a blood leukocyte differential ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 518,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs neutr means neutrophils ; [#/volume] bcs UNIT is e9/l and no values contradict it ; in Blood bcs l-neutr is a blood leukocyte/neutrophil test ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018010",
+          "reason": "The l- prefix normally denotes leukocyte % rather than e9/l concentration, and unit_share is 0%, so e9/l could be a source unit error"
+        }
+      ]
+    },
+    {
+      "row_id": 519,
+      "omop_concept_id": "3018010",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
+      "reasoning": "Neutrophils/Leukocytes bcs prefix l- (leukocyte) + neutr means neutrophils out of leukocytes ; [%] bcs ref range [41,81] confirms percentage despite missing UNIT ; in Blood bcs l- differential is a blood leukocyte differential ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and numeric values are missing"
+        }
+      ]
+    },
+    {
+      "row_id": 520,
+      "omop_concept_id": "3018010",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
+      "reasoning": "Neutrophils/Leukocytes bcs prefix l- (leukocyte) + neutrof means neutrophils out of leukocytes ; [%] bcs UNIT is % with value_deciles 41-71 and ref range [40,76] ; in Blood bcs l- differential is a blood leukocyte differential ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 521,
+      "omop_concept_id": "3006804",
+      "omop_concept_name": "Neuronal Ab [Presence] in Cerebral spinal fluid",
+      "reasoning": "Neuronal Ab bcs neu in li-neu refers to neuronal antibodies (CSF/serum pair without cell count units) ; [Presence] bcs no unit or numeric values and neuronal Ab screens are qualitative ; in Cerebral spinal fluid bcs prefix li- means likvori (CSF)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027260",
+          "reason": "Could refer specifically to anti-neuronal nuclear antibodies (ANNA) rather than all neuronal antibodies"
+        }
+      ]
+    },
+    {
+      "row_id": 522,
+      "omop_concept_id": "3046662",
+      "omop_concept_name": "Neuronal nuclear type 1 Ab [Presence] in Cerebral spinal fluid by Immunofluorescence",
+      "reasoning": "Neuronal nuclear type 1 Ab bcs neur1 means neuronal nuclear type 1 (anti-Hu) antibodies ; [Presence] bcs no unit or values and Finnish neur1 screens are qualitative ; in Cerebral spinal fluid bcs prefix li- means likvori (CSF) ; by Immunofluorescence bcs no methodless CSF Presence candidate exists in the table and IF is a standard screening method",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3046186",
+          "reason": "Method could be Immunoblot rather than Immunofluorescence since the code states no method"
+        },
+        {
+          "omop_concept_id": "3042259",
+          "reason": "Could be reported as a Titer rather than Presence since UNIT and values are absent"
+        },
+        {
+          "omop_concept_id": "3027260",
+          "reason": "Methodless Neuronal nuclear Ab [Presence] in CSF exists in candidates but drops type 1 specificity"
+        }
+      ]
+    },
+    {
+      "row_id": 523,
+      "omop_concept_id": "3042847",
+      "omop_concept_name": "Granulocytes/Leukocytes in Cerebral spinal fluid",
+      "reasoning": "Granulocytes/Leukocytes bcs neut+eo combines neutrophils and eosinophils (granulocytes) as a fraction of leukocytes ; [%] bcs UNIT is % with value_deciles 0-80 and ref range [0,6] ; in Cerebral spinal fluid bcs prefix li- means likvori (CSF) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 524,
+      "omop_concept_id": "3042847",
+      "omop_concept_name": "Granulocytes/Leukocytes in Cerebral spinal fluid",
+      "reasoning": "Granulocytes/Leukocytes bcs neut+eo combines neutrophils and eosinophils (granulocytes) as a fraction of leukocytes ; [%] bcs ref range [0,6] confirms percentage despite missing UNIT ; in Cerebral spinal fluid bcs prefix li- means likvori (CSF) ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and numeric values are missing"
+        }
+      ]
+    },
+    {
+      "row_id": 525,
+      "omop_concept_id": "3018010",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
+      "reasoning": "Neutrophils/Leukocytes bcs neutro means neutrophils ; [%] bcs UNIT is % with value_deciles 49-78 and ref range [40,75] ; in Blood bcs no specimen stated in code, inferred from routine hematology ref range [40,75] ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix is present in TEST_NAME, though ref range [40,75] matches blood"
+        }
+      ]
+    },
+    {
+      "row_id": 526,
+      "omop_concept_id": "3018010",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
+      "reasoning": "Neutrophils/Leukocytes bcs neutrof means neutrophils ; [%] bcs UNIT is % ; in Blood bcs no specimen stated in code, Blood is standard for routine neutrophil % ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014502",
+          "reason": "No specimen prefix is stated in neutrof, so a body fluid source cannot be fully ruled out without values or ref ranges"
+        }
+      ]
+    },
+    {
+      "row_id": 527,
+      "omop_concept_id": "3018010",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
+      "reasoning": "Neutrophils/Leukocytes bcs neutrof means neutrophils ; [%] bcs assumed standard differential % in absence of UNIT and values ; in Blood bcs no specimen stated in code, Blood is standard for routine neutrophil testing ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3017732",
+          "reason": "Without UNIT or values, neutrof could be absolute neutrophil count [#/volume] rather than %"
+        }
+      ]
+    },
+    {
+      "row_id": 528,
+      "omop_concept_id": "3018010",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
+      "reasoning": "Neutrophils/Leukocytes bcs neutros means neutrophils ; [%] bcs UNIT is % with value_deciles 42.9-68.1 and ref range [40,75] ; in Blood bcs no specimen stated in code, inferred from blood ref range [40,75] ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix is present in TEST_NAME, though ref range [40,75] matches blood"
+        }
+      ]
+    },
+    {
+      "row_id": 529,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code p-nest-pt cannot be identified: prefix p- indicates Plasma, but nest-pt has no LongName, unit, or values and does not match any candidate analyte in the table",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 530,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code p-nest-vt cannot be identified: prefix p- indicates Plasma, but nest-vt has no LongName, unit, or deciles (only normal outcome flags) and does not match any candidate analyte in the table",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 531,
+      "omop_concept_id": "44786798",
+      "omop_concept_name": "Granulocytes/Leukocytes in Peritoneal dialysis fluid",
+      "reasoning": "Granulocytes/Leukocytes bcs neut+eo combines neutrophils and eosinophils (granulocytes) as a fraction of leukocytes ; [%] bcs UNIT is % and value_deciles are 14-89 ; in Peritoneal dialysis fluid bcs prefix pd- means peritoneal dialysis fluid ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 532,
+      "omop_concept_id": "44786798",
+      "omop_concept_name": "Granulocytes/Leukocytes in Peritoneal dialysis fluid",
+      "reasoning": "Granulocytes/Leukocytes bcs neut+eo combines neutrophils and eosinophils (granulocytes) as a fraction of leukocytes ; [%] bcs Finnish PD fluid neut+eo differentials are reported as % though UNIT is missing ; in Peritoneal dialysis fluid bcs prefix pd- means peritoneal dialysis fluid ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and numeric values are missing"
+        }
+      ]
+    },
+    {
+      "row_id": 533,
+      "omop_concept_id": "3024869",
+      "omop_concept_name": "Neuronal Ab [Presence] in Serum",
+      "reasoning": "Neuronal Ab bcs neu in s-neu refers to neuronal antibodies (serum cannot be a neutrophil cell count) ; [Presence] bcs no unit or numeric values and neuronal Ab screens are qualitative ; in Serum bcs prefix s- means serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025879",
+          "reason": "Could refer specifically to Neuronal nuclear Ab (ANNA) rather than general Neuronal Ab"
+        },
+        {
+          "omop_concept_id": "3001307",
+          "reason": "Could abbreviate Neutrophil Ab in Serum, though s-neu lacks a -vs/-ab suffix"
+        }
+      ]
+    },
+    {
+      "row_id": 534,
+      "omop_concept_id": "3030628",
+      "omop_concept_name": "Neuronal nuclear type 1 Ab [Presence] in Serum",
+      "reasoning": "Neuronal nuclear type 1 Ab bcs neur1 means neuronal nuclear type 1 (anti-Hu) antibodies ; [Presence] bcs no unit or numeric values and Finnish neur1 screens are qualitative ; in Serum bcs prefix s- means serum ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019041",
+          "reason": "Without UNIT or values, s-neur1 could be reported as a Titer"
+        },
+        {
+          "omop_concept_id": "3013511",
+          "reason": "Without UNIT or values, s-neur1 could be reported as Units/volume"
+        }
+      ]
+    },
+    {
+      "row_id": 535,
+      "omop_concept_id": "3006571",
+      "omop_concept_name": "Granulocytes/Leukocytes in Synovial fluid",
+      "reasoning": "Granulocytes/Leukocytes bcs neut+eo combines neutrophils and eosinophils (granulocytes) as a fraction of leukocytes ; [%] bcs UNIT is % with value_deciles 10-94 and ref range [0,25] ; in Synovial fluid bcs prefix sy- means synovial fluid ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 536,
+      "omop_concept_id": "3006571",
+      "omop_concept_name": "Granulocytes/Leukocytes in Synovial fluid",
+      "reasoning": "Granulocytes/Leukocytes bcs neut+eo combines neutrophils and eosinophils (granulocytes) as a fraction of leukocytes ; [%] bcs value_deciles 18-92 and ref range [0,25] confirm percentage despite missing UNIT ; in Synovial fluid bcs prefix sy- means synovial fluid ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Most rows in group 11 could be mapped cleanly, spanning neutrophil counts and leukocyte differentials in blood (`b-neu`, `b-neutp`, `b-neutr`, `b-neutrof`, `l-neut(a)`, `l-neut-m`, `l-neutr`, `l-neutrof`, `neutro`, `neutrof`, `neutros`), body-fluid granulocyte differentials (`as-neut+eo`, `li-neut+eo`, `pd-neut+eo`, `sy-neut+eo`), blood glucose (`b-dextro`), platelet verification counts (`b-pseudtr`, `b-pseutro`, `b-pseutrom`), and neuronal/neutrophil antibodies (`b-neuvspr`, `li-neu`, `li-neur1`, `s-neu`, `s-neur1`). Two rows (`p-nest-pt`, `p-nest-vt`) were left unmapped because `nest-pt`/`nest-vt` could not be decoded from the code alone and had no guess or candidate concept. Two notable issues appeared in the candidate list and preprocessing: first, the automated `suffix_meaning` decoded `-m` in `l-neut-m` as `Supine (lying down)`, which is wrong for leukocyte differentials where `-m` means manual count; second, for `li-neur1` the candidate list lacked a methodless `in_target` `Neuronal nuclear type 1 Ab [Presence] in Cerebral spinal fluid` concept (offering only `by Immunofluorescence`, `by Immunoblot`, `[Titer]`, `[Units/volume]`, or out-of-target `[Measurement]`), forcing a low-certainty choice of a method-qualified concept. Additionally, the earlier pass guessed `Polymorphonuclear cells/100 leukocytes` for the `neut+eo` body-fluid rows, which retrieved `in_target=FALSE` concepts, whereas the pooled candidate table fortunately contained the `in_target=TRUE` `Granulocytes/Leukocytes` (%) equivalents for all four fluids (`3008838`, `3042847`, `44786798`, `3006571`)."
+}

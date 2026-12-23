@@ -1,0 +1,391 @@
+{
+  "rows": [
+    {
+      "row_id": 3399,
+      "omop_concept_id": "40762887",
+      "omop_concept_name": "Creatinine [Moles/volume] in Blood",
+      "reasoning": "Creatinine bcs krea in TEST_NAME ; [Moles/volume] bcs UNIT umol/l, deciles 60-167, and reference ranges AF[50,90] AM[60,100] ; in Blood bcs b- prefix ; -pt rapid test qualifier has no matching method candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code suffix -pt indicates point-of-care / rapid test, which is not represented in the candidate concepts"
+        }
+      ]
+    },
+    {
+      "row_id": 3400,
+      "omop_concept_id": "40762887",
+      "omop_concept_name": "Creatinine [Moles/volume] in Blood",
+      "reasoning": "Creatinine bcs krea in TEST_NAME ; [Moles/volume] bcs deciles 60-155 and reference range AF[50,90] fitting umol/l ; in Blood bcs b- prefix ; -pt rapid test qualifier has no matching method candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is missing and -pt rapid test method is not represented in the candidate concepts"
+        }
+      ]
+    },
+    {
+      "row_id": 3401,
+      "omop_concept_id": "40762887",
+      "omop_concept_name": "Creatinine [Moles/volume] in Blood",
+      "reasoning": "Creatinine bcs krea in TEST_NAME ; [Moles/volume] bcs UNIT umol/l and deciles 54-198 ; in Blood bcs b- prefix ; -ses local suffix meaning is uncertain",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Suffix -ses in b-kreases is a local code modifier of uncertain meaning"
+        }
+      ]
+    },
+    {
+      "row_id": 3402,
+      "omop_concept_id": "43534077",
+      "omop_concept_name": "Urea [Moles/volume] in Blood",
+      "reasoning": "Urea bcs urea in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and deciles 3.6-15.1 ; in Blood bcs b- prefix ; -vt bedside test qualifier has no matching method candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code suffix -vt indicates vieritesti (point-of-care), which is not represented in the candidate concepts"
+        }
+      ]
+    },
+    {
+      "row_id": 3403,
+      "omop_concept_id": "3043203",
+      "omop_concept_name": "Urea [Moles/volume] in Dialysis fluid",
+      "reasoning": "Urea bcs Urea in TEST_NAME and LongName ; [Moles/volume] bcs UNIT mmol/l and deciles 8.7-22.4 ; in Dialysis fluid bcs di- prefix and LongName Di-Urea",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3404,
+      "omop_concept_id": "3036525",
+      "omop_concept_name": "Urea [Moles/time] in 24 hour Urine",
+      "reasoning": "Urea bcs Urea in TEST_NAME and LongName ; [Moles/time] bcs UNIT mmol and reference ranges AF[300,600] AM[300,600] for 24h excretion ; in 24 hour Urine bcs du- prefix and LongName dU-Urea",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3405,
+      "omop_concept_id": "3036525",
+      "omop_concept_name": "Urea [Moles/time] in 24 hour Urine",
+      "reasoning": "Urea bcs Urea in TEST_NAME and LongName ; [Moles/time] bcs standard Finnish reporting of dU-Urea in mmol/24h despite missing UNIT ; in 24 hour Urine bcs du- prefix and LongName dU-Urea",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015672",
+          "reason": "UNIT is missing and reference range AF[7.35,7.45] looks erroneous, so 24-hour concentration cannot be fully excluded"
+        }
+      ]
+    },
+    {
+      "row_id": 3406,
+      "omop_concept_id": "3020779",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma",
+      "reasoning": "Urea bcs Urea in TEST_NAME and LongName ; [Moles/volume] bcs UNIT mmol/l, deciles 5-27.3, and reference ranges AF[3.1,7.9] AM[3.5,8.1] ; in Serum or Plasma bcs fp- prefix (fasting plasma) with no --fasting candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Prefix fp- specifies fasting plasma, but no --fasting Urea candidate is present in the candidate table"
+        }
+      ]
+    },
+    {
+      "row_id": 3407,
+      "omop_concept_id": "3020779",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma",
+      "reasoning": "Urea bcs Urea in TEST_NAME and LongName ; [Moles/volume] bcs reference ranges AF[3.1,7.9] AM[3.5,8.1] fitting mmol/l ; in Serum or Plasma bcs fp- prefix (fasting plasma) with no --fasting candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is missing and no --fasting Urea candidate is present in the candidate table"
+        }
+      ]
+    },
+    {
+      "row_id": 3408,
+      "omop_concept_id": "3039815",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --pre dialysis",
+      "reasoning": "Urea bcs urea in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs fp- prefix ; --pre dialysis bcs ed suffix (ennen dialyysia)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Prefix fp- also states fasting, which is not combined with --pre dialysis in the candidate"
+        }
+      ]
+    },
+    {
+      "row_id": 3409,
+      "omop_concept_id": "3042602",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --post dialysis",
+      "reasoning": "Urea bcs urea in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs fp- prefix ; --post dialysis bcs jd suffix (jalkeen dialyysin)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Prefix fp- also states fasting, which is not combined with --post dialysis in the candidate"
+        }
+      ]
+    },
+    {
+      "row_id": 3410,
+      "omop_concept_id": "3020779",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma",
+      "reasoning": "Urea bcs Urea in TEST_NAME and LongName ; [Moles/volume] bcs UNIT mmol/l, deciles 3.8-12.7, and reference ranges AF[3.1,7.9] AM[3.5,8.1] ; in Serum or Plasma bcs fs- prefix (fasting serum) with no --fasting candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Prefix fs- specifies fasting serum, but no --fasting Urea candidate is present in the candidate table"
+        }
+      ]
+    },
+    {
+      "row_id": 3411,
+      "omop_concept_id": "3045262",
+      "omop_concept_name": "Creatinine and Glomerular filtration rate.predicted panel - Serum, Plasma or Blood",
+      "reasoning": "Creatinine and Glomerular filtration rate.predicted panel bcs krea+gfr in TEST_NAME with no UNIT or values (order bundle) ; Serum, Plasma or Blood bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3412,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs krea in TEST_NAME ; [Moles/volume] bcs UNIT umol/l, deciles 47-152, and reference ranges AF[60,100] AM[60,100] ; in Serum or Plasma bcs p- prefix ; -pa suffix meaning is unclear",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Suffix -pa (decoded as long-term, more likely paivystys/local) is not reflected in the concept"
+        }
+      ]
+    },
+    {
+      "row_id": 3413,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs krea in TEST_NAME ; [Moles/volume] bcs UNIT umol/l and deciles 58-115 ; in Serum or Plasma bcs p- prefix ; -pt rapid test qualifier has no matching method candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code suffix -pt indicates point-of-care / rapid test, which is not represented in the candidate concepts"
+        }
+      ]
+    },
+    {
+      "row_id": 3414,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs krea in TEST_NAME ; [Moles/volume] bcs UNIT umol/l and deciles 55-142 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3415,
+      "omop_concept_id": "3040495",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma --pre dialysis",
+      "reasoning": "Creatinine bcs krea in TEST_NAME ; [Moles/volume] bcs UNIT umol/l ; in Serum or Plasma bcs p- prefix ; --pre dialysis bcs ed suffix (ennen dialyysia)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3416,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs krea in TEST_NAME ; [Moles/volume] bcs UNIT umol/l and deciles 51-170 ; in Serum or Plasma bcs p- prefix ; hoi local suffix meaning is uncertain",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Suffix hoi in p-kreahoi is a local modifier of uncertain meaning"
+        }
+      ]
+    },
+    {
+      "row_id": 3417,
+      "omop_concept_id": "3040209",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma --post dialysis",
+      "reasoning": "Creatinine bcs krea in TEST_NAME ; [Moles/volume] bcs UNIT umol/l ; in Serum or Plasma bcs p- prefix ; --post dialysis bcs jd suffix (jalkeen dialyysin)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3418,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs krea in TEST_NAME ; [Moles/volume] bcs UNIT umol/l, deciles 49-151, and reference ranges AF[50,90] AM[60,100] ; in Serum or Plasma bcs p- prefix ; trailing p suffix meaning is uncertain",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Trailing p in p-kreap may indicate paivystys or pika (STAT/POC), which is not represented in the concept"
+        }
+      ]
+    },
+    {
+      "row_id": 3419,
+      "omop_concept_id": "3020779",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma",
+      "reasoning": "Urea bcs Urea in TEST_NAME and LongName ; [Moles/volume] bcs UNIT mmol/l, deciles 4.2-25.3, and reference ranges AF[3.1,7.9] AM[3.5,8.1] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3420,
+      "omop_concept_id": "3020779",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma",
+      "reasoning": "Urea bcs Urea in TEST_NAME and LongName ; [Moles/volume] bcs reference ranges AF[2.6,6.4] AM[3.5,8.1] fitting mmol/l and BELOW 39% ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3421,
+      "omop_concept_id": "3039815",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --pre dialysis",
+      "reasoning": "Urea bcs urea in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and elevated pre-dialysis deciles 13.3-25.9 ; in Serum or Plasma bcs p- prefix ; --pre dialysis bcs -de suffix (dialyysia ennen)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3422,
+      "omop_concept_id": "3042602",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --post dialysis",
+      "reasoning": "Urea bcs urea in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and reduced post-dialysis deciles 2.8-8.2 ; in Serum or Plasma bcs p- prefix ; --post dialysis bcs -dj suffix (dialyysin jalkeen)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3423,
+      "omop_concept_id": "3042602",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --post dialysis",
+      "reasoning": "Urea bcs urea in TEST_NAME ; [Moles/volume] bcs BELOW 38% quantitative limit and standard Finnish mmol/l unit despite missing UNIT ; in Serum or Plasma bcs p- prefix ; --post dialysis bcs -dj suffix (dialyysin jalkeen)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is missing and values are sparse"
+        }
+      ]
+    },
+    {
+      "row_id": 3424,
+      "omop_concept_id": "3039815",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --pre dialysis",
+      "reasoning": "Urea bcs urea in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and elevated pre-dialysis deciles 12.7-25.1 ; in Serum or Plasma bcs p- prefix ; --pre dialysis bcs -ed suffix (ennen dialyysia)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3425,
+      "omop_concept_id": "3042602",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --post dialysis",
+      "reasoning": "Urea bcs urea in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and reduced post-dialysis deciles 3-8 ; in Serum or Plasma bcs p- prefix ; --post dialysis bcs -jd suffix (jalkeen dialyysin)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3426,
+      "omop_concept_id": "3039815",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --pre dialysis",
+      "reasoning": "Urea bcs urea in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs p- prefix ; --pre dialysis bcs ed suffix (ennen dialyysia)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3427,
+      "omop_concept_id": "3042602",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --post dialysis",
+      "reasoning": "Urea bcs urea in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs p- prefix ; --post dialysis bcs jd suffix (jalkeen dialyysin)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3428,
+      "omop_concept_id": "3040661",
+      "omop_concept_name": "Urea [Moles/volume] in Peritoneal dialysis fluid",
+      "reasoning": "Urea bcs Urea in TEST_NAME and LongName ; [Moles/volume] bcs UNIT mmol/l and deciles 8.6-25.4 ; in Peritoneal dialysis fluid bcs pd- prefix and LongName Pd-Urea",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3429,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code pt-ureaind (Urea-indeksi, Kt/V) with deciles 1.2-1.6 indicates a general Kt/V dialysis adequacy ratio, but the candidate list lacks a plain Kt/V concept and only includes SNOMED 37208931 specific to combined peritoneal dialysate and urine method",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3430,
+      "omop_concept_id": "3014594",
+      "omop_concept_name": "Urea [Moles/volume] in Body fluid",
+      "reasoning": "Urea bcs Urea in TEST_NAME and LongName ; [Moles/volume] bcs UNIT mmol/l and deciles 3.2-22.3 ; in Body fluid bcs se- prefix (Secretion / Erite)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3431,
+      "omop_concept_id": "3009508",
+      "omop_concept_name": "Creatinine [Moles/volume] in Urine",
+      "reasoning": "Creatinine bcs krea in TEST_NAME ; [Moles/volume] bcs standard Finnish spot urine creatinine reporting in mmol/l despite missing UNIT ; in Urine bcs u- prefix ; hu suffix likely denotes urine drug screen validity creatinine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and values are missing, and suffix hu is not decoded"
+        }
+      ]
+    },
+    {
+      "row_id": 3432,
+      "omop_concept_id": "3009508",
+      "omop_concept_name": "Creatinine [Moles/volume] in Urine",
+      "reasoning": "Creatinine bcs krea in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l, deciles 2-19.8, and reference range AF[2,] ; in Urine bcs u- prefix ; huu suffix likely denotes urine drug screen validity creatinine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Suffix huu in u-kreahuu is not explicitly decoded"
+        }
+      ]
+    },
+    {
+      "row_id": 3433,
+      "omop_concept_id": "3009508",
+      "omop_concept_name": "Creatinine [Moles/volume] in Urine",
+      "reasoning": "Creatinine bcs kreat in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and deciles 3.6-14 ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3434,
+      "omop_concept_id": "3012898",
+      "omop_concept_name": "Urea [Moles/volume] in Urine",
+      "reasoning": "Urea bcs Urea in TEST_NAME and LongName ; [Moles/volume] bcs UNIT mmol/l and deciles 64-356 ; in Urine bcs u- prefix and LongName U -Urea",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3435,
+      "omop_concept_id": "43534100",
+      "omop_concept_name": "Urea [Moles/volume] in Venous blood",
+      "reasoning": "Urea bcs urea in TEST_NAME ; [Moles/volume] bcs deciles 3.7-13.9 fitting mmol/l ; in Venous blood bcs vb- prefix ; -vt bedside test qualifier has no matching method candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43534077",
+          "reason": "Generic Blood concept has high record_count if venous specimen distinction is not needed, and -vt point-of-care method is missing"
+        }
+      ]
+    }
+  ],
+  "reflection": "Mapped 36 of 37 rows in group 77 (dialysis, serum/plasma, blood, urine, and body fluid Creatinine and Urea tests, plus the Creatinine+GFR panel). Three systematic candidate gaps stood out: (1) no --fasting Urea in Serum or Plasma concept was retrieved for fp-urea, fs-urea, fp-ureaed, and fp-ureajd, forcing fallback to plain Serum or Plasma or pre/post-dialysis concepts; (2) no plain Kt/V concept was retrieved for row 3429 (pt-ureaind, values 1.2-1.6), leaving only an over-specific peritoneal dialysate and urine SNOMED concept (37208931), so row 3429 was left unmapped; and (3) point-of-care qualifiers (-pt, -vt) and local suffixes (-pa, -ses, hoi, p, hu/huu) had no method-qualified candidates. Also note row 3405 (du-urea without unit) carried an apparent stray reference range AF[7.35,7.45]."
+}

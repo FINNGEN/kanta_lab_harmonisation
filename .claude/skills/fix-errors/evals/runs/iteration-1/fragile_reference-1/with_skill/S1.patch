@@ -1,0 +1,22 @@
+diff --git a/DATA/2_Harmonisation/unitHarmonisation.tsv b/DATA/2_Harmonisation/unitHarmonisation.tsv
+index 0e14e61..23b23d5 100644
+--- a/DATA/2_Harmonisation/unitHarmonisation.tsv
++++ b/DATA/2_Harmonisation/unitHarmonisation.tsv
+@@ -142,4 +142,3 @@ Volume Rate/Area	ml/s/173m2	mL/min	60
+ 3004410	mmol/mol	%	(X+23.50)/10.93	
+ 3004410	%	%	1	
+ 44816559	mg/l	ug/L	703*X+0	
+-44786754	ug/l	ug/L	2	
+diff --git a/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv b/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv
+index 39034e1..5f71d69 100644
+--- a/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv
++++ b/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv
+@@ -12,8 +12,6 @@ b-hb-co.	%	WARNING	0.5	0.237	40652768	FALSE
+ b-hb-met.	%	WARNING	0.5	0.263	40653325	FALSE
+ b-pvk+t	%	WARNING	0.6	-0.368	concept_id	FALSE
+ b-pvk+tkd,baso	%	WARNING	0.6	-0.398	concept_id	FALSE
+-b-tacro	ug/l	WARNING	0.7	-0.313	40653800	FALSE
+-b-tacroms	ug/l	WARNING	0.7	0.313	40653800	FALSE
+ b-tnt-o	ng/l	WARNING	0.6	0.469	40653874	FALSE
+ basof	%	WARNING	0.5	-0.301	concept_id	FALSE
+ c-reaktiivinenproteiini-pika(crp-pika)	mg/l	WARNING	0.3	-0.322	40652733	FALSE

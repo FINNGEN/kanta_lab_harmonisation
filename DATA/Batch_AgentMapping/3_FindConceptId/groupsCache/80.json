@@ -1,0 +1,463 @@
+{
+  "rows": [
+    {
+      "row_id": 3551,
+      "omop_concept_id": "3008051",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Specimen",
+      "reasoning": "Streptococcus pyogenes Ag bcs straag in TEST_NAME ; [Presence] bcs POS 32%, NEG 68% in pos_neg_p ; in Specimen bcs no specimen stated in the code (leading hyphen only) ; rapid test qualifier -vt omitted as no Specimen by Rapid immunoassay candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21491660",
+          "reason": "Captures the -vt rapid test qualifier (Rapid immunoassay), if the missing prefix is Throat (Pharyngeal secretion)"
+        },
+        {
+          "omop_concept_id": "3017906",
+          "reason": "Matches Specimen and adds Immunoassay method corresponding to -vt antigen rapid test"
+        }
+      ]
+    },
+    {
+      "row_id": 3552,
+      "omop_concept_id": "3029581",
+      "omop_concept_name": "Direct antiglobulin test.unspecified reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.unspecified reagent bcs coom (Coombs test, Finnish Red Cross spr) with no reagent specified ; [Presence] bcs POS 92% in pos_neg_p ; on Red Blood Cells bcs e- prefix (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3553,
+      "omop_concept_id": "3021440",
+      "omop_concept_name": "Promyelocytes/Leukocytes in Blood",
+      "reasoning": "Promyelocytes/Leukocytes bcs l- prefix (Leukocyte) and prom (promyelocytes) ; % property bcs UNIT % and deciles [0..1] ; in Blood bcs reference_ranges [,0] and L- differential convention ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3554,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "P-Prop is plasma properdin actual/normal (UNIT %, deciles 85-151%), and the candidate list only contains SNOMED Properdin mass concentration in serum (37173321), which has the wrong property and specimen",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3555,
+      "omop_concept_id": "3021440",
+      "omop_concept_name": "Promyelocytes/Leukocytes in Blood",
+      "reasoning": "Promyelocytes/Leukocytes bcs prom (promyelocytes) ; % property bcs UNIT % and deciles [0..0] ; in Blood bcs reference_ranges [,0] fitting blood differential rather than bone marrow (no specimen prefix in TEST_NAME)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3556,
+      "omop_concept_id": "3024135",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs str (non-species-specific streptococcus throat culture) ; [Presence] bcs NEG 41% in pos_neg_p ; in Throat bcs ps- prefix (Pharyngeal secretion) ; by Organism specific culture bcs 1vrk (1st day culture reading)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000924",
+          "reason": "If the throat culture only reports Streptococcus pyogenes rather than all beta-hemolytic streptococci"
+        }
+      ]
+    },
+    {
+      "row_id": 3557,
+      "omop_concept_id": "3033319",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat",
+      "reasoning": "Streptococcus pyogenes Ag bcs stra-ag in TEST_NAME and Antigen suffix ; [Presence] bcs POS 11%, NEG 88% in pos_neg_p ; in Throat bcs ps- prefix (Pharyngeal secretion) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3558,
+      "omop_concept_id": "3033319",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat",
+      "reasoning": "Streptococcus pyogenes Ag bcs stra (group A Strep) with -o qualitative suffix (standard Finnish Strep A antigen test) ; [Presence] bcs POS 15%, NEG 78% in pos_neg_p ; in Throat bcs ps- prefix (Pharyngeal secretion) ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME has -o (qualitative) without explicitly stating Ag"
+        }
+      ]
+    },
+    {
+      "row_id": 3559,
+      "omop_concept_id": "21491660",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat by Rapid immunoassay",
+      "reasoning": "Streptococcus pyogenes Ag bcs straag in TEST_NAME ; [Presence] bcs NEG 80% in pos_neg_p ; in Throat bcs ps- prefix (Pharyngeal secretion) ; by Rapid immunoassay bcs trailing p (pikatesti / rapid test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033319",
+          "reason": "If trailing p represents a local unit/clinic suffix (e.g. poliklinikka) rather than pikatesti (rapid test)"
+        }
+      ]
+    },
+    {
+      "row_id": 3560,
+      "omop_concept_id": "3033319",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat",
+      "reasoning": "Streptococcus pyogenes Ag bcs strag in TEST_NAME (group A strep antigen, local suffix ho) ; [Presence] bcs NEG 79% in pos_neg_p ; in Throat bcs ps- prefix (Pharyngeal secretion) ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3561,
+      "omop_concept_id": "3033319",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat",
+      "reasoning": "Streptococcus pyogenes Ag bcs strao in TEST_NAME (group A strep qualitative test, local suffix hy) ; [Presence] bcs POS 14%, NEG 85% in pos_neg_p ; in Throat bcs ps- prefix (Pharyngeal secretion) ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "strao does not explicitly state Ag"
+        }
+      ]
+    },
+    {
+      "row_id": 3562,
+      "omop_concept_id": "3033319",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat",
+      "reasoning": "Streptococcus pyogenes Ag bcs strao in TEST_NAME (group A strep qualitative test, local suffix lb) ; [Presence] bcs NEG 87% in pos_neg_p ; in Throat bcs ps- prefix (Pharyngeal secretion) ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "strao does not explicitly state Ag"
+        }
+      ]
+    },
+    {
+      "row_id": 3563,
+      "omop_concept_id": "21491660",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat by Rapid immunoassay",
+      "reasoning": "Streptococcus pyogenes Ag bcs stra in TEST_NAME ; [Presence] bcs NEG 57% in pos_neg_p ; in Throat bcs ps- prefix (Pharyngeal secretion) ; by Rapid immunoassay bcs vt (vieritesti / rapid test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033319",
+          "reason": "If Rapid immunoassay for Ag is considered too specific because ag is not written in ps-stravt"
+        }
+      ]
+    },
+    {
+      "row_id": 3564,
+      "omop_concept_id": "3024135",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs str in TEST_NAME ; [Presence] bcs POS 26%, NEG 68% in pos_neg_p ; in Throat bcs ps- prefix (Pharyngeal secretion) ; by Organism specific culture bcs cult in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000924",
+          "reason": "If this throat culture only reports Streptococcus pyogenes"
+        }
+      ]
+    },
+    {
+      "row_id": 3565,
+      "omop_concept_id": "3053028",
+      "omop_concept_name": "Streptococcus sp identified in Specimen by Organism specific culture",
+      "reasoning": "Streptococcus sp identified bcs strtunn (tunnistus = identification) ; in Specimen bcs no Throat identification candidate in list (ps- prefix states Pharyngeal secretion) ; by Organism specific culture bcs identification subtest of culture",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024135",
+          "reason": "Captures the Throat specimen (ps-), though it represents beta-hemolytic streptococcus presence rather than species identification (tunn)"
+        }
+      ]
+    },
+    {
+      "row_id": 3566,
+      "omop_concept_id": "3008607",
+      "omop_concept_name": "Semen analysis panel",
+      "reasoning": "Semen analysis panel bcs pt- prefix (Patient) and sperma (semen analysis), with no unit and no numeric values indicating the order panel",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3567,
+      "omop_concept_id": "21493451",
+      "omop_concept_name": "Spirometry panel",
+      "reasoning": "Spirometry panel bcs pt- prefix (Patient) and spir (spirometry), with no unit or values indicating the panel order ; bronchodilation qualifier d not present in LOINC candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "738874",
+          "reason": "OMOP Extension concept Bronchodilatation test captures the d (dilataatio) qualifier, though it is not LOINC and omits spirometry"
+        }
+      ]
+    },
+    {
+      "row_id": 3568,
+      "omop_concept_id": "21494998",
+      "omop_concept_name": "Respiratory assessment [Interpretation]",
+      "reasoning": "Respiratory assessment bcs spir (spirometry, no Spirometry [Interpretation] candidate available) ; [Interpretation] bcs lau (lausunto = statement/interpretation) and 100% missing numeric values",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000492",
+          "reason": "LOINC Spirometry study specifically matches spirometry, though it lacks the [Interpretation] property for lau"
+        },
+        {
+          "omop_concept_id": "4158471",
+          "reason": "SNOMED Respiratory function interpretation matches both respiratory function and interpretation"
+        }
+      ]
+    },
+    {
+      "row_id": 3569,
+      "omop_concept_id": "21493451",
+      "omop_concept_name": "Spirometry panel",
+      "reasoning": "Spirometry panel bcs pt- prefix (Patient) and spiro (spirometry), with no unit or values indicating the panel order ; bronchodilation qualifier -b not present in LOINC candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "738874",
+          "reason": "Captures the -b (bronchodilation) qualifier, though it is an OMOP Extension concept rather than LOINC"
+        }
+      ]
+    },
+    {
+      "row_id": 3570,
+      "omop_concept_id": "21493451",
+      "omop_concept_name": "Spirometry panel",
+      "reasoning": "Spirometry panel bcs pt- prefix (Patient) and spiro (spirometry), with no unit or values indicating the panel order (-x is an unclear local suffix)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3571,
+      "omop_concept_id": "21493451",
+      "omop_concept_name": "Spirometry panel",
+      "reasoning": "Spirometry panel bcs pt- prefix (Patient) and spiro (spirometry), with no unit or values indicating the panel order ; bronchodilation qualifier b not present in LOINC candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "738874",
+          "reason": "Captures the b (bronchodilation) qualifier, though it is an OMOP Extension concept rather than LOINC"
+        }
+      ]
+    },
+    {
+      "row_id": 3572,
+      "omop_concept_id": "21493451",
+      "omop_concept_name": "Spirometry panel",
+      "reasoning": "Spirometry panel bcs pt- prefix (Patient) and spiro (spirometry), with no unit or values indicating the panel order ; bronchodilation qualifier b not present in LOINC candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "738874",
+          "reason": "Captures the b (bronchodilation) qualifier, though it is an OMOP Extension concept rather than LOINC"
+        }
+      ]
+    },
+    {
+      "row_id": 3573,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-spr/thl names institutions (SPR Finnish Red Cross Blood Service and THL Finnish Institute for Health and Welfare), not spirometry as the guess assumed, and specifies no laboratory analyte or test",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3574,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-serol-n is a generic serum serology sample/test with no specific pathogen or antibody analyte named, and no generic serology panel candidate exists",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3575,
+      "omop_concept_id": "3023143",
+      "omop_concept_name": "Ciprofloxacin [Susceptibility]",
+      "reasoning": "Ciprofloxacin bcs siproflok (siprofloksasiini) ; [Susceptibility] bcs absence of serum/plasma prefix and 100% missing numeric values fitting antimicrobial susceptibility testing",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or S/I/R pos_neg_p text is present to rule out a drug concentration order"
+        }
+      ]
+    },
+    {
+      "row_id": 3576,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "spr-nla names the Finnish Red Cross Blood Service (SPR) and an abbreviated statement suffix (nla, likely maternity clinic statement), without specifying a laboratory analyte or test, and no generic blood bank study interpretation concept is in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3577,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "sprkiirlis (SPR kiireellisyyslisä) is an administrative urgency surcharge for Finnish Red Cross Blood Service testing, not a laboratory measurement",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3578,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "sprv-helau names the Finnish Red Cross Blood Service (SPRV) and statement (lau) with an unclear qualifier (he), without specifying a laboratory analyte, and no generic blood bank study interpretation concept is in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3579,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "sprv-laus names the Finnish Red Cross Blood Service (SPRV) and statement (laus), without specifying which immunohematology or blood bank analyte was tested, and no generic blood bank study interpretation concept is in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3580,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "sprv-lelau names the Finnish Red Cross Blood Service (SPRV) and statement (lau) with an unclear qualifier (le), without specifying a laboratory analyte, and no generic blood bank study interpretation concept is in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3581,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "sprv-neula names the Finnish Red Cross Blood Service (SPRV) and maternity clinic statement (neu-la), without specifying a single analyte (typically covers blood group typing and antibody screening), and no generic blood bank study interpretation concept is in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3582,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "sprvlaus names the Finnish Red Cross Blood Service (SPRV) and statement (laus), without specifying a laboratory analyte, and no generic blood bank study interpretation concept is in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3583,
+      "omop_concept_id": "3008051",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Specimen",
+      "reasoning": "Streptococcus pyogenes Ag bcs straag in TEST_NAME ; [Presence] bcs NEG 87% in pos_neg_p ; in Specimen bcs no specimen stated in TEST_NAME ; rapid test qualifier -vt omitted as no Specimen by Rapid immunoassay candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21491660",
+          "reason": "Captures the -vt rapid test qualifier (Rapid immunoassay), if Throat specimen is assumed"
+        },
+        {
+          "omop_concept_id": "3017906",
+          "reason": "Matches Specimen and adds Immunoassay method corresponding to -vt antigen rapid test"
+        }
+      ]
+    },
+    {
+      "row_id": 3584,
+      "omop_concept_id": "3008051",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Specimen",
+      "reasoning": "Streptococcus pyogenes Ag bcs strep-a (standard rapid Strep A antigen test without culture suffix) ; [Presence] bcs POS 13%, NEG 84% in pos_neg_p ; in Specimen bcs no specimen stated in TEST_NAME",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033319",
+          "reason": "If Throat specimen is assumed for Strep A antigen testing"
+        },
+        {
+          "omop_concept_id": "3022562",
+          "reason": "If strep-a represents culture rather than antigen detection"
+        }
+      ]
+    },
+    {
+      "row_id": 3585,
+      "omop_concept_id": "3008051",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Specimen",
+      "reasoning": "Streptococcus pyogenes Ag bcs strepa (standard Strep A test without culture suffix) ; [Presence] bcs POS 8%, NEG 49% in pos_neg_p ; in Specimen bcs no specimen stated in TEST_NAME",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033319",
+          "reason": "If Throat specimen is assumed for Strep A antigen testing"
+        },
+        {
+          "omop_concept_id": "3022562",
+          "reason": "If strepa represents culture rather than antigen detection"
+        }
+      ]
+    },
+    {
+      "row_id": 3586,
+      "omop_concept_id": "3024740",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs str (non-species-specific streptococcus culture) ; [Presence] bcs POS 7%, NEG 59% in pos_neg_p ; in Specimen bcs no specimen stated in TEST_NAME ; by Organism specific culture bcs vi (viljely = culture) and 1.vrk (1st day reading)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024135",
+          "reason": "If Throat specimen is assumed despite missing ps- prefix"
+        },
+        {
+          "omop_concept_id": "3022562",
+          "reason": "If this culture specifically reports Streptococcus pyogenes"
+        }
+      ]
+    },
+    {
+      "row_id": 3587,
+      "omop_concept_id": "3024740",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs str (non-species-specific streptococcus culture) ; [Presence] bcs NEG 82% in pos_neg_p ; in Specimen bcs no specimen stated in TEST_NAME ; by Organism specific culture bcs vi (viljely = culture) and 1vrk (1st day reading)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024135",
+          "reason": "If Throat specimen is assumed despite missing ps- prefix"
+        },
+        {
+          "omop_concept_id": "3022562",
+          "reason": "If this culture specifically reports Streptococcus pyogenes"
+        }
+      ]
+    },
+    {
+      "row_id": 3588,
+      "omop_concept_id": "3024740",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs str (non-species-specific streptococcus culture) ; [Presence] bcs POS 4%, NEG 64% in pos_neg_p ; in Specimen bcs no specimen stated in TEST_NAME ; by Organism specific culture bcs vi (viljely = culture) and 2.vrk (2nd day reading)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024135",
+          "reason": "If Throat specimen is assumed despite missing ps- prefix"
+        },
+        {
+          "omop_concept_id": "3022562",
+          "reason": "If this culture specifically reports Streptococcus pyogenes"
+        }
+      ]
+    },
+    {
+      "row_id": 3589,
+      "omop_concept_id": "3024740",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs str (non-species-specific streptococcus culture) ; [Presence] bcs NEG 87% in pos_neg_p ; in Specimen bcs no specimen stated in TEST_NAME ; by Organism specific culture bcs vi (viljely = culture) and 2vrk (2nd day reading)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024135",
+          "reason": "If Throat specimen is assumed despite missing ps- prefix"
+        },
+        {
+          "omop_concept_id": "3022562",
+          "reason": "If this culture specifically reports Streptococcus pyogenes"
+        }
+      ]
+    }
+  ],
+  "reflection": "### Group 80 Summary\n\n- **Mapped rows (29/39):**\n  - **Streptococcus throat & specimen tests (`3551`, `3556`-`3565`, `3583`-`3589`):** Codes with the `ps-` prefix mapped to Throat concepts (`3033319`, `21491660`, `3024135`), while codes lacking a specimen prefix (`-straag-vt`, `straag-vt`, `strep-a`, `strepa`, `strvi1.vrk`-`strvi2vrk`) were kept at `in Specimen` (`3008051`, `3024740`) rather than inventing `Throat` as the earlier guesses did. For `ps-strtunn` (`3565`), `3053028` (`Streptococcus sp identified in Specimen by Organism specific culture`) matched identification (`tunn`), though a Throat-specific version was absent.\n  - **Hematology & Immunohematology (`3552`, `3553`, `3555`):** `e-sprcoom` mapped cleanly to `3029581` (`Direct antiglobulin test.unspecified reagent [Presence] on Red Blood Cells`), and `l-prom`/`prom` mapped to `3021440` (`Promyelocytes/Leukocytes in Blood`, supported by `%` units and `[,0]` reference ranges).\n  - **Panels & Susceptibility (`3566`-`3572`, `3575`):** `pt-sperma` mapped to `3008607` (`Semen analysis panel`), `siproflok` to `3023143` (`Ciprofloxacin [Susceptibility]`), and the spirometry codes (`3567`, `3569`-`3572`) to `21493451` (`Spirometry panel`), while `pt-spirlau` (`3568`) mapped with low certainty to `21494998` (`Respiratory assessment [Interpretation]`).\n\n- **Unmapped rows (10/39) & Candidate Gaps:**\n  - **Properdin (`3554` `p-prop`):** Reported in `%` with deciles `85-151` (`actual/normal`), but the only Properdin candidate (`37173321`) was SNOMED `Properdin mass concentration in serum`. A LOINC `Properdin actual/normal in Serum or Plasma` concept is needed if it exists.\n  - **Finnish Red Cross Blood Service (`SPR`/`SPRV`) codes (`3573`, `3576`-`3582`):** Notably, the earlier pass misread `pt-spr/thl` (`3573`) as `Spirometry panel` due to `spr` looking like `spir`, when `SPR` is actually *Suomen Punainen Risti* (Finnish Red Cross Blood Service) and `THL` is the Finnish Institute for Health and Welfare. Similarly, `sprkiirlis` (`3577`) is an administrative urgency surcharge (`kiireellisyyslisä`), and `spr-nla`, `sprv-helau`, `sprv-laus`, `sprv-lelau`, `sprv-neula`, `sprvlaus` are institutional Blood Service statement (`lausunto`) codes that do not specify an individual analyte and had no generic Blood Service study interpretation candidate.\n  - **Generic serum serology (`3574` `s-serol-n`):** No specific pathogen or antibody is named in the code, and only pathogen-specific panels were retrieved.\n  - **Spirometry gaps:** LOINC concepts for `Spirometry pre and post bronchodilation panel` and `Spirometry [Interpretation]` were missing from the candidate list."
+}

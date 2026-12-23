@@ -1,0 +1,153 @@
+{
+  "rows": [
+    {
+      "row_id": 9611,
+      "loinc_name_guess": "Gas panel - Arterial"
+    },
+    {
+      "row_id": 9612,
+      "loinc_name_guess": "Diabetes panel"
+    },
+    {
+      "row_id": 9613,
+      "loinc_name_guess": "Lipid panel - Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 9614,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 9615,
+      "loinc_name_guess": "Collection duration [Time] of Urine"
+    },
+    {
+      "row_id": 9616,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 9617,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 9618,
+      "loinc_name_guess": "Lipid panel - Serum or Plasma"
+    },
+    {
+      "row_id": 9619,
+      "loinc_name_guess": "Hepatic function panel - Serum or Plasma"
+    },
+    {
+      "row_id": 9620,
+      "loinc_name_guess": "Comprehensive metabolic panel - Serum or Plasma"
+    },
+    {
+      "row_id": 9621,
+      "loinc_name_guess": "Comprehensive metabolic panel - Serum or Plasma"
+    },
+    {
+      "row_id": 9622,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 9623,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 9624,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 9625,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 9626,
+      "loinc_name_guess": "von Willebrand factor activity actual/normal in Platelet poor plasma"
+    },
+    {
+      "row_id": 9627,
+      "loinc_name_guess": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 9628,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 9629,
+      "loinc_name_guess": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 9630,
+      "loinc_name_guess": "Cholesterol.in HDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 9631,
+      "loinc_name_guess": "Cholesterol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 9632,
+      "loinc_name_guess": "Creatinine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 9633,
+      "loinc_name_guess": "Cholesterol.in LDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 9634,
+      "loinc_name_guess": "Triglyceride [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 9635,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 9636,
+      "loinc_name_guess": "Arthritis panel - Serum or Plasma"
+    },
+    {
+      "row_id": 9637,
+      "loinc_name_guess": "Adalimumab and Adalimumab Ab panel - Serum"
+    },
+    {
+      "row_id": 9638,
+      "loinc_name_guess": "Infliximab and Infliximab Ab panel - Serum"
+    },
+    {
+      "row_id": 9639,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 9640,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 9641,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 9642,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 9643,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 9644,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 9645,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 9646,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 9647,
+      "loinc_name_guess": "Gas panel - Venous"
+    }
+  ],
+  "reflection": "Group 216 consists mostly of local Finnish order packages (`-paketti`) clustered together by string similarity. Three main issues came up: (1) Many rows (`tarkastuspaketti`, `tth-paketti`, `laajatutkimuspaketti`, `miehenterveyspaketti`, `naisenterveysasiakaspaketti`, `neuvolapaketti1`, `pt-terveystarkastus`, `terveystarkeipaastoa`, `fs-työterveyshuollonperuspaketti`) are clinic-specific administrative health checkup bundles with no analyte information, so they were left empty since their constituent tests cannot be inferred from the code alone. (2) Conversely, the `perusterveyspaketti*` rows (`9627`-`9634`) are individual single-analyte results (`alat`, `gluk`, `gt`, `hdl-kol`, `kol`, `krea`, `lowdensitylipoprot`, `trigly`) whose local EHR prefixed the package name onto each analyte; `LongName` and `analyte_meaning` were empty for all of them because of this prefixing, even though the analyte suffix and units make them straightforward. (3) Disease/theme panels like `diabetespaketti`, `reumapaketti`, `mbo-paketti`, and `metaboliapaketti` have no standard LOINC equivalent without knowing which exact analytes each lab included, and `keräyksenkesto` (`9615`) lacks a specimen prefix (inferred to be urine from the ~400-620 minute overnight collection duration). Including a sample of co-ordered or child result codes observed under these package order codes in the same patient encounters would resolve both the administrative bundles and ambiguous disease panels."
+}

@@ -1,0 +1,156 @@
+{
+  "rows": [
+    {
+      "row_id": 5542,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: '-icsi' refers to intracytoplasmic sperm injection (a fertility procedure) and no candidate represents this.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5543,
+      "omop_concept_id": "40763795",
+      "omop_concept_name": "7-Aminoclonazepam [Presence] in Specimen",
+      "reasoning": "7-Aminoclonazepam bcs TEST_NAME 'aminoklonatsepaami' ; [Presence] bcs no unit or numeric values and typical qualitative drug test ; in Specimen bcs no specimen stated in the code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "44808563",
+          "reason": "SNOMED measurement concept if the test is quantitative or property-unspecified"
+        },
+        {
+          "omop_concept_id": "40763794",
+          "reason": "If this bare local code represents a urine drug screen"
+        }
+      ]
+    },
+    {
+      "row_id": 5544,
+      "omop_concept_id": "40762814",
+      "omop_concept_name": "Titanium [Mass/volume] in Blood",
+      "reasoning": "Titanium bcs TEST_NAME 'ti' and LongName 'B -Titaani' ; [Mass/volume] bcs UNIT 'ug/l' and values 2.2-6 ; in Blood bcs prefix 'b-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5545,
+      "omop_concept_id": "40762814",
+      "omop_concept_name": "Titanium [Mass/volume] in Blood",
+      "reasoning": "Titanium bcs TEST_NAME 'ti' and LongName 'B -Titaani' ; [Mass/volume] bcs pos_neg_p 'BELOW 97%' indicates quantitative assay below detection limit and Finnish B-Ti is typically reported as mass concentration ; in Blood bcs prefix 'b-'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46234780",
+          "reason": "No unit is present on this row, so substance concentration [Moles/volume] (nmol/l) is possible if reported in molar units"
+        }
+      ]
+    },
+    {
+      "row_id": 5546,
+      "omop_concept_id": "3041060",
+      "omop_concept_name": "Methylenedioxymethamphetamine [Presence] in Specimen",
+      "reasoning": "Methylenedioxymethamphetamine bcs TEST_NAME 'ekstaasi' ; [Presence] bcs no unit or numeric values and typical drug of abuse screen ; in Specimen bcs no specimen stated in the code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022551",
+          "reason": "If this bare local code represents a urine drug screen"
+        },
+        {
+          "omop_concept_id": "4005832",
+          "reason": "SNOMED measurement concept if the test is quantitative or property-unspecified"
+        }
+      ]
+    },
+    {
+      "row_id": 5547,
+      "omop_concept_id": "3000570",
+      "omop_concept_name": "Elastase.pancreatic [Mass/mass] in Stool",
+      "reasoning": "Elastase.pancreatic bcs TEST_NAME 'elast1' and LongName 'F -Elastaasi 1' ; [Mass/mass] bcs UNIT 'ug/g' and reference_ranges '[200,]' ; in Stool bcs prefix 'f-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5548,
+      "omop_concept_id": "3000570",
+      "omop_concept_name": "Elastase.pancreatic [Mass/mass] in Stool",
+      "reasoning": "Elastase.pancreatic bcs TEST_NAME 'elast1' and LongName 'F -Elastaasi 1' ; [Mass/mass] bcs pos_neg_p 'ABOVE 69%, BELOW 22%' and reference_ranges '[200,]' matching ug/g cutoffs ; in Stool bcs prefix 'f-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5549,
+      "omop_concept_id": "3000570",
+      "omop_concept_name": "Elastase.pancreatic [Mass/mass] in Stool",
+      "reasoning": "Elastase.pancreatic bcs TEST_NAME 'elastaasi-1' ; [Mass/mass] bcs UNIT 'ug/g' and reference_ranges '[200,]' ; in Stool bcs prefix 'f-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5550,
+      "omop_concept_id": "3000570",
+      "omop_concept_name": "Elastase.pancreatic [Mass/mass] in Stool",
+      "reasoning": "Elastase.pancreatic bcs TEST_NAME 'elastaasi-1' ; [Mass/mass] bcs pos_neg_p 'ABOVE 47%', 39.75% numeric values, and reference_ranges '[200,]' matching ug/g cutoff ; in Stool bcs prefix 'f-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5551,
+      "omop_concept_id": "3000570",
+      "omop_concept_name": "Elastase.pancreatic [Mass/mass] in Stool",
+      "reasoning": "Elastase.pancreatic bcs TEST_NAME 'elastaasi1' ; [Mass/mass] bcs UNIT 'ug/g' and reference_ranges '[200,]' ; in Stool bcs prefix 'f-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5552,
+      "omop_concept_id": "3000570",
+      "omop_concept_name": "Elastase.pancreatic [Mass/mass] in Stool",
+      "reasoning": "Elastase.pancreatic bcs TEST_NAME 'elastaasi1' ; [Mass/mass] bcs pos_neg_p 'ABOVE 49%' and reference_ranges '[200,]' matching ug/g cutoff ; in Stool bcs prefix 'f-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5553,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code 'hitachi' appears to be an analyzer or local administrative identifier with no identifiable laboratory analyte, unit, or values.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5554,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: 'pt-icsi' refers to intracytoplasmic sperm injection (a fertility procedure) and no candidate represents this.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5555,
+      "omop_concept_id": "3010415",
+      "omop_concept_name": "cloBAZam [Moles/volume] in Serum or Plasma",
+      "reasoning": "cloBAZam bcs TEST_NAME 'klobat' and LongName 'S -Klobatsaami' ; [Moles/volume] bcs UNIT 'umol/l' and values 0.2-1.3 ; in Serum or Plasma bcs prefix 's-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5556,
+      "omop_concept_id": "3017293",
+      "omop_concept_name": "Norclobazam [Moles/volume] in Serum or Plasma",
+      "reasoning": "Norclobazam bcs TEST_NAME 'norklob' and LongName 'S -Norklobatsaami' ; [Moles/volume] bcs UNIT 'umol/l' and values 2-17.15 ; in Serum or Plasma bcs prefix 's-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5557,
+      "omop_concept_id": "3023964",
+      "omop_concept_name": "clonazePAM [Presence] in Urine",
+      "reasoning": "clonazePAM bcs TEST_NAME 'klona' and analyte_meaning 'Klonatsepaami (kval)' ; [Presence] bcs suffix '-o' and pos_neg_p 'POS 27%, NEG 73%' ; in Urine bcs prefix 'u-'",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Of the 16 rows in group 121, 13 could be mapped and 3 were left unmapped (`-icsi`, `pt-icsi`, and `hitachi`), which are non-laboratory fertility procedure or analyzer/administrative codes rather than Measurement concepts. All 6 stool pancreatic elastase rows (`f-elast1`, `f-elastaasi-1`, `f-elastaasi1`) mapped cleanly to `3000570` (`Elastase.pancreatic [Mass/mass] in Stool`), with the unitless rows clearly confirmed as quantitative by their `ABOVE`/`BELOW` reporting limits and `[200,]` reference ranges. Similarly, `s-klobat`, `s-norklob`, `u-klona-o`, and `b-ti` (with `ug/l`) had exact LOINC matches; the unitless `b-ti` row (`5545`) was confirmed as quantitative by `BELOW 97%` and mapped with medium certainty due to the missing unit. The two bare drug names without specimen prefixes (`aminoklonatsepaami` and `ekstaasi`) were mapped to `[Presence] in Specimen` with low certainty since neither specimen nor scale is explicitly recorded."
+}

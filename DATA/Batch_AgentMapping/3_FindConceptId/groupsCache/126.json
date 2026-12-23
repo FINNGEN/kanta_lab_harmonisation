@@ -1,0 +1,536 @@
+{
+  "rows": [
+    {
+      "row_id": 5731,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Administrative/referral code (-genläh = genetic referral); not a laboratory measurement.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5732,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Administrative/order code (-genpyy = genetic test request); not a laboratory measurement.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5733,
+      "omop_concept_id": "3966445",
+      "omop_concept_name": "Human papilloma virus cytology and high-risk genotypes panel - Cervix",
+      "reasoning": "HPV + cervical cytology panel bcs hpv and papa in TEST_NAME ; in Cervix bcs papa refers to cervical cytology ; no values and low POS/NEG share (12% total) do not override panel reading",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate specifies high-risk genotypes whereas TEST_NAME only states hpvpapa"
+        }
+      ]
+    },
+    {
+      "row_id": 5734,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Administrative referral code (-lähete = referral); not a laboratory measurement.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5735,
+      "omop_concept_id": "3016502",
+      "omop_concept_name": "Oxygen saturation in Arterial blood",
+      "reasoning": "Oxygen saturation bcs happikyllästeisyys in TEST_NAME ; percentage ratio bcs UNIT is % and deciles 94-100 ; in Arterial blood bcs prefix ab-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5736,
+      "omop_concept_id": "3019060",
+      "omop_concept_name": "Gas panel - Arterial blood",
+      "reasoning": "Gas panel bcs he-tase and LongName aB-Happoemästase (acid-base balance) with 100% missing values ; in Arterial blood bcs prefix ab-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5737,
+      "omop_concept_id": "3020891",
+      "omop_concept_name": "Body temperature",
+      "reasoning": "Body temperature bcs lämpötila(he-tase) in TEST_NAME, UNIT °c, and deciles 36.3-38.1 (centered at 37.0) entered for blood gas correction",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21490586",
+          "reason": "TEST_NAME carries prefix ab- (Arterial blood) rather than patient body temperature"
+        }
+      ]
+    },
+    {
+      "row_id": 5738,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME b-geneseq indicates DNA/gene sequencing in blood, which is too underspecified to match Whole genome or Whole exome sequence analysis, and no generic DNA sequencing concept is in the candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5739,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs ,leuk in TEST_NAME ; [#/volume] bcs standard Finnish leukocyte count reporting ; in Blood bcs prefix b- ; no method bcs ,leuk does not state automated count",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5740,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs ,leuk in TEST_NAME ; [#/volume] bcs UNIT e9/l and deciles 4.6-10.7 and ref ranges 3.4-8.2 ; in Blood bcs prefix b- ; no method bcs kd in b-pvk+tkd refers to automated differential rather than ,leuk",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000905",
+          "reason": "b-pvk+tkd (koneellinen diffi) is run on an automated hematology analyzer"
+        }
+      ]
+    },
+    {
+      "row_id": 5741,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-ven.sec (venesection / therapeutic phlebotomy) is a procedure, not a laboratory measurement, and no matching procedure concept is in the candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5742,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs -leuk in TEST_NAME ; [#/volume] bcs deciles 5.2-14.8 matching 10*9/L ; in Blood bcs prefix b- ; no POC/rapid method candidate available for vt (vieritesti) so plain concept chosen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5743,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs happoemästase (acid-base balance) in TEST_NAME and 100% missing values ; in Capillary blood bcs prefix cb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5744,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs he-tase and LongName cB-Happoemästase with 99.92% missing values ; in Capillary blood bcs prefix cb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5745,
+      "omop_concept_id": "3004410",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c in TEST_NAME ; in Blood bcs standard HbA1c specimen (no specimen stated in code) ; IFCC mmol/mol concept missing from candidates so standard HbA1c/Hb.total chosen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is mmol/mol (IFCC, deciles 44-85) whereas this candidate has target_unit % (NGSP); the IFCC mmol/mol concept was not in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 5746,
+      "omop_concept_id": "3966445",
+      "omop_concept_name": "Human papilloma virus cytology and high-risk genotypes panel - Cervix",
+      "reasoning": "HPV and cervical cytology panel bcs hpv+nestepapayhdistelmä (HPV + liquid-based Pap combination) in TEST_NAME ; in Cervix bcs nestepapa",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate specifies high-risk genotypes whereas TEST_NAME only states hpv"
+        }
+      ]
+    },
+    {
+      "row_id": 5747,
+      "omop_concept_id": "3966445",
+      "omop_concept_name": "Human papilloma virus cytology and high-risk genotypes panel - Cervix",
+      "reasoning": "HPV and cervical cytology panel bcs hpvjaehdollinennestepapa (HPV and conditional liquid-based Pap) in TEST_NAME ; in Cervix bcs nestepapa",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36031337",
+          "reason": "Liquid-based Pap is conditional (ehdollinen), so primarily an HPV high-risk panel may be run"
+        }
+      ]
+    },
+    {
+      "row_id": 5748,
+      "omop_concept_id": "3966445",
+      "omop_concept_name": "Human papilloma virus cytology and high-risk genotypes panel - Cervix",
+      "reasoning": "HPV and cervical cytology panel bcs hpvjanestepapa-yhdistelmä (HPV and liquid-based Pap combination) in TEST_NAME ; in Cervix bcs nestepapa",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate specifies high-risk genotypes whereas TEST_NAME only states hpv"
+        }
+      ]
+    },
+    {
+      "row_id": 5749,
+      "omop_concept_id": "3029511",
+      "omop_concept_name": "Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus DNA bcs hpvnho in TEST_NAME ; [Presence] bcs nho (qualitative nucleic acid detection) and 100% missing values ; in Specimen bcs ,nestepapa indicates liquid-based cytology specimen ; by NAA with probe detection bcs nho (nukleiinihappo, osoitus = NAA detection).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36031337",
+          "reason": "Finnish HPV screening typically tests high-risk genotypes in cervix by NAA"
+        },
+        {
+          "omop_concept_id": "3966445",
+          "reason": "Could represent a combined HPV and liquid-based Pap order"
+        }
+      ]
+    },
+    {
+      "row_id": 5750,
+      "omop_concept_id": "3966445",
+      "omop_concept_name": "Human papilloma virus cytology and high-risk genotypes panel - Cervix",
+      "reasoning": "HPV and cervical cytology panel bcs hpvnhojarefnestepapa (HPV NAA qualitative and reflex liquid-based Pap) in TEST_NAME ; in Cervix bcs nestepapa",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36031337",
+          "reason": "Reflex Pap only runs if HPV is positive, so this code could represent the HPV NAA test"
+        }
+      ]
+    },
+    {
+      "row_id": 5751,
+      "omop_concept_id": "3966445",
+      "omop_concept_name": "Human papilloma virus cytology and high-risk genotypes panel - Cervix",
+      "reasoning": "HPV and cervical cytology panel bcs hpvpapa in TEST_NAME ; in Cervix bcs papa ; POS/NEG share is only 11%",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029511",
+          "reason": "POS/NEG entries (11%) indicate qualitative HPV results may be reported under this code"
+        }
+      ]
+    },
+    {
+      "row_id": 5752,
+      "omop_concept_id": "3029511",
+      "omop_concept_name": "Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus DNA bcs hpv in hpvrefpapa ; [Presence] bcs pos_neg_p NEG 90% indicating qualitative single test rather than a panel ; in Specimen bcs cervix not explicitly named ; by NAA with probe detection bcs standard Finnish HPV screening method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045887",
+          "reason": "Cervical specimen matches Pap context without specifying NAA"
+        },
+        {
+          "omop_concept_id": "3966445",
+          "reason": "TEST_NAME includes refpapa (reflex Pap)"
+        }
+      ]
+    },
+    {
+      "row_id": 5753,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Administrative referral code (lähetefysikaaliseenhoitoon = referral to physical therapy); not a laboratory measurement.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5754,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Administrative referral code (lähetetyöpsykologille = referral to occupational psychologist); not a laboratory measurement.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5755,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Administrative referral code (läheteyleislääkärille = referral to general practitioner); not a laboratory measurement.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5756,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Administrative logistics code (lähetys = dispatch/shipment); not a laboratory measurement.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5757,
+      "omop_concept_id": "3039402",
+      "omop_concept_name": "Gas panel - Mixed venous blood",
+      "reasoning": "Gas panel bcs he-tase and analyte_meaning Happoemästase with 100% missing values ; in Mixed venous blood bcs prefix mb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5758,
+      "omop_concept_id": "3008561",
+      "omop_concept_name": "Activated protein C resistance [Time Ratio] in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Activated protein C resistance bcs p-apcres and LongName P -APC-resistenssi ; [Time Ratio] bcs deciles 1.8-3.5 and ref range >2.2 ; in Platelet poor plasma bcs prefix p- and coagulation assay ; by Coagulation assay bcs functional clotting ratio values rather than DNA test",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5759,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs psa in p-psaleik ; [Mass/volume] bcs UNIT ug/l and deciles 0.05-0.16 (post-prostatectomy monitoring) ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5760,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs psa in p-psaleik ; [Mass/volume] bcs standard Finnish PSA reporting (ug/L) ; in Serum or Plasma bcs prefix p-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5761,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in pika-crptyöterveysasemalla ; [Mass/volume] bcs deciles 8-57 matching mg/L (detection limit 8) ; in Serum, Plasma or Blood bcs no specimen stated in TEST_NAME ; by Rapid immunoassay bcs pika- (rapid/POC test) in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5762,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Administrative logistics code (pt-lähetys = patient dispatch/referral); not a laboratory measurement.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5763,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Procedure code (pt-venesek = therapeutic phlebotomy); not a laboratory measurement and no matching procedure concept in candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5764,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Non-laboratory phoniatric/voice code (pt-äänesk); the suffix esk is too truncated to identify which specific voice evaluation instrument or score in SNOMED applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5765,
+      "omop_concept_id": "3038026",
+      "omop_concept_name": "Centromere Ab [Units/volume] in Serum",
+      "reasoning": "Centromere Ab bcs cenp in s-cenp ; [Units/volume] bcs ref range <7 and pos_neg_p ABOVE 5%, BELOW 36% ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3039162",
+          "reason": "CENP immunoassays with <7 cutoff often target Centromere protein B specifically"
+        },
+        {
+          "omop_concept_id": "3017779",
+          "reason": "Assay may specifically measure IgG isotype centromere antibodies"
+        }
+      ]
+    },
+    {
+      "row_id": 5766,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-diabetesresistenssi (serum diabetes resistance score, deciles 60-93) appears to be a multi-biomarker wellness/risk score (e.g. Nightingale) with no matching serum diabetes resistance score concept in the candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5767,
+      "omop_concept_id": "3001448",
+      "omop_concept_name": "Cow dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cow dander IgE Ab bcs lehmäe (Finnish cow epithelium/dander IgE) in s-lehmäe ; [Units/volume] bcs ref range 0-0.35 and pos_neg_p BELOW 48% ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002580",
+          "reason": "Finnish name literally refers to cow epithelium (lehmän epiteeli)"
+        }
+      ]
+    },
+    {
+      "row_id": 5768,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-tulehdus (serum inflammation score, deciles 58-85) has no matching serum inflammation score concept in the candidates (only Blood mRNA severity or liver necroinflammatory qualitative concepts were returned).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5769,
+      "omop_concept_id": "3052891",
+      "omop_concept_name": "Venlafaxine+O-desmethylvenlafaxine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Venlafaxine+O-desmethylvenlafaxine bcs vendves (ven + dves) in s-vendves ; [Moles/volume] bcs UNIT nmol/l and deciles 650-2425 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5770,
+      "omop_concept_id": "1469858",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "Troponin T.cardiac bcs tnt in tntvieritesti,terveyskeskuksille ; [Mass/volume] bcs pos_neg_p BELOW 95% showing quantitative cut-at-limit reporting ; in Serum, Plasma or Blood bcs no specimen stated in code ; by Rapid immunoassay bcs vieritesti (POC/rapid test) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048529",
+          "reason": "POC Troponin T is commonly performed on whole blood without method qualification"
+        },
+        {
+          "omop_concept_id": "3019800",
+          "reason": "Plain Troponin T in Serum or Plasma if method is omitted"
+        }
+      ]
+    },
+    {
+      "row_id": 5771,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "ts-jääleik (Tissue frozen section / jääleike) has no frozen-section pathology concept in the candidates (only general biopsy, preliminary diagnosis, or intraoperative document concepts were returned).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5772,
+      "omop_concept_id": "3030306",
+      "omop_concept_name": "Epithelial cells.non-squamous [#/volume] in Urine by Automated count",
+      "reasoning": "Epithelial cells.non-squamous bcs pien.ep (pienet epiteelisolut = small/non-squamous epithelial cells) ; [#/volume] bcs UNIT e6/l and deciles 0-3.1 ; in Urine bcs prefix u- ; by Automated count bcs only non-squamous #/volume candidate in list (matches flow cytometry urinalysis in e6/l).",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5773,
+      "omop_concept_id": "3030306",
+      "omop_concept_name": "Epithelial cells.non-squamous [#/volume] in Urine by Automated count",
+      "reasoning": "Epithelial cells.non-squamous bcs pienep (pienet epiteelisolut) ; [#/volume] bcs UNIT e6/l, deciles 0-4, and ref ranges <=10 ; in Urine bcs prefix u- ; by Automated count bcs only non-squamous #/volume candidate in list",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5774,
+      "omop_concept_id": "3030306",
+      "omop_concept_name": "Epithelial cells.non-squamous [#/volume] in Urine by Automated count",
+      "reasoning": "Epithelial cells.non-squamous bcs pienep ; [#/volume] bcs numeric ref ranges (AF[,10] AM[,1]) with no unit ; in Urine bcs prefix u- ; by Automated count bcs only non-squamous #/volume candidate in list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042062",
+          "reason": "Without a unit, AM[,1] could reflect manual microscopy per HPF rather than automated 10*6/L"
+        }
+      ]
+    },
+    {
+      "row_id": 5775,
+      "omop_concept_id": "1091356",
+      "omop_concept_name": "Transitional cells [#/area] in Urine sediment",
+      "reasoning": "Transitional cells bcs överg.ep (Swedish övergångsepitel) ; [#/area] bcs UNIT u/field and deciles 0 ; in Urine sediment bcs prefix u- and u/field ; no method bcs code does not state HPF microscopy vs computer assisted",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035851",
+          "reason": "Standard manual urinalysis field count is by Microscopy high power field (2M records)"
+        }
+      ]
+    },
+    {
+      "row_id": 5776,
+      "omop_concept_id": "1091356",
+      "omop_concept_name": "Transitional cells [#/area] in Urine sediment",
+      "reasoning": "Transitional cells bcs överg.ep (Swedish övergångsepitel) ; [#/area] bcs quantitative sediment counting (only #/area or Presence candidates available) ; in Urine sediment bcs prefix u- ; no method bcs none stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035851",
+          "reason": "Standard manual urinalysis field count is by Microscopy high power field"
+        },
+        {
+          "omop_concept_id": "3028475",
+          "reason": "With no unit or values, results could be reported qualitatively as Presence"
+        }
+      ]
+    },
+    {
+      "row_id": 5777,
+      "omop_concept_id": "3000991",
+      "omop_concept_name": "Gas panel - Venous blood",
+      "reasoning": "Gas panel bcs happoemästase (acid-base balance) in TEST_NAME and 100% missing values ; in Venous blood bcs prefix vb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5778,
+      "omop_concept_id": "3000991",
+      "omop_concept_name": "Gas panel - Venous blood",
+      "reasoning": "Gas panel bcs he-tase and LongName vB-Happoemästase with 100% missing values ; in Venous blood bcs prefix vb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5779,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "Basophils/Leukocytes bcs baso in xxbaso and UNIT % ; in Blood bcs deciles 0-1 and ref ranges 0-1 matching blood leukocyte differential (xx prefix does not state specimen) ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022055",
+          "reason": "Prefix xx does not specify Blood, so Specimen is more literal if non-blood samples are included"
+        }
+      ]
+    },
+    {
+      "row_id": 5780,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils/Leukocytes bcs eos in xxeos and UNIT % ; in Blood bcs deciles 1-6 and ref ranges 1-5 matching blood leukocyte differential (xx prefix does not state specimen) ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002272",
+          "reason": "Prefix xx does not specify Blood, so Specimen is more literal if non-blood samples are included"
+        }
+      ]
+    },
+    {
+      "row_id": 5781,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs lymf in xxlymf and UNIT % ; in Blood bcs deciles 19-42 and ref ranges 20-45 matching blood leukocyte differential (xx prefix does not state specimen) ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5782,
+      "omop_concept_id": "3018010",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
+      "reasoning": "Neutrophils/Leukocytes bcs neut in xxneut and UNIT % ; in Blood bcs deciles 45-70 and ref ranges 41-81 matching blood leukocyte differential (xx prefix does not state specimen) ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": []
+    }
+  ],
+  "reflection": "**Mapped:** 39 of 52 rows were mapped, covering arterial/capillary/venous/mixed-venous blood gas panels (`ab-he-tase`, `cb-he-tase`, `vb-he-tase`, `mb-he-tase`), arterial O2 saturation (`ab-happikyllästeisyys`) and blood gas temperature (`ab-lämpötila(he-tase)`), leukocyte counts (`b-pvk+t,leuk`, `b-pvk+tkd,leuk`, `b-vt-leuk`), `p-apcres`, `p-psaleik`, POC CRP and Troponin T (`pika-crptyöterveysasemalla`, `tntvieritesti,terveyskeskuksille`), `s-cenp`, `s-lehmäe`, `s-vendves`, urinary non-squamous and transitional epithelial cells (`u-pien.ep`, `u-pienep`, `u-överg.ep`), `xx*` leukocyte differential percentages, and HPV/Pap combinations (`-hpvpapa`, `hpv*`). **Unmapped (13 rows):** 8 were administrative referrals/logistics or procedures (`-genläh`, `-genpyy`, `-lähete`, `lähete*`, `lähetys`, `pt-lähetys`, `pt-venesek`, `b-ven.sec`), 1 was an unidentifiably truncated voice code (`pt-äänesk`), and 4 lacked suitable candidates in the pool: `b-geneseq` (only whole genome/exome/methodology panels retrieved), `ts-jääleik` (no frozen section concept retrieved), and `s-diabetesresistenssi` / `s-tulehdus` (multi-biomarker serum scores with deciles ~60-93 not present in LOINC/candidates). **Gaps & process notes:** For `hba1cvieritestipoliklinikoille` (`mmol/mol`), the guess used `[Molar ratio]` instead of `by IFCC protocol`, so the `mmol/mol` IFCC HbA1c concept was missing and only `target_unit: %` (`3004410`) was available. For `hpvrefpapa` (90% `NEG`) and `hpvnho,nestepapa`, the earlier pass guessed a combination panel or Cervix NAA, whereas `pos_neg_p` (`NEG 90%`) and the comma syntax (`hpvnho,nestepapa`) point to the single qualitative HPV DNA test (`3029511`). Also, `u-pienep` lacked an unmethoded `Epithelial cells.non-squamous [#/volume] in Urine` candidate, though `by Automated count` (`3030306`) fits `e6/l` flow cytometry."
+}

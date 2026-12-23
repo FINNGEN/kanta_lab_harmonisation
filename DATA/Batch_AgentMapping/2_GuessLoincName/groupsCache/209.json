@@ -1,0 +1,81 @@
+{
+  "rows": [
+    {
+      "row_id": 9291,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 9292,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 9293,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 9294,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 9295,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 9296,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 9297,
+      "loinc_name_guess": "15 lead EKG panel"
+    },
+    {
+      "row_id": 9298,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 9299,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 9300,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 9301,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 9302,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 9303,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 9304,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 9305,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 9306,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 9307,
+      "loinc_name_guess": "15 lead EKG panel"
+    },
+    {
+      "row_id": 9308,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 9309,
+      "loinc_name_guess": "15 lead EKG panel"
+    }
+  ],
+  "reflection": "This group consists almost entirely of resting 12-lead and 15-lead ECG orders (`ekg-12`, `ekg-15`, `pt-ekg,...`) cluttered with local site, ward, or acquisition qualifiers (`asiakkaanottama`, `ot.tk:ssa`, `osastolla`, `omarekisteröintimuseen`, `ep-terveyskeskus`, `k-pks:n`), plus one chest-pain ECG with 1-3 additional leads (`pt-ekg-kipu,12+1-3lisäkytkentää`). A notable data pitfall is `pl-12` (row 9298): the automated prefix/analyte splitter stripped `pl-` (`Placenta`) and matched `12` to `EKG, 12 kytkentää levossa`, even though `pos_neg_p` (`POS <1%, NEG 89%`) strongly indicates a qualitative assay rather than an ECG; because `pl-12` carries no readable analyte name, it was left empty. Blocking `analyte_meaning` matches on purely numeric remainders like `12` would prevent misleading hints like this. Also, for `ekg-12` (row 9295), 0.01% of rows contain numeric values (`1`, `10220`, `21020`, `60620`, `71020`) that look like encoded diagnostic/Minnesota codes rather than continuous measurements."
+}

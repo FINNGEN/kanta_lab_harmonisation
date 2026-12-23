@@ -1,0 +1,394 @@
+{
+  "rows": [
+    {
+      "row_id": 1976,
+      "omop_concept_id": "3003898",
+      "omop_concept_name": "Round cells [#/volume] in Semen",
+      "reasoning": "Round cells bcs -pyör.s. (pyöreät solut) ; [#/volume] bcs UNIT e6/ml (equivalent to 10*9/L) and values [0.1..3.3] ; in Semen bcs no specimen stated explicitly in code (inferred from round cells test in e6/ml)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1977,
+      "omop_concept_id": "3019060",
+      "omop_concept_name": "Gas panel - Arterial blood",
+      "reasoning": "Gas panel bcs vkperus (verikaasut perustutkimus) ; - Arterial blood bcs prefix ab- (Arterial blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1978,
+      "omop_concept_id": "40480857",
+      "omop_concept_name": "Evaluation of peritoneal fluid",
+      "reasoning": "Evaluation bcs -perust (perustutkimus, basic fluid analysis panel) ; of peritoneal fluid bcs prefix as- (Ascitic fluid) ; SNOMED chosen bcs no general peritoneal fluid analysis LOINC panel is in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044320",
+          "reason": "LOINC Cell count and Differential panel - Peritoneal fluid if as-perust only orders cell counts and differential"
+        },
+        {
+          "omop_concept_id": "3044007",
+          "reason": "LOINC Cell count panel - Peritoneal fluid if as-perust only orders cell counts without differential"
+        }
+      ]
+    },
+    {
+      "row_id": 1979,
+      "omop_concept_id": "1091469",
+      "omop_concept_name": "Bordetella pertussis DNA [Presence] in Specimen",
+      "reasoning": "Bordetella pertussis bcs b.pertus ; DNA bcs PCR is the standard qualitative pertussis assay, though code does not specify DNA vs Ag vs culture ; [Presence] bcs pos_neg_p NEG 100% ; in Specimen bcs no specimen stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011175",
+          "reason": "Bordetella pertussis [Presence] in Specimen by Organism specific culture if b.pertus is a culture rather than PCR"
+        },
+        {
+          "omop_concept_id": "3014584",
+          "reason": "Bordetella pertussis Ag [Presence] in Specimen if b.pertus is an antigen test"
+        },
+        {
+          "omop_concept_id": "3019249",
+          "reason": "Bordetella pertussis Ab [Presence] in Specimen if b.pertus is qualitative serology"
+        }
+      ]
+    },
+    {
+      "row_id": 1980,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs vkperus (verikaasut perustutkimus) ; - Capillary blood bcs prefix cb- (Capillary blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1981,
+      "omop_concept_id": "3023351",
+      "omop_concept_name": "European house dust mite IgE Ab [Units/volume] in Serum",
+      "reasoning": "European house dust mite IgE Ab bcs d.pteronys (Dermatophagoides pteronyssinus allergen-specific IgE) ; [Units/volume] bcs UNIT u/ml and values [0.39..5.69] above 0.35 cutoff ; in Serum bcs no specimen stated in code (standard for allergen IgE)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1982,
+      "omop_concept_id": "3023351",
+      "omop_concept_name": "European house dust mite IgE Ab [Units/volume] in Serum",
+      "reasoning": "European house dust mite IgE Ab bcs d.pteronys (Dermatophagoides pteronyssinus allergen-specific IgE) ; [Units/volume] bcs reference_ranges AF[,0.35] AM[,0.35], deciles [0.35..11.1], and BELOW 80% ; in Serum bcs no specimen stated in code (standard for allergen IgE)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1983,
+      "omop_concept_id": "40757361",
+      "omop_concept_name": "Cell count and Diff panel with Gluc and Prot - Cerebral spinal fluid",
+      "reasoning": "Cell count and Diff panel with Gluc and Prot bcs -perust (basic CSF panel) ; - Cerebral spinal fluid bcs prefix li- (Cerebrospinal fluid)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044298",
+          "reason": "Cell count and Differential panel - Cerebral spinal fluid if li-perust excludes glucose and protein"
+        },
+        {
+          "omop_concept_id": "3044290",
+          "reason": "Cell count panel - Cerebral spinal fluid if li-perust only includes cell count"
+        },
+        {
+          "omop_concept_id": "40758523",
+          "reason": "Protein and Glucose panel - Cerebral spinal fluid if li-perust only covers CSF chemistry"
+        }
+      ]
+    },
+    {
+      "row_id": 1984,
+      "omop_concept_id": "40757361",
+      "omop_concept_name": "Cell count and Diff panel with Gluc and Prot - Cerebral spinal fluid",
+      "reasoning": "Cell count and Diff panel with Gluc and Prot bcs -perust1 (tube 1 basic CSF panel) ; - Cerebral spinal fluid bcs prefix li- (Cerebrospinal fluid)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044290",
+          "reason": "Cell count panel - Cerebral spinal fluid if numbered li-perust1 orders only cell count on tube 1"
+        },
+        {
+          "omop_concept_id": "3044298",
+          "reason": "Cell count and Differential panel - Cerebral spinal fluid if tube 1 covers cell count and differential"
+        }
+      ]
+    },
+    {
+      "row_id": 1985,
+      "omop_concept_id": "40757361",
+      "omop_concept_name": "Cell count and Diff panel with Gluc and Prot - Cerebral spinal fluid",
+      "reasoning": "Cell count and Diff panel with Gluc and Prot bcs -perust2 (tube 2 basic CSF panel) ; - Cerebral spinal fluid bcs prefix li- (Cerebrospinal fluid)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044290",
+          "reason": "Cell count panel - Cerebral spinal fluid if numbered li-perust2 orders only cell count on tube 2"
+        },
+        {
+          "omop_concept_id": "3044298",
+          "reason": "Cell count and Differential panel - Cerebral spinal fluid if tube 2 covers cell count and differential"
+        }
+      ]
+    },
+    {
+      "row_id": 1986,
+      "omop_concept_id": "40757361",
+      "omop_concept_name": "Cell count and Diff panel with Gluc and Prot - Cerebral spinal fluid",
+      "reasoning": "Cell count and Diff panel with Gluc and Prot bcs -perust3 (tube 3 basic CSF panel) ; - Cerebral spinal fluid bcs prefix li- (Cerebrospinal fluid)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044290",
+          "reason": "Cell count panel - Cerebral spinal fluid if numbered li-perust3 orders only cell count on tube 3"
+        },
+        {
+          "omop_concept_id": "3044298",
+          "reason": "Cell count and Differential panel - Cerebral spinal fluid if tube 3 covers cell count and differential"
+        }
+      ]
+    },
+    {
+      "row_id": 1987,
+      "omop_concept_id": "3008561",
+      "omop_concept_name": "Activated protein C resistance [Time Ratio] in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Activated protein C resistance bcs apcres. ; [Time Ratio] bcs values [2.5..3.2] and reference_ranges [2.2,] (UNIT form is non-standard) ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs clotting time ratio >=2.2",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1988,
+      "omop_concept_id": "3042602",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --post dialysis",
+      "reasoning": "Urea bcs urea ; [Moles/volume] bcs UNIT mmol/l and values [2.6..8.1] ; in Serum or Plasma bcs prefix p- (Plasma) ; --post dialysis bcs post in p-posturea",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1989,
+      "omop_concept_id": "3042602",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --post dialysis",
+      "reasoning": "Urea bcs urea ; [Moles/volume] bcs values [3..8] matching post-dialysis mmol/L ; in Serum or Plasma bcs prefix p- (Plasma) ; --post dialysis bcs post in p-posturea",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1990,
+      "omop_concept_id": "3039815",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --pre dialysis",
+      "reasoning": "Urea bcs urea ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs prefix p- (Plasma) ; --pre dialysis bcs pre in p-pre-urea",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1991,
+      "omop_concept_id": "3039815",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --pre dialysis",
+      "reasoning": "Urea bcs urea ; [Moles/volume] bcs UNIT mmol/l and values [11.6..24.9] ; in Serum or Plasma bcs prefix p- (Plasma) ; --pre dialysis bcs pre in p-preurea",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1992,
+      "omop_concept_id": "3039815",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --pre dialysis",
+      "reasoning": "Urea bcs urea ; [Moles/volume] bcs values [10..25] matching pre-dialysis mmol/L ; in Serum or Plasma bcs prefix p- (Plasma) ; --pre dialysis bcs pre in p-preurea",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1993,
+      "omop_concept_id": "4260778",
+      "omop_concept_name": "Dialysis fluid examination",
+      "reasoning": "Dialysis fluid examination bcs prefix pd- (Peritoneal dialysis fluid) and -perust (perustutkimus, basic fluid analysis) ; SNOMED chosen bcs no general peritoneal dialysis fluid analysis LOINC panel is in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40763641",
+          "reason": "LOINC Cell count and Differential panel - Peritoneal dialysis fluid if pd-perust only covers cells and differential"
+        },
+        {
+          "omop_concept_id": "1989216",
+          "reason": "Peritoneal dialysis panel if pd-perust is a broader peritoneal dialysis monitoring panel"
+        }
+      ]
+    },
+    {
+      "row_id": 1994,
+      "omop_concept_id": "3008607",
+      "omop_concept_name": "Semen analysis panel",
+      "reasoning": "Semen analysis panel bcs perus-s (siemennesteen perustutkimus, basic semen analysis, -s is semen rather than stimulation suffix)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40757362",
+          "reason": "Semen analysis fertility panel if perus-s specifically denotes a fertility-oriented panel"
+        }
+      ]
+    },
+    {
+      "row_id": 1995,
+      "omop_concept_id": "4056996",
+      "omop_concept_name": "Pleural fluid examination",
+      "reasoning": "Pleural fluid examination bcs prefix pf- (Pleural fluid) and -perust (perustutkimus, basic fluid analysis) ; SNOMED chosen bcs no general pleural fluid analysis LOINC panel is in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044282",
+          "reason": "LOINC Cell count and Differential panel - Pleural fluid if pf-perust only orders cell counts and differential"
+        },
+        {
+          "omop_concept_id": "3045788",
+          "reason": "LOINC Cell count panel - Pleural fluid if pf-perust only orders cell counts without differential"
+        }
+      ]
+    },
+    {
+      "row_id": 1996,
+      "omop_concept_id": "3042602",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --post dialysis",
+      "reasoning": "Urea bcs urea ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs no specimen stated in code (standard for post-dialysis blood urea) ; --post dialysis bcs post in post-urea",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3043203",
+          "reason": "Urea [Moles/volume] in Dialysis fluid if post-urea was measured in dialysate rather than blood"
+        }
+      ]
+    },
+    {
+      "row_id": 1997,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code pt-sppesu is sperm washing (siittiöiden pesu) with no unit or values, representing a post-wash semen panel/preparation; no post-wash semen panel or sperm washing concept is present in the candidate list (only individual --post washing analytes)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1998,
+      "omop_concept_id": "3052912",
+      "omop_concept_name": "Proteinase 3 IgG Ab [Units/volume] in Serum",
+      "reasoning": "Proteinase 3 IgG Ab bcs pr3abg ; [Units/volume] bcs pos_neg_p BELOW 98% and reference_ranges AF[,2] AM[,2] ; in Serum bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1999,
+      "omop_concept_id": "44809987",
+      "omop_concept_name": "Serum prolactin polyethylene glycol recovery measurement",
+      "reasoning": "Serum bcs prefix s- (Serum) ; prolactin polyethylene glycol recovery measurement bcs prlrec, UNIT %, values [63..86], and reference_ranges AF[60,] ; SNOMED chosen bcs no LOINC prolactin recovery concept is in candidates",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2000,
+      "omop_concept_id": "44809987",
+      "omop_concept_name": "Serum prolactin polyethylene glycol recovery measurement",
+      "reasoning": "Serum bcs prefix s- (Serum) ; prolactin polyethylene glycol recovery measurement bcs prlrec and values [59..81] matching recovery % ; SNOMED chosen bcs no LOINC prolactin recovery concept is in candidates",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2001,
+      "omop_concept_id": "44809987",
+      "omop_concept_name": "Serum prolactin polyethylene glycol recovery measurement",
+      "reasoning": "Serum bcs prefix s- (Serum) ; prolactin polyethylene glycol recovery measurement bcs prlrec,saanto (saanto = recovery), UNIT %, and values [71.6..86] ; SNOMED chosen bcs no LOINC prolactin recovery concept is in candidates",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2002,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code sp-pesu is sperm washing (spermapesu) with no unit or values, representing a semen wash preparation or post-wash panel; no post-wash semen panel or sperm washing concept is present in the candidate list (only individual --post washing analytes)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2003,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code sp-pesud is diagnostic sperm washing (diagnostinen spermapesu) with no unit or values; no post-wash semen panel or sperm washing concept is present in the candidate list (only individual --post washing analytes)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2004,
+      "omop_concept_id": "21492677",
+      "omop_concept_name": "Synovial fluid analysis panel - Synovial fluid",
+      "reasoning": "Synovial fluid analysis panel bcs -perust (perustutkimus, basic fluid analysis) ; - Synovial fluid bcs prefix sy- (Synovial fluid)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045777",
+          "reason": "Cell count and Differential panel - Synovial fluid if sy-perust only covers cell count and differential"
+        },
+        {
+          "omop_concept_id": "3044941",
+          "reason": "Cell count panel - Synovial fluid if sy-perust only covers cell count"
+        }
+      ]
+    },
+    {
+      "row_id": 2005,
+      "omop_concept_id": "40768793",
+      "omop_concept_name": "Breast Pathology biopsy report",
+      "reasoning": "Breast Pathology biopsy report bcs prefix ts- (Tissue) and breast (Breast tissue pathology)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36203795",
+          "reason": "Cancer pathology panel - Breast cancer specimen by CAP cancer protocols if ts-breast is a surgical breast cancer pathology panel"
+        },
+        {
+          "omop_concept_id": "40768804",
+          "reason": "Tissue Pathology biopsy report as generic tissue biopsy report if breast-specific report is too narrow"
+        }
+      ]
+    },
+    {
+      "row_id": 2006,
+      "omop_concept_id": "3018954",
+      "omop_concept_name": "Choriogonadotropin [Presence] in Urine",
+      "reasoning": "Choriogonadotropin bcs preg (pregnancy hCG) ; [Presence] bcs suffix -o and pos_neg_p POS 15%, NEG 85% ; in Urine bcs prefix u- (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2007,
+      "omop_concept_id": "3018954",
+      "omop_concept_name": "Choriogonadotropin [Presence] in Urine",
+      "reasoning": "Choriogonadotropin bcs preg (pregnancy hCG) ; [Presence] bcs value_missing_p 100 and pos_neg_p POS 6%, NEG 42% ; in Urine bcs prefix u- (Urine)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21492990",
+          "reason": "Choriogonadotropin [Presence] in Urine by Rapid immunoassay if act denotes a rapid/point-of-care test"
+        },
+        {
+          "omop_concept_id": "3009417",
+          "reason": "Choriogonadotropin.beta subunit [Presence] in Urine if the assay specifically detects beta-hCG"
+        }
+      ]
+    },
+    {
+      "row_id": 2008,
+      "omop_concept_id": "3000991",
+      "omop_concept_name": "Gas panel - Venous blood",
+      "reasoning": "Gas panel bcs vkperus (verikaasut perustutkimus) ; - Venous blood bcs prefix vb- (Venous blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2009,
+      "omop_concept_id": "1616796",
+      "omop_concept_name": "Gas panel - Central venous blood",
+      "reasoning": "Gas panel bcs vkperus (verikaasut perustutkimus) ; - Central venous blood bcs prefix zb- (Central blood)",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 43, 31 of 34 rows were mapped and 3 rows (`pt-sppesu`, `sp-pesu`, `sp-pesud`) were left unmapped. The clear successes were the blood gas panels (`ab-vkperus`, `cb-vkperus`, `vb-vkperus`, `zb-vkperus`), pre/post-dialysis plasma urea (`p-posturea`, `p-pre-urea`, `p-preurea`, `post-urea`), *D. pteronyssinus* IgE (`d.pteronys` mapped to `European house dust mite IgE Ab [Units/volume] in Serum`), `p-apcres.` (even though `UNIT` was corrupted to `form`, the reference range `>=2.2` and deciles identified `[Time Ratio]`), `s-pr3abg` (where `BELOW 98%` and `AF[,2]` confirmed quantitative `[Units/volume]`), `s-prlrec` (`SNOMED` `Serum prolactin polyethylene glycol recovery measurement`), `u-preg-o`/`u-pregact`, and `-pyör.s.`. Notably, `perus-s` had an empty `loinc_name_guess` and a misleading decoded `suffix_meaning` (`Stimulation, stimulated`), yet belongs to the semen analysis cluster (`Semen analysis panel`, Finnish *siemennesteen perustutkimus*). Main candidate gaps were: (1) no post-wash semen panel or sperm washing procedure for `pt-sppesu`, `sp-pesu`, and `sp-pesud` (only individual `--post washing` analytes were returned); (2) no general LOINC fluid analysis panels for peritoneal, pleural, and peritoneal dialysis fluid (`as-perust`, `pf-perust`, `pd-perust`), requiring SNOMED fluid examination concepts as primaries with LOINC cell count panels as alternatives; and (3) `b.pertus` lacks a component/method indicator (DNA vs Ag vs culture) and LOINC offers no plain `Bordetella pertussis [Presence] in Specimen`."
+}

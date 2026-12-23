@@ -1,0 +1,153 @@
+{
+  "rows": [
+    {
+      "row_id": 3260,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 3261,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 3262,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 3263,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 3264,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 3265,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 3266,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 3267,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 3268,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 3269,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 3270,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 3271,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 3272,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 3273,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 3274,
+      "loinc_name_guess": "Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 3275,
+      "loinc_name_guess": "Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 3276,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 3277,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 3278,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 3279,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 3280,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 3281,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 3282,
+      "loinc_name_guess": "Cardiovascular disease risk score"
+    },
+    {
+      "row_id": 3283,
+      "loinc_name_guess": "Corneal topography"
+    },
+    {
+      "row_id": 3284,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 3285,
+      "loinc_name_guess": "Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 3286,
+      "loinc_name_guess": "Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 3287,
+      "loinc_name_guess": "Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 3288,
+      "loinc_name_guess": "Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 3289,
+      "loinc_name_guess": "Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 3290,
+      "loinc_name_guess": "Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 3291,
+      "loinc_name_guess": "Extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3292,
+      "loinc_name_guess": "Extractable nuclear Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3293,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 3294,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 3295,
+      "loinc_name_guess": "Centromere Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3296,
+      "loinc_name_guess": "Fentanyl [Presence] in Urine"
+    }
+  ],
+  "reflection": "Group 73 is dominated by administrative specimen-tube and reserve-sample codes (`b-edta*`, `p-edta*`, `edta-vara`, `edta-veril`, `extra`, `s-extra*`), which carry no analyte and were left empty; filtering or pre-tagging known tube/storage codes in Kanta would reduce noise. Two notable ambiguities arose: `s-ena` mixes numeric index-like values (0.1 to 1.2, 37.6% populated) with `POS`/`NEG` strings (61%) and no unit, making `[Units/volume]` vs `[Ratio]` vs `[Presence]` ambiguous; and `s-sentabb` (likely Finnish *sentromeeri* + `Ab` with a doubled `b`) and `s-enal` (likely extended ENA screen) reflect local spelling variants. Finally, the 10-character truncation in `pt-pentaca` (Pentacam corneal topography) and unresolvable local `Pt-` labels like `pt-terta` illustrate why local `LongName` descriptions from the originating LIS would greatly improve mapping accuracy."
+}

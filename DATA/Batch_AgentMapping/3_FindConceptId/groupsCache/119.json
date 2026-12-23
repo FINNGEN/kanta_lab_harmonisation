@@ -1,0 +1,454 @@
+{
+  "rows": [
+    {
+      "row_id": 5408,
+      "omop_concept_id": "3012234",
+      "omop_concept_name": "Amdinocillin [Susceptibility]",
+      "reasoning": "Amdinocillin bcs TEST_NAME -mesillinaami (Finnish for mecillinam/amdinocillin) ; [Susceptibility] bcs leading hyphen and microbiology drug name without unit/values ; no specimen or method stated in the code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5409,
+      "omop_concept_id": "3029161",
+      "omop_concept_name": "6-Methylmercaptopurine [Entitic substance] in Red Blood Cells",
+      "reasoning": "6-Methylmercaptopurine bcs TEST_NAME b-6-metyyli-merkaptopuriini ; [Entitic substance] bcs closest available LOINC property though UNIT pmol/02ml and values 85-6140 indicate substance per 0.2 ml volume ; in Red Blood Cells bcs closest available specimen though prefix b- states Blood",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "37474014",
+          "reason": "SNOMED molar concentration in red blood cell (in_target=FALSE) matches molar/volume property better than [Entitic substance] for pmol/02ml"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME has prefix b- (Blood) and unit pmol/02ml ([Moles/volume]), for which no exact LOINC candidate exists in the table"
+        }
+      ]
+    },
+    {
+      "row_id": 5410,
+      "omop_concept_id": "3051833",
+      "omop_concept_name": "Acylcarnitine [Moles/volume] in DBS",
+      "reasoning": "Acylcarnitine bcs LongName B -Asyylikarnitiini ; [Moles/volume] bcs Finnish routine SI reporting (no unit or values in row) ; in DBS bcs prefix b- indicates blood rather than serum/plasma and acylcarnitine blood tests are commonly performed on dried blood spots",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005050",
+          "reason": "Acylcarnitine [Moles/volume] in Serum or Plasma has 65,010 records if b-asyykar is mapped to plasma/serum acylcarnitines when no plain in Blood concept exists"
+        }
+      ]
+    },
+    {
+      "row_id": 5411,
+      "omop_concept_id": "3012501",
+      "omop_concept_name": "Base excess in Blood by calculation",
+      "reasoning": "Base excess bcs TEST_NAME -be with values -5.1 to 7.1 and reference_ranges [-3,3] ; [Moles/volume] bcs UNIT mmol/l ; in Blood bcs prefix b- ; by calculation bcs only LOINC blood base excess candidate",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5412,
+      "omop_concept_id": "3012501",
+      "omop_concept_name": "Base excess in Blood by calculation",
+      "reasoning": "Base excess bcs TEST_NAME -be and reference_ranges [-3,3] ; [Moles/volume] bcs reference_ranges [-3,3] in mmol/l ; in Blood bcs prefix b- ; by calculation bcs only LOINC blood base excess candidate",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5413,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME b-elinkim appears to be a local blood panel/bundle code (kimppu) likely related to organ transplant or donor workup; no matching panel candidate exists in the candidate list and the specific component cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5414,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME b-fosfatidyylietanoli measures Phosphatidylethanol in Blood with UNIT umol/l, values 0.06-1.48 and reference_ranges [0,0.3] ([Moles/volume]), whereas the only quantitative candidate 44816559 is [Mass/volume] with target_unit ug/L; no [Moles/volume] candidate was returned",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5415,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME b-fosfatidyylietanoli with values 0.08-1.86, BELOW 84% and reference_ranges [0,0.3] indicates quantitative Phosphatidylethanol in umol/l ([Moles/volume]), whereas the only quantitative candidate 44816559 is [Mass/volume] (target_unit ug/L)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5416,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME b-fosfatidyylietanoli,verestä measures Phosphatidylethanol in Blood with UNIT umol/l, values 0.07-1.42 and reference_ranges [,0.3] ([Moles/volume]), whereas the only quantitative candidate 44816559 is [Mass/volume] (target_unit ug/L)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5417,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME b-fosfatidyylietanoli,verestä with BELOW 48% and reference_ranges [0,0.3] indicates quantitative Phosphatidylethanol in umol/l ([Moles/volume]), whereas the only quantitative candidate 44816559 is [Mass/volume] (target_unit ug/L)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5418,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME b-fosfatidyylietanolivita with reference_ranges [0,0.3] indicates quantitative Phosphatidylethanol in umol/l ([Moles/volume]), whereas the only quantitative candidate 44816559 is [Mass/volume] (target_unit ug/L)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5419,
+      "omop_concept_id": "3008832",
+      "omop_concept_name": "Norclozapine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Norclozapine bcs TEST_NAME desmetyyliklotsapiini ; [Moles/volume] bcs UNIT nmol/l and values 350-1692 ; in Serum or Plasma bcs therapeutic drug monitoring concentrations in nmol/l (no specimen stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix is stated in desmetyyliklotsapiini, so Serum or Plasma is inferred from the TDM concentration range"
+        }
+      ]
+    },
+    {
+      "row_id": 5420,
+      "omop_concept_id": "1001526",
+      "omop_concept_name": "Blood group antigens panel - Red Blood Cells",
+      "reasoning": "Blood group antigens panel bcs LongName E -Fenotyypitys (erythrocyte phenotyping) ; in Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1001651",
+          "reason": "Rh antigens and K Ag panel - Blood if local E-fenotyypitys only covers Rh and Kell antigens"
+        }
+      ]
+    },
+    {
+      "row_id": 5421,
+      "omop_concept_id": "1001526",
+      "omop_concept_name": "Blood group antigens panel - Red Blood Cells",
+      "reasoning": "Blood group antigens panel bcs TEST_NAME -fenotyypitys (RBC phenotyping) ; in Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1001651",
+          "reason": "Rh antigens and K Ag panel - Blood if local e-fenotyypitys only covers Rh and Kell antigens"
+        }
+      ]
+    },
+    {
+      "row_id": 5422,
+      "omop_concept_id": "40763806",
+      "omop_concept_name": "fentaNYL [Presence] in Specimen",
+      "reasoning": "fentaNYL bcs TEST_NAME fentanyyli ; [Presence] bcs pos_neg_p NEG 97% ; in Specimen bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004176",
+          "reason": "fentaNYL [Presence] in Urine is much more common (357,830 records) if unprefixed drug screen results come from urine"
+        }
+      ]
+    },
+    {
+      "row_id": 5423,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME fosfatidyylietanoli measures Phosphatidylethanol with UNIT umol/l, values 0.05-1.53 and reference_ranges [0,0.3] ([Moles/volume]), whereas the only quantitative candidate 44816559 is [Mass/volume] (target_unit ug/L)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5424,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME fosfatidyylietanoli with values 0.07-1.76, BELOW 85% and reference_ranges [0,0.3] indicates quantitative Phosphatidylethanol in umol/l ([Moles/volume]), whereas the only quantitative candidate 44816559 is [Mass/volume] (target_unit ug/L)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5425,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME fosfatidyylietanoli,verestä measures Phosphatidylethanol in Blood with UNIT umol/l, values 0.06-1.13 and reference_ranges [,0.3] ([Moles/volume]), whereas the only quantitative candidate 44816559 is [Mass/volume] (target_unit ug/L)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5426,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME fosfatidyylietanoli,verestä with BELOW 23% and reference_ranges [0,0.3] indicates quantitative Phosphatidylethanol in umol/l ([Moles/volume]), whereas the only quantitative candidate 44816559 is [Mass/volume] (target_unit ug/L)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5427,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME fosfatidyylietanoli,veri measures Phosphatidylethanol in Blood with UNIT umol/l and values 0.06-1.44 ([Moles/volume]), whereas the only quantitative candidate 44816559 is [Mass/volume] (target_unit ug/L)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5428,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME fosfatidyylietanoli,veri with BELOW 90% indicates quantitative Phosphatidylethanol in Blood (reported in umol/l [Moles/volume] in Finnish labs), whereas the only quantitative candidate 44816559 is [Mass/volume] (target_unit ug/L)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5429,
+      "omop_concept_id": "3012234",
+      "omop_concept_name": "Amdinocillin [Susceptibility]",
+      "reasoning": "Amdinocillin bcs TEST_NAME mecillinam ; [Susceptibility] bcs antibiotic susceptibility test naming with test_outcome N[931] ; no specimen or method stated in the code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5430,
+      "omop_concept_id": "3012234",
+      "omop_concept_name": "Amdinocillin [Susceptibility]",
+      "reasoning": "Amdinocillin bcs TEST_NAME mesillin (Finnish truncation of mesillinaami/mecillinam) ; [Susceptibility] bcs antibiotic susceptibility naming without unit/values ; no specimen or method stated in the code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5431,
+      "omop_concept_id": "40763814",
+      "omop_concept_name": "Methylphenidate [Presence] in Specimen",
+      "reasoning": "Methylphenidate bcs TEST_NAME metyylifenidaatti ; [Presence] bcs pos_neg_p NEG 89% ; in Specimen bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011069",
+          "reason": "Methylphenidate [Presence] in Urine (9,700 records) if unprefixed drug screen results come from urine"
+        }
+      ]
+    },
+    {
+      "row_id": 5432,
+      "omop_concept_id": "3008832",
+      "omop_concept_name": "Norclozapine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Norclozapine bcs TEST_NAME -desmetyyliklotsapiini ; [Moles/volume] bcs UNIT nmol/l and values 262-1594 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5433,
+      "omop_concept_id": "3008832",
+      "omop_concept_name": "Norclozapine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Norclozapine bcs LongName S -Desmetyyliklotsapiini ; [Moles/volume] bcs UNIT nmol/l and values 356-1634 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5434,
+      "omop_concept_id": "3008832",
+      "omop_concept_name": "Norclozapine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Norclozapine bcs LongName S -Desmetyyliklotsapiini ; [Moles/volume] bcs UNIT umol/l and values 0.3-1.5 matching target_unit nmol/L ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5435,
+      "omop_concept_id": "3008832",
+      "omop_concept_name": "Norclozapine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Norclozapine bcs LongName S -Desmetyyliklotsapiini ; [Moles/volume] bcs BELOW 33% censoring and Finnish SI unit convention ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3012984",
+          "reason": "Norclozapine [Mass/volume] in Serum or Plasma if reported in ug/L instead of molar units (no unit or values in row)"
+        }
+      ]
+    },
+    {
+      "row_id": 5436,
+      "omop_concept_id": "3009410",
+      "omop_concept_name": "PHENobarbital [Moles/volume] in Serum or Plasma",
+      "reasoning": "PHENobarbital bcs LongName S -Fenobarbitaali ; [Moles/volume] bcs UNIT umol/l ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5437,
+      "omop_concept_id": "3019779",
+      "omop_concept_name": "Phenytoin [Moles/volume] in Serum or Plasma",
+      "reasoning": "Phenytoin bcs LongName S -Fenytoiini ; [Moles/volume] bcs UNIT umol/l, values 16-78 and reference_ranges [40,80] ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5438,
+      "omop_concept_id": "3019779",
+      "omop_concept_name": "Phenytoin [Moles/volume] in Serum or Plasma",
+      "reasoning": "Phenytoin bcs LongName S -Fenytoiini ; [Moles/volume] bcs reference_ranges AF[40,80] (umol/L therapeutic range) ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5439,
+      "omop_concept_id": "3009264",
+      "omop_concept_name": "Phenytoin Free [Moles/volume] in Serum or Plasma",
+      "reasoning": "Phenytoin Free bcs LongName S -Fenytoiini, vapaa ; [Moles/volume] bcs UNIT umol/l and values 3.1-9.4 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5440,
+      "omop_concept_id": "3009264",
+      "omop_concept_name": "Phenytoin Free [Moles/volume] in Serum or Plasma",
+      "reasoning": "Phenytoin Free bcs LongName S -Fenytoiini, vapaa ; [Moles/volume] bcs pos_neg_p BELOW 78% confirming quantitative and Finnish SI unit convention ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005893",
+          "reason": "Phenytoin Free [Mass/volume] in Serum or Plasma if reported in mg/L instead of umol/l (no unit or values in row)"
+        }
+      ]
+    },
+    {
+      "row_id": 5441,
+      "omop_concept_id": "3022813",
+      "omop_concept_name": "Phenylalanine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Phenylalanine bcs TEST_NAME -fenyylialaniini ; [Moles/volume] bcs UNIT mmol/l, values 0.054-0.088 and reference_ranges [0.04,0.09] ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5442,
+      "omop_concept_id": "36031415",
+      "omop_concept_name": "Gliadin IgE Ab [Units/volume] in Serum",
+      "reasoning": "Gliadin IgE Ab bcs TEST_NAME -gliadie ; [Units/volume] bcs UNIT u/ml and values 0-0.26 matching kU/L ImmunoCAP IgE ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5443,
+      "omop_concept_id": "36031415",
+      "omop_concept_name": "Gliadin IgE Ab [Units/volume] in Serum",
+      "reasoning": "Gliadin IgE Ab bcs TEST_NAME -gliadie ; [Units/volume] bcs numeric values (value_missing_p 6.78, deciles all 0) ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5444,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs TEST_NAME -keliakia without naming a single antibody ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870586",
+          "reason": "Tissue transglutaminase IgA + Gliadin peptides IgA and IgG panel - Serum if the local s-keliakia panel specifically bundles tTG IgA and DGP IgA/IgG"
+        },
+        {
+          "omop_concept_id": "4310351",
+          "reason": "Celiac disease screen (SNOMED, 83,730 records) if a generic celiac screen concept is preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 5445,
+      "omop_concept_id": "3016426",
+      "omop_concept_name": "Methylmalonate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Methylmalonate bcs LongName S -Metyylimalonaatti ; [Moles/volume] bcs UNIT nmol/l, values 129-608 and reference_ranges [50,300] ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5446,
+      "omop_concept_id": "3017115",
+      "omop_concept_name": "Methotrexate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Methotrexate bcs LongName S -Metotreksaatti ; [Moles/volume] bcs UNIT umol/l and values 0.09-6.8 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5447,
+      "omop_concept_id": "3017115",
+      "omop_concept_name": "Methotrexate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Methotrexate bcs LongName S -Metotreksaatti ; [Moles/volume] bcs pos_neg_p BELOW 53% confirming quantitative and Finnish SI unit convention ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004187",
+          "reason": "Methotrexate [Mass/volume] in Serum or Plasma if reported in mg/L instead of umol/l (no unit or values in row)"
+        }
+      ]
+    },
+    {
+      "row_id": 5448,
+      "omop_concept_id": "3018851",
+      "omop_concept_name": "Theophylline [Moles/volume] in Serum or Plasma",
+      "reasoning": "Theophylline bcs LongName S -Teofylliini ; [Moles/volume] bcs UNIT umol/l, values 20-84 and reference_ranges [25,100] ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5449,
+      "omop_concept_id": "3018851",
+      "omop_concept_name": "Theophylline [Moles/volume] in Serum or Plasma",
+      "reasoning": "Theophylline bcs LongName S -Teofylliini ; [Moles/volume] bcs values 12-87 and reference_ranges AF[50,100] AM[55,110] matching umol/l ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5450,
+      "omop_concept_id": "3004959",
+      "omop_concept_name": "Base excess in Arterial cord blood by calculation",
+      "reasoning": "Base excess bcs TEST_NAME -be with negative values -8.1 to -0.9 ; [Moles/volume] bcs UNIT mmol/l ; in Arterial cord blood bcs prefix ua- (Umbilical artery blood) ; by calculation bcs standard LOINC representation for arterial cord BE",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5451,
+      "omop_concept_id": "3004959",
+      "omop_concept_name": "Base excess in Arterial cord blood by calculation",
+      "reasoning": "Base excess bcs TEST_NAME -be with values -8.5 to 1.5 ; [Moles/volume] bcs UNIT mmol/l ; in Arterial cord blood bcs prefix ua- (Umbilical artery blood) ; by calculation bcs standard LOINC representation for arterial cord BE",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5452,
+      "omop_concept_id": "1092449",
+      "omop_concept_name": "Base excess in Venous cord blood",
+      "reasoning": "Base excess bcs TEST_NAME -be with values -7.8 to -1 ; [Moles/volume] bcs magnitude -7.8 to -1 in mmol/l ; in Venous cord blood bcs prefix uv- (Umbilical venous blood) ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3007435",
+          "reason": "Base excess in Venous cord blood by calculation (114,250 records) as blood gas base excess is calculated and this is the commonly used LOINC concept"
+        }
+      ]
+    },
+    {
+      "row_id": 5453,
+      "omop_concept_id": "1616922",
+      "omop_concept_name": "Base excess in Central venous blood by calculation",
+      "reasoning": "Base excess bcs TEST_NAME -be with values -4.1 to 4.9 and reference_ranges [-2.5,2.5] ; [Moles/volume] bcs UNIT mmol/l ; in Central venous blood bcs Finnish prefix zb- (keskuslaskimoveri) ; by calculation bcs only LOINC central venous BE candidate",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5454,
+      "omop_concept_id": "1616922",
+      "omop_concept_name": "Base excess in Central venous blood by calculation",
+      "reasoning": "Base excess bcs TEST_NAME -be ; [Moles/volume] bcs Finnish SI reporting in mmol/l ; in Central venous blood bcs Finnish prefix zb- (keskuslaskimoveri) ; by calculation bcs only LOINC central venous BE candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002032",
+          "reason": "Base excess in Venous blood by calculation if a broader venous concept is preferred over central venous"
+        }
+      ]
+    }
+  ],
+  "reflection": "Of the 47 rows in group 119, 35 could be mapped (drugs, metabolites, gliadin IgE, celiac panel, RBC phenotyping, mecillinam susceptibility, and base excess variants) and 12 were left unmapped. All 11 phosphatidylethanol rows (5414-5418, 5423-5428) were left unmapped because Finnish labs measure PEth in umol/L ([Moles/volume], reference 0-0.3), whereas LOINC/OMOP only offered 44816559 (Phosphatidylethanol [Mass/volume] in Blood, target_unit ug/L); mapping molar values to a mass-concentration target would introduce a ~700x unit mismatch. Row 5413 (b-elinkim) could not be mapped because it appears to be an unidentifiable local blood panel ('kimppu') with no matching candidate. Gaps in the candidate list also affected 5409 (b-6-metyyli-merkaptopuriini in pmol/02ml, forced onto RBC [Entitic substance] 3029161 at low certainty) and 5410 (b-asyykar, no plain in Blood LOINC candidate, mapped to DBS 3051833 at low certainty). For 5453-5454 (zb-be), the earlier guess missed the Finnish zB- prefix (keskuslaskimoveri, Central venous blood) and guessed Venous blood, while the pooled candidate list still contained the exact concept 1616922."
+}

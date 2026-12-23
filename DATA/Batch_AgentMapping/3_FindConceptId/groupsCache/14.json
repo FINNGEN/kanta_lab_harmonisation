@@ -1,0 +1,669 @@
+{
+  "rows": [
+    {
+      "row_id": 618,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "selvtyö is an administrative investigation/clarification work code (selvitystyö), not a laboratory analyte measurement, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 619,
+      "omop_concept_id": "3044039",
+      "omop_concept_name": "Cell count panel - Body fluid",
+      "reasoning": "Cell count panel bcs solut with no unit and value_missing_p 100 indicates a cell count bundle ; in Body fluid bcs no specimen prefix is stated in -solut",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4241221",
+          "reason": "SNOMED equivalent Cell count, body fluid, though LOINC is preferred"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix is stated in -solut, so Body fluid is inferred"
+        }
+      ]
+    },
+    {
+      "row_id": 620,
+      "omop_concept_id": "3023487",
+      "omop_concept_name": "Leukocytes [#/volume] in Peritoneal fluid",
+      "reasoning": "Leukocytes bcs numeric ascitic fluid solut counts in clinical practice represent leukocytes ; [#/volume] bcs UNIT e6/l and values 64-1350 ; in Peritoneal fluid bcs prefix as- (Ascitic fluid)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43054874",
+          "reason": "Cells [#/volume] in Body fluid matches solut literally without narrowing to leukocytes, though specimen is broader"
+        }
+      ]
+    },
+    {
+      "row_id": 621,
+      "omop_concept_id": "3044007",
+      "omop_concept_name": "Cell count panel - Peritoneal fluid",
+      "reasoning": "Cell count panel bcs LongName As-Solut with no unit and value_missing_p 99.19 ; in Peritoneal fluid bcs prefix as- (Ascitic fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 622,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-solusäi refers to blood cell preservation/storage (solusäilytys), an administrative/handling code rather than a laboratory measurement",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 623,
+      "omop_concept_id": "43054874",
+      "omop_concept_name": "Cells [#/volume] in Body fluid",
+      "reasoning": "Cells bcs analyte_meaning Solut ; [#/volume] bcs UNIT e6/l and values 92-917 ; in Body fluid bcs candidate list lacks a methodless Cells or Nucleated cells [#/volume] in Bronchoalveolar lavage for bl- (Bronchoalveolar lavage)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40758914",
+          "reason": "Nucleated cells [#/volume] in Body fluid is also broader in specimen and higher in record_count"
+        },
+        {
+          "omop_concept_id": "1989460",
+          "reason": "Leukocytes [#/volume] in Bronchoalveolar lavage by Manual count matches the BAL specimen but adds an unstated method and narrows Cells to Leukocytes"
+        },
+        {
+          "omop_concept_id": "3028949",
+          "reason": "Nucleated cells [#/volume] in Bronchial specimen by Manual count is close in specimen but adds Manual count"
+        }
+      ]
+    },
+    {
+      "row_id": 624,
+      "omop_concept_id": "21495030",
+      "omop_concept_name": "Cell count and Differential panel - Dialysis fluid",
+      "reasoning": "Cell count and Differential panel bcs LongName Di-Solut with no unit and value_missing_p 100 (and plain Cell count panel - Dialysis fluid is absent from candidates) ; in Dialysis fluid bcs prefix di- (Dialysis fluid)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044039",
+          "reason": "Cell count panel - Body fluid avoids adding Differential, which is not explicitly stated in Di-Solut, at the cost of a broader specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 625,
+      "omop_concept_id": "3044290",
+      "omop_concept_name": "Cell count panel - Cerebral spinal fluid",
+      "reasoning": "Cell count panel bcs LongName Li-Solut with no unit and value_missing_p 100 ; in Cerebral spinal fluid bcs prefix li- (Cerebrospinal fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 626,
+      "omop_concept_id": "3044290",
+      "omop_concept_name": "Cell count panel - Cerebral spinal fluid",
+      "reasoning": "Cell count panel bcs solut with no unit and value_missing_p 100 ; in Cerebral spinal fluid bcs prefix li- (Cerebrospinal fluid) ; 1.putki (1st tube) qualifier is not represented in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The 1st tube (1.putki) collection qualifier is lost in this mapping"
+        }
+      ]
+    },
+    {
+      "row_id": 627,
+      "omop_concept_id": "3044290",
+      "omop_concept_name": "Cell count panel - Cerebral spinal fluid",
+      "reasoning": "Cell count panel bcs solut with no unit and value_missing_p 100 ; in Cerebral spinal fluid bcs prefix li- (Cerebrospinal fluid) ; 3.putki (3rd tube) qualifier is not represented in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The 3rd tube (3.putki) collection qualifier is lost in this mapping"
+        }
+      ]
+    },
+    {
+      "row_id": 628,
+      "omop_concept_id": "3027572",
+      "omop_concept_name": "Xanthochromia [Presence] of Cerebral spinal fluid Qualitative",
+      "reasoning": "Xanthochromia bcs LongName Li-Spektri (320-640 nm) measures CSF xanthochromia ; [Presence] Qualitative bcs no unit and value_missing_p 100 ; of Cerebral spinal fluid bcs prefix li- (Cerebrospinal fluid)",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "43533387",
+          "reason": "Sample icteric [Presence] of Cerebral spinal fluid Qualitative by Spectrophotometry specifies Spectrophotometry, though it refers to sample icterus rather than xanthochromia"
+        }
+      ]
+    },
+    {
+      "row_id": 629,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "li-säilyt refers to CSF sample storage/preservation (säilytys), an administrative/handling code rather than a laboratory measurement",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 630,
+      "omop_concept_id": "3045524",
+      "omop_concept_name": "Bilirubin direct and total panel [Mass/volume] - Serum or Plasma",
+      "reasoning": "Bilirubin direct and total panel bcs plural p-bilit with no unit and value_missing_p 100 ; [Mass/volume] bcs only available LOINC direct and total panel property in candidates ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024128",
+          "reason": "Bilirubin.total [Mass/volume] in Serum or Plasma if p-bilit were a single bilirubin measurement rather than the direct+total panel"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "LongName is absent to confirm panel scope, and the LOINC panel specifies [Mass/volume] rather than SI [Moles/volume]"
+        }
+      ]
+    },
+    {
+      "row_id": 631,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs kre in p-seulkre ; [Moles/volume] bcs Finnish clinical chemistry reports creatinine in umol/l (no unit or values in row) ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235076",
+          "reason": "Creatinine [Moles/volume] in Serum, Plasma or Blood if screening creatinine (seulkre) includes whole-blood point-of-care testing"
+        }
+      ]
+    },
+    {
+      "row_id": 632,
+      "omop_concept_id": "42870529",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma by Direct assay",
+      "reasoning": "Cholesterol in LDL bcs ldl in p-sldl ; [Moles/volume] bcs UNIT mmol/l, values 1.5-4.1, and ref range [0,3] ; in Serum or Plasma bcs prefix p- (Plasma) ; by Direct assay bcs s in sldl (suora LDL)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 633,
+      "omop_concept_id": "42870529",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma by Direct assay",
+      "reasoning": "Cholesterol in LDL bcs ldl in p-sldl ; [Moles/volume] bcs ref range AF[0,3] AM[0,3] (mmol/l) ; in Serum or Plasma bcs prefix p- (Plasma) ; by Direct assay bcs s in sldl (suora LDL)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 634,
+      "omop_concept_id": "3029856",
+      "omop_concept_name": "Leukocytes [#/volume] in Peritoneal dialysis fluid",
+      "reasoning": "Leukocytes bcs numeric peritoneal dialysis fluid solut counts report leukocyte count ; [#/volume] bcs UNIT e6/l and values 14-2905 ; in Peritoneal dialysis fluid bcs prefix pd- (Peritoneal dialysis fluid)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43054874",
+          "reason": "Cells [#/volume] in Body fluid matches solut literally without narrowing to leukocytes, though specimen is broader"
+        }
+      ]
+    },
+    {
+      "row_id": 635,
+      "omop_concept_id": "40763641",
+      "omop_concept_name": "Cell count and Differential panel - Peritoneal dialysis fluid",
+      "reasoning": "Cell count and Differential panel bcs LongName Pd-Solut with no unit and value_missing_p 100 (and plain Cell count panel - Peritoneal dialysis fluid is absent from candidates) ; in Peritoneal dialysis fluid bcs prefix pd- (Peritoneal dialysis fluid)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044039",
+          "reason": "Cell count panel - Body fluid avoids adding Differential, at the cost of a broader specimen"
+        },
+        {
+          "omop_concept_id": "4133662",
+          "reason": "SNOMED Peritoneal dialysis fluid cell count matches without adding Differential, though LOINC is preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 636,
+      "omop_concept_id": "3023199",
+      "omop_concept_name": "Leukocytes [#/volume] in Pleural fluid",
+      "reasoning": "Leukocytes bcs numeric pleural fluid solut counts report leukocyte count ; [#/volume] bcs UNIT e6/l and values 125-3701 ; in Pleural fluid bcs prefix pf- (Pleural fluid)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43054874",
+          "reason": "Cells [#/volume] in Body fluid matches solut literally without narrowing to leukocytes, though specimen is broader"
+        }
+      ]
+    },
+    {
+      "row_id": 637,
+      "omop_concept_id": "3045788",
+      "omop_concept_name": "Cell count panel - Pleural fluid",
+      "reasoning": "Cell count panel bcs LongName Pf-Solut with no unit and value_missing_p 99.86 ; in Pleural fluid bcs prefix pf- (Pleural fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 638,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-selvit refers to patient clarification/investigation work (selvitystyö), an administrative code rather than a laboratory measurement",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 639,
+      "omop_concept_id": "745527",
+      "omop_concept_name": "Oncology (prostate), analysis of circulating plasma proteins (tPSA, fPSA, KLK2, PSP94, and GDF15), germline polygenic risk score (60 variants), clinical information (age, family history of prostate cancer, prior negative prostate biopsy), algorithm rep...",
+      "reasoning": "Stockholm3 prostate cancer risk test bcs sthlm3 in pt-sthlm3 matches the 5 plasma proteins (tPSA, fPSA, KLK2, PSP94, GDF15), polygenic risk score, and clinical information in CPT4 745527 ; no LOINC candidate exists for Stockholm3",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate 745527 is a CPT4 procedure/algorithm code rather than a LOINC Measurement, and pos_neg_p shows POS 8%, NEG 11%"
+        }
+      ]
+    },
+    {
+      "row_id": 640,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-säil refers to sample storage/preservation (säilytys), an administrative/handling code rather than a laboratory measurement",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 641,
+      "omop_concept_id": "3014568",
+      "omop_concept_name": "SCL-70 extractable nuclear Ab [Presence] in Serum",
+      "reasoning": "SCL-70 extractable nuclear Ab bcs scl in s-scl-t ; [Presence] bcs no unit and value_missing_p 100 ; in Serum bcs prefix s- (Serum)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3043685",
+          "reason": "SCL-70 extractable nuclear Ab [Titer] in Serum by Immune diffusion (ID) if -t stands for titer, though ID method is not stated"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "The -t suffix in s-scl-t is ambiguous (could mean titer, test, or truncated Scl-70)"
+        }
+      ]
+    },
+    {
+      "row_id": 642,
+      "omop_concept_id": "44816654",
+      "omop_concept_name": "Soluble fms-like tyrosine kinase-1 [Mass/volume] in Serum",
+      "reasoning": "Soluble fms-like tyrosine kinase-1 bcs sflt-1 in s-sflt-1 ; [Mass/volume] bcs UNIT ng/l and values 1290-9201 ; in Serum bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 643,
+      "omop_concept_id": "42870529",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma by Direct assay",
+      "reasoning": "Cholesterol in LDL bcs ldl in s-sldl ; [Moles/volume] bcs UNIT mmol/l, values 1.7-4.2, and ref range AF[1.7,4.7] ; in Serum or Plasma bcs prefix s- (Serum) ; by Direct assay bcs s in sldl (suora LDL)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 644,
+      "omop_concept_id": "42870529",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma by Direct assay",
+      "reasoning": "Cholesterol in LDL bcs ldl in s-sldl ; [Moles/volume] bcs Finnish clinical chemistry reports LDL cholesterol in mmol/l (no unit or values in row) ; in Serum or Plasma bcs prefix s- (Serum) ; by Direct assay bcs s in sldl (suora LDL)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 645,
+      "omop_concept_id": "3020013",
+      "omop_concept_name": "Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.intestinal bcs suoli (intestine) in s-suoli ; [Enzymatic activity/volume] bcs UNIT u/l and values 0-20.1 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 646,
+      "omop_concept_id": "3020013",
+      "omop_concept_name": "Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.intestinal bcs suolist (suolisto, intestine) in s-suolist ; [Enzymatic activity/volume] bcs UNIT u/l and values 2-28 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 647,
+      "omop_concept_id": "3044039",
+      "omop_concept_name": "Cell count panel - Body fluid",
+      "reasoning": "Cell count panel bcs analyte_meaning Solut with no unit and value_missing_p 100 ; in Body fluid bcs prefix se- (Secretion)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 648,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "suld in sp-suld (Sperm / semen) cannot be identified from the code or row evidence, and no semen-related concepts are present in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 649,
+      "omop_concept_id": "1175825",
+      "omop_concept_name": "Sexually transmitted pathogens panel - Specimen by NAA with probe detection",
+      "reasoning": "Sexually transmitted pathogens panel bcs sukup.tau1 (sukupuolitaudit, STI panel 1) with no unit and value_missing_p 100 ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs closest general STI panel in target candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "646145",
+          "reason": "Sexually transmitted blood borne infections panel - Serum by Immunoassay (in_target FALSE) if sukup.tau1 represents a blood-borne serology panel rather than NAA"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Exact pathogens, specimen, and method (NAA vs serology) of local panel sukup.tau1 are unstated"
+        }
+      ]
+    },
+    {
+      "row_id": 650,
+      "omop_concept_id": "1175825",
+      "omop_concept_name": "Sexually transmitted pathogens panel - Specimen by NAA with probe detection",
+      "reasoning": "Sexually transmitted pathogens panel bcs sukup1 (sukupuolitaudit 1, STI panel 1) with no unit and value_missing_p 100 ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs closest general STI panel in target candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "646145",
+          "reason": "Sexually transmitted blood borne infections panel - Serum by Immunoassay (in_target FALSE) if sukup1 represents a blood-borne serology panel rather than NAA"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Exact pathogens, specimen, and method (NAA vs serology) of local panel sukup1 are unstated"
+        }
+      ]
+    },
+    {
+      "row_id": 651,
+      "omop_concept_id": "1175825",
+      "omop_concept_name": "Sexually transmitted pathogens panel - Specimen by NAA with probe detection",
+      "reasoning": "Sexually transmitted pathogens panel bcs sukup2 (sukupuolitaudit 2, STI panel 2) with no unit and value_missing_p 100 ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs closest general STI panel in target candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "646145",
+          "reason": "Sexually transmitted blood borne infections panel - Serum by Immunoassay (in_target FALSE) if sukup2 represents a blood-borne serology panel rather than NAA"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Exact pathogens, specimen, and method (NAA vs serology) of local panel sukup2 are unstated"
+        }
+      ]
+    },
+    {
+      "row_id": 652,
+      "omop_concept_id": "3021253",
+      "omop_concept_name": "Trimethoprim+Sulfamethoxazole [Susceptibility]",
+      "reasoning": "Trimethoprim+Sulfamethoxazole bcs sul-trim ; [Susceptibility] bcs antimicrobial combination susceptibility code with no unit and value_missing_p 100 ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 653,
+      "omop_concept_id": "3021253",
+      "omop_concept_name": "Trimethoprim+Sulfamethoxazole [Susceptibility]",
+      "reasoning": "Trimethoprim+Sulfamethoxazole bcs sul/trim ; [Susceptibility] bcs antimicrobial combination susceptibility code with no unit and value_missing_p 100 ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 654,
+      "omop_concept_id": "3020013",
+      "omop_concept_name": "Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.intestinal bcs suolis-is (suolisto-AFOS isoenzyme, suffix_meaning Isoenzymes) ; [Enzymatic activity/volume] bcs UNIT u/l, values 2-29, and ref ranges AF[,12] AM[,12] ; in Serum or Plasma bcs no specimen stated in code, standard for ALP isoenzymes",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 655,
+      "omop_concept_id": "3044539",
+      "omop_concept_name": "Alkaline phosphatase.intestinal [Presence] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.intestinal bcs suolis-is (suolisto-AFOS isoenzyme, suffix_meaning Isoenzymes) ; [Presence] bcs pos_neg_p NEG 90% and value_missing_p 95.11 ; in Serum or Plasma bcs no specimen stated in code, standard for ALP isoenzymes",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 656,
+      "omop_concept_id": "3000475",
+      "omop_concept_name": "Leukocytes [#/volume] in Synovial fluid",
+      "reasoning": "Leukocytes bcs numeric synovial fluid solut counts report leukocyte count ; [#/volume] bcs UNIT e6/l, values 100-31020, and ref range AF[0,200] AM[0,200] ; in Synovial fluid bcs prefix sy- (Synovial fluid)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43054874",
+          "reason": "Cells [#/volume] in Body fluid matches solut literally without narrowing to leukocytes, though specimen is broader and target_unit is 10*9/L"
+        }
+      ]
+    },
+    {
+      "row_id": 657,
+      "omop_concept_id": "3044941",
+      "omop_concept_name": "Cell count panel - Synovial fluid",
+      "reasoning": "Cell count panel bcs LongName Sy-Solut with no unit and value_missing_p 96.31 (majority of records are the panel order) ; in Synovial fluid bcs prefix sy- (Synovial fluid)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000475",
+          "reason": "Leukocytes [#/volume] in Synovial fluid matches the 3.69% of records in this row that carry numeric values 90-18340 and ref range [0,200] without a unit"
+        }
+      ]
+    },
+    {
+      "row_id": 658,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs u-seul.hy (urine screening, pos_neg_p POS 19% NEG 19%, value_missing_p 100) ; in Urine bcs prefix u- (Urine)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029361",
+          "reason": "Urinalysis dipstick panel - Urine by Automated test strip if .hy indicates an automated reader, though not stated"
+        },
+        {
+          "omop_concept_id": "3036941",
+          "reason": "Urinalysis complete panel - Urine if u-seul.hy includes microscopy/reflex sediment"
+        }
+      ]
+    },
+    {
+      "row_id": 659,
+      "omop_concept_id": "3009508",
+      "omop_concept_name": "Creatinine [Moles/volume] in Urine",
+      "reasoning": "Creatinine bcs kr in u-seulakr (urine screening creatinine) ; [Moles/volume] bcs Finnish clinical chemistry reports urine creatinine in mmol/l (no unit or values in row) ; in Urine bcs prefix u- (Urine)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 660,
+      "omop_concept_id": "3022113",
+      "omop_concept_name": "Urinalysis microscopic panel - Urine sediment",
+      "reasoning": "Urinalysis microscopic panel bcs u-solu (urine cells panel) with no unit and value_missing_p 100 ; in Urine sediment bcs prefix u- (Urine)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761535",
+          "reason": "Cells panel - Urine sediment matches solu literally, though has 0 record_count"
+        },
+        {
+          "omop_concept_id": "4014489",
+          "reason": "SNOMED Cell count, urine, though LOINC is preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 661,
+      "omop_concept_id": "3022113",
+      "omop_concept_name": "Urinalysis microscopic panel - Urine sediment",
+      "reasoning": "Urinalysis microscopic panel bcs u-solu. (urine cells panel) with no unit and value_missing_p 99.97 ; in Urine sediment bcs prefix u- (Urine)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761535",
+          "reason": "Cells panel - Urine sediment matches solu literally, though has 0 record_count"
+        },
+        {
+          "omop_concept_id": "4014489",
+          "reason": "SNOMED Cell count, urine, though LOINC is preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 662,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "u-solut with UNIT e6/l, values 0.2-7.8, and ref range [,10] represents a quantitative cell concentration in urine (Cells [#/volume] in Urine), which is absent from the candidate list; urine [#/volume] candidates only cover specific cell types (erythrocytes, epithelial cells, bacteria) and Cells [#/volume] in Body fluid has the wrong specimen",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 663,
+      "omop_concept_id": "3022113",
+      "omop_concept_name": "Urinalysis microscopic panel - Urine sediment",
+      "reasoning": "Urinalysis microscopic panel bcs LongName U -Solut with no unit and value_missing_p 99.98 ; in Urine sediment bcs prefix u- (Urine)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761535",
+          "reason": "Cells panel - Urine sediment matches Solut literally, though has 0 record_count"
+        },
+        {
+          "omop_concept_id": "4014489",
+          "reason": "SNOMED Cell count, urine, though LOINC is preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 664,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "u-solut,muut represents other cells in urine (Cells.other [Presence] in Urine), which is absent from the candidate list; Epithelial cells.non-squamous [Presence] in Urine is narrower than general other cells",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 665,
+      "omop_concept_id": "3022113",
+      "omop_concept_name": "Urinalysis microscopic panel - Urine sediment",
+      "reasoning": "Urinalysis microscopic panel bcs u-solut. with no unit and value_missing_p 100 ; in Urine sediment bcs prefix u- (Urine)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761535",
+          "reason": "Cells panel - Urine sediment matches solut literally, though has 0 record_count"
+        },
+        {
+          "omop_concept_id": "4014489",
+          "reason": "SNOMED Cell count, urine, though LOINC is preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 666,
+      "omop_concept_id": "3022113",
+      "omop_concept_name": "Urinalysis microscopic panel - Urine sediment",
+      "reasoning": "Urinalysis microscopic panel bcs u-solutla (U-Solut panel with la suffix) with no unit and value_missing_p 100 ; in Urine sediment bcs prefix u- (Urine)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761535",
+          "reason": "Cells panel - Urine sediment matches solut literally, though has 0 record_count"
+        },
+        {
+          "omop_concept_id": "3036941",
+          "reason": "Urinalysis complete panel - Urine if la means laajennettu (extended)"
+        }
+      ]
+    },
+    {
+      "row_id": 667,
+      "omop_concept_id": "3022113",
+      "omop_concept_name": "Urinalysis microscopic panel - Urine sediment",
+      "reasoning": "Urinalysis microscopic panel bcs u-soluttykslab (U-Solut performed at Tykslab) with no unit and value_missing_p 100 ; in Urine sediment bcs prefix u- (Urine)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761535",
+          "reason": "Cells panel - Urine sediment matches solut literally, though has 0 record_count"
+        }
+      ]
+    },
+    {
+      "row_id": 668,
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs suht in u-suht-hy and ref range [1,1.03] ; of Urine bcs prefix u- (Urine) ; by Test strip bcs all 9 deciles 1.01-1.025 are strictly quantized in 0.005 increments",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033543",
+          "reason": "Specific gravity of Urine if method is not inferred from the 0.005 decile increments alone"
+        },
+        {
+          "omop_concept_id": "3039919",
+          "reason": "Specific gravity of Urine by Automated test strip if the test strips were read automatically"
+        }
+      ]
+    },
+    {
+      "row_id": 669,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs suhti. (suhteellinen tiheys) and values 1.009-1.025 ; of Urine bcs prefix u- (Urine) ; no method bcs 0.001 resolution excludes test strip and exact method (refractometry vs automated) is unstated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 670,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs suhtih (suhteellinen tiheys), UNIT kg/l, values 1.01-1.025, and ref ranges [1,1.03] ; of Urine bcs prefix u- (Urine) ; no method bcs 0.001 resolution (1.013, 1.018, 1.022) excludes test strip and exact method is unstated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 671,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs suhtih (suhteellinen tiheys) and ref ranges AF[1.01,1.02] AM[1.01,1.03] ; of Urine bcs prefix u- (Urine) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 672,
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs suhtih (suhteellinen tiheys) and values 1.01-1.025 ; of Urine bcs prefix u- (Urine) ; by Test strip bcs -o suffix (semi-quantitative dipstick) and deciles strictly quantized in 0.005 increments",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 673,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs suhtihu (suhteellinen tiheys) ; of Urine bcs prefix u- (Urine) ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 674,
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs suhtiv (suhteellinen tiheys) and values 1.01-1.025 ; of Urine bcs prefix u- (Urine) ; by Test strip bcs all 9 deciles 1.01-1.025 are strictly quantized in 0.005 increments",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033543",
+          "reason": "Specific gravity of Urine if method is not inferred from the 0.005 decile increments alone"
+        },
+        {
+          "omop_concept_id": "3039919",
+          "reason": "Specific gravity of Urine by Automated test strip if the test strips were read automatically"
+        }
+      ]
+    }
+  ],
+  "reflection": "Group 14 contained 57 rows spanning body fluid cell counts (`-solut`), urine specific gravity (`u-suhtih*`), direct LDL cholesterol (`*-sldl`), intestinal ALP (`s-suoli*`, `suolis-is`), trimethoprim-sulfamethoxazole susceptibility, STI panels, Stockholm3 (`pt-sthlm3`), and administrative/non-analyte codes. 50 rows were mapped and 7 were left unmapped: 4 administrative/storage codes (`-selvtyö`, `b-solusäi`, `li-säilyt`, `pt-selvit`, `pt-säil` — actually 5 administrative codes), 1 unidentifiable semen code (`sp-suld`), and 2 urine cell rows missing exact candidates (`u-solut` with `e6/l` needing `Cells [#/volume] in Urine`, and `u-solut,muut` needing `Cells.other [Presence] in Urine`). Candidate gaps also affected `bl-solut` (no methodless `Cells` or `Nucleated cells [#/volume] in Bronchoalveolar lavage`), `di-solut` and `pd-solut` empty rows (no plain `Cell count panel` without differential), and `u-solu*` empty rows (no LOINC `Cell count panel - Urine`). Note that `p-sldl` and `s-sldl` (`suora LDL`) were correctly recognized as direct LDL cholesterol (`42870529`) via the `[0,3]` and `[1.7,4.7]` mmol/L reference ranges, and `pt-sthlm3` matched CPT4 `745527` (whose `omop_concept_name` in the table is truncated with `...`, which should be supplied untruncated in the candidate table). Also, row 655 (`suolis-is` with `NEG 90%`) shows the importance of `pos_neg_p` for flipping a normally quantitative enzyme code to `[Presence]`, and rows 668/672/674 vs 669/670 illustrate how 0.005 vs 0.001 decile quantization distinguishes test-strip urine specific gravity from refractometry/automated SG."
+}

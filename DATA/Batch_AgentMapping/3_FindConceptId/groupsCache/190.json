@@ -1,0 +1,524 @@
+{
+  "rows": [
+    {
+      "row_id": 8277,
+      "omop_concept_id": "3025987",
+      "omop_concept_name": "Albumin [Presence] in Urine",
+      "reasoning": "Albumin bcs albumiini ; [Presence] bcs osoitus and UNIT estimate with all-zero deciles ; in Urine bcs virtsa",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8278,
+      "omop_concept_id": "3025987",
+      "omop_concept_name": "Albumin [Presence] in Urine",
+      "reasoning": "Albumin bcs albumiini ; [Presence] bcs osoitus and POS 66% plus NEG 26% (92%) with ordinal 1-2 deciles ; in Urine bcs virtsa",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8279,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs bakt.vilj. and POS/NEG text ; in Urine bcs virtsasta ; by Culture bcs vilj.",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8280,
+      "omop_concept_id": "36304419",
+      "omop_concept_name": "Bacteria [Presence] in Urine",
+      "reasoning": "Bacteria bcs bakteerit ; [Presence] bcs value_missing_p 100 and NEG 67% ; in Urine bcs virtsa",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8281,
+      "omop_concept_id": "3032172",
+      "omop_concept_name": "Bacteria [Presence] in Urine by Automated",
+      "reasoning": "Bacteria bcs bakteerit ; [Presence] bcs POS 14% plus NEG 83% (97%) ; in Urine bcs virtsasta ; by Automated bcs partikkelinlaskijalla",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8282,
+      "omop_concept_id": "3032172",
+      "omop_concept_name": "Bacteria [Presence] in Urine by Automated",
+      "reasoning": "Bacteria bcs bakteerit ; [Presence] bcs value_missing_p 100 and NEG 78% ; in Urine bcs virtsasta ; by Automated bcs uf5000 (automated urine flow cytometer, no flow cytometry candidate available vs plain Automated added least method mismatch from code? No, uf5000 is an automated particle analyzer, so by Automated is supported; note flow cytometry concept is absent from candidates and by Automated is used instead of a flow-cytometry-specific concept or no-method concept in the alternative list below).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36304419",
+          "reason": "Plain Bacteria [Presence] in Urine if UF-5000 flow cytometry should not be generalized to Automated"
+        }
+      ]
+    },
+    {
+      "row_id": 8283,
+      "omop_concept_id": "36304419",
+      "omop_concept_name": "Bacteria [Presence] in Urine",
+      "reasoning": "Bacteria bcs bakteerit ; [Presence] bcs POS 18% plus NEG 77% (95%) ; in Urine bcs virtsasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8284,
+      "omop_concept_id": "3007463",
+      "omop_concept_name": "Buprenorphine [Presence] in Urine",
+      "reasoning": "Buprenorphine bcs buprenorfiini ; [Presence] bcs (kval) and NEG 95% ; in Urine bcs virtsasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8285,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epiteelisolut ; [#/volume] bcs UNIT e6/l and deciles 0.3-19.6 with ref range 0-10 ; in Urine bcs virtsa",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8286,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epiteelisolut ; [#/volume] bcs ref range AF[0,10] ; in Urine bcs virtsa",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8287,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epiteelisolut ; [#/volume] bcs UNIT e6/l and deciles 0.1-14.8 with ref range [,10] ; in Urine bcs virtsasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8288,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epiteelisolut ; [#/volume] bcs standard quantitative urine cell count reporting in Finnish labs (evidence_level name) ; in Urine bcs virtsasta",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8289,
+      "omop_concept_id": "36303442",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine by Automated",
+      "reasoning": "Epithelial cells bcs epiteelisolut ; [#/volume] bcs UNIT e6/l and deciles 0.2-8.7 ; in Urine bcs virtsasta ; by Automated bcs partikkelinlaskijalla",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8290,
+      "omop_concept_id": "3002864",
+      "omop_concept_name": "Erythrocytes [#/volume] in Urine by Automated count",
+      "reasoning": "Erythrocytes bcs erytrosyytit ; [#/volume] bcs UNIT e6/l and deciles 3.2-81.6 ; in Urine bcs virtsasta ; by Automated count bcs partikkelinlaskijalla",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8291,
+      "omop_concept_id": "40758478",
+      "omop_concept_name": "Ethyl glucuronide [Presence] in Urine",
+      "reasoning": "Ethyl glucuronide bcs etyyliglukuronidin ; [Presence] bcs osoitus ; in Urine bcs virtsasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8292,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs glukoosi ; [Presence] bcs (kval), value_missing_p 88.97, and POS 11% plus NEG 87% (98%) ; in Urine bcs virtsasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8293,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs glukoosin ; [Presence] bcs osoitus, value_missing_p 84.55, and POS 18% plus NEG 69% (87%) ; in Urine bcs virtsasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8294,
+      "omop_concept_id": "3028300",
+      "omop_concept_name": "Cannabinoids [Presence] in Urine",
+      "reasoning": "Cannabinoids bcs kannabis ; [Presence] bcs (kval) and NEG 92% ; in Urine bcs virtsasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8295,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs ketoaineet ; [Presence] bcs value_missing_p 91.23 and POS 9% plus NEG 75% (84%) ; in Urine bcs virtsasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8296,
+      "omop_concept_id": "40763794",
+      "omop_concept_name": "7-Aminoclonazepam [Presence] in Urine",
+      "reasoning": "7-Aminoclonazepam bcs klonatsepaamin(7acl) ; [Presence] bcs osoitus ; in Urine bcs virtsasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8297,
+      "omop_concept_id": "3016879",
+      "omop_concept_name": "Cocaine [Presence] in Urine",
+      "reasoning": "Cocaine bcs kokaiini ; [Presence] bcs (kval) ; in Urine bcs virtsasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8298,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs leukosyytit ; [Presence] bcs osoitus and POS 25% plus NEG 73% (98%) with ordinal 1-3 deciles ; in Urine bcs virtsasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8299,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs leukosyyttien ; [Presence] bcs osoittaminen and POS 29% plus NEG 52% (81%) ; in Urine bcs virtsasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8300,
+      "omop_concept_id": "3030467",
+      "omop_concept_name": "Casts [#/volume] in Urine by Automated count",
+      "reasoning": "Casts bcs lieriot ; [#/volume] bcs UNIT e6/l and deciles 0-1.12 with ref range 0-1 ; in Urine bcs virtsa ; by Automated count bcs no methodless Casts [#/volume] candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Automated count method is not stated in the code, though it is the only Casts [#/volume] in Urine candidate"
+        }
+      ]
+    },
+    {
+      "row_id": 8301,
+      "omop_concept_id": "3030467",
+      "omop_concept_name": "Casts [#/volume] in Urine by Automated count",
+      "reasoning": "Casts bcs lieriot ; [#/volume] bcs ref range AF[0,1] AM[0,1] ; in Urine bcs virtsa ; by Automated count bcs no methodless Casts [#/volume] candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Automated count method is not stated in the code, though it is the only Casts [#/volume] in Urine candidate"
+        }
+      ]
+    },
+    {
+      "row_id": 8302,
+      "omop_concept_id": "3030467",
+      "omop_concept_name": "Casts [#/volume] in Urine by Automated count",
+      "reasoning": "Casts bcs lieriot ; [#/volume] bcs UNIT e6/l and deciles 0-0.96 with ref range [,1] ; in Urine bcs virtsasta ; by Automated count bcs no methodless Casts [#/volume] candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Automated count method is not stated in the code, though it is the only Casts [#/volume] in Urine candidate"
+        }
+      ]
+    },
+    {
+      "row_id": 8303,
+      "omop_concept_id": "3030467",
+      "omop_concept_name": "Casts [#/volume] in Urine by Automated count",
+      "reasoning": "Casts bcs lieriot ; [#/volume] bcs standard Finnish quantitative urine cast reporting in e6/l (evidence_level name) ; in Urine bcs virtsasta ; by Automated count bcs no methodless Casts [#/volume] candidate available",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36304468",
+          "reason": "Qualitative Casts [Presence] in Urine if this un-united code was reported qualitatively"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Automated count method is not stated in the code and row has no unit or values"
+        }
+      ]
+    },
+    {
+      "row_id": 8304,
+      "omop_concept_id": "3030467",
+      "omop_concept_name": "Casts [#/volume] in Urine by Automated count",
+      "reasoning": "Casts bcs lieriot ; [#/volume] bcs UNIT e6/l and deciles 0-0.7 ; in Urine bcs virtsasta ; by Automated count bcs partikkelinlaskijalla",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8305,
+      "omop_concept_id": "3036180",
+      "omop_concept_name": "Methadone [Presence] in Urine",
+      "reasoning": "Methadone bcs metadoni ; [Presence] bcs (kval) and NEG 100% ; in Urine bcs virtsasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8306,
+      "omop_concept_id": "3014814",
+      "omop_concept_name": "Methamphetamine [Presence] in Urine",
+      "reasoning": "Methamphetamine bcs metamfetamiini ; [Presence] bcs (kval) and NEG 100% ; in Urine bcs virtsasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8307,
+      "omop_concept_id": "3011069",
+      "omop_concept_name": "Methylphenidate [Presence] in Urine",
+      "reasoning": "Methylphenidate bcs metyylifenidaatin ; [Presence] bcs osoitus ; in Urine bcs virtsasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8308,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs nitriitin ; [Presence] bcs osoittaminen and POS 11% plus NEG 76% (87%) ; in Urine bcs virtsasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8309,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs nitriitti ; [Presence] bcs (kval) and POS 10% plus NEG 88% (98%) ; in Urine bcs virtsasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8310,
+      "omop_concept_id": "3027008",
+      "omop_concept_name": "Opiates [Presence] in Urine",
+      "reasoning": "Opiates bcs opiaatit ; [Presence] bcs (kval) and NEG 95% ; in Urine bcs virtsasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8311,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "Osmolality bcs osmolaliteetti, UNIT mosm/kgh2o, and deciles 314-739 ; of Urine bcs virtsasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8312,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs proteiini ; [Presence] bcs (kval), value_missing_p 88.92, and POS 11% plus NEG 87% (98%) ; in Urine bcs virtsasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8313,
+      "omop_concept_id": "40761535",
+      "omop_concept_name": "Cells panel - Urine sediment",
+      "reasoning": "Cells panel bcs solut with no unit and no values ; in Urine sediment bcs virtsa (closest LOINC panel; no Cell count panel - Urine in candidates).",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4014489",
+          "reason": "SNOMED Cell count, urine matches Urine system directly instead of Urine sediment"
+        },
+        {
+          "omop_concept_id": "3029287",
+          "reason": "Urinalysis microscopic panel [#/volume] - Urine by Automated count if automated microscopy panel"
+        }
+      ]
+    },
+    {
+      "row_id": 8314,
+      "omop_concept_id": "40761535",
+      "omop_concept_name": "Cells panel - Urine sediment",
+      "reasoning": "Cells panel bcs solut with no unit and no values ; in Urine sediment bcs virtsasta (closest LOINC panel; no Cell count panel - Urine in candidates).",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4014489",
+          "reason": "SNOMED Cell count, urine matches Urine system directly instead of Urine sediment"
+        },
+        {
+          "omop_concept_id": "3029287",
+          "reason": "Urinalysis microscopic panel [#/volume] - Urine by Automated count if automated microscopy panel"
+        }
+      ]
+    },
+    {
+      "row_id": 8315,
+      "omop_concept_id": "3045284",
+      "omop_concept_name": "traMADol [Presence] in Urine",
+      "reasoning": "traMADol bcs tramadol ; [Presence] bcs (kval) and NEG 91% ; in Urine bcs virtsasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8316,
+      "omop_concept_id": "3025987",
+      "omop_concept_name": "Albumin [Presence] in Urine",
+      "reasoning": "Albumin bcs albumiini ; [Presence] bcs (kval) and NEG 97% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8317,
+      "omop_concept_id": "3025987",
+      "omop_concept_name": "Albumin [Presence] in Urine",
+      "reasoning": "Albumin bcs albumiini ; [Presence] bcs (kval) ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8318,
+      "omop_concept_id": "36203273",
+      "omop_concept_name": "Bacterial identification and susceptibility panel - Isolate",
+      "reasoning": "Bacterial identification and susceptibility panel bcs bakteerintunnistusjaherkkyys ; - Isolate bcs closest LOINC ID+susceptibility panel (u- urine specimen not preserved in candidate panel names).",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4059318",
+          "reason": "SNOMED Microbial identification and susceptibility test avoids specifying Isolate"
+        },
+        {
+          "omop_concept_id": "3020896",
+          "reason": "Bacterial susceptibility panel if susceptibility alone without organism identification"
+        }
+      ]
+    },
+    {
+      "row_id": 8319,
+      "omop_concept_id": "36304419",
+      "omop_concept_name": "Bacteria [Presence] in Urine",
+      "reasoning": "Bacteria bcs bakteerit ; [Presence] bcs lausunt, value_missing_p 100, and NEG 62% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8320,
+      "omop_concept_id": "3007463",
+      "omop_concept_name": "Buprenorphine [Presence] in Urine",
+      "reasoning": "Buprenorphine bcs buprenorfiini ; [Presence] bcs (kval) and POS 3% plus NEG 90% (93%) ; in Urine bcs u- prefix and virtsasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8321,
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs erytrosyytit ; [Presence] bcs (kval) and NEG 82% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8322,
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs erytrosyytit ; [Presence] bcs (kval) and NEG 76% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8323,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs glukoosi ; [Presence] bcs (kval) and NEG 94% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8324,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs glukoosi ; [Presence] bcs (kval) and NEG 94% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8325,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs leukosyytit ; [Presence] bcs (kval) and NEG 75% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8326,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs leukosyytit ; [Presence] bcs (kval) and NEG 68% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8327,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs nitriitti ; [Presence] bcs (kval) and NEG 93% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8328,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs nitriitti ; [Presence] bcs (kval) and NEG 92% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8329,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs valkuaisaineet ; [Presence] bcs POS 27% plus NEG 48% (75%) and value_missing_p 74.77 with no unit ; in Urine bcs virtsasta",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3037121",
+          "reason": "Protein [Mass/volume] in Urine if the 25% non-POS/NEG records were quantitative concentrations rather than strip grades"
+        }
+      ]
+    },
+    {
+      "row_id": 8330,
+      "omop_concept_id": "1092452",
+      "omop_concept_name": "Blood [Presence] in Urine",
+      "reasoning": "Blood bcs veren ; [Presence] bcs osoittaminen and POS 32% plus NEG 38% (70%) ; in Urine bcs virtsasta",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003344",
+          "reason": "Hemoglobin [Presence] in Urine is commonly used for dipstick blood detection and has 11M records vs 0 for Blood [Presence] in Urine"
+        },
+        {
+          "omop_concept_id": "3045424",
+          "reason": "Erythrocytes [Presence] in Urine if the test reports intact erythrocytes qualitatively"
+        }
+      ]
+    },
+    {
+      "row_id": 8331,
+      "omop_concept_id": "1092452",
+      "omop_concept_name": "Blood [Presence] in Urine",
+      "reasoning": "Blood bcs veri ; [Presence] bcs osoitus and POS 29% plus NEG 69% (98%) with ordinal 1-3 deciles ; in Urine bcs virtsasta",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003344",
+          "reason": "Hemoglobin [Presence] in Urine is commonly used for dipstick blood detection and has 11M records vs 0 for Blood [Presence] in Urine"
+        },
+        {
+          "omop_concept_id": "3045424",
+          "reason": "Erythrocytes [Presence] in Urine if the test reports erythrocytes qualitatively"
+        }
+      ]
+    }
+  ],
+  "reflection": "All 55 urine test rows in group 190 could be mapped, mostly with high certainty because the Finnish test names explicitly name urine, the analyte, and qualitative qualifiers (`(kval)`, `osoitus`, `osoittaminen`) or automated particle counting (`partikkelinlaskijalla`) with `e6/l` or `mosm/kgh2o` units and matching `POS`/`NEG` distributions. Main candidate gaps and ambiguities: (1) no methodless `Casts [#/volume] in Urine` candidate exists, forcing rows 8300-8303 (which do not state automated count) onto `3030467` `Casts [#/volume] in Urine by Automated count`; (2) `solut,virtsa` / `solut,virtsasta` (8313-8314) lack a LOINC `Cell count panel - Urine` candidate and were mapped at low certainty to `40761535` `Cells panel - Urine sediment`; (3) `u-bakteerintunnistusjaherkkyys` (8318) lacks a urine-specific ID and susceptibility panel and was mapped at low certainty to `36203273` `Bacterial identification and susceptibility panel - Isolate`; (4) `bakteerit,virtsasta,uf5000` (8282) lacks a flow cytometry concept and was mapped to `3032172` `Bacteria [Presence] in Urine by Automated`; and (5) `verenosoittaminenvirtsasta` / `veri,virtsasta(osoitus),osatutk.` (8330-8331) match `1092452` `Blood [Presence] in Urine` literally despite 0 OHDSI network records, whereas dipstick hemoglobin (`3003344`) or erythrocytes (`3045424`) are heavily used in practice."
+}

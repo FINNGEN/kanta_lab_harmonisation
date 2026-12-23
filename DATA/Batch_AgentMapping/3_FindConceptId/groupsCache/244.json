@@ -1,0 +1,187 @@
+{
+  "rows": [
+    {
+      "row_id": 10500,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "ambulatory cardiac rhythm monitor (Holter) study bcs TEST_NAME ekg,24hrekisteröinti denotes 24-hour continuous ambulatory ECG recording ; no property or specimen bcs study-level order with no unit or values",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10501,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "ambulatory cardiac rhythm monitor (Holter) study bcs TEST_NAME ekg,pitkäaikaisrekisteröinti denotes long-term ambulatory ECG recording ; no property or specimen bcs study-level order with no unit or values",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10502,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "ambulatory cardiac rhythm monitor (Holter) study bcs TEST_NAME ekg,pitkäaikaisrekisteröinti(12-24-48h) denotes 12-48 hour ambulatory ECG recording ; no property or specimen bcs study-level order with no unit or values",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10503,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "ambulatory cardiac rhythm monitor (Holter) study bcs TEST_NAME ekg-24a and LongName EKG, pitkäaikaisrekisteröinti (24 h), analysointi, lausunto denote a 24h Holter study (analysis and report) ; no property or specimen bcs study-level order with no unit or values",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4205487",
+          "reason": "LongName specifies analysointi, lausunto without kytkentä (hookup), which could correspond to Holter monitor test interpretation if only the interpretation step is recorded under this code."
+        }
+      ]
+    },
+    {
+      "row_id": 10504,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "ambulatory cardiac rhythm monitor (Holter) study bcs TEST_NAME ekg-24h and LongName EKG:n pitkäaikaisrekisteröinti 24 h, sisältää lausunnon, EKG 24h amb denote 24h ambulatory Holter ECG monitoring ; no property or specimen bcs study-level order with N/A flags and no unit or values",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10505,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "ambulatory cardiac rhythm monitor (Holter) study bcs TEST_NAME ekg-24o and LongName EKG, pitkäaikaisrekisteröinti (24 h), kytkentä, analysointi ilman lausuntoa denote 24h Holter ECG recording and analysis ; no property or specimen bcs study-level order with no unit or values",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10506,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "ambulatory cardiac rhythm monitor (Holter) study bcs TEST_NAME ekg-48a and LongName EKG, pitkäaikaisrekisteröinti (48 h), analysointi, lausunto denote a 48h Holter study (analysis and report) ; no property or specimen bcs study-level order with no unit or values",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4205487",
+          "reason": "LongName specifies analysointi, lausunto without kytkentä (hookup), which could correspond to Holter monitor test interpretation if only the interpretation step is recorded."
+        }
+      ]
+    },
+    {
+      "row_id": 10507,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "ambulatory cardiac rhythm monitor (Holter) study bcs TEST_NAME ekg-48l and LongName EKG, pitkäaikaisrekisteröinti (48 h), kytkentä, analysointi, lausunto denote a full 48h Holter ECG study ; no property or specimen bcs study-level order with no unit or values",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10508,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "ambulatory cardiac rhythm monitor study bcs TEST_NAME ekg-pao and LongName EKG, pitkäaikaisrekisteröinti, oirejohteinen sisältää lausunnon denote symptom-triggered long-term ambulatory ECG monitoring ; no property or specimen bcs study-level order with no unit or values",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988133",
+          "reason": "LongName oirejohteinen (symptom-triggered) refers to an event/loop recorder rather than continuous Holter monitoring, so Cardiac loop monitor study Document may fit the modality better if a loop device is used."
+        }
+      ]
+    },
+    {
+      "row_id": 10509,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME esozpa and LongName Esofaguksen pH:n ja impedanssin pitkäaikaisrekisteröinti specify combined esophageal pH and impedance monitoring, but the candidate list only includes pH-only SNOMED concepts (40487877, 4321858) and manometry/esophagoscopy studies, omitting the impedance modality",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10510,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "ambulatory cardiac rhythm monitor (Holter) study bcs TEST_NAME pt-ekg,pitkäaikaisrekisteröinti denotes whole-patient long-term ambulatory ECG recording ; no property or specimen bcs patient-level study with no unit or values",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10511,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "ambulatory cardiac rhythm monitor (Holter) study bcs TEST_NAME pt-ekg,pitkäaikaisrekisteröinti(24h),analysointi,lausunto denotes a 24h Holter ECG study (analysis and report) ; no property or specimen bcs patient-level study with no unit or values",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4205487",
+          "reason": "Name lists analysointi,lausunto without kytkentä (hookup), which could correspond to Holter monitor test interpretation."
+        }
+      ]
+    },
+    {
+      "row_id": 10512,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "ambulatory cardiac rhythm monitor (Holter) study bcs TEST_NAME pt-ekg,pitkäaikaisrekisteröinti(24h),kytkentä,analys,lausunto denotes a full 24h Holter ECG study ; no property or specimen bcs patient-level study with no unit or values",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10513,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "ambulatory cardiac rhythm monitor (Holter) study bcs TEST_NAME pt-ekg,pitkäaikaisrekisteröinti(24h),kytkentä,analysointi,lausunto denotes a full 24h Holter ECG study ; no property or specimen bcs patient-level study with no unit or values",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10514,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "ambulatory cardiac rhythm monitor (Holter) study bcs TEST_NAME pt-ekg,pitkäaikaisrekisteröinti(48h),kytkentä,analysointi,lausunto denotes a full 48h Holter ECG study ; no property or specimen bcs patient-level study with no unit or values",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10515,
+      "omop_concept_id": "4065263",
+      "omop_concept_name": "Ambulatory blood pressure recording",
+      "reasoning": "ambulatory blood pressure recording bcs TEST_NAME pt-verenpaine,pitkäaikaisrekisteröinti(24h) denotes 24-hour long-term ambulatory blood pressure monitoring on the patient ; no property or specimen bcs patient-level study with no unit or values",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1616739",
+          "reason": "LOINC Blood pressure panel 24 hour mean specifically captures 24h duration if the code maps to a mean BP summary panel rather than the recording study."
+        },
+        {
+          "omop_concept_id": "4194579",
+          "reason": "SNOMED 24 hour blood pressure explicitly carries the 24 hour duration stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 10516,
+      "omop_concept_id": "4065263",
+      "omop_concept_name": "Ambulatory blood pressure recording",
+      "reasoning": "ambulatory blood pressure recording bcs TEST_NAME rr-pa and LongName Verenpaine, pitkäaikaisrekisteröinti (24 h) denote 24-hour ambulatory blood pressure monitoring ; no property or specimen bcs study-level order with no unit or values",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1616739",
+          "reason": "LOINC Blood pressure panel 24 hour mean captures 24h duration if a LOINC panel is preferred over SNOMED recording."
+        },
+        {
+          "omop_concept_id": "4194579",
+          "reason": "SNOMED 24 hour blood pressure explicitly carries the 24 hour duration stated in LongName."
+        }
+      ]
+    },
+    {
+      "row_id": 10517,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME sp-pak with analyte_meaning Unenaikainen impedanssipneumografia, pitkäaikaisrekisteröinti, konsultaatio (sleep impedance pneumography, long-term recording) has no matching candidate: offered concepts are full Polysomnography panel (1002224), Overnight pulse oximetry (4091874), or general Pneumoplethysmography (4098338), and prefix_meaning Sperm/semen is a false parse of sp-",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Group 244 consists entirely of physiological long-term monitoring studies (`evidence_level` = `name`, `value_missing_p` = 100). All 14 Holter/ambulatory ECG rows (`10500`-`10508`, `10510`-`10514`) mapped to LOINC `3010479` (`Ambulatory cardiac rhythm monitor (Holter) study`), though LOINC lacks distinctions for duration (24h vs 48h), sub-procedural variants (hookup vs analysis/interpretation only), and symptom-triggered event recorders (`ekg-pao`, `10508`). Both 24h ambulatory blood pressure rows (`10515`, `10516`) mapped to SNOMED `4065263` (`Ambulatory blood pressure recording`, 981,970 records) because the LOINC candidates only offered a plain `Blood pressure panel` or `Blood pressure panel 24 hour mean`. Two rows could not be mapped due to candidate gaps: `10509` (`esozpa`, combined esophageal pH and impedance monitoring) had only pH-only SNOMED concepts, and `10517` (`sp-pak`, sleep impedance pneumography) had no impedance pneumography or cardiorespiratory sleep pneumogram concept (while `prefix_meaning` falsely decoded `sp-` as `Sperm / semen`)."
+}

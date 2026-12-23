@@ -1,0 +1,69 @@
+{
+  "rows": [
+    {
+      "row_id": 5542,
+      "loinc_name_guess": "Intracytoplasmic sperm injection"
+    },
+    {
+      "row_id": 5543,
+      "loinc_name_guess": "7-Aminoclonazepam"
+    },
+    {
+      "row_id": 5544,
+      "loinc_name_guess": "Titanium [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 5545,
+      "loinc_name_guess": "Titanium [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 5546,
+      "loinc_name_guess": "Methylenedioxymethamphetamine"
+    },
+    {
+      "row_id": 5547,
+      "loinc_name_guess": "Pancreatic elastase 1 [Mass/mass] in Stool"
+    },
+    {
+      "row_id": 5548,
+      "loinc_name_guess": "Pancreatic elastase 1 [Mass/mass] in Stool"
+    },
+    {
+      "row_id": 5549,
+      "loinc_name_guess": "Pancreatic elastase 1 [Mass/mass] in Stool"
+    },
+    {
+      "row_id": 5550,
+      "loinc_name_guess": "Pancreatic elastase 1 [Mass/mass] in Stool"
+    },
+    {
+      "row_id": 5551,
+      "loinc_name_guess": "Pancreatic elastase 1 [Mass/mass] in Stool"
+    },
+    {
+      "row_id": 5552,
+      "loinc_name_guess": "Pancreatic elastase 1 [Mass/mass] in Stool"
+    },
+    {
+      "row_id": 5553,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 5554,
+      "loinc_name_guess": "Intracytoplasmic sperm injection"
+    },
+    {
+      "row_id": 5555,
+      "loinc_name_guess": "Clobazam [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5556,
+      "loinc_name_guess": "Norclobazam [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5557,
+      "loinc_name_guess": "Clonazepam [Presence] in Urine"
+    }
+  ],
+  "reflection": "This group highlights several recurring challenges in Kanta laboratory data. First, several codes lack specimen prefixes and units (`aminoklonatsepaami`, `ekstaasi`, `-icsi`), forcing reliance on bare analyte or procedure names without a property or system; knowing the originating specialty or test panel context (e.g., urine toxicology screen vs. serum confirmation for `aminoklonatsepaami` and `ekstaasi`) would narrow the LOINC query substantially. Second, procedure or instrument codes appear alongside lab analytes: `pt-icsi` and `-icsi` refer to intracytoplasmic sperm injection rather than a laboratory measurement, while `hitachi` is an analyzer brand name with no discernible analyte and had to be left empty. Third, censored reporting without units (`b-ti` with `BELOW 97%`, `f-elast1`/`f-elastaasi-1`/`f-elastaasi1` with `ABOVE`/`BELOW` shares around 47-91%) frequently drops the unit field in Kanta exports; here `reference_ranges` (`AF[200,]` for fecal elastase) confirmed quantitative `ug/g` (`[Mass/mass]`), whereas `b-ti` had no reference range on its unitless row and required inferring `[Mass/volume]` from standard trace-element reporting."
+}

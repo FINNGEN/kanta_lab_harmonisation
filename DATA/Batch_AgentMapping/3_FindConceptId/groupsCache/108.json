@@ -1,0 +1,451 @@
+{
+  "rows": [
+    {
+      "row_id": 4851,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs TEST_NAME -lymph ; proportion (%) bcs UNIT % (though values 0.167-0.424 are decimal fractions of 1) ; in Blood bcs standard blood leukocyte differential range (no specimen stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Values 0.167-0.424 are decimal fractions (16.7%-42.4%) while UNIT is %"
+        }
+      ]
+    },
+    {
+      "row_id": 4852,
+      "omop_concept_id": "3004437",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Peritoneal fluid",
+      "reasoning": "Lymphocytes/Leukocytes bcs TEST_NAME as-lymf ; proportion (%) bcs Finnish As-Lymf convention and higher record_count (no unit or values) ; in Peritoneal fluid bcs prefix as- (ascitic fluid)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030833",
+          "reason": "Could be absolute lymphocyte count [#/volume] since UNIT and values are missing"
+        }
+      ]
+    },
+    {
+      "row_id": 4853,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs TEST_NAME b-lym ; proportion (%) bcs UNIT %, values 16-46, ref AF[20,45] ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4854,
+      "omop_concept_id": "3019198",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
+      "reasoning": "Lymphocytes bcs TEST_NAME b-lym ; [#/volume] bcs UNIT e9/l, values 0.98-3.24, ref AF[1.3,3.6] ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4855,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs TEST_NAME b-lymf ; proportion (%) bcs UNIT %, values 15.6-43, ref AF[20,45] ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4856,
+      "omop_concept_id": "3019198",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
+      "reasoning": "Lymphocytes bcs TEST_NAME b-lymf ; [#/volume] bcs UNIT e9/l, values 0.87-3, ref AF[1.2,3.5] ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4857,
+      "omop_concept_id": "3019198",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
+      "reasoning": "Lymphocytes bcs TEST_NAME b-lymf ; [#/volume] bcs reference_ranges AF[1.2,3.5] MF[1,4.5] (unit missing) ; in Blood bcs prefix b-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4858,
+      "omop_concept_id": "3038058",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Manual count",
+      "reasoning": "Lymphocytes/Leukocytes bcs TEST_NAME b-lymf-m ; proportion (%) bcs UNIT % and values 13-68 ; in Blood bcs prefix b- ; by Manual count bcs suffix -m (microscopic manual differential, ignoring spurious suffix_meaning Supine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4859,
+      "omop_concept_id": "3019198",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
+      "reasoning": "Lymphocytes bcs TEST_NAME b-lymfo ; [#/volume] bcs UNIT e9/l and values 1.14-2.66 ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4860,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs TEST_NAME b-lymfos ; proportion (%) bcs UNIT % and values 23.1-47.3 ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4861,
+      "omop_concept_id": "3019198",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
+      "reasoning": "Lymphocytes bcs TEST_NAME b-lymfos ; [#/volume] bcs UNIT e9/l, values 0.92-2.88, ref AF[1.3,3.6] ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4862,
+      "omop_concept_id": "3019198",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
+      "reasoning": "Lymphocytes bcs TEST_NAME b-lymfosy ; [#/volume] bcs UNIT e9/l, values 1.2-2.9, ref AF[1.3,3.6] ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4863,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs TEST_NAME b-lyp (lymfosyyttiprosentti) and values 17-46 ; proportion (%) bcs UNIT % and values 17-46 ; in Blood bcs prefix b-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4864,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs TEST_NAME l-lym ; proportion (%) bcs UNIT %, values 18.4-44, ref AF[20,40] ; in Blood bcs Finnish L- leukocyte differential convention",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4865,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs TEST_NAME l-lymf ; proportion (%) bcs UNIT %, values 12-44, ref AF[23,53] ; in Blood bcs Finnish L- leukocyte differential convention",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4866,
+      "omop_concept_id": "3019198",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
+      "reasoning": "Lymphocytes bcs TEST_NAME l-lymf ; [#/volume] bcs UNIT e9/l, values 1.05-3.31, ref AF[1.2,3.5] ; in Blood bcs blood absolute lymphocyte reference range",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4867,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs TEST_NAME l-lymf ; proportion (%) bcs reference_ranges AF[23,53] MF[25,45] (unit missing) ; in Blood bcs Finnish L- leukocyte differential convention",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4868,
+      "omop_concept_id": "3037511",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "Lymphocytes/Leukocytes bcs TEST_NAME l-lymf(a) ; proportion (%) bcs UNIT %, values 12-44, ref AF[20,45] ; in Blood bcs Finnish L- leukocyte differential convention ; by Automated count bcs suffix (a)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4869,
+      "omop_concept_id": "3037511",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "Lymphocytes/Leukocytes bcs TEST_NAME l-lymf(a) ; proportion (%) bcs reference_ranges AF[20,45] MM[13,48] (unit missing) ; in Blood bcs Finnish L- leukocyte differential convention ; by Automated count bcs suffix (a)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4870,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs TEST_NAME l-lymf-hy (-hy is local lab suffix, no method stated) ; proportion (%) bcs UNIT % and values 12-41 ; in Blood bcs Finnish L- leukocyte differential convention",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4871,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs TEST_NAME l-lymf-kd ; proportion (%) bcs UNIT % and ref AM[20,45] ; in Blood bcs Finnish L- leukocyte differential convention ; no clear method (-kd ambiguous)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3037511",
+          "reason": "Suffix -kd may stand for koneellinen diffi (automated count)"
+        }
+      ]
+    },
+    {
+      "row_id": 4872,
+      "omop_concept_id": "3038058",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Manual count",
+      "reasoning": "Lymphocytes/Leukocytes bcs TEST_NAME l-lymf-m ; proportion (%) bcs UNIT %, values 8-69, ref AF[18,52] ; in Blood bcs Finnish L- leukocyte differential convention ; by Manual count bcs suffix -m (microscopic manual differential, ignoring spurious suffix_meaning Supine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4873,
+      "omop_concept_id": "3038058",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Manual count",
+      "reasoning": "Lymphocytes/Leukocytes bcs TEST_NAME l-lymf-m ; proportion (%) bcs values 12-84 and ref AF[18,52] (unit missing) ; in Blood bcs Finnish L- leukocyte differential convention ; by Manual count bcs suffix -m (microscopic manual differential)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4874,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs TEST_NAME l-lymfos ; proportion (%) bcs UNIT %, values 13-42, ref AF[20,45] ; in Blood bcs Finnish L- leukocyte differential convention",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4875,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs TEST_NAME l-lymfos ; proportion (%) bcs reference_ranges AF[20,45] AM[20,45] (unit missing) ; in Blood bcs Finnish L- leukocyte differential convention",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4876,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs TEST_NAME lym ; proportion (%) bcs UNIT % and values 18.9-48.2 ; in Blood bcs typical blood differential range (no specimen stated in code)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4877,
+      "omop_concept_id": "3019198",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
+      "reasoning": "Lymphocytes bcs TEST_NAME lym ; [#/volume] bcs UNIT e9/l and values 1.2-3.7 ; in Blood bcs typical blood lymphocyte range (no specimen stated in code)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4878,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs TEST_NAME lymf ; proportion (%) bcs UNIT %, values 13-43, ref AF[20,45] ; in Blood bcs blood differential ref range (no specimen stated in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4879,
+      "omop_concept_id": "3019198",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
+      "reasoning": "Lymphocytes bcs TEST_NAME lymf ; [#/volume] bcs UNIT e9/l, values 0.99-3, ref AF[1.3,3.6] ; in Blood bcs blood lymphocyte ref range (no specimen stated in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4880,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs TEST_NAME lymf ; proportion (%) bcs reference_ranges AF[20,45] AM[20,45] (unit missing) ; in Blood bcs blood differential ref range (no specimen stated in code)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4881,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs TEST_NAME lymfo ; proportion (%) bcs UNIT %, values 17-43, ref AF[20,45] ; in Blood bcs blood differential ref range (no specimen stated in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4882,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs TEST_NAME lymfos ; proportion (%) bcs UNIT %, values 21-43.6, ref AF[20,45] ; in Blood bcs blood differential ref range (no specimen stated in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4883,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs TEST_NAME lymfos ; proportion (%) bcs reference_ranges AF[20,45] AM[20,45] (unit missing) ; in Blood bcs blood differential ref range (no specimen stated in code)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4884,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs TEST_NAME lymph ; proportion (%) bcs UNIT %, values 16.5-44.4, ref AF[20,45] ; in Blood bcs blood differential ref range (no specimen stated in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4885,
+      "omop_concept_id": "3019198",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
+      "reasoning": "Lymphocytes bcs TEST_NAME lymph ; [#/volume] bcs UNIT e9/l, values 1.2-3.1, ref AF[1.2,3.5] ; in Blood bcs blood lymphocyte ref range (no specimen stated in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4886,
+      "omop_concept_id": "3019198",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
+      "reasoning": "Lymphocytes bcs TEST_NAME lymängd (Swedish lymfocyter mängd) ; [#/volume] bcs UNIT e9/l, values 1-3.01, ref AF[1.3,3.6] ; in Blood bcs blood lymphocyte ref range (no specimen stated in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4887,
+      "omop_concept_id": "40761896",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Peritoneal dialysis fluid",
+      "reasoning": "Mononuclear cells/Leukocytes bcs TEST_NAME pd-lymf+mo (lymphocytes + monocytes = mononuclear cells) ; proportion (%) bcs UNIT % ; in Peritoneal dialysis fluid bcs prefix pd-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4888,
+      "omop_concept_id": "40761896",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Peritoneal dialysis fluid",
+      "reasoning": "Mononuclear cells/Leukocytes bcs TEST_NAME pd-lymf+mo (lymphocytes + monocytes = mononuclear cells) ; proportion (%) bcs standard fluid differential convention and record_count (unit missing) ; in Peritoneal dialysis fluid bcs prefix pd-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "44786796",
+          "reason": "Could be absolute mononuclear cell count [#/volume] since unit and values are missing"
+        }
+      ]
+    },
+    {
+      "row_id": 4889,
+      "omop_concept_id": "3005532",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Pleural fluid",
+      "reasoning": "Lymphocytes/Leukocytes bcs TEST_NAME pf-lymf ; proportion (%) bcs UNIT % and values 10-97 ; in Pleural fluid bcs prefix pf-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4890,
+      "omop_concept_id": "3005532",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Pleural fluid",
+      "reasoning": "Lymphocytes/Leukocytes bcs TEST_NAME pf-lymf ; proportion (%) bcs Finnish Pf-Lymf convention and record_count (unit missing) ; in Pleural fluid bcs prefix pf-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030845",
+          "reason": "Could be absolute lymphocyte count [#/volume] since unit and values are missing"
+        }
+      ]
+    },
+    {
+      "row_id": 4891,
+      "omop_concept_id": "3003329",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Synovial fluid",
+      "reasoning": "Lymphocytes/Leukocytes bcs TEST_NAME sy-lymf ; proportion (%) bcs UNIT % and values 4-81 ; in Synovial fluid bcs prefix sy-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4892,
+      "omop_concept_id": "3003329",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Synovial fluid",
+      "reasoning": "Lymphocytes/Leukocytes bcs TEST_NAME sy-lymf ; proportion (%) bcs values 4-76 (percentage range, unit missing) ; in Synovial fluid bcs prefix sy-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4893,
+      "omop_concept_id": "3029879",
+      "omop_concept_name": "Epithelial cells.squamous [#/volume] in Urine by Automated count",
+      "reasoning": "Epithelial cells.squamous bcs TEST_NAME u-levyep (levyepiteelisolut) ; [#/volume] bcs UNIT e6/l (10*6/L), values 0-10, ref [,10] ; in Urine bcs prefix u- ; by Automated count bcs uncentrifuged urine 10*6/L particle counting and no plain Urine concept without method in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009220",
+          "reason": "No method stated and higher record_count (4.18M), though system is Urine sediment and target_unit is 10*3/L"
+        }
+      ]
+    },
+    {
+      "row_id": 4894,
+      "omop_concept_id": "1092204",
+      "omop_concept_name": "Epithelial cells.squamous [#/area] in Urine sediment",
+      "reasoning": "Epithelial cells.squamous bcs TEST_NAME u-levyep (levyepiteelisolut) ; [#/area] bcs UNIT u/field and values 0-3 ; in Urine sediment bcs microscopic per-field reporting (no method stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001008",
+          "reason": "High record_count (11.9M) if fields are HPF light microscopy, whereas 1092204 has 0 records"
+        },
+        {
+          "omop_concept_id": "3029162",
+          "reason": "High record_count (6.8M) if measured by automated urine microscopy"
+        }
+      ]
+    },
+    {
+      "row_id": 4895,
+      "omop_concept_id": "3029879",
+      "omop_concept_name": "Epithelial cells.squamous [#/volume] in Urine by Automated count",
+      "reasoning": "Epithelial cells.squamous bcs TEST_NAME u-levyep (levyepiteelisolut) ; [#/volume] bcs reference_ranges AF[,10] AM[,10] MF[,10] matching 10*6/L (unit missing) ; in Urine bcs prefix u- ; by Automated count bcs uncentrifuged urine 10*6/L counting and no plain Urine concept in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009220",
+          "reason": "No method stated and higher record_count (4.18M), though system is Urine sediment and target_unit is 10*3/L"
+        }
+      ]
+    },
+    {
+      "row_id": 4896,
+      "omop_concept_id": "1092204",
+      "omop_concept_name": "Epithelial cells.squamous [#/area] in Urine sediment",
+      "reasoning": "Epithelial cells.squamous bcs TEST_NAME u-levyepi (levyepiteelisolut) ; [#/area] bcs UNIT u/field and values 0-2 ; in Urine sediment bcs microscopic per-field reporting (no method stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001008",
+          "reason": "High record_count (11.9M) if fields are HPF light microscopy, whereas 1092204 has 0 records"
+        },
+        {
+          "omop_concept_id": "3029162",
+          "reason": "High record_count (6.8M) if measured by automated urine microscopy"
+        }
+      ]
+    },
+    {
+      "row_id": 4897,
+      "omop_concept_id": "3009220",
+      "omop_concept_name": "Epithelial cells.squamous [#/volume] in Urine sediment",
+      "reasoning": "Epithelial cells.squamous bcs TEST_NAME u-levyepi (levyepiteelisolut) ; [#/volume] bcs pos_neg_p ABOVE 40% indicates quantitative censored count (unit missing, highest-used quantitative concept without method) ; in Urine sediment bcs closest methodless quantitative candidate",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029879",
+          "reason": "Exact specimen Urine (u-) and 10*6/L target_unit if u-levyepi is automated urine particle count"
+        },
+        {
+          "omop_concept_id": "1092204",
+          "reason": "Could be [#/area] per field since unit and values are missing"
+        }
+      ]
+    },
+    {
+      "row_id": 4898,
+      "omop_concept_id": "4172830",
+      "omop_concept_name": "Waist circumference",
+      "reasoning": "Waist circumference bcs TEST_NAME vymp (vyötärönympärys), UNIT cm, values 80-119 (no LOINC candidate without WHI/NHANES/NCFS method)",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 48 rows in group 108 could be mapped. The group consists mainly of lymphocyte differentials (`%`) and absolute counts (`e9/l`) in blood (`b-lym*`, `l-lym*`, bare `lym*`, and Swedish `lymängd`) and body fluids (`as-lymf`, `pd-lymf+mo`, `pf-lymf`, `sy-lymf`), plus urine squamous epithelial cells (`u-levyep*`) and waist circumference (`vymp`).\n\nNotable observations and gaps:\n- **Spurious suffix decoding:** `suffix_meaning` decoded `-m` in `b-lymf-m` (4858) and `l-lymf-m` (4872, 4873) as `Supine (lying down)` (`-m` for *makuulla*), whereas in hematology differentials `-m` means *mikroskooppinen* (manual count), confirmed by the elevated deciles compared to `l-lymf(a)`.\n- **Unit/value scale mismatch:** Row 4851 (`-lymph`) carries `UNIT` `%` while its values (`0.167–0.424`) are decimal fractions.\n- **Candidate list gaps:** There was no methodless LOINC `Waist Circumference` concept (only `by WHI`, `by NHANES`, `by NCFS`), so `vymp` (4898) mapped to SNOMED `4172830` (`Waist circumference`). For `u-levyep` in `e6/l` (`10*6/L`), there was no methodless `Epithelial cells.squamous [#/volume] in Urine` concept, forcing a trade-off between `3029879` (`in Urine by Automated count`, target unit `10*6/L`) and `3009220` (`in Urine sediment`, target unit `10*3/L`). Similarly, `1092204` (`Epithelial cells.squamous [#/area] in Urine sediment`) has 0 records in the network while `3001008` (`by Microscopy high power field`) and `3029162` (`by Automated count`) have millions."
+}

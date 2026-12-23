@@ -1,0 +1,271 @@
+{
+  "rows": [
+    {
+      "row_id": 4339,
+      "omop_concept_id": "3049502",
+      "omop_concept_name": "IgVH gene targeted mutation analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "IgVH gene targeted mutation analysis bcs igshm in b-igshm means immunoglobulin somatic hypermutation ; in Blood or Tissue bcs b- prefix indicates Blood ; by Molecular genetics method bcs no method-free LOINC candidate exists for IGHV somatic hypermutation",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42742316",
+          "reason": "CPT4 concept specifically naming IGH@ variable region somatic mutation analysis, if non-LOINC vocabulary is preferred for exact component match"
+        },
+        {
+          "omop_concept_id": "44806439",
+          "reason": "SNOMED concept for immunoglobulin heavy chain locus mutation screening test without method restriction"
+        }
+      ]
+    },
+    {
+      "row_id": 4340,
+      "omop_concept_id": "36303746",
+      "omop_concept_name": "Microscopic observation [Identifier] in Bone marrow by Giemsa stain",
+      "reasoning": "Microscopic observation bcs bm-mgg is bone marrow morphology stain ; [Identifier] bcs no numeric values and value_missing_p 100 ; in Bone marrow bcs bm- prefix indicates Bone marrow ; by Giemsa stain bcs mgg stands for May-Grunwald-Giemsa stain",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014837",
+          "reason": "Wright Giemsa stain is a closely related Romanowsky stain with high OHDSI usage (46,710 records) if MGG is grouped under Wright-Giemsa"
+        },
+        {
+          "omop_concept_id": "40760874",
+          "reason": "Microscopic exam [Interpretation] of Bone marrow by Cytology if the code carries a narrative cytology interpretation rather than stain observation"
+        }
+      ]
+    },
+    {
+      "row_id": 4341,
+      "omop_concept_id": "3021886",
+      "omop_concept_name": "Globulin [Mass/volume] in Serum",
+      "reasoning": "Globulin bcs globul in TEST_NAME ; [Mass/volume] bcs UNIT is mg/l ; in Serum bcs no specimen stated in the code so routine chemistry serum is assumed",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022011",
+          "reason": "Globulin [Mass/volume] in Urine has target_unit mg/L matching UNIT mg/l directly"
+        },
+        {
+          "omop_concept_id": "3010568",
+          "reason": "Globulin [Mass/volume] in Plasma is equally plausible when no specimen prefix is given"
+        },
+        {
+          "omop_concept_id": "3005184",
+          "reason": "Globulin [Mass/volume] in Cerebral spinal fluid could also explain mg/l units; numeric values would settle the specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 4342,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Candidate list lacks an IgA, IgG and IgM panel concept (only IgA subclass panel 36304449 and heavy-light chain panels 1259904, 44816671 are present); mapping iga+g+m to a single immunoglobulin would drop the others",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4343,
+      "omop_concept_id": "3014133",
+      "omop_concept_name": "Dog dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Dog dander IgE Ab bcs igekoira combines ige and koira (dog), typically tested as dog dander e5 ; [Units/volume] bcs UNIT is u/ml and value_deciles 0.16-8.59 ; in Serum bcs no specimen stated in the code, specific IgE is routinely measured in serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008136",
+          "reason": "Dog epithelium IgE Ab (e2) is possible because igekoira says dog without specifying dander vs epithelium"
+        },
+        {
+          "omop_concept_id": "40759832",
+          "reason": "Dog dander+Dog epithelium IgE Ab if the local assay combines both dog allergens"
+        }
+      ]
+    },
+    {
+      "row_id": 4344,
+      "omop_concept_id": "3027300",
+      "omop_concept_name": "Silver Birch IgE Ab [Units/volume] in Serum",
+      "reasoning": "Silver Birch IgE Ab bcs igekoivu combines ige and koivu (birch), standard Finnish birch allergen t3 is Silver Birch ; [Units/volume] bcs UNIT is u/ml and value_deciles 0.28-43.9 ; in Serum bcs no specimen stated in the code, specific IgE is routinely measured in serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034683",
+          "reason": "White Birch IgE Ab is an alternative if a non-European birch extract was used, though Silver Birch (Betula verrucosa) is standard in Finland"
+        }
+      ]
+    },
+    {
+      "row_id": 4345,
+      "omop_concept_id": "3005719",
+      "omop_concept_name": "IgG [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgG bcs igg-summa indicates total/sum IgG ; [Mass/volume] bcs UNIT is g/l and value_deciles 7.03-16.25 ; in Serum or Plasma bcs no specimen stated in the code, but values 7.03-16.25 g/L match serum/plasma IgG concentration",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4346,
+      "omop_concept_id": "3007368",
+      "omop_concept_name": "IgG [Mass/volume] in Cerebral spinal fluid",
+      "reasoning": "IgG bcs igg in li-igg. ; [Mass/volume] bcs UNIT is mg/l and value_deciles 13-86 ; in Cerebral spinal fluid bcs li- prefix indicates Cerebrospinal fluid",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4347,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "p-ig is the Finnish Plasma Immunoglobulins panel ordering IgA, IgG and IgM together, and no IgA+IgG+IgM panel concept is present in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4348,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Candidate list lacks a Serum or Plasma IgA, IgG and IgM panel concept; mapping p-iga+g+m to a single immunoglobulin would drop the others",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4349,
+      "omop_concept_id": "40771922",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs glomfr in pt-glomfr ; [Volume Rate/Area] bcs standard GFR reporting is mL/min/1.73 m2 ; in Serum, Plasma or Blood bcs pt- indicates Patient investigation and only Serum, Plasma or Blood GFR concepts exist in candidates ; no specific formula stated in pt-glomfr",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40764999",
+          "reason": "CKD-EPI creatinine-based eGFR if pt-glomfr represents CKD-EPI calculated eGFR rather than generic/measured GFR"
+        },
+        {
+          "omop_concept_id": "46236952",
+          "reason": "MDRD creatinine-based eGFR if pt-glomfr represents MDRD calculated eGFR"
+        }
+      ]
+    },
+    {
+      "row_id": 4350,
+      "omop_concept_id": "1091526",
+      "omop_concept_name": "Gamma globulin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Gamma globulin bcs gglobul in s-gglobul ; [Mass/volume] bcs UNIT is g/l and value_deciles 3.6-16.2 ; in Serum or Plasma bcs s- prefix indicates Serum ; no method stated in s-gglobul",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023465",
+          "reason": "Gamma globulin by Electrophoresis is widely used (2,355,980 records) if s-gglobul comes from serum protein electrophoresis"
+        }
+      ]
+    },
+    {
+      "row_id": 4351,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Candidate list lacks a Serum or Plasma IgA, IgG and IgM panel concept; mapping s-iga+g+m to a single immunoglobulin would drop the others",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4352,
+      "omop_concept_id": "3002670",
+      "omop_concept_name": "Multiple inhalant allergen IgE Ab [Units/volume] in Serum",
+      "reasoning": "Multiple inhalant allergen IgE Ab bcs ige2pol in s-ige2pol combines ige and pol (poly, dust/inhalant mix) ; [Units/volume] bcs UNIT is u/ml and value_deciles 0.01-10 ; in Serum bcs s- prefix indicates Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021147",
+          "reason": "House dust IgE Ab if 2pol specifically denotes a house dust allergen mix (e.g. hx2) rather than a broader inhalant mix"
+        },
+        {
+          "omop_concept_id": "40760155",
+          "reason": "Phadiatop inhalant allergen IgE Ab if ige2pol corresponds to the Phadiatop quantitative inhalant screen"
+        }
+      ]
+    },
+    {
+      "row_id": 4353,
+      "omop_concept_id": "3002670",
+      "omop_concept_name": "Multiple inhalant allergen IgE Ab [Units/volume] in Serum",
+      "reasoning": "Multiple inhalant allergen IgE Ab bcs ige2pol in s-ige2pol combines ige and pol (poly, dust/inhalant mix) ; [Units/volume] bcs reference_ranges AF[,0.35] AM[,0.35], value_deciles 0.01-25.2 and BELOW 34% indicate quantitative kU/L (u/ml) ; in Serum bcs s- prefix indicates Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021147",
+          "reason": "House dust IgE Ab if 2pol specifically denotes a house dust allergen mix (e.g. hx2)"
+        },
+        {
+          "omop_concept_id": "40760155",
+          "reason": "Phadiatop inhalant allergen IgE Ab if ige2pol corresponds to the Phadiatop inhalant screen"
+        }
+      ]
+    },
+    {
+      "row_id": 4354,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-ige2ruo is a single quantitative food allergen mix IgE Ab [Units/volume] in Serum (u/ml, deciles 0.01-0.4), but candidates only include specific named food mixes (Mix 5, 7A, 18, 26, 27, fx73, 74, 75) with unverified allergens/Multidisk method or the Food allergen panel (3050153) rather than a generic Multiple food allergen IgE Ab [Units/volume] concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4355,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-ige2ruo is a quantitative food allergen mix IgE Ab [Units/volume] in Serum (reference_ranges AF[,0.35] AM[,0.35], BELOW 47%, deciles 0.02-1.15), but candidates lack a generic Multiple food allergen IgE Ab [Units/volume] concept without unverified specific allergen compositions or Multidisk method",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4356,
+      "omop_concept_id": "3002670",
+      "omop_concept_name": "Multiple inhalant allergen IgE Ab [Units/volume] in Serum",
+      "reasoning": "Multiple inhalant allergen IgE Ab bcs ige3pol in s-ige3pol combines ige and pol (poly, dust/inhalant mix) ; [Units/volume] bcs no unit or values present so quantitative IgE reporting standard in Finland is assumed ; in Serum bcs s- prefix indicates Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021147",
+          "reason": "House dust IgE Ab if 3pol specifically denotes a house dust allergen mix"
+        },
+        {
+          "omop_concept_id": "42868537",
+          "reason": "Multiple inhalant allergen IgE Ab [Presence] if s-ige3pol is reported qualitatively (value_missing_p 100)"
+        },
+        {
+          "omop_concept_id": "3041250",
+          "reason": "Core respiratory allergens panel if s-ige3pol orders a multi-component respiratory allergen panel"
+        }
+      ]
+    },
+    {
+      "row_id": 4357,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-igesiru combines si (siitepoly/sisailma, inhalant) and ru (ruoka, food) allergens, and no candidate covers a combined food and inhalant allergen IgE panel",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4358,
+      "omop_concept_id": "3014326",
+      "omop_concept_name": "Insulin-like growth factor-I [Moles/volume] in Serum or Plasma",
+      "reasoning": "Insulin-like growth factor-I bcs igf-1 in s-igf-1 ; [Moles/volume] bcs UNIT is nmol/l, value_deciles 8-33 and reference_ranges AF[6,23] AM[6,23] ; in Serum or Plasma bcs s- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4359,
+      "omop_concept_id": "43533584",
+      "omop_concept_name": "Insulin-like growth factor-I [Z-score] in Serum or Plasma",
+      "reasoning": "Insulin-like growth factor-I bcs igf1 in s-igf1sds ; [Z-score] bcs sds (Standard Deviation Score) in TEST_NAME, value_deciles -2.3 to 2.3 and reference_ranges [-2,2] directly contradict the erroneous UNIT nmol/l ; in Serum or Plasma bcs s- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4360,
+      "omop_concept_id": "3005719",
+      "omop_concept_name": "IgG [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgG bcs igg-sum in s-igg-sum indicates total/sum IgG ; [Mass/volume] bcs UNIT is g/l and value_deciles 7.06-17.39 ; in Serum or Plasma bcs s- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Of the 22 rows in group 95, 15 were mapped and 7 were left unmapped due to clear gaps in the candidate list. Clean high-certainty mappings include `li-igg.`, `igg-summa`, `s-igg-sum`, `s-igf-1`, and `s-igf1sds` (where the `sds` suffix, `[-2, 2]` reference ranges, and `[-2.3..2.3]` deciles exposed `nmol/l` as an erroneous unit). Two major candidate gaps accounted for all unmapped rows: first, four immunoglobulin panel codes (`iga+g+m`, `p-ig`, `p-iga+g+m`, `s-iga+g+m`) could not be mapped because the search failed to retrieve an `IgA, IgG and IgM panel` concept (returning only IgA subclass and heavy-light chain panels); second, the quantitative food allergen mix rows (`s-ige2ruo`) and combined inhalant+food screen (`s-igesiru`) lacked a generic `Multiple food allergen IgE Ab [Units/volume]` or combined food-and-inhalant panel concept, offering only named Multidisk mixes or single-domain panels."
+}

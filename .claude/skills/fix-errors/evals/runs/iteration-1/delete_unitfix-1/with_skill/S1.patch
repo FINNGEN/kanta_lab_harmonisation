@@ -1,5 +1,5 @@
 diff --git a/DATA/2_Harmonisation/unitFix.tsv b/DATA/2_Harmonisation/unitFix.tsv
-index 312d6de..d1dea39 100644
+index d091427..573fb6f 100644
 --- a/DATA/2_Harmonisation/unitFix.tsv
 +++ b/DATA/2_Harmonisation/unitFix.tsv
 @@ -68,4 +68,5 @@ fs-trfesat	osuus	ratio	Transferrin saturation given as a fraction (0.09-0.45), a
@@ -9,4 +9,16 @@ index 312d6de..d1dea39 100644
 --baso	%	ratio	The values are fractions of the leukocytes (e.g. 0.43-0.72), not %	VALID
 \ No newline at end of file
 +-baso	%	ratio	The values are fractions of the leukocytes (e.g. 0.43-0.72), not %	VALID
-+pt-gfreepi	form	ml/min/173m2	deciles (41-97) and ranges (lower limit ~63-64) match pt-gfreepi[ml/min/173m2] (39-105; ~67-69): eGFR CKD-EPI reported in a form field	
++s-ph	1	ph	pH is dimensionless: Kanta writes 1 (UCUM dimensionless) for pH; deciles 7.34-7.45 and ranges [7.35,7.45] are pH; s-ph[ph] is mapped to 3018418	
+\ No newline at end of file
+diff --git a/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv b/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv
+index 347a711..5f71d69 100644
+--- a/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv
++++ b/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv
+@@ -72,5 +72,5 @@ vb-happikyllästeisyys(hemoglobiini)	%	DISAGREE	0.9	-0.232	40654168	FALSE
+ vb-hbo2sat	%	DISAGREE	0.9	-0.206	40654168	FALSE
+ vb-o2sat	%	WARNING	0.8	-0.141	40654168	FALSE
+ virtsamäärä	ml	WARNING	0.8	0.45	40656452	FALSE
+-vp-happamuusaste		WARNING	0.5	-0.004	40653530	FALSE
++vp-happamuusaste		WARNING	0.5	-0.003	40653530	FALSE
+ zb-hbo2sat	%	DISAGREE	0.9	-0.136	40654168	FALSE

@@ -1,0 +1,141 @@
+{
+  "rows": [
+    {
+      "row_id": 1157,
+      "loinc_name_guess": "Centromere protein A Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1158,
+      "loinc_name_guess": "Centromere protein B Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1159,
+      "loinc_name_guess": "RNA polymerase III RP11 Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1160,
+      "loinc_name_guess": "RNA polymerase III RP155 Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1161,
+      "loinc_name_guess": "Scl-70 Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1162,
+      "loinc_name_guess": "RNA in Blood"
+    },
+    {
+      "row_id": 1163,
+      "loinc_name_guess": "Centromere protein A Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1164,
+      "loinc_name_guess": "Centromere protein B Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1165,
+      "loinc_name_guess": "Ku Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1166,
+      "loinc_name_guess": "PL-12 Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1167,
+      "loinc_name_guess": "PL-7 Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1168,
+      "loinc_name_guess": "Ribosomal P protein Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1169,
+      "loinc_name_guess": "RNP 70kD Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1170,
+      "loinc_name_guess": "RNP A Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1171,
+      "loinc_name_guess": "RNP C Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1172,
+      "loinc_name_guess": "RNA polymerase III RP11 Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1173,
+      "loinc_name_guess": "RNA polymerase III RP155 Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1174,
+      "loinc_name_guess": "Centromere Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1175,
+      "loinc_name_guess": "Centromere Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1176,
+      "loinc_name_guess": "Ribosomal P protein Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1177,
+      "loinc_name_guess": "RNA polymerase III Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1178,
+      "loinc_name_guess": "RNP 70kD Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1179,
+      "loinc_name_guess": "RNP 70kD Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1180,
+      "loinc_name_guess": "RNP 70kD Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1181,
+      "loinc_name_guess": "RNP Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1182,
+      "loinc_name_guess": "Ribosomal P protein Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1183,
+      "loinc_name_guess": "Scl-70 Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1184,
+      "loinc_name_guess": "Scl-70 Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1185,
+      "loinc_name_guess": "Scl-70 Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1186,
+      "loinc_name_guess": "Sm B Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1187,
+      "loinc_name_guess": "Sm D Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1188,
+      "loinc_name_guess": "Sjogrens syndrome-A 52kD Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1189,
+      "loinc_name_guess": "Sjogrens syndrome-A 60kD Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1190,
+      "loinc_name_guess": "Sjogrens syndrome-B Ab [Presence] in Serum by Immunoblot"
+    }
+  ],
+  "reflection": "This group consists almost entirely of systemic sclerosis, myositis, and ENA autoantibody sub-tests, mostly from immunoblot panels (`ib`, `bl`) alongside quantitative EliA-style assays (`u/ml` or `AF[,7]` cutoff). Several systematic data quirks stood out: (1) false prefix decoding on `pl-12-ab(ib)` and `pl-7-ab(ib)`, where `pl-` was mistakenly decoded as `Placenta` instead of part of the aminoacyl-tRNA synthetase antigen names PL-12 and PL-7; (2) missing `s-` specimen prefixes on sub-component codes like `cenp-a-ib`, `ku-ab(ib)`, `rp11`, `sm-b-ib`, and leading-hyphen artifacts (`-cenp-a-ab(ib)`); (3) `s-cenp-ab` and `s-rnp70-ab` appear split into a small `u/ml` row (5-7% share) and a large unitless row (93-95% share) that still carries quantitative `AF[,7]` reference ranges and censored `BELOW` percentages, pointing to missing unit propagation rather than two distinct assays; (4) `s-rrnpabb` is ambiguous between ribosomal RNP (`rRNP` / ribosomal P protein) and a typo for `s-rnpabbl`, though nearly identical normal counts (~2000) alongside `s-rnpabbl` and `s-scl70bl` suggest it is a separate line on the same blot; and (5) `b-rna.kt` landed here purely by string similarity (`rna` near `rnp`) and lacks any `LongName`, unit, or values to clarify what `.kt` denotes."
+}

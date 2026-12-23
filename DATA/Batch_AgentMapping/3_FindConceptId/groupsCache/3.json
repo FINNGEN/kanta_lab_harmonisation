@@ -1,0 +1,347 @@
+{
+  "rows": [
+    {
+      "row_id": 115,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 11736 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 116,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 11737 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 117,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "Osmolality bcs UNIT mosm/kgh2o and value_deciles [295..670] ; in Urine bcs value_deciles [295, 346, 388, 420, 453, 489, 528, 602, 670] span the urine osmolality range rather than tightly regulated serum/plasma (~275-295), though no specimen is stated in bare numeric TEST_NAME 11821 ; no method stated in row",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028160",
+          "reason": "Osmolality of Specimen: TEST_NAME 11821 has no LongName or explicit specimen prefix, so if the specimen cannot be assumed from the value distribution, the specimen-unspecified concept fits."
+        }
+      ]
+    },
+    {
+      "row_id": 118,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21318 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 119,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21550 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values (only pos_neg_p NEG 2%), so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 120,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21585 is an undecoded 5-digit numeric code with no LongName or analyte_meaning; UNIT ug/l and value_deciles [0.09..10.4] cannot identify the specific analyte, and no candidate in the table matches ug/l.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 121,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21585 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 122,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21586 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 123,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21594 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 124,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21595 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 125,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21610 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 126,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21622 is an undecoded 5-digit numeric code with no LongName or analyte_meaning; UNIT ug/l and value_deciles [4.8..12.9] cannot identify the specific analyte, and no candidate in the table matches ug/l.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 127,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21622 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values (only pos_neg_p BELOW 86%), so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 128,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21623 is an undecoded 5-digit numeric code with no LongName or analyte_meaning; UNIT ug/l alone cannot identify the specific analyte, and no candidate in the table matches ug/l.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 129,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21665 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 130,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21666 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values (only pos_neg_p NEG 93%), so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 131,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21667 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 132,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21668 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 133,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21669 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 134,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21674 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 135,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21736 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 136,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21741 is an undecoded 5-digit numeric code with no LongName or analyte_meaning; UNIT u/ml and value_deciles [0..16.9] cannot identify the specific analyte, and no candidate in the table matches u/ml.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 137,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21743 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 138,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21767 is an undecoded 5-digit numeric code with no LongName or analyte_meaning; UNIT u/ml and value_deciles [0.02..0.9] cannot identify the specific analyte, and no candidate in the table matches u/ml.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 139,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21773 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 140,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21777 is an undecoded 5-digit numeric code with no LongName or analyte_meaning; UNIT mg/l and value_deciles [16..85] cannot identify the specific analyte, and no candidate in the table matches mg/l.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 141,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21792 is an undecoded 5-digit numeric code with no LongName or analyte_meaning; UNIT mg and value_deciles [98..3100] cannot identify the specific analyte, and no candidate in the table matches mg.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 142,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21792 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 143,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21794 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 144,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21795 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 145,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21808 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 146,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21816 is an undecoded 5-digit numeric code with no LongName or analyte_meaning; UNIT u/l and value_deciles [0..20] cannot identify the specific analyte, and no candidate in the table matches u/l.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 147,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21819 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 148,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21820 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 149,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21821 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 150,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21822 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 151,
+      "omop_concept_id": "40771922",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs UNIT ml/min/173m2 and value_deciles [19..87] uniquely reflect eGFR normalized to 1.73 sq M ; [Volume Rate/Area] bcs UNIT ml/min/173m2 ; in Serum, Plasma or Blood bcs standard eGFR system (no specimen stated in bare numeric TEST_NAME 21904) ; no specific formula stated in row so generic 1.73 sq M concept chosen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40764999",
+          "reason": "CKD-EPI creatinine-based eGFR formula: if numeric code 21904 represents CKD-EPI in the national code table, this formula-specific concept would be more exact."
+        },
+        {
+          "omop_concept_id": "46236952",
+          "reason": "MDRD creatinine-based eGFR formula: if numeric code 21904 represents MDRD in the national code table, this formula-specific concept would be more exact."
+        }
+      ]
+    },
+    {
+      "row_id": 152,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21905 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 153,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21909 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values (only pos_neg_p POS <1%, NEG 99%), so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 154,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 23581 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 155,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 23583 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Group 3 consists entirely of bare 5-digit numeric `TEST_NAME` strings (115-155) with empty `LongName`, `analyte_meaning`, `prefix_meaning`, and `suffix_meaning`. Only two rows could be mapped: row 117 (`11821`, `mosm/kgh2o`, values `[295..670]`) to `3026782` (`Osmolality of Urine`) and row 151 (`21904`, `ml/min/173m2`, values `[19..87]`) to `40771922` (`Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M`), both at `medium` certainty because the units and value distributions uniquely identify the tests while the undecoded numeric codes withhold explicit specimen or formula qualifiers. The remaining 39 rows had no `loinc_name_guess` and no matching candidates (only GFR and Osmolality concepts were retrieved), and even the 8 unmapped rows with units (`ug/l`, `u/ml`, `mg/l`, `mg`, `u/l`) cannot be mapped without decoding the 5-digit Kuntaliitto/local numeric IDs against the national code table. Joining these 5-digit numeric `TEST_NAME` values to their official Kuntaliitto `LongName` and mnemonic abbreviation upstream is essential before mapping or candidate retrieval can work for this group."
+}

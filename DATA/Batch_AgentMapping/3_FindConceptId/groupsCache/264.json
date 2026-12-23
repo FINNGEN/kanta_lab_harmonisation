@@ -1,0 +1,296 @@
+{
+  "rows": [
+    {
+      "row_id": 11411,
+      "omop_concept_id": "3033799",
+      "omop_concept_name": "Differential panel - Peritoneal fluid",
+      "reasoning": "Differential panel bcs LongName 'erittelylaskenta' and TEST_NAME 'diffi' with no unit or values ; in Peritoneal fluid bcs prefix 'as-' (Ascitic fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11412,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 'b-diffi' is a differential panel code, not a single analyte, yet carries UNIT '%' and reference range AF[18,52] indicating a specific leukocyte subset percentage (likely lymphocytes) reported under the panel code; the specific subset cannot be identified from the name and Lymphocytes/Leukocytes in Blood is absent from the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 11413,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs LongName 'Leukosyytit' ; [#/volume] bcs UNIT 'e9/l' with numeric values (value_missing_p 0) ; in Blood bcs prefix 'b-'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME 'b-diffi' is a differential panel code (0% unit_share for e9/l), so these 147 records may be an unspecified absolute leukocyte subset count (e.g. neutrophils or lymphocytes) reported under the panel code rather than total leukocytes"
+        },
+        {
+          "omop_concept_id": "3019198",
+          "reason": "Could be Lymphocytes [#/volume] in Blood if an absolute differential subset was reported in e9/l under b-diffi"
+        }
+      ]
+    },
+    {
+      "row_id": 11414,
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel bcs TEST_NAME 'diffi' and LongName 'erittelylaskenta' with no unit or values (value_missing_p 100) ; method unspecified bcs no method stated in code ; in Blood bcs prefix 'b-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11415,
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel bcs TEST_NAME 'diffi,erittelylaskenta' with no unit or values ; method unspecified bcs no method stated in code ; in Blood bcs prefix 'b-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11416,
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel bcs TEST_NAME 'leukosyytit,erittelylaskenta' with no unit or values ; method unspecified bcs no method stated in code ; in Blood bcs prefix 'b-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11417,
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel bcs TEST_NAME 'leukosyytit,erittelylaskenta' with no unit or values ; method unspecified bcs no manual LOINC Blood differential panel is in the candidate list despite '(mikrosk.)' in code ; in Blood bcs prefix 'b-'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37174417",
+          "reason": "SNOMED concept capturing manual method ('(mikrosk.)'), though it lacks explicit Blood system and has 0 record_count"
+        }
+      ]
+    },
+    {
+      "row_id": 11418,
+      "omop_concept_id": "40760142",
+      "omop_concept_name": "Auto Differential panel - Blood",
+      "reasoning": "Auto Differential panel bcs TEST_NAME 'leukosyytit,erittelylaskenta,koneellinen' (koneellinen = automated) with no unit or values ; in Blood bcs prefix 'b-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11419,
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel bcs TEST_NAME 'leukosyytit,erittelylaskenta' with no unit or values ; method unspecified bcs no manual LOINC Blood differential panel is in the candidate list despite 'mikroskopointi' in code ; in Blood bcs prefix 'b-'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37174417",
+          "reason": "SNOMED concept capturing manual method ('mikroskopointi'), though it lacks explicit Blood system and has 0 record_count"
+        }
+      ]
+    },
+    {
+      "row_id": 11420,
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel bcs TEST_NAME 'leukosyytit,erittelylaskenta,osa' with no unit or values ; method unspecified bcs no method stated in code ; in Blood bcs prefix 'b-'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code includes 'osa' (part/partial), which may represent a partial differential rather than the full differential panel"
+        }
+      ]
+    },
+    {
+      "row_id": 11421,
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel bcs TEST_NAME 'leukosyytit,erittelylaskenta,osuudet' with no unit or values ; method unspecified bcs no method stated in code ; in Blood bcs prefix 'b-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11422,
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel bcs TEST_NAME 'leukosyytit,erittelylaskenta' with no unit or values ; method unspecified bcs no method stated in code ; in Blood bcs prefix 'b-' and word 'veri'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11423,
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel bcs TEST_NAME 'leukosyytit,erittelylaskenta' with no unit or values ; method unspecified bcs no manual LOINC Blood differential panel is in the candidate list despite 'mikroskoopilla' in code ; in Blood bcs prefix 'b-'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37174417",
+          "reason": "SNOMED concept capturing manual method ('mikroskoopilla'), though it lacks explicit Blood system and has 0 record_count"
+        }
+      ]
+    },
+    {
+      "row_id": 11424,
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel bcs TEST_NAME 'leukosyytit,erittelylaskenta' with no unit or values ; method unspecified bcs no manual LOINC Blood differential panel is in the candidate list despite 'mikroskoopilla' in code ; in Blood bcs prefix 'b-' and word 'verestä'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37174417",
+          "reason": "SNOMED concept capturing manual method ('mikroskoopilla'), though it lacks explicit Blood system and has 0 record_count"
+        }
+      ]
+    },
+    {
+      "row_id": 11425,
+      "omop_concept_id": "40760142",
+      "omop_concept_name": "Auto Differential panel - Blood",
+      "reasoning": "Auto Differential panel bcs TEST_NAME 'leukosyytiterittelylaskenta,koneellinen' (koneellinen = automated) with no unit or values ; in Blood bcs prefix 'b-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11426,
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel bcs TEST_NAME 'leukosyyttienerittelylaskenta' with no unit or values ; method unspecified bcs no manual LOINC Blood differential panel is in the candidate list despite 'tarkistettumikroskoopissa' in code ; in Blood bcs prefix 'b-'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37174417",
+          "reason": "SNOMED concept capturing manual microscopy verification ('tarkistettumikroskoopissa'), though it lacks explicit Blood system and has 0 record_count"
+        }
+      ]
+    },
+    {
+      "row_id": 11427,
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel bcs TEST_NAME 'leukosyytit,erittelylaskenta' with no unit or values ; method unspecified bcs no method stated in code ; in Blood bcs no specimen stated in the code and Blood is the default for bare leukocyte differential",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37393316",
+          "reason": "SNOMED concept 'Differential white cell count' does not assume a Blood specimen since no specimen is stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 11428,
+      "omop_concept_id": "3021788",
+      "omop_concept_name": "Differential panel - Synovial fluid",
+      "reasoning": "Differential panel bcs TEST_NAME 'leukosyytit,erittelylaskenta' with no unit or values ; in Synovial fluid bcs Finnish word 'nivelneste'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11429,
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel bcs TEST_NAME 'leukosyytit,erittelylaskenta' with no unit or values ; method unspecified bcs no method stated in code ; in Blood bcs Finnish word 'verestä'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11430,
+      "omop_concept_id": "37174417",
+      "omop_concept_name": "Differential count of white blood cells by manual method",
+      "reasoning": "Differential count of white blood cells bcs TEST_NAME 'leukosyytit,erittelylaskenta' with no unit or values ; by manual method bcs 'manuaalisesti' ; no specimen stated in the code matching this specimen-free SNOMED concept",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870588",
+          "reason": "LOINC Blood differential panel (method unspecified) if Blood is the intended specimen and LOINC is preferred despite missing manual method"
+        }
+      ]
+    },
+    {
+      "row_id": 11431,
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel bcs TEST_NAME 'leukosyyttienerittelylaskenta(diffi)' with no unit or values ; method unspecified bcs no method stated in code ; in Blood bcs no specimen stated in the code and Blood is the default for bare leukocyte differential",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37393316",
+          "reason": "SNOMED concept 'Differential white cell count' does not assume a Blood specimen since no specimen is stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 11432,
+      "omop_concept_id": "3016018",
+      "omop_concept_name": "Differential panel - Cerebral spinal fluid",
+      "reasoning": "Differential panel bcs TEST_NAME 'diffi' and LongName 'erittelylaskenta' with no unit or values ; in Cerebral spinal fluid bcs prefix 'li-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11433,
+      "omop_concept_id": "3016018",
+      "omop_concept_name": "Differential panel - Cerebral spinal fluid",
+      "reasoning": "Differential panel bcs TEST_NAME 'leukosyytit,erittelylaskenta' with no unit or values ; in Cerebral spinal fluid bcs prefix 'li-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11434,
+      "omop_concept_id": "40763641",
+      "omop_concept_name": "Cell count and Differential panel - Peritoneal dialysis fluid",
+      "reasoning": "Cell count and Differential panel bcs TEST_NAME 'diffi' and LongName 'erittelylaskenta' with no unit or values and no standalone Differential panel for peritoneal dialysis fluid in candidates ; in Peritoneal dialysis fluid bcs prefix 'pd-'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code 'pd-diffi' specifies only the differential count rather than cell count and differential together, though no standalone Differential panel - Peritoneal dialysis fluid is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 11435,
+      "omop_concept_id": "3012441",
+      "omop_concept_name": "Differential panel - Pleural fluid",
+      "reasoning": "Differential panel bcs TEST_NAME 'diffi' and LongName 'erittelylaskenta' with no unit or values ; in Pleural fluid bcs prefix 'pf-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11436,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 'sy-diffi' is a synovial fluid differential panel code, yet carries UNIT '%' with no numeric values (value_missing_p 100); cannot determine which specific leukocyte subpopulation percentage in synovial fluid was reported under the panel code",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 11437,
+      "omop_concept_id": "3021788",
+      "omop_concept_name": "Differential panel - Synovial fluid",
+      "reasoning": "Differential panel bcs TEST_NAME 'diffi' and LongName 'erittelylaskenta' with no unit or values ; in Synovial fluid bcs prefix 'sy-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11438,
+      "omop_concept_id": "3021788",
+      "omop_concept_name": "Differential panel - Synovial fluid",
+      "reasoning": "Differential panel bcs TEST_NAME 'leukosyytit,erittelylaskenta' with no unit or values ; in Synovial fluid bcs prefix 'sy-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11439,
+      "omop_concept_id": "3021788",
+      "omop_concept_name": "Differential panel - Synovial fluid",
+      "reasoning": "Differential panel bcs TEST_NAME 'leukosyytit,erittelylaskenta' with no unit or values ; in Synovial fluid bcs prefix 'sy-' and Finnish word 'nivelneste'",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Most rows in group 264 (27 of 29) are leukocyte differential panels across blood (`b-`), peritoneal/ascitic fluid (`as-`), CSF (`li-`), peritoneal dialysis fluid (`pd-`), pleural fluid (`pf-`), synovial fluid (`sy-`), or unstated specimen, and could be mapped cleanly. Two rare unit-bearing rows of panel codes (`11412` `b-diffi` with `%` and `11436` `sy-diffi` with `%`) were left unmapped because `%` indicates an individual leukocyte subset reported under the panel code whose specific cell type cannot be determined (for `11412`, `AF[18,52]` suggests lymphocytes, which is also missing as `%` from the candidate list). Row `11413` (`b-diffi` with `e9/l`) was mapped with low certainty to `3010813` (`Leukocytes [#/volume] in Blood`) since `Leukosyytit` in Blood in `10*9/L` matches, though it could also be an unspecified subset. Candidate list gaps: LOINC `Manual Differential panel - Blood` was missing for the five manual microscopy blood differential rows (`11417`, `11419`, `11423`, `11424`, `11426`), forcing fallback to `42870588` (`Differential panel, method unspecified - Blood`) with SNOMED `37174417` as an alternative; similarly, `pd-diffi` (`11434`) had only `40763641` (`Cell count and Differential panel - Peritoneal dialysis fluid`). The earlier pass guessed nonexistent LOINC names like `WBC Differential panel - Blood by Manual count` and `Leukocytes/100 leukocytes in Blood`, which retrieved `CBC` panels alongside the true `Differential panel` concepts."
+}

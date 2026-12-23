@@ -8,8 +8,8 @@ and to tell apart the same analyte in another specimen).
 ## Inputs
 
 - `DATA/Batch_AgentMapping/settings.yaml` — `codes: file` (the codes file, in the same folder), `codes:
-  n_codes` (take only the first n pairs; empty for all), `1_GroupCodes: group_size`, `max_rows` (empty for no limit)
-  and `n_groups` (empty for all).
+  n_codes` (take only the first n pairs; empty for all), `1_GroupCodes: group_size`, `max_rows` (empty for no limit),
+  `n_groups` (empty for all) and `group_id_start` (the first `group_id`, 1 when empty).
 - `DATA/Batch_AgentMapping/codesToMap.tsv` — the pairs to map, `TEST_NAME` and `MEASUREMENT_UNIT`, in
   priority order.
 - `DATA/1_Input/1_BuildKantaAgregatedTable/kantaAgregatedTable.tsv` — the Kanta summary of each pair.
@@ -63,7 +63,8 @@ and to tell apart the same analyte in another specimen).
    Both limits come from the group size experiment (`../designChoices.md`): step 3 gets no answer for a table of
    much more than 150 rows. A key is never split, so a key over either limit would be a group of its own (logged
    as a warning). `group_path` is the path of child choices from the root (`1.2.1`:
-   first child, then second, then first); `group_id` numbers the groups in `group_path` order. The pairs of a
+   first child, then second, then first); `group_id` numbers the groups in `group_path` order, from `group_id_start`: give each run its own range, so
+   the `groupsCache/<group_id>` files of steps 2 and 3 never overwrite those of an earlier run. The pairs of a
    `TEST_NAME` are always in the same group.
 5. With `n_groups`, keeps only that many groups, evenly spaced over the `group_id`s (a test on part of the pairs).
    The kept groups keep their `group_id` and `row_id`, so their prompts, and their cached answers, are those of

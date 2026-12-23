@@ -1,7 +1,7 @@
 # Settings of Batch_AgentMapping: map many TEST_NAME[UNIT] pairs at once, with an LLM and Hecate.
 codes:
   file: codesToMap.tsv # The pairs to map (TEST_NAME, MEASUREMENT_UNIT), in this folder, in priority order
-  n_codes: 40 # Map only the first n pairs of the file; leave empty (~) for all
+  n_codes: ~ # Map only the first n pairs of the file; leave empty (~) for all
 llm: # The backend and model of steps 2 and 3
   provider: google_vertex # claude_code (the claude CLI, no key) | google_vertex (Gemini on Vertex AI, credentials from --env) | google_gemini | anthropic | openai
   model: gemini-4-hydrogen # e.g. sonnet, opus (claude_code); gemini-2.5-pro, gemini-2.5-flash (google_vertex)
@@ -12,6 +12,7 @@ llm: # The backend and model of steps 2 and 3
   group_size: 60 # At most this many TEST_NAMEs per group, one LLM call per group (see designChoices.md)
   max_rows: 150 # At most this many pairs (rows of the LLM table) per group; step 3 gets no answer for much longer tables; empty (~) for no limit
   n_groups: ~ # Send only this many groups, evenly spaced over all of them (a test on part of the pairs); empty (~) for all
+  group_id_start: 1 # First group_id of this run; give each run its own range, so its groupsCache files never overwrite those of an earlier run (earlier runs deleted; this run starts again from 1)
 3_FindConceptId:
   hecate_candidate_limit: 10 # Candidates asked to Hecate per guessed name
   hecate_score_threshold: 0.5 # Keep a candidate at least this similar to a guess

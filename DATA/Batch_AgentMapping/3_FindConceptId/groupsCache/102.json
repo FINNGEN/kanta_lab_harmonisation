@@ -1,0 +1,239 @@
+{
+  "rows": [
+    {
+      "row_id": 4622,
+      "omop_concept_id": "3030960",
+      "omop_concept_name": "Fetal nuchal translucency measured by US",
+      "reasoning": "nuchal translucency bcs Finnish niskaturvotus means nuchal translucency ; length in mm bcs UNIT is mm and value_deciles 0.9 to 1.9 fit first-trimester measurement ; in Fetus bcs niskaturvotus is a fetal prenatal measurement ; by US bcs nuchal translucency is an ultrasound measurement",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4623,
+      "omop_concept_id": "3030960",
+      "omop_concept_name": "Fetal nuchal translucency measured by US",
+      "reasoning": "nuchal translucency bcs Finnish niskaturvotus means nuchal translucency ; no unit or value_deciles recorded to confirm mm vs MoM ; in Fetus bcs niskaturvotus is a fetal prenatal measurement ; by US bcs nuchal translucency is an ultrasound measurement",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or value_deciles are present to confirm linear length in mm rather than a multiple of the median (MoM)."
+        }
+      ]
+    },
+    {
+      "row_id": 4624,
+      "omop_concept_id": "3004202",
+      "omop_concept_name": "Nitrofurantoin [Susceptibility]",
+      "reasoning": "Nitrofurantoin bcs TEST_NAME -nitrofurantoiini is Finnish for nitrofurantoin ; [Susceptibility] bcs nitrofurantoin testing in clinical microbiology is antimicrobial susceptibility ; no specimen stated in the code ; no method stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No values or units are present to confirm qualitative susceptibility (S/I/R) over an MIC or disk diffusion measurement."
+        }
+      ]
+    },
+    {
+      "row_id": 4625,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs TEST_NAME nitr abbreviates nitrite ; [Presence] bcs pos_neg_p is NEG 90% and value_missing_p is 100 ; no specimen stated in the code, Urine is the only specimen among candidates and standard for nitrite screening ; no method stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix is present in nitr, so Urine is inferred from the qualitative nitrite test and available candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 4626,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs TEST_NAME nitr and analyte_meaning Nitriitti (kval) ; [Presence] bcs -o suffix, suffix_meaning Qualitative test, and pos_neg_p POS 9%, NEG 91% ; no specimen stated in the code, Urine is the only specimen among candidates ; no method stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix is present in nitr-o, so Urine is inferred from clinical practice and available candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 4627,
+      "omop_concept_id": "3004202",
+      "omop_concept_name": "Nitrofurantoin [Susceptibility]",
+      "reasoning": "Nitrofurantoin bcs TEST_NAME nitrf abbreviates nitrofurantoin ; [Susceptibility] bcs nitrofurantoin is an antimicrobial tested for susceptibility ; no specimen stated in the code ; no method stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Short abbreviation nitrf with no unit or values to confirm susceptibility scale or method."
+        }
+      ]
+    },
+    {
+      "row_id": 4628,
+      "omop_concept_id": "3004202",
+      "omop_concept_name": "Nitrofurantoin [Susceptibility]",
+      "reasoning": "Nitrofurantoin bcs TEST_NAME nitrofur abbreviates nitrofurantoin ; [Susceptibility] bcs nitrofurantoin is an antimicrobial tested for susceptibility ; no specimen stated in the code ; no method stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or values are present to confirm susceptibility scale or method."
+        }
+      ]
+    },
+    {
+      "row_id": 4629,
+      "omop_concept_id": "3004202",
+      "omop_concept_name": "Nitrofurantoin [Susceptibility]",
+      "reasoning": "Nitrofurantoin bcs TEST_NAME nitrofuran abbreviates nitrofurantoin ; [Susceptibility] bcs nitrofurantoin is an antimicrobial tested for susceptibility with test_outcome N[931] ; no specimen stated in the code ; no method stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or values are present to confirm susceptibility scale or method."
+        }
+      ]
+    },
+    {
+      "row_id": 4630,
+      "omop_concept_id": "3030960",
+      "omop_concept_name": "Fetal nuchal translucency measured by US",
+      "reasoning": "nuchal translucency bcs Finnish niskaturvotus means nuchal translucency ; no unit or value_deciles shown ; in Fetus bcs 2.-sikiö means 2nd fetus, while s- prefix_meaning Serum is anatomically spurious or reflects maternal serum screening context ; by US bcs nuchal translucency is an ultrasound measurement",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies the 2nd fetus (2.-sikiö) and carries an s- prefix decoded as Serum, and lacks unit or value_deciles."
+        }
+      ]
+    },
+    {
+      "row_id": 4631,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs nitr in u-nitr ; [Presence] bcs pos_neg_p POS 12%, NEG 80% and value_deciles all 0 with reference_ranges [,0] ; in Urine bcs u- prefix and prefix_meaning Urine ; no method stated in the code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4632,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs nitr in u-nitr-0 ; [Presence] bcs -0 typo for qualitative -o suffix, value_missing_p 92.17, and value_deciles all 0 ; in Urine bcs u- prefix and prefix_meaning Urine ; no method stated in the code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4633,
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs -de in u-nitr-de (densiteetti) and value_deciles 1009 to 1127 (x1000 scale, overriding nitr in code) ; dimensionless ratio bcs values 1009-1038 reflect specific gravity x1000 ; in Urine bcs u- prefix and prefix_meaning Urine ; by Test strip bcs no methodless LOINC candidate is in the table and Test strip is the highest-count routine urinalysis LOINC candidate",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019150",
+          "reason": "Upper value_deciles (1038 to 1127) exceed typical urine test strip range (1.030) and fit refractometry better."
+        },
+        {
+          "omop_concept_id": "4147583",
+          "reason": "SNOMED concept without a method, whereas the code does not state a method (though it has 0 records and is non-LOINC)."
+        }
+      ]
+    },
+    {
+      "row_id": 4634,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs nitr in u-nitr-hy ; [Presence] bcs pos_neg_p NEG 86% and test_outcome A[361] ; in Urine bcs u- prefix and prefix_meaning Urine ; no method stated in the code (local suffix -hy unclear)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The meaning of the local suffix -hy in u-nitr-hy is uncertain."
+        }
+      ]
+    },
+    {
+      "row_id": 4635,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs nitr in u-nitr-o. ; [Presence] bcs -o suffix and pos_neg_p POS 12%, NEG 87% ; in Urine bcs u- prefix and prefix_meaning Urine ; no method stated in the code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4636,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs nitr in u-nitr-ov ; [Presence] bcs -o in -ov and pos_neg_p POS 19%, NEG 81% ; in Urine bcs u- prefix and prefix_meaning Urine ; no method stated in the code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4637,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs nitr in u-nitr-pi ; [Presence] bcs pos_neg_p NEG 90% and value_missing_p 100 ; in Urine bcs u- prefix and prefix_meaning Urine ; no method explicitly confirmed because -pi is ambiguous (possibly truncated pika)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021601",
+          "reason": "If -pi is a truncation of pika (rapid test), urine rapid nitrite tests are performed by test strip."
+        }
+      ]
+    },
+    {
+      "row_id": 4638,
+      "omop_concept_id": "3021601",
+      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
+      "reasoning": "Nitrite bcs nitr in u-nitr-pika ; [Presence] bcs pos_neg_p POS 10%, NEG 87% ; in Urine bcs u- prefix and prefix_meaning Urine ; by Test strip bcs -pika (rapid test) indicates point-of-care dipstick testing",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042812",
+          "reason": "If pika (rapid test) is not considered specific enough to imply Test strip, the methodless LOINC concept applies."
+        }
+      ]
+    },
+    {
+      "row_id": 4639,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs nitri in u-nitri-o ; [Presence] bcs -o suffix, suffix_meaning Qualitative test, and pos_neg_p NEG 91% ; in Urine bcs u- prefix and prefix_meaning Urine ; no method stated in the code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4640,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs nitro is a spelling variant of nitr/nitri in urine nitrite testing ; [Presence] bcs -0 typo for -o, test_outcome A[72], and pos_neg_p POS 7%, NEG 93% ; in Urine bcs u- prefix and prefix_meaning Urine ; no method stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME spells nitro instead of nitr/nitri, though U- prefix and POS/NEG flags confirm urine nitrite rather than nitrofurantoin."
+        }
+      ]
+    },
+    {
+      "row_id": 4641,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs nitur is a transposition typo of nitr/nitri ; [Presence] bcs value_missing_p 100 and pos_neg_p POS 12%, NEG 61% ; in Urine bcs u- prefix and prefix_meaning Urine ; no method stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME u-nitur has a transposed spelling (nitur) and POS+NEG totals 73% rather than >=80%."
+        }
+      ]
+    }
+  ],
+  "reflection": "All 20 rows in group 102 could be mapped across four distinct test families: fetal nuchal translucency (`-niskaturvotus`, `s-niskaturvotus,2.-sikiö`), nitrofurantoin susceptibility (`-nitrofurantoiini`, `nitrf`, `nitrofur`, `nitrofuran`), urine nitrite presence (`nitr`, `nitr-o`, `u-nitr`, `u-nitr-0`, `u-nitr-hy`, `u-nitr-o.`, `u-nitr-ov`, `u-nitr-pi`, `u-nitr-pika`, `u-nitri-o`, `u-nitro-0`, `u-nitur`), and urine specific gravity (`u-nitr-de`). Notable candidate-list gap: for `u-nitr-de` (4633), the methodless LOINC `Specific gravity of Urine` was absent from the candidates, leaving only methoded LOINC concepts (`by Test strip` `3000330`, `by Refractometry` `3019150`) and methodless SNOMED concepts (`4147583`, `35609595`). Also, `s-niskaturvotus,2.-sikiö` (4630) illustrates how naive prefix decoding (`s-` -> `Serum`) can mislead when a local prefix is attached to a non-serum ultrasound test, and `u-nitr-de` (4633) demonstrates why numeric deciles (`1009` to `1127`) must override a misleading mnemonic substring (`nitr`)."
+}

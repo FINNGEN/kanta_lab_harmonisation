@@ -1,0 +1,97 @@
+{
+  "rows": [
+    {
+      "row_id": 6847,
+      "loinc_name_guess": "Borrelia burgdorferi C6 peptide Ab in Serum"
+    },
+    {
+      "row_id": 6848,
+      "loinc_name_guess": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6849,
+      "loinc_name_guess": "Borrelia burgdorferi IgM Ab in Serum"
+    },
+    {
+      "row_id": 6850,
+      "loinc_name_guess": "Borrelia burgdorferi Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 6851,
+      "loinc_name_guess": "Borrelia burgdorferi Ab in Serum"
+    },
+    {
+      "row_id": 6852,
+      "loinc_name_guess": "Borrelia burgdorferi Ab in Serum"
+    },
+    {
+      "row_id": 6853,
+      "loinc_name_guess": "Borrelia burgdorferi Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 6854,
+      "loinc_name_guess": "Borrelia burgdorferi IgG Ab in Serum"
+    },
+    {
+      "row_id": 6855,
+      "loinc_name_guess": "Borrelia burgdorferi IgM Ab in Serum"
+    },
+    {
+      "row_id": 6856,
+      "loinc_name_guess": "Borrelia burgdorferi Ab in Serum"
+    },
+    {
+      "row_id": 6857,
+      "loinc_name_guess": "Sjogren syndrome-A extractable nuclear Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 6858,
+      "loinc_name_guess": "Sjogren syndrome-A extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6859,
+      "loinc_name_guess": "Sjogren syndrome-A 52 kD extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6860,
+      "loinc_name_guess": "Sjogren syndrome-A 60 kD extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6861,
+      "loinc_name_guess": "Sjogren syndrome-B extractable nuclear Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 6862,
+      "loinc_name_guess": "Sjogren syndrome-B extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6863,
+      "loinc_name_guess": "Sjogren syndrome-A extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6864,
+      "loinc_name_guess": "Sjogren syndrome-B extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6865,
+      "loinc_name_guess": "Sjogren syndrome-A extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6866,
+      "loinc_name_guess": "Sjogren syndrome-A extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6867,
+      "loinc_name_guess": "Sjogren syndrome-B extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6868,
+      "loinc_name_guess": "Sjogren syndrome-B extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6869,
+      "loinc_name_guess": "Sjogren syndrome-B extractable nuclear Ab [Units/volume] in Serum"
+    }
+  ],
+  "reflection": "This group highlights several typical challenges with Finnish local serology codes: (1) truncation and typos in long test names, such as `s-borreliaburgdorferii` (extra `i`), `,jatkotutkim` (truncated `jatkotutkimus`), and `,immun` (truncated `immunoblot`); (2) heavy censoring and missing units—many rows (`6848`, `6849`, `6854`, `6855`, `6858`–`6860`, `6862`–`6864`, `6869`) have `value_missing_p = 100` and no `UNIT`, yet `pos_neg_p` mixes `NEG` with `BELOW`/`ABOVE` flags (e.g., `NEG 30%, ABOVE 2%, BELOW 48%` in row `6848`), making the boundary between qualitative `[Presence]` and censored quantitative `[Units/volume]` ambiguous; and (3) confirmatory or generic codes like `s-borreliaburgdorferi,jatkotutkimus` (`6850`, `6853`) or `s-borreliaburgdorferi,vasta-aineet` (`6851`, `6852`, `6856`) could represent either an order/panel bundling IgG and IgM or a single summary assay. Including sample text results or assay-method metadata where available would resolve whether `,jatkotutkimus` and `,immun` map to single `[Presence]` immunoblot terms or multi-antibody panels."
+}

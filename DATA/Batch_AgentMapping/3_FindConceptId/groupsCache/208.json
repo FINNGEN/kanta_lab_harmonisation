@@ -1,0 +1,744 @@
+{
+  "rows": [
+    {
+      "row_id": 9224,
+      "omop_concept_id": "3004592",
+      "omop_concept_name": "Major crossmatch [Interpretation]",
+      "reasoning": "Major crossmatch bcs sopivuuskoe (blood compatibility/crossmatch) ; [Interpretation] bcs qualitative crossmatch result with no numeric unit or values ; no specimen in LOINC name bcs Major crossmatch [Interpretation] omits system (code states b- for Blood)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code ends in -näyte (sample), so it may represent a blood bank specimen-collection order rather than a reported crossmatch interpretation"
+        }
+      ]
+    },
+    {
+      "row_id": 9225,
+      "omop_concept_id": "3004592",
+      "omop_concept_name": "Major crossmatch [Interpretation]",
+      "reasoning": "Major crossmatch bcs sopivuus (compatibility/crossmatch) ; [Interpretation] bcs qualitative crossmatch with no numeric unit or values ; no specimen in LOINC name bcs Major crossmatch [Interpretation] omits system (code states b- for Blood)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code ends in -näyte (sample), so it may represent a blood bank specimen-collection order rather than a reported crossmatch interpretation"
+        }
+      ]
+    },
+    {
+      "row_id": 9226,
+      "omop_concept_id": "3004592",
+      "omop_concept_name": "Major crossmatch [Interpretation]",
+      "reasoning": "Major crossmatch bcs sop (sopivuuskoe, crossmatch) and N[293] normal flags ; [Interpretation] bcs qualitative outcome flags without numeric values ; no specimen in LOINC name bcs Major crossmatch [Interpretation] omits system (code states b- for Blood)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Abbreviation sopnäyt (sopivuusnäyte) denotes a sample, though N[293] flags indicate compatibility outcomes are recorded"
+        }
+      ]
+    },
+    {
+      "row_id": 9227,
+      "omop_concept_id": "3004592",
+      "omop_concept_name": "Major crossmatch [Interpretation]",
+      "reasoning": "Major crossmatch bcs verensopivuuskoe (blood crossmatch) and N[301] normal flags ; [Interpretation] bcs qualitative test with no numeric values ; no specimen in LOINC name bcs Major crossmatch [Interpretation] omits system (code states b- for Blood) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9228,
+      "omop_concept_id": "3004592",
+      "omop_concept_name": "Major crossmatch [Interpretation]",
+      "reasoning": "Major crossmatch bcs verensopivuuskoe (blood crossmatch) ; [Interpretation] bcs qualitative test with no numeric unit or values ; no specimen in LOINC name bcs Major crossmatch [Interpretation] omits system (code states b- for Blood)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code ends in -näyte (sample), so it may represent a blood bank specimen-collection order rather than a reported crossmatch interpretation"
+        }
+      ]
+    },
+    {
+      "row_id": 9229,
+      "omop_concept_id": "3004592",
+      "omop_concept_name": "Major crossmatch [Interpretation]",
+      "reasoning": "Major crossmatch bcs b-xkoe and LongName B -Veren sopivuuskoe ; [Interpretation] bcs qualitative test with UNIT form (structured/textual result) and no numeric values ; no specimen in LOINC name bcs Major crossmatch [Interpretation] omits system (code states b- for Blood)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is 'form' (1% share), which may indicate a structured administrative form rather than a single interpretation value"
+        }
+      ]
+    },
+    {
+      "row_id": 9230,
+      "omop_concept_id": "3004592",
+      "omop_concept_name": "Major crossmatch [Interpretation]",
+      "reasoning": "Major crossmatch bcs b-xkoe, LongName B -Veren sopivuuskoe, and N[81898] normal flags ; [Interpretation] bcs qualitative crossmatch with no numeric values ; no specimen in LOINC name bcs Major crossmatch [Interpretation] omits system (code states b- for Blood) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9231,
+      "omop_concept_id": "3014792",
+      "omop_concept_name": "Clue cells [Presence] in Vaginal fluid by Wet preparation",
+      "reasoning": "Clue cells bcs clue-solut ; [Presence] bcs pos_neg_p POS 34% + NEG 61% (95%) and A[41] flags ; in Vaginal fluid bcs vaginaeritteestä ; by Wet preparation bcs only in-target LOINC candidate in Vaginal fluid (method not stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "647478",
+          "reason": "Clue cells [Presence] in Vaginal fluid by Gram stain (in_target=FALSE) is possible if Gram stain was used instead of wet mount; method is unstated in code"
+        }
+      ]
+    },
+    {
+      "row_id": 9232,
+      "omop_concept_id": "3001893",
+      "omop_concept_name": "Eosinophils/Leukocytes in Pleural fluid",
+      "reasoning": "Eosinophils/Leukocytes bcs eosinofiilit and UNIT % with deciles [0..6] ; in Pleural fluid bcs pleuraneste ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9233,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Unmapped bcs erik.näyte (erikoisnäyte, 'special sample') is a generic local sample code that identifies neither an analyte nor a specimen, and no candidate matches it",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9234,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Unmapped bcs erikoisnäyte ('special sample') is a generic local sample code that identifies neither an analyte nor a specimen, and no candidate matches it",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9235,
+      "omop_concept_id": "3027475",
+      "omop_concept_name": "Erythrocytes [#/volume] in Cerebral spinal fluid",
+      "reasoning": "Erythrocytes bcs erytrosyytit ; [#/volume] bcs UNIT e6/l and deciles [0..330] ; in Cerebral spinal fluid bcs selkäydinneste ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9236,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs glukoosirasitus ; [Moles/volume] bcs UNIT mmol/l and deciles [4.6..6.5] ; in Serum or Plasma bcs fp- (fasting plasma) ; --baseline bcs 0-näyte in OGTT",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018251",
+          "reason": "Fasting glucose [Moles/volume] in Serum or Plasma fits the fp- fasting plasma prefix if the baseline OGTT context is not required"
+        }
+      ]
+    },
+    {
+      "row_id": 9237,
+      "omop_concept_id": "3033306",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Cerebral spinal fluid",
+      "reasoning": "Mononuclear cells bcs mononukleaarisetsolut ; /Leukocytes (%) bcs most common CSF mononuclear differential representation (no unit or values in this row) ; in Cerebral spinal fluid bcs li- prefix ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021855",
+          "reason": "Mononuclear cells [#/volume] in Cerebral spinal fluid could be right if reported as an absolute count (e6/l) rather than percentage"
+        }
+      ]
+    },
+    {
+      "row_id": 9238,
+      "omop_concept_id": "3033306",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Cerebral spinal fluid",
+      "reasoning": "Mononuclear cells bcs mononukleaarisetvalkosolut ; /Leukocytes (%) bcs most common CSF mononuclear differential representation (no unit or values in this row) ; in Cerebral spinal fluid bcs li- prefix ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021855",
+          "reason": "Mononuclear cells [#/volume] in Cerebral spinal fluid could be right if reported as an absolute count (e6/l) rather than percentage"
+        }
+      ]
+    },
+    {
+      "row_id": 9239,
+      "omop_concept_id": "3022356",
+      "omop_concept_name": "Polymorphonuclear cells/100 leukocytes in Cerebral spinal fluid",
+      "reasoning": "Polymorphonuclear cells bcs polymorfonukleaarisetvalkosolut ; /100 leukocytes (%) bcs most common CSF differential representation (no unit or values in this row) ; in Cerebral spinal fluid bcs li- prefix ; chosen over in-target Granulocytes candidate (in_target=FALSE gap in target)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042847",
+          "reason": "Granulocytes/Leukocytes in Cerebral spinal fluid is in_target=TRUE and used as the target-set equivalent for polymorphonuclear leukocytes"
+        },
+        {
+          "omop_concept_id": "3030884",
+          "reason": "Polymorphonuclear cells [#/volume] in Cerebral spinal fluid (in_target=FALSE) could be right if reported as an absolute count rather than percentage"
+        }
+      ]
+    },
+    {
+      "row_id": 9240,
+      "omop_concept_id": "3033861",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Body fluid",
+      "reasoning": "Mononuclear cells bcs mononukleaariset ; /Leukocytes (%) bcs deciles [9..97] fit percentages 0-100 ; in Body fluid bcs no specimen stated in code (mononuclear cell differential is used for body fluids) ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9241,
+      "omop_concept_id": "3012215",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Synovial fluid",
+      "reasoning": "Mononuclear cells bcs mononukleaarisetsolut ; /Leukocytes (%) bcs UNIT % and deciles [5..87] ; in Synovial fluid bcs niveln ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9242,
+      "omop_concept_id": "3012215",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Synovial fluid",
+      "reasoning": "Mononuclear cells bcs mononukleaarisetsolut ; /Leukocytes (%) bcs standard synovial differential representation (no unit or values in this row) ; in Synovial fluid bcs niveln ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000541",
+          "reason": "Mononuclear cells [#/volume] in Synovial fluid could be right if reported as an absolute count rather than percentage"
+        }
+      ]
+    },
+    {
+      "row_id": 9243,
+      "omop_concept_id": "3012215",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Synovial fluid",
+      "reasoning": "Mononuclear cells bcs mononukleaarisetsolut ; /Leukocytes (%) bcs UNIT % and deciles [6..89] ; in Synovial fluid bcs nivelneste ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9244,
+      "omop_concept_id": "3012215",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Synovial fluid",
+      "reasoning": "Mononuclear cells bcs mononukleaarisetsolut ; /Leukocytes (%) bcs standard synovial differential representation (no unit or values in this row) ; in Synovial fluid bcs nivelneste ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000541",
+          "reason": "Mononuclear cells [#/volume] in Synovial fluid could be right if reported as an absolute count rather than percentage"
+        }
+      ]
+    },
+    {
+      "row_id": 9245,
+      "omop_concept_id": "40761896",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Peritoneal dialysis fluid",
+      "reasoning": "Mononuclear cells bcs mononukleaarisetsolut ; /Leukocytes (%) bcs UNIT % ; in Peritoneal dialysis fluid bcs peritoneaalidialyysineste ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9246,
+      "omop_concept_id": "3034459",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Pleural fluid",
+      "reasoning": "Mononuclear cells bcs mononukleaarisetsolut ; /Leukocytes (%) bcs UNIT % and deciles [13..96] ; in Pleural fluid bcs pleuraneste ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9247,
+      "omop_concept_id": "3033306",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Cerebral spinal fluid",
+      "reasoning": "Mononuclear cells bcs mononukleaarisetsolut ; /Leukocytes (%) bcs most common CSF differential representation (no unit or values in this row) ; in Cerebral spinal fluid bcs selkäy (truncated selkäydinneste) ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021855",
+          "reason": "Mononuclear cells [#/volume] in Cerebral spinal fluid could be right if reported as an absolute count rather than percentage"
+        }
+      ]
+    },
+    {
+      "row_id": 9248,
+      "omop_concept_id": "3033306",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Cerebral spinal fluid",
+      "reasoning": "Mononuclear cells bcs mononukleaarisetsolut ; /Leukocytes (%) bcs most common CSF differential representation (no unit or values in this row) ; in Cerebral spinal fluid bcs selkäydinneste ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021855",
+          "reason": "Mononuclear cells [#/volume] in Cerebral spinal fluid could be right if reported as an absolute count rather than percentage"
+        }
+      ]
+    },
+    {
+      "row_id": 9249,
+      "omop_concept_id": "46234826",
+      "omop_concept_name": "Other cells/Leukocytes in Peritoneal fluid by Manual count",
+      "reasoning": "Other cells bcs muutsolut ; /Leukocytes (%) bcs standard body fluid differential representation (no unit or values in this row) ; in Peritoneal fluid bcs askitesneste ; by Manual count bcs only Peritoneal Other cells candidate",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Without unit or values, could be a qualitative/descriptive text comment identifying cell types rather than a percentage"
+        }
+      ]
+    },
+    {
+      "row_id": 9250,
+      "omop_concept_id": "46234831",
+      "omop_concept_name": "Other cells/Leukocytes in Synovial fluid by Manual count",
+      "reasoning": "Other cells bcs muutsolut ; /Leukocytes (%) bcs standard body fluid differential representation (no unit or values in this row) ; in Synovial fluid bcs nivelneste ; by Manual count bcs only quantitative Other cells candidate in Synovial fluid",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029037",
+          "reason": "Other cells/Leukocytes [Identifier] in Synovial fluid fits if the row records qualitative text descriptions of other cells rather than percentages (98% share has no unit)"
+        }
+      ]
+    },
+    {
+      "row_id": 9251,
+      "omop_concept_id": "37021492",
+      "omop_concept_name": "Other cells/Leukocytes in Dialysis fluid by Manual count",
+      "reasoning": "Other cells bcs muutsolut ; /Leukocytes (%) bcs standard differential representation (no unit or values in this row) ; in Dialysis fluid bcs peritoneaalidialyysineste (broader dialysis fluid is closest available specimen) ; by Manual count bcs only candidate",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No Peritoneal dialysis fluid-specific Other cells concept is in candidates, and without unit/values it could be a qualitative text field"
+        }
+      ]
+    },
+    {
+      "row_id": 9252,
+      "omop_concept_id": "46234832",
+      "omop_concept_name": "Other cells/Leukocytes in Pleural fluid by Manual count",
+      "reasoning": "Other cells bcs muutsolut ; /Leukocytes (%) bcs standard body fluid differential representation (no unit or values in this row) ; in Pleural fluid bcs pleuraneste ; by Manual count bcs only Pleural Other cells candidate",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Without unit or values, could be a qualitative/descriptive text comment identifying cell types rather than a percentage"
+        }
+      ]
+    },
+    {
+      "row_id": 9253,
+      "omop_concept_id": "3031314",
+      "omop_concept_name": "Other cells/Leukocytes [Identifier] in Cerebral spinal fluid",
+      "reasoning": "Other cells bcs muutsolut ; [Identifier] bcs no unit or numeric values (100% share) with N[12] flags and only CSF Other cells candidate ; in Cerebral spinal fluid bcs selkäydinneste",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "A quantitative Other cells/Leukocytes (%) in Cerebral spinal fluid concept is not present in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 9254,
+      "omop_concept_id": "3000919",
+      "omop_concept_name": "Neutrophils/Leukocytes in Pleural fluid",
+      "reasoning": "Neutrophils/Leukocytes bcs neutrofiilit and UNIT % with deciles [2..82] ; in Pleural fluid bcs pleuraneste ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9255,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs glukoosirasitus ; [Moles/volume] bcs UNIT mmol/l and deciles [4.7..6.8] ; in Serum or Plasma bcs p- (plasma) ; --baseline bcs 0-näyte in OGTT",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9256,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs glukoosirasitus ; [Moles/volume] bcs UNIT mmol/l and deciles [4.7..10.2] ; in Serum or Plasma bcs p- (plasma) ; --2 hours post dose glucose bcs 120minnäyte",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9257,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs glukoosirasitus ; [Moles/volume] bcs UNIT mmol/l and deciles [5..10] ; in Serum or Plasma bcs p- (plasma) ; --1 hour post dose glucose bcs 60minnäyte",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9258,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Unmapped bcs p-hepnäyt is an ambiguous generic sample code (likely heparinized plasma sample or hepatitis sample) whose analyte cannot be identified, and no candidate matches it",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9259,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Unmapped bcs patonäyte ('pathology sample') is a generic specimen/order code without an identifiable laboratory analyte, and no candidate matches it",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9260,
+      "omop_concept_id": "3034459",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Pleural fluid",
+      "reasoning": "Mononuclear cells bcs mononukleaarisetsolut ; /Leukocytes (%) bcs UNIT % and deciles [28..98] ; in Pleural fluid bcs pf- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9261,
+      "omop_concept_id": "3034459",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Pleural fluid",
+      "reasoning": "Mononuclear cells bcs mononukleaarisetvalkosolut ; /Leukocytes (%) bcs UNIT % and deciles [30..98] ; in Pleural fluid bcs pf- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9262,
+      "omop_concept_id": "3026051",
+      "omop_concept_name": "Granulocytes/Leukocytes in Pleural fluid",
+      "reasoning": "Granulocytes bcs polymorfonukleaarisetvalkosolut (PMNs correspond to granulocytes in LOINC target set; no Pleural Polymorphonuclear concept in candidates) ; /Leukocytes (%) bcs UNIT % and deciles [2..70] ; in Pleural fluid bcs pf- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000919",
+          "reason": "Neutrophils/Leukocytes in Pleural fluid could be an alternative if only neutrophils were counted, though PMNs include all granulocytes"
+        },
+        {
+          "omop_concept_id": "3025450",
+          "reason": "Polymorphonuclear cells/100 leukocytes in Body fluid (in_target=FALSE) matches the exact component name but loses the specific Pleural fluid specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 9263,
+      "omop_concept_id": "3019473",
+      "omop_concept_name": "Protein [Mass/volume] in Cerebral spinal fluid",
+      "reasoning": "Protein bcs proteiini ; [Mass/volume] bcs UNIT g/l and deciles [0.27..1.26] ; in Cerebral spinal fluid bcs selkäydinnesteestä",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9264,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Unmapped bcs pt-biopankkinäyte ('biobank sample') is a specimen-collection/administrative code with no reportable analyte, and no candidate matches it",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9265,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and deciles [5.3..7.1] ; in Serum or Plasma bcs fp- (fasting plasma) ; --baseline bcs gluk0-näyte in pt-gluk-r1 OGTT",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018251",
+          "reason": "Fasting glucose [Moles/volume] in Serum or Plasma fits the fp- prefix if baseline challenge timing is omitted"
+        }
+      ]
+    },
+    {
+      "row_id": 9266,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and deciles [5.1..11.9] ; in Serum or Plasma bcs p- (plasma) ; --2 hours post dose glucose bcs gluk2hnäyte in pt-gluk-r1 OGTT",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9267,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and deciles [4.4..5.3] ; in Serum or Plasma bcs fp- (fasting plasma) ; --baseline bcs gluk0-näyte in pt-gluk-r6 OGTT",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018251",
+          "reason": "Fasting glucose [Moles/volume] in Serum or Plasma fits the fp- prefix if baseline challenge timing is omitted"
+        }
+      ]
+    },
+    {
+      "row_id": 9268,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and deciles [5.2..9.5] ; in Serum or Plasma bcs p- (plasma) ; --1 hour post dose glucose bcs gluk1hnäyte in pt-gluk-r6 OGTT",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9269,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and deciles [4.5..7.8] ; in Serum or Plasma bcs p- (plasma) ; --2 hours post dose glucose bcs gluk2hnäyte in pt-gluk-r6 OGTT",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9270,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Unmapped bcs pt-neunäyt is an unidentifiable local sample code (no analyte named), and no candidate matches it",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9271,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs sokerirasitus (OGTT) ; [Moles/volume] bcs UNIT mmol/l and deciles [4.4..12.2] ; in Serum or Plasma bcs no specimen stated in code (standard for Finnish OGTT) ; --2 hours post dose glucose bcs 2hnäyte",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9272,
+      "omop_concept_id": "3040145",
+      "omop_concept_name": "Nucleated cells [#/volume] in Peritoneal fluid by Manual count",
+      "reasoning": "Nucleated cells bcs solut in body fluid ; [#/volume] bcs UNIT e6/l and deciles [113..3864] ; in Peritoneal fluid bcs askitesneste ; by Manual count bcs no methodless Nucleated cells candidate (method unstated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023487",
+          "reason": "Leukocytes [#/volume] in Peritoneal fluid has no method qualifier and high record count, if non-leukocyte nucleated cells are not counted"
+        },
+        {
+          "omop_concept_id": "3041408",
+          "reason": "Nucleated cells [#/volume] in Peritoneal fluid by Automated count is possible if an automated analyzer was used"
+        }
+      ]
+    },
+    {
+      "row_id": 9273,
+      "omop_concept_id": "3028949",
+      "omop_concept_name": "Nucleated cells [#/volume] in Bronchial specimen by Manual count",
+      "reasoning": "Nucleated cells bcs solut ; [#/volume] bcs UNIT e6/l and deciles [106..804] ; in Bronchial specimen bcs bronkoalveolaarineste (no BAL Nucleated cells candidate available) ; by Manual count bcs standard BAL count (method unstated)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1989460",
+          "reason": "Leukocytes [#/volume] in Bronchoalveolar lavage by Manual count has the exact BAL specimen if leukocytes approximates total BAL cells"
+        },
+        {
+          "omop_concept_id": "1989222",
+          "reason": "Leukocytes [#/volume] in Bronchoalveolar lavage by Automated count has the exact BAL specimen if automated leukocyte count was performed"
+        }
+      ]
+    },
+    {
+      "row_id": 9274,
+      "omop_concept_id": "3039497",
+      "omop_concept_name": "Nucleated cells [#/volume] in Synovial fluid by Manual count",
+      "reasoning": "Nucleated cells bcs solut in synovial fluid (excludes RBCs) ; [#/volume] bcs UNIT e6/l and deciles [120..40100] ; in Synovial fluid bcs nivelneste ; by Manual count bcs no methodless Nucleated cells candidate (method unstated)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015187",
+          "reason": "Cells [#/volume] in Synovial fluid by Manual count matches the word 'solut' (cells) literally and has higher record count"
+        },
+        {
+          "omop_concept_id": "1988206",
+          "reason": "Nucleated cells [#/volume] in Synovial fluid by Automated count is possible if counted by an automated analyzer"
+        }
+      ]
+    },
+    {
+      "row_id": 9275,
+      "omop_concept_id": "3044941",
+      "omop_concept_name": "Cell count panel - Synovial fluid",
+      "reasoning": "Cell count panel bcs solut with no unit and no values (bundle/order code for synovial cell count) ; Synovial fluid bcs nivelneste",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045777",
+          "reason": "Cell count and Differential panel - Synovial fluid could fit if the order routinely bundles differential as well"
+        }
+      ]
+    },
+    {
+      "row_id": 9276,
+      "omop_concept_id": "3044941",
+      "omop_concept_name": "Cell count panel - Synovial fluid",
+      "reasoning": "Cell count panel bcs solut with no unit and no values (bundle/order code for synovial cell count) ; Synovial fluid bcs nivelnesteestä",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045777",
+          "reason": "Cell count and Differential panel - Synovial fluid could fit if the order routinely bundles differential as well"
+        }
+      ]
+    },
+    {
+      "row_id": 9277,
+      "omop_concept_id": "3029856",
+      "omop_concept_name": "Leukocytes [#/volume] in Peritoneal dialysis fluid",
+      "reasoning": "Leukocytes bcs solut in peritoneal dialysis fluid (PD cell count targets WBCs; no PD Nucleated cells candidate) ; [#/volume] bcs UNIT e6/l ; in Peritoneal dialysis fluid bcs peritoneaalidialyysineste ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "44816705",
+          "reason": "Nucleated cells [#/volume] in Dialysis fluid by Manual count matches nucleated cells if all nucleated cells are counted, though specimen is broader"
+        }
+      ]
+    },
+    {
+      "row_id": 9278,
+      "omop_concept_id": "3041079",
+      "omop_concept_name": "Nucleated cells [#/volume] in Pleural fluid by Automated count",
+      "reasoning": "Nucleated cells bcs solut in body fluid ; [#/volume] bcs UNIT e6/l and deciles [162..4080] ; in Pleural fluid bcs pleuraneste ; by Automated count bcs higher record_count among Nucleated cells candidates (method unstated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761998",
+          "reason": "Nucleated cells [#/volume] in Pleural fluid by Manual count is equally possible since method is unstated in code"
+        },
+        {
+          "omop_concept_id": "3023199",
+          "reason": "Leukocytes [#/volume] in Pleural fluid has no method qualifier if only leukocytes were counted"
+        }
+      ]
+    },
+    {
+      "row_id": 9279,
+      "omop_concept_id": "3044290",
+      "omop_concept_name": "Cell count panel - Cerebral spinal fluid",
+      "reasoning": "Cell count panel bcs solut with no unit and no values (bundle/order code for CSF cell count) ; Cerebral spinal fluid bcs selkäydinneste",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044298",
+          "reason": "Cell count and Differential panel - Cerebral spinal fluid has higher record count and could fit if differential is bundled"
+        }
+      ]
+    },
+    {
+      "row_id": 9280,
+      "omop_concept_id": "3004592",
+      "omop_concept_name": "Major crossmatch [Interpretation]",
+      "reasoning": "Major crossmatch bcs sopivuuskoe (blood crossmatch) ; [Interpretation] bcs qualitative test with no numeric values ; no specimen in LOINC name bcs Major crossmatch [Interpretation] omits system (code states verestä for Blood) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9281,
+      "omop_concept_id": "3012215",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Synovial fluid",
+      "reasoning": "Mononuclear cells bcs mononukleaarisetsolut ; /Leukocytes (%) bcs UNIT % and deciles [6..93] ; in Synovial fluid bcs sy- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9282,
+      "omop_concept_id": "3012215",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Synovial fluid",
+      "reasoning": "Mononuclear cells bcs mononukleaarisetsolut ; /Leukocytes (%) bcs standard synovial differential representation (no unit or values in this row) ; in Synovial fluid bcs sy- prefix ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000541",
+          "reason": "Mononuclear cells [#/volume] in Synovial fluid could be right if reported as an absolute count rather than percentage"
+        }
+      ]
+    },
+    {
+      "row_id": 9283,
+      "omop_concept_id": "3012215",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Synovial fluid",
+      "reasoning": "Mononuclear cells bcs mononukleaarisetvalkosolut ; /Leukocytes (%) bcs UNIT % and deciles [6..92] ; in Synovial fluid bcs sy- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9284,
+      "omop_concept_id": "3012215",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Synovial fluid",
+      "reasoning": "Mononuclear cells bcs mononukleaarisetvalkosolut ; /Leukocytes (%) bcs standard synovial differential representation (no unit and 92.86% missing values) ; in Synovial fluid bcs sy- prefix ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000541",
+          "reason": "Mononuclear cells [#/volume] in Synovial fluid could be right if reported as an absolute count rather than percentage"
+        }
+      ]
+    },
+    {
+      "row_id": 9285,
+      "omop_concept_id": "3006571",
+      "omop_concept_name": "Granulocytes/Leukocytes in Synovial fluid",
+      "reasoning": "Granulocytes bcs polymorfonukleaarisetvalkosolut (PMNs correspond to granulocytes in LOINC target set; no Synovial Polymorphonuclear concept in candidates) ; /Leukocytes (%) bcs UNIT % and deciles [8..94] ; in Synovial fluid bcs sy- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013166",
+          "reason": "Neutrophils/Leukocytes in Synovial fluid could fit if only neutrophils were counted, though PMNs include all granulocytes"
+        },
+        {
+          "omop_concept_id": "3025450",
+          "reason": "Polymorphonuclear cells/100 leukocytes in Body fluid (in_target=FALSE) matches the exact component name but loses the Synovial fluid specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 9286,
+      "omop_concept_id": "3006571",
+      "omop_concept_name": "Granulocytes/Leukocytes in Synovial fluid",
+      "reasoning": "Granulocytes bcs polymorfonukleaarisetvalkosolut (PMNs correspond to granulocytes in LOINC target set) ; /Leukocytes (%) bcs standard synovial differential representation (no unit and 92.92% missing values) ; in Synovial fluid bcs sy- prefix ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031142",
+          "reason": "Granulocytes [#/volume] in Synovial fluid could be right if reported as an absolute count rather than percentage"
+        }
+      ]
+    },
+    {
+      "row_id": 9287,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Unmapped bcs ts-kudospankkinäyte ('tissue bank sample') is a specimen-collection/administrative code with no reportable analyte, and no candidate matches it",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9288,
+      "omop_concept_id": "3004592",
+      "omop_concept_name": "Major crossmatch [Interpretation]",
+      "reasoning": "Major crossmatch bcs verensopivuuskoe (blood crossmatch) ; [Interpretation] bcs qualitative test with no numeric values ; no specimen in LOINC name bcs Major crossmatch [Interpretation] omits system (code states verestä for Blood) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9289,
+      "omop_concept_id": "3004592",
+      "omop_concept_name": "Major crossmatch [Interpretation]",
+      "reasoning": "Major crossmatch bcs verensopivuuskoenäyte and N[47] normal flags ; [Interpretation] bcs qualitative outcome flags without numeric values ; no specimen in LOINC name bcs Major crossmatch [Interpretation] omits system",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code ends in -näyte (sample), so it may represent a blood bank specimen-collection order rather than a reported crossmatch interpretation, though N[47] flags indicate outcomes are recorded"
+        }
+      ]
+    },
+    {
+      "row_id": 9290,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Unmapped bcs verinäyte ('blood sample') is a generic specimen code identifying no analyte, and no candidate matches it",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In Group 208, 60 of 67 rows were mapped: oral glucose tolerance test timepoints (`fp-`/`p-glukoosirasitus`, `pt-gluk-r1`, `pt-gluk-r6`, `sokerirasitus`), CSF protein and erythrocytes, vaginal clue cells, body fluid cell counts (`solut`), differential counts (`mononukleaariset`, `polymorfonukleaariset`, `eosinofiilit`, `neutrofiilit`, `muutsolut`), and blood crossmatches (`b-xkoe`, `sopivuuskoe`). Seven generic sample/biobank/tissue-bank codes (`erik.näyte`, `erikoisnäyte`, `p-hepnäyt`, `patonäyte`, `pt-biopankkinäyte`, `pt-neunäyt`, `ts-kudospankkinäyte`, `verinäyte`) were left unmapped because they name no analyte. Key candidate/target gaps observed: (1) all `Polymorphonuclear cells` concepts in the candidate table have `in_target=FALSE`, and Pleural/Synovial `Polymorphonuclear cells/100 leukocytes` concepts were absent altogether, forcing a choice between `3022356` (out-of-target CSF PMNs) and `Granulocytes/Leukocytes` (`in_target=TRUE`) for pleural and synovial fluids; (2) methodless `Nucleated cells [#/volume]` concepts do not exist in the candidate list for Peritoneal, Synovial, Pleural, or BAL fluids, nor does a BAL-specific `Nucleated cells` concept (`3028949` uses `Bronchial specimen`) or a `Peritoneal dialysis fluid`-specific `Other cells` concept (`37021492` uses `Dialysis fluid`); (3) CSF `Other cells` lacked a `%` concept, leaving only `[Identifier]` (`3031314`). Finally, crossmatch codes ending in `-näyte` (e.g. `b-sopnäyt`, `verensopivuuskoenäyte`) carry `N` abnormality flags in Kanta, suggesting they are sometimes used to report compatibility outcomes rather than purely specimen collection, so they were mapped with `low` certainty."
+}

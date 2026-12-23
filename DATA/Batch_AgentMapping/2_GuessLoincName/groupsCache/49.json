@@ -1,0 +1,149 @@
+{
+  "rows": [
+    {
+      "row_id": 2229,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 2230,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 2231,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 2232,
+      "loinc_name_guess": "Bicarbonate [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 2233,
+      "loinc_name_guess": "Bicarbonate [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 2234,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 2235,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 2236,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 2237,
+      "loinc_name_guess": "Chloride [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 2238,
+      "loinc_name_guess": "Chloride [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 2239,
+      "loinc_name_guess": "Chloride [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 2240,
+      "loinc_name_guess": "Glucose [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 2241,
+      "loinc_name_guess": "Glucose [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 2242,
+      "loinc_name_guess": "Glucose [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 2243,
+      "loinc_name_guess": "Hematocrit [Volume Fraction] in Blood"
+    },
+    {
+      "row_id": 2244,
+      "loinc_name_guess": "Hematocrit [Volume Fraction] in Blood"
+    },
+    {
+      "row_id": 2245,
+      "loinc_name_guess": "Hematocrit [Volume Fraction] in Blood"
+    },
+    {
+      "row_id": 2246,
+      "loinc_name_guess": "Potassium [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 2247,
+      "loinc_name_guess": "Potassium [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 2248,
+      "loinc_name_guess": "Potassium [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 2249,
+      "loinc_name_guess": "Creatinine [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 2250,
+      "loinc_name_guess": "Creatinine [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 2251,
+      "loinc_name_guess": "Lactate [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 2252,
+      "loinc_name_guess": "Lactate [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 2253,
+      "loinc_name_guess": "Lactate [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 2254,
+      "loinc_name_guess": "Sodium [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 2255,
+      "loinc_name_guess": "Sodium [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 2256,
+      "loinc_name_guess": "Sodium [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 2257,
+      "loinc_name_guess": "Carbon dioxide [Partial pressure] in Blood"
+    },
+    {
+      "row_id": 2258,
+      "loinc_name_guess": "Carbon dioxide [Partial pressure] in Blood"
+    },
+    {
+      "row_id": 2259,
+      "loinc_name_guess": "Carbon dioxide [Partial pressure] in Blood"
+    },
+    {
+      "row_id": 2260,
+      "loinc_name_guess": "pH of Blood"
+    },
+    {
+      "row_id": 2261,
+      "loinc_name_guess": "pH of Blood"
+    },
+    {
+      "row_id": 2262,
+      "loinc_name_guess": "Oxygen [Partial pressure] in Blood"
+    },
+    {
+      "row_id": 2263,
+      "loinc_name_guess": "Oxygen [Partial pressure] in Blood"
+    },
+    {
+      "row_id": 2264,
+      "loinc_name_guess": "Oxygen [Partial pressure] in Blood"
+    }
+  ],
+  "reflection": "All 36 rows in group 49 are local point-of-care tests (`oma-*epoc`) from the epoc blood analysis system, appearing in duplicate naming styles (with and without Finnish parenthetical descriptions) and lacking national `LongName` or prefix metadata. Two systematic data issues stood out: first, `MEASUREMENT_UNIT` / `UNIT` is recorded as `1` (dimensionless) for ~79% of records across analytes whose `value_deciles` clearly reflect standard SI units (`mmol/l`, `umol/l`, `g/l`, `kPa`, `%` for Hct); second, the `oma-` prefix omits the exact blood source (`Arterial`, `Venous`, or `Capillary`). Although the low `po2` deciles (`2.34–6.98` kPa) suggest these samples are predominantly venous blood, mapping to plain `Blood` avoids over-specifying a specimen type not stated in the code. Pre-normalizing `MEASUREMENT_UNIT = 1` to missing for non-dimensionless analytes would prevent downstream ambiguity."
+}

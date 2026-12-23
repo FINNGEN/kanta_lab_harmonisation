@@ -1,0 +1,615 @@
+{
+  "rows": [
+    {
+      "row_id": 9750,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs huumeseulonta4a is a 4-drug abuse panel ; in Urine bcs Finnish huumeseulonta4a convention (no specimen stated in code) ; by Screen method bcs seulonta",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "urine specimen is inferred from Finnish huumeseulonta4a convention rather than stated in TEST_NAME, and 4-drug panel specificity is not captured"
+        }
+      ]
+    },
+    {
+      "row_id": 9751,
+      "omop_concept_id": "40768439",
+      "omop_concept_name": "Drugs of abuse 5 panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse 5 panel bcs huumeseulonta5b is a 5-drug abuse panel ; in Urine bcs Finnish huumeseulonta5b convention (no specimen stated in code) ; by Screen method bcs seulonta",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870589",
+          "reason": "generic panel if 5b drug composition differs from LOINC 5 panel"
+        },
+        {
+          "omop_concept_id": "3021257",
+          "reason": "methodless 5 panel with higher record_count"
+        }
+      ]
+    },
+    {
+      "row_id": 9752,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs huumeseulonta6a is a 6-drug abuse panel ; in Urine bcs Finnish huumeseulonta6a convention (no specimen stated in code) ; by Screen method bcs seulonta",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "urine specimen is inferred from Finnish huumeseulonta6a convention rather than stated in TEST_NAME, and 6-drug panel specificity is not captured"
+        }
+      ]
+    },
+    {
+      "row_id": 9753,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs huumeseulonta(kval) ; in Urine bcs Finnish huumeseulonta convention (no specimen stated in code) ; by Screen method bcs seulonta",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011288",
+          "reason": "if individual identified drugs are reported as nominal text rather than a panel"
+        },
+        {
+          "omop_concept_id": "4232336",
+          "reason": "SNOMED drug of abuse screen with no specimen assumption"
+        }
+      ]
+    },
+    {
+      "row_id": 9754,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs huumeseulonta ; in Urine bcs virtsa ; by Screen method bcs seulonta",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4192939",
+          "reason": "SNOMED urine screening test if reported as a single test rather than a panel"
+        }
+      ]
+    },
+    {
+      "row_id": 9755,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs huumeseulonta6 and NEG 48% ; in Urine bcs Finnish huumeseulonta6 convention (no specimen stated in code) ; by Screen method bcs seulonta",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4192939",
+          "reason": "SNOMED single qualitative screening test given NEG 48% and no explicit panel suffix"
+        }
+      ]
+    },
+    {
+      "row_id": 9756,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs huumeseulonta6a(9582u-huum6a) ; in Urine bcs u-huum6a ; by Screen method bcs seulonta",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "6-drug panel specificity in 6a is not captured by the generic panel concept"
+        }
+      ]
+    },
+    {
+      "row_id": 9757,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs huumeseulonta6pt ; in Urine bcs Finnish huumeseulonta6 convention (no specimen stated in code) ; by Screen method bcs seulonta",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40758548",
+          "reason": "if pt suffix denotes home or point-of-care patient screening"
+        }
+      ]
+    },
+    {
+      "row_id": 9758,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs kemiallinenseulonta (Finnish U-KemSeul chemical urine screen) ; in Urine bcs Finnish U-KemSeul convention (no specimen stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "urine specimen is inferred from Finnish kemiallinen seulonta convention rather than stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 9759,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs gluk ; [Presence] bcs kemiallinenseulonta qualitative dipstick sub-result with no unit or values ; in Urine bcs Finnish kemiallinen seulonta convention (no specimen stated in code)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009261",
+          "reason": "if kemiallinenseulonta is treated as stating Test strip method"
+        }
+      ]
+    },
+    {
+      "row_id": 9760,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs kemiallinenseulonta ; in Urine bcs virtsasta",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9761,
+      "omop_concept_id": "3021147",
+      "omop_concept_name": "House dust IgE Ab [Units/volume] in Serum",
+      "reasoning": "House dust IgE Ab bcs ige-2,pölyryhmä,seulonta ; [Units/volume] bcs UNIT u/ml and deciles 0.01-4.5 ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "pölyryhmä (dust group) is a dust allergen mix rather than single house dust allergen"
+        }
+      ]
+    },
+    {
+      "row_id": 9762,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search returned no house dust or dust-group IgE screening and differentiation panel in Serum; 36031523 (Indoor respiratory allergen IgE panel - Serum) is broader than pölyryhmä (dust group) and 3021147 is a single quantitative analyte rather than a panel",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9763,
+      "omop_concept_id": "3050129",
+      "omop_concept_name": "First trimester maternal screen panel - Serum or Plasma",
+      "reasoning": "First trimester maternal screen panel bcs sikiönkeh.häiriöidenseulonta,1.trimesteri ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9764,
+      "omop_concept_id": "3050129",
+      "omop_concept_name": "First trimester maternal screen panel - Serum or Plasma",
+      "reasoning": "First trimester maternal screen panel bcs sikiönkehityshäiriäidenseulonta,ensimmäinen (ensimmäinen = 1st trimester) ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9765,
+      "omop_concept_id": "3050129",
+      "omop_concept_name": "First trimester maternal screen panel - Serum or Plasma",
+      "reasoning": "First trimester maternal screen panel bcs sikiönkehityshäiriöidenseul,ensim.trimesteri ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9766,
+      "omop_concept_id": "3050129",
+      "omop_concept_name": "First trimester maternal screen panel - Serum or Plasma",
+      "reasoning": "First trimester maternal screen panel bcs sikiönkehityshäiriöidenseulonnat,1.trimesteri ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9767,
+      "omop_concept_id": "3050129",
+      "omop_concept_name": "First trimester maternal screen panel - Serum or Plasma",
+      "reasoning": "First trimester maternal screen panel bcs sikiönkehityshäiriöidenseulonta,1.trimesteri ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9768,
+      "omop_concept_id": "3050129",
+      "omop_concept_name": "First trimester maternal screen panel - Serum or Plasma",
+      "reasoning": "First trimester maternal screen panel bcs sikiönkehityshäiriöidenseulonta,ensim.trimesteri ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9769,
+      "omop_concept_id": "3050129",
+      "omop_concept_name": "First trimester maternal screen panel - Serum or Plasma",
+      "reasoning": "First trimester maternal screen panel bcs sikiönkehityshäiriöidenseulonta,ensimmäinen (ensimmäinen = 1st trimester) ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9770,
+      "omop_concept_id": "3050129",
+      "omop_concept_name": "First trimester maternal screen panel - Serum or Plasma",
+      "reasoning": "First trimester maternal screen panel bcs sikiönkehityshäiriöidenseulonta,ensimmäinentrimesteri ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9771,
+      "omop_concept_id": "3050129",
+      "omop_concept_name": "First trimester maternal screen panel - Serum or Plasma",
+      "reasoning": "First trimester maternal screen panel bcs s-tr1seul and LongName S -Sikiön kehityshäiriöiden seulonta, ensimmäinen trimesteri ; in Serum or Plasma bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9772,
+      "omop_concept_id": "3029318",
+      "omop_concept_name": "Maternal screen for fetal abnormalities such as Open Neural Tube Defects, Trisomy 21 or Trisomy 18 panel - Serum or Plasma",
+      "reasoning": "Maternal screen for fetal abnormalities panel bcs s-tr2seul and LongName S -Sikiön kehityshäiriöiden seulonta, toinen trimesteri (exact analyte count triple/quad not stated) ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032628",
+          "reason": "captures second trimester timing if the local S-Tr2Seul uses the triple screen"
+        },
+        {
+          "omop_concept_id": "3053322",
+          "reason": "captures second trimester timing if the local S-Tr2Seul uses the quad screen"
+        }
+      ]
+    },
+    {
+      "row_id": 9773,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search returned no prenatal infectious disease screening panel in Serum or Plasma; 3050957 is for newborns, 3966606 covers only hepatitis B and C, and 1761394 is a broad routine prenatal assessment panel rather than an infection panel",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9774,
+      "omop_concept_id": "3050129",
+      "omop_concept_name": "First trimester maternal screen panel - Serum or Plasma",
+      "reasoning": "First trimester maternal screen panel bcs sikiönkehityshäiriöidenseuranta,1.trimesteri,hormonit (seuranta variant for seulonta) ; in Serum or Plasma bcs hormonit in 1st trimester fetal screen is measured in maternal serum (no explicit specimen prefix)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9775,
+      "omop_concept_id": "3050129",
+      "omop_concept_name": "First trimester maternal screen panel - Serum or Plasma",
+      "reasoning": "First trimester maternal screen panel bcs sikiönkehityshäiriöidenseuranta,1.trimesteri (seuranta variant for seulonta) ; in Serum or Plasma bcs seerumista",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9776,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs u-huum-o and LongName U -Huumeseulonta (kval) ; in Urine bcs u- prefix ; by Screen method bcs LongName Huumeseulonta",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011288",
+          "reason": "if positive drugs are reported as nominal identified drug names"
+        },
+        {
+          "omop_concept_id": "4192939",
+          "reason": "SNOMED urine drug screening test if reported as a single qualitative result (POS <1%, NEG 5%)"
+        }
+      ]
+    },
+    {
+      "row_id": 9777,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs huumeseulonta ; in Urine bcs u- prefix ; by Screen method bcs seulonta",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4192939",
+          "reason": "SNOMED urine screening test if single result rather than panel"
+        }
+      ]
+    },
+    {
+      "row_id": 9778,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs huumeseulonta(kval) (no single LOINC presence concept in candidates) ; in Urine bcs u- prefix ; by Screen method bcs seulonta",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4192939",
+          "reason": "SNOMED single urine screening test fits (kval) and NEG 37% better than a multi-test panel"
+        },
+        {
+          "omop_concept_id": "3011288",
+          "reason": "if identified drug names are reported nominally"
+        }
+      ]
+    },
+    {
+      "row_id": 9779,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs kemiallinenseulonta ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9780,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs kemiallinenseulonta,otsikko,osatutk (panel header) ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9781,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs kemiallinenseulonta ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9782,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs kemiallinenseulonta ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9783,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs u-kemseul and LongName U -Kemiallinen seulonta ; in Urine bcs u- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT=form (0% share) and mixed deciles (1.015-1.02, 5-6.5, 0-2) with POS 17% reflect heterogeneous dipstick component values reported under the panel code"
+        }
+      ]
+    },
+    {
+      "row_id": 9784,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs u-kemseul and LongName U -Kemiallinen seulonta ; in Urine bcs u- prefix and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9785,
+      "omop_concept_id": "1092452",
+      "omop_concept_name": "Blood [Presence] in Urine",
+      "reasoning": "Blood bcs bld ; [Presence] bcs POS 35%, NEG 45% (80%) and ordinal deciles 1-3 ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011397",
+          "reason": "widely used dipstick hemoglobin concept (39M records) if Test strip method is inferred from u-seulont"
+        }
+      ]
+    },
+    {
+      "row_id": 9786,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs glu ; [Presence] bcs NEG 95% and value_missing_p 96.24 ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009261",
+          "reason": "if Test strip method is inferred from u-seulont"
+        }
+      ]
+    },
+    {
+      "row_id": 9787,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs ket ; [Presence] bcs NEG 83% and value_missing_p 85.65 ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035350",
+          "reason": "if Test strip method is inferred from u-seulont"
+        }
+      ]
+    },
+    {
+      "row_id": 9788,
+      "omop_concept_id": "1091414",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine",
+      "reasoning": "Leukocyte esterase bcs leu in chemical urine screen u-seulont ; [Presence] bcs NEG 56% and ordinal deciles 1-4 ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000348",
+          "reason": "widely used dipstick concept (121M records) if Test strip method is inferred from u-seulont"
+        }
+      ]
+    },
+    {
+      "row_id": 9789,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs nit ; [Presence] bcs NEG 90% and value_missing_p 100 ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021601",
+          "reason": "if Test strip method is inferred from u-seulont"
+        }
+      ]
+    },
+    {
+      "row_id": 9790,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs ph and deciles 5-7 ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022621",
+          "reason": "if Test strip method is inferred from 0.5-step deciles and u-seulont"
+        },
+        {
+          "omop_concept_id": "3029305",
+          "reason": "if automated test strip reader is used"
+        }
+      ]
+    },
+    {
+      "row_id": 9791,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs pro ; [Presence] bcs POS 23%, NEG 71% (94%) and ordinal deciles 1-3 ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014051",
+          "reason": "if Test strip method is inferred from u-seulont"
+        }
+      ]
+    },
+    {
+      "row_id": 9792,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs u-seulonta (parent of u-seulonta,bld/glu/ket/leu/nit/ph/pro dipstick tests) ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9793,
+      "omop_concept_id": "1092452",
+      "omop_concept_name": "Blood [Presence] in Urine",
+      "reasoning": "Blood bcs bld ; [Presence] bcs POS 35%, NEG 45% (80%) and ordinal deciles 1-3 ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011397",
+          "reason": "widely used dipstick hemoglobin concept (39M records) if Test strip method is inferred from u-seulonta"
+        }
+      ]
+    },
+    {
+      "row_id": 9794,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs glu ; [Presence] bcs POS 7%, NEG 92% (99%) and value_missing_p 92.92 ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009261",
+          "reason": "if Test strip method is inferred from u-seulonta"
+        }
+      ]
+    },
+    {
+      "row_id": 9795,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs ket ; [Presence] bcs POS 15%, NEG 82% (97%) and ordinal deciles 1-3 ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035350",
+          "reason": "if Test strip method is inferred from u-seulonta"
+        }
+      ]
+    },
+    {
+      "row_id": 9796,
+      "omop_concept_id": "1091414",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine",
+      "reasoning": "Leukocyte esterase bcs leu in chemical urine screen u-seulonta ; [Presence] bcs POS 43%, NEG 52% (95%) and ordinal deciles 1-4 ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000348",
+          "reason": "widely used dipstick concept (121M records) if Test strip method is inferred from u-seulonta"
+        }
+      ]
+    },
+    {
+      "row_id": 9797,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs nit ; [Presence] bcs POS 12%, NEG 87% (99%) and value_missing_p 100 ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021601",
+          "reason": "if Test strip method is inferred from u-seulonta"
+        }
+      ]
+    },
+    {
+      "row_id": 9798,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs ph and deciles 5-7 ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022621",
+          "reason": "if Test strip method is inferred from 0.5-step deciles and u-seulonta"
+        },
+        {
+          "omop_concept_id": "3029305",
+          "reason": "if automated test strip reader is used"
+        }
+      ]
+    },
+    {
+      "row_id": 9799,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs pro ; [Presence] bcs POS 27%, NEG 65% (92%) and ordinal deciles 1-3 ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014051",
+          "reason": "if Test strip method is inferred from u-seulonta"
+        }
+      ]
+    },
+    {
+      "row_id": 9800,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs kemiallinenseulonta ; in Urine bcs virtsan",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9801,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search returned no prenatal infectious disease screening panel; 3050957 is for newborns, 3966606 covers only hepatitis B and C, and 1761394 is a broad routine prenatal assessment panel rather than an infection panel",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9802,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search returned no prenatal infectious disease screening panel in Serum or Plasma; 3050957 is for newborns, 3966606 covers only hepatitis B and C, and 1761394 is a broad routine prenatal assessment panel rather than an infection panel",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9803,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "ambiguous local maternity clinic umbrella code (äitiysneuvoloiden seulontatutkimus) that does not state whether it is the prenatal infectious screen, blood group/antibody screen, or maternal fetal screen, and no matching prenatal lab screening panel is in the candidates",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 221, 49 of 54 rows could be mapped: urine chemical screening panels (`u-kemseul`, `kemiallinenseulonta`, `u-seulonta`) and their sub-tests (`u-seulont,*` / `u-seulonta,*`), urine drugs-of-abuse screens (`huumeseulonta*`, `u-huum-o`), first- and second-trimester maternal serum fetal abnormality screens (`s-tr1seul`, `s-tr2seul`, and spelled-out variants), and the quantitative dust-group IgE screen (`9761`). Five rows were left unmapped due to candidate gaps or ambiguity: `9773`, `9801`, `9802` (`äitiysneuvoloiden infektioseulontapaketti` — Finnish maternity HIV/HBV/syphilis panel, for which the search only returned newborn, Hep B/C, or broad clinical prenatal panels), `9762` (`s-ige-sse,pölyryhmä,seulontajaerittely` — no house-dust IgE reflex panel in candidates), and `9803` (`äitiysneuvoloidenseulontatutkimus` — ambiguous umbrella term). On the `u-seulont,*` / `u-seulonta,*` rows, the earlier pass guessed `by Test strip` on every analyte even though the code does not specify manual vs. automated test strip; methodless LOINC concepts were chosen instead (though for `bld` and `leu`, the methodless concepts `1092452` and `1091414` have 0 OHDSI records compared to 39M–121M for the test-strip concepts). Also notable is `9783` (`u-kemseul` with `UNIT=form`), where mixed dipstick component results (specific gravity, pH, ordinal +1/+2) were reported under the panel code."
+}

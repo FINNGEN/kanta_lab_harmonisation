@@ -1,0 +1,382 @@
+{
+  "rows": [
+    {
+      "row_id": 10119,
+      "omop_concept_id": "37208932",
+      "omop_concept_name": "Kt/V (clearance multiplied by time divided by volume) for haemodialysis",
+      "reasoning": "Kt/V for haemodialysis bcs -kt/v,daugirdaksenkaava names Kt/V calculated by the Daugirdas formula (used for single-pool hemodialysis adequacy) ; dimensionless ratio bcs value_deciles 1.08-1.57 fit hemodialysis Kt/V ; no LOINC candidate available so SNOMED chosen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4089853",
+          "reason": "Generic SNOMED kt/V without specifying haemodialysis"
+        }
+      ]
+    },
+    {
+      "row_id": 10120,
+      "omop_concept_id": "3049056",
+      "omop_concept_name": "t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript/control transcript [# Ratio] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript/control transcript bcs LongName B -BCR-ABL1 -geenien fuusio-RNA: t(9:22), (kvant) ; [# Ratio] bcs -qr suffix and (kvant) indicate quantitative ratio, though UNIT is form and values are missing ; in Blood or Tissue bcs b- prefix ; by Molecular genetics method bcs fusion-RNA quantitative assay",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028956",
+          "reason": "General fusion transcript concept without [# Ratio] if UNIT form reflects a text/structured report rather than a numeric ratio"
+        },
+        {
+          "omop_concept_id": "40771901",
+          "reason": "International Scale b2a2+b3a2 fusion/control ratio if this code specifically reports major breakpoint % IS"
+        }
+      ]
+    },
+    {
+      "row_id": 10121,
+      "omop_concept_id": "3049056",
+      "omop_concept_name": "t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript/control transcript [# Ratio] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript/control transcript bcs LongName B -BCR-ABL1 -geenien fuusio-RNA: t(9:22), (kvant) ; [# Ratio] bcs -qr and (kvant) denote quantitative ratio, though no unit or values are present ; in Blood or Tissue bcs b- prefix ; by Molecular genetics method bcs fusion-RNA assay",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028956",
+          "reason": "General fusion transcript concept without [# Ratio] given missing numeric values and N[30];A[31] flags"
+        },
+        {
+          "omop_concept_id": "40771901",
+          "reason": "International Scale b2a2+b3a2 ratio if reported on % IS"
+        }
+      ]
+    },
+    {
+      "row_id": 10122,
+      "omop_concept_id": "3028956",
+      "omop_concept_name": "t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript in Blood or Tissue by Molecular genetics method",
+      "reasoning": "t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript bcs b-bcr/abl-geeninfuusio-rnakr.myel.leukemiassa ; no quantitative ratio or presence specified in name and no unit or values ; in Blood or Tissue bcs b- prefix ; by Molecular genetics method bcs fusion-RNA molecular test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3049056",
+          "reason": "Quantitative [# Ratio] if this local test reports a quantitative transcript ratio"
+        },
+        {
+          "omop_concept_id": "3013321",
+          "reason": "[Presence] if this local test only reports qualitative detection"
+        }
+      ]
+    },
+    {
+      "row_id": 10123,
+      "omop_concept_id": "3028956",
+      "omop_concept_name": "t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript in Blood or Tissue by Molecular genetics method",
+      "reasoning": "t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript bcs b-bcr/abl-geeninfuusio-rnakroonisessamyelooisessaleukemiassa ; no ratio or presence stated in name and no unit or values ; in Blood or Tissue bcs b- prefix ; by Molecular genetics method bcs fusion-RNA molecular test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3049056",
+          "reason": "Quantitative [# Ratio] if reported as a fusion/control ratio"
+        },
+        {
+          "omop_concept_id": "3013321",
+          "reason": "[Presence] if reported only qualitatively"
+        }
+      ]
+    },
+    {
+      "row_id": 10124,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "Basophils/Leukocytes bcs reference_ranges AF[0,1] AM[0,1] and deciles [0,0,1,1,1,1,1,3,40] in % uniquely identify basophil fraction among b-tvk differential components ; ratio in % bcs UNIT % ; in Blood bcs b- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME b-tvk is a CBC panel code, so identifying the sub-component as Basophils rests on the 0-1% reference range rather than the name"
+        }
+      ]
+    },
+    {
+      "row_id": 10125,
+      "omop_concept_id": "3006315",
+      "omop_concept_name": "Basophils [#/volume] in Blood",
+      "reasoning": "Basophils bcs reference_ranges AF[0.01,0.09] AM[0.01,0.09] and deciles 0.02-0.12 e9/l uniquely identify basophils among b-tvk differential components ; [#/volume] bcs UNIT e9/l ; in Blood bcs b- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME b-tvk is a CBC panel code, so identifying the sub-component as Basophils rests on the 0.01-0.09 e9/l reference range rather than the name"
+        }
+      ]
+    },
+    {
+      "row_id": 10126,
+      "omop_concept_id": "42870592",
+      "omop_concept_name": "CBC W Differential panel, method unspecified - Blood",
+      "reasoning": "CBC W Differential panel bcs b-tvk / LongName B -Täydellinen verenkuva with no unit and no values (order/bundle row) ; method unspecified bcs no method stated in code ; Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10127,
+      "omop_concept_id": "42870592",
+      "omop_concept_name": "CBC W Differential panel, method unspecified - Blood",
+      "reasoning": "CBC W Differential panel bcs b-täydellinenverenkuva with no unit and no values ; method unspecified bcs no method stated in code ; Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10128,
+      "omop_concept_id": "42870592",
+      "omop_concept_name": "CBC W Differential panel, method unspecified - Blood",
+      "reasoning": "CBC W Differential panel bcs b-täydellinenverenkuva(pi) with no unit and no values ; method unspecified bcs no method stated in code ; Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Qualifier (pi) is ambiguous (possibly a site/provider tag or point-of-care/pikatesti)"
+        }
+      ]
+    },
+    {
+      "row_id": 10129,
+      "omop_concept_id": "44816911",
+      "omop_concept_name": "t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript in Bone marrow by Molecular genetics method",
+      "reasoning": "t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript bcs LongName Bm-BCR-ABL1 -geenien fuusio-RNA: t(9:22), (kvant) ; no generic [# Ratio] in Bone marrow candidate available ; in Bone marrow bcs bm- prefix ; by Molecular genetics method bcs fusion-RNA assay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3049056",
+          "reason": "Has [# Ratio] matching -qr and (kvant), though system is broader Blood or Tissue"
+        },
+        {
+          "omop_concept_id": "42529041",
+          "reason": "[Log Number Ratio] in Bone marrow if reported as log reduction"
+        }
+      ]
+    },
+    {
+      "row_id": 10130,
+      "omop_concept_id": "43054952",
+      "omop_concept_name": "inv(16)(p13.1;q22.1)(MYH11,CBFB) fusion transcript/control transcript [# Ratio] in Bone marrow by Molecular genetics method",
+      "reasoning": "inv(16)(p13.1;q22.1)(MYH11,CBFB) fusion transcript/control transcript bcs LongName Bm-CBFB/MYH11 -geenien fuusio-RNA inv(16) luuytimestä (kvant) ; [# Ratio] bcs -qr and (kvant) indicate quantitative ratio ; in Bone marrow bcs bm- prefix and luuytimestä ; by Molecular genetics method bcs fusion-RNA assay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3964632",
+          "reason": "General fusion transcript in Blood or Marrow without [# Ratio] given missing unit and values"
+        }
+      ]
+    },
+    {
+      "row_id": 10131,
+      "omop_concept_id": "4152161",
+      "omop_concept_name": "Total body plethysmography",
+      "reasoning": "Total body plethysmography bcs bodypl and LongName Bodyplethysmografia ; no LOINC body plethysmography panel in candidates so SNOMED concept chosen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10132,
+      "omop_concept_id": "3009542",
+      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by calculation",
+      "reasoning": "Hematocrit bcs hoitajienelektrolyyttinämittaamahematokriitti ; [Volume Fraction] bcs UNIT % and deciles 31-46 ; of Blood bcs POC electrolyte/blood-gas analyzer measurement (specimen not explicitly written in code) ; by calculation bcs no methodless LOINC candidate available and analyzers typically calculate Hct",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3050746",
+          "reason": "by Estimated if the POC electrolyte analyzer estimates hematocrit by conductivity"
+        },
+        {
+          "omop_concept_id": "37209030",
+          "reason": "SNOMED Haematocrit volume fraction of blood without a method"
+        }
+      ]
+    },
+    {
+      "row_id": 10133,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hoitajienelektrolyyttinämittaamahemoglobiini ; [Mass/volume] bcs UNIT g/l and deciles 105-156 ; in Blood bcs POC electrolyte/blood-gas analyzer whole blood measurement (specimen not explicitly written in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10134,
+      "omop_concept_id": "40762887",
+      "omop_concept_name": "Creatinine [Moles/volume] in Blood",
+      "reasoning": "Creatinine bcs hoitajienelektrolyyttinämittaamakrea ; [Moles/volume] bcs UNIT umol/l and deciles 61-202 ; in Blood bcs POC electrolyte/blood-gas analyzer whole blood measurement (specimen not explicitly written in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235076",
+          "reason": "in Serum, Plasma or Blood since the specimen is not explicitly stated in the local name"
+        }
+      ]
+    },
+    {
+      "row_id": 10135,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned only specific risk calculators (QKidney, KFRE 2-year/5-year % likelihood) and an education panel, none of which match a general chronic kidney disease risk interpretation (krooninenmunuaistenvajaatoimintariski) with N/A outcomes and no numeric % values",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10136,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned only specific risk calculators (QKidney, KFRE) and an education panel, none of which match a general chronic kidney disease risk comparison/interpretation (krooninenmunuaistenvajaatoimintariski,vertailu) with N/A outcomes",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10137,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no hemolysis, icterus, lipemia (HIL) or sample quality panel concepts for näyteenlaatu,lipehemoikte,advia",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10138,
+      "omop_concept_id": "4106714",
+      "omop_concept_name": "Peak expiratory flow measurement",
+      "reasoning": "Peak expiratory flow measurement bcs pef-kotiseuranta (PEF home monitoring) with no unit or values ; no LOINC peak expiratory flow concept in candidates so SNOMED chosen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4087260",
+          "reason": "Peak expiratory flow rate if representing the PEF rate measurement itself"
+        }
+      ]
+    },
+    {
+      "row_id": 10139,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no actigraphy concept for pt-aktig (LongName Pt-Liikeativiteettirekisteröinti, aktigrafia)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10140,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no actigraphy concept for pt-aktig-2 (LongName Pt-Liikeaktiviteettirekisteröinti, aktigrafia, vaativa)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10141,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a diagnostic laboratory test: therapeutic botulinum toxin treatment under EMG guidance (pt-enmgbo1), and no matching procedure concept is in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10142,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a diagnostic laboratory test: demanding therapeutic botulinum toxin treatment under EMG guidance (pt-enmgbo2), and no matching procedure concept is in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10143,
+      "omop_concept_id": "1761868",
+      "omop_concept_name": "Lipid panel - Serum or Plasma",
+      "reasoning": "Lipid panel bcs rasvapaketti,seuranta (lipid panel, follow-up) with no unit or values ; Serum or Plasma bcs routine clinical chemistry lipid panel (no specimen stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010946",
+          "reason": "Lipid 1996 panel - Serum or Plasma has 483,130 records in OHDSI whereas 1761868 has 0"
+        }
+      ]
+    },
+    {
+      "row_id": 10144,
+      "omop_concept_id": "3048822",
+      "omop_concept_name": "levETIRAcetam [Moles/volume] in Serum or Plasma",
+      "reasoning": "levETIRAcetam bcs s-leveti and LongName S -Levetirasetaami ; [Moles/volume] bcs UNIT umol/l and deciles 22.05-220 ; in Serum or Plasma bcs s- prefix and Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10145,
+      "omop_concept_id": "3017013",
+      "omop_concept_name": "Tricyclic antidepressants [Presence] in Urine",
+      "reasoning": "Tricyclic antidepressants bcs trisyklisetantidepressantit ; [Presence] bcs (kval) and pos_neg_p NEG 78% ; in Urine bcs virtsasta ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10146,
+      "omop_concept_id": "46235711",
+      "omop_concept_name": "KRAS gene targeted mutation analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "KRAS gene targeted mutation analysis bcs LongName Ts-KRAS geenin pistemutaatiot (point mutations = targeted) ; in Blood or Tissue bcs ts- prefix (Tissue) ; by Molecular genetics method bcs -d suffix (DNA test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027034",
+          "reason": "KRAS gene mutations tested for ... Nominal has 3,150 records if the test reports a nominal list of mutations tested"
+        },
+        {
+          "omop_concept_id": "1259464",
+          "reason": "KRAS Somatic mutation analysis in Tumor if tissue specifically refers to tumor tissue"
+        }
+      ]
+    },
+    {
+      "row_id": 10147,
+      "omop_concept_id": "3022573",
+      "omop_concept_name": "NRAS gene mutations tested for in Blood or Tissue by Molecular genetics method Nominal",
+      "reasoning": "NRAS gene mutations tested for bcs ts-nras-d and LongName Ts-NRAS geenin pistemutaatio ; in Blood or Tissue bcs ts- prefix (Tissue) ; by Molecular genetics method bcs -d suffix (DNA test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No NRAS gene targeted mutation analysis concept was in the candidate list, so Nominal mutations tested for is an approximate property match"
+        }
+      ]
+    },
+    {
+      "row_id": 10148,
+      "omop_concept_id": "42870592",
+      "omop_concept_name": "CBC W Differential panel, method unspecified - Blood",
+      "reasoning": "CBC W Differential panel bcs täydellinenverenkuva with no unit or values ; method unspecified bcs no method stated in code ; Blood bcs complete blood count specimen (not explicitly prefixed in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10149,
+      "omop_concept_id": "3017013",
+      "omop_concept_name": "Tricyclic antidepressants [Presence] in Urine",
+      "reasoning": "Tricyclic antidepressants bcs u-trisy-o and analyte_meaning Trisykliset antidepressantit (kval) ; [Presence] bcs -o suffix and pos_neg_p POS 6%, NEG 89% ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10150,
+      "omop_concept_id": "3017013",
+      "omop_concept_name": "Tricyclic antidepressants [Presence] in Urine",
+      "reasoning": "Tricyclic antidepressants bcs u-trisyklisetantidepressantit(kval) ; [Presence] bcs (kval) and pos_neg_p NEG 90% ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10151,
+      "omop_concept_id": "1002224",
+      "omop_concept_name": "Polysomnography panel",
+      "reasoning": "Polysomnography panel bcs uniapneatutkimus(yöpolygrafia) (nocturnal sleep apnea polygraphy) as closest sleep study panel in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Yöpolygrafia is typically limited-channel nocturnal cardiorespiratory polygraphy without EEG rather than full polysomnography"
+        }
+      ]
+    }
+  ],
+  "reflection": "Of the 33 rows in group 232, 24 were mapped and 9 were left unmapped. Straightforward matches included `s-leveti` (levetiracetam in µmol/L), urine tricyclic antidepressant qualitative screens (`u-trisy-o`, `u-trisyklisetantidepressantit(kval)`, `trisyklisetantidepressantit(kval),virtsasta`), `b-tvk` and `täydellinenverenkuva` panel rows (mapped to method-unspecified `CBC W Differential panel`), `b-tvk` component rows with `%` and `e9/l` units (identifiable as basophils from the 0-1% and 0.01-0.09 e9/l reference ranges), POC electrolyte-analyzer `hematokriitti`/`hemoglobiini`/`krea`, `bodypl`, `rasvapaketti,seuranta`, `ts-kras-d`, `ts-nras-d`, and `BCR-ABL1`/`CBFB-MYH11` fusion transcript codes. Nine rows could not be mapped because the candidate pool lacked appropriate concepts or the codes were non-laboratory procedures: `krooninenmunuaistenvajaatoimintariski` (two rows, where search returned only specific calculators like QKidney/KFRE), `näyteenlaatu,lipehemoikte,advia` (no HIL sample quality panel in candidates), `pt-aktig` and `pt-aktig-2` (no actigraphy concept returned), and `pt-enmgbo1` and `pt-enmgbo2` (therapeutic botulinum toxin injection under EMG guidance). Candidate gaps also reduced certainty on `-kt/v,daugirdaksenkaava` and `pef-kotiseuranta` (only SNOMED concepts returned), `ts-nras-d` (only `Nominal` mutations tested for rather than targeted mutation analysis), and `uniapneatutkimus(yöpolygrafia)` (mapped tentatively to `Polysomnography panel` since no nocturnal cardiorespiratory polygraphy panel was available)."
+}

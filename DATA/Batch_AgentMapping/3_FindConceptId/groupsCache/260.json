@@ -1,0 +1,653 @@
+{
+  "rows": [
+    {
+      "row_id": 11170,
+      "omop_concept_id": "3008143",
+      "omop_concept_name": "IgG [Presence] in Serum",
+      "reasoning": "IgG bcs TEST_NAME is -igg ; [Presence] bcs pos_neg_p shows NEG 60% and no unit is present ; in Serum bcs no specimen is stated in the code and Serum is the only plain qualitative candidate",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005719",
+          "reason": "Could be quantitative IgG if the 36% numeric values (1-3) reflect a concentration or semi-quantitative score rather than presence"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen is stated in TEST_NAME, and the code could be a pathogen-specific IgG antibody subtest whose organism name was omitted"
+        }
+      ]
+    },
+    {
+      "row_id": 11171,
+      "omop_concept_id": "3027135",
+      "omop_concept_name": "IgG subclass 1 [Mass/volume] in Serum",
+      "reasoning": "IgG subclass 1 bcs TEST_NAME is -immunoglobuliini,alaluokkag1 ; [Mass/volume] bcs UNIT is g/l and value_deciles are [3.96..9.69] ; in Serum bcs no specimen is stated in the code, inferred from deciles matching serum IgG1",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not explicitly stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 11172,
+      "omop_concept_id": "3028192",
+      "omop_concept_name": "IgG subclass 2 [Mass/volume] in Serum",
+      "reasoning": "IgG subclass 2 bcs TEST_NAME is -immunoglobuliini,alaluokkag2 ; [Mass/volume] bcs UNIT is g/l and value_deciles are [1.84..4.46] ; in Serum bcs no specimen is stated in the code, inferred from deciles matching serum IgG2",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not explicitly stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 11173,
+      "omop_concept_id": "3008143",
+      "omop_concept_name": "IgG [Presence] in Serum",
+      "reasoning": "IgG bcs TEST_NAME is -immunoglobuliinig ; [Presence] bcs pos_neg_p shows NEG 54% and no unit or value_deciles are present ; in Serum bcs no specimen is stated in the code and Serum is the only plain qualitative candidate",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005719",
+          "reason": "Could be quantitative serum/plasma IgG if non-NEG records represent mass concentration"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen is stated in TEST_NAME and it is unclear why total IgG would be reported as NEG 54% without a pathogen name"
+        }
+      ]
+    },
+    {
+      "row_id": 11174,
+      "omop_concept_id": "3047185",
+      "omop_concept_name": "IgG [Mass/volume] in Urine",
+      "reasoning": "IgG bcs TEST_NAME is cu-igg and LongName is cU-Immunoglobuliini G keraysvirtsasta ; [Mass/volume] bcs Finnish urine proteins are reported in mg/l and pos_neg_p has BELOW 9% ; in Urine bcs prefix cu- means collected urine without specifying 24 hours",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051636",
+          "reason": "If collected urine (cU) in this laboratory represents a 24-hour urine collection reported as concentration"
+        },
+        {
+          "omop_concept_id": "40759044",
+          "reason": "If collected urine (cU) is reported as 24-hour excretion rate (mg/24h); no unit or values are present on this row"
+        }
+      ]
+    },
+    {
+      "row_id": 11175,
+      "omop_concept_id": "3007164",
+      "omop_concept_name": "IgA [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgA bcs TEST_NAME is iga and analyte_meaning is Immunoglobuliini A ; [Mass/volume] bcs UNIT is g/l and value_deciles are [1.12..3.85] ; in Serum or Plasma bcs no specimen is stated in TEST_NAME, inferred from deciles",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not explicitly stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 11176,
+      "omop_concept_id": "3007164",
+      "omop_concept_name": "IgA [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgA bcs TEST_NAME is immunoglobuliinia ; [Mass/volume] bcs UNIT is g/l, value_deciles are [1.08..3.98], and reference_ranges are AF[0.52,4.02] AM[0.88,4.84] ; in Serum or Plasma bcs no specimen is stated in TEST_NAME, inferred from reference ranges",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not explicitly stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 11177,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME immunoglobuliinia,gjam,plasma orders an IgA, IgG, and IgM panel in plasma, and the candidate list only contains broader panels that also include heavy-light chains (1259904), light chains (44816671), or protein electrophoresis (40758424)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 11178,
+      "omop_concept_id": "3007164",
+      "omop_concept_name": "IgA [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgA bcs TEST_NAME has immunoglobuliinia ; [Mass/volume] bcs UNIT is g/l and value_deciles are [1.05..4.88] ; in Serum or Plasma bcs TEST_NAME specifies plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11179,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME immunoglobuliinie,perusseulonta,seerumista is a basic allergen IgE screening panel in serum, and no general allergen IgE screening or panel concept is present in the candidate list (only US regional, specific food/respiratory, or multiplex panels)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 11180,
+      "omop_concept_id": "3005322",
+      "omop_concept_name": "IgE [Units/volume] in Serum or Plasma",
+      "reasoning": "IgE bcs TEST_NAME has immunoglobuliinie ; [Units/volume] bcs UNIT is u/ml and value_deciles are [6..385] ; in Serum or Plasma bcs TEST_NAME specifies plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11181,
+      "omop_concept_id": "3005719",
+      "omop_concept_name": "IgG [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgG bcs TEST_NAME is immunoglobuliinig ; [Mass/volume] bcs UNIT is g/l, value_deciles are [6.42..15.76], and reference_ranges are [6.77,15] ; in Serum or Plasma bcs no specimen is stated in TEST_NAME, inferred from reference ranges",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not explicitly stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 11182,
+      "omop_concept_id": "3050039",
+      "omop_concept_name": "IgG subclass panel [Mass/volume] - Serum",
+      "reasoning": "IgG subclass panel bcs TEST_NAME is immunoglobuliinig,alaluokat and value_missing_p is 100 ; [Mass/volume] bcs standard reporting for IgG subclasses in Finland is g/l ; - Serum bcs no specimen is stated in TEST_NAME and Serum is the candidate specimen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not explicitly stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 11183,
+      "omop_concept_id": "3005719",
+      "omop_concept_name": "IgG [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgG bcs TEST_NAME has immunoglobuliinig ; [Mass/volume] bcs UNIT is g/l and value_deciles are [5.6..15.3] ; in Serum or Plasma bcs TEST_NAME specifies plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11184,
+      "omop_concept_id": "3028026",
+      "omop_concept_name": "IgM [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgM bcs TEST_NAME has immunoglobuliinim ; [Mass/volume] bcs UNIT is g/l and value_deciles are [0.42..4.57] ; in Serum or Plasma bcs TEST_NAME specifies plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11185,
+      "omop_concept_id": "3007368",
+      "omop_concept_name": "IgG [Mass/volume] in Cerebral spinal fluid",
+      "reasoning": "IgG bcs TEST_NAME is li-igg and LongName is Li-Immunoglobuliini G ; [Mass/volume] bcs UNIT is mg/l and value_deciles are [14..82] ; in Cerebral spinal fluid bcs prefix li- means cerebrospinal fluid",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11186,
+      "omop_concept_id": "3007368",
+      "omop_concept_name": "IgG [Mass/volume] in Cerebral spinal fluid",
+      "reasoning": "IgG bcs TEST_NAME is li-igg and LongName is Li-Immunoglobuliini G ; [Mass/volume] bcs reference_ranges are [0,40] and value_deciles [0.02..0.134, 18..51.4] reflect mixed g/l and mg/l mass concentrations ; in Cerebral spinal fluid bcs prefix li- means cerebrospinal fluid",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11187,
+      "omop_concept_id": "3020222",
+      "omop_concept_name": "IgG clearance/Albumin clearance [Ratio] in Serum and CSF",
+      "reasoning": "IgG clearance/Albumin clearance bcs TEST_NAME is li-igg-ind and LongName is Li-Immunoglobuliini G, indeksi ; [Ratio] bcs UNIT is ratio, value_deciles are [0.41..0.96], and reference_ranges are [0.2,0.6] ; in Serum and CSF bcs IgG index relates CSF and serum IgG and albumin",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11188,
+      "omop_concept_id": "3020222",
+      "omop_concept_name": "IgG clearance/Albumin clearance [Ratio] in Serum and CSF",
+      "reasoning": "IgG clearance/Albumin clearance bcs TEST_NAME is li-igg-ind and LongName is Li-Immunoglobuliini G, indeksi ; [Ratio] bcs UNIT is ratio and value_deciles are [0.4..0.93] ; in Serum and CSF bcs IgG index relates CSF and serum IgG and albumin",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11189,
+      "omop_concept_id": "3020222",
+      "omop_concept_name": "IgG clearance/Albumin clearance [Ratio] in Serum and CSF",
+      "reasoning": "IgG clearance/Albumin clearance bcs TEST_NAME is li-igg-ind and LongName is Li-Immunoglobuliini G, indeksi ; [Ratio] bcs IgG index is a dimensionless ratio in Finnish practice ; in Serum and CSF bcs IgG index relates CSF and serum IgG and albumin",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or numeric values are present on this row"
+        }
+      ]
+    },
+    {
+      "row_id": 11190,
+      "omop_concept_id": "40759883",
+      "omop_concept_name": "Oligoclonal Bands IgG [Presence] in Cerebral spinal fluid by Isoelectric focusing",
+      "reasoning": "Oligoclonal Bands IgG bcs TEST_NAME is li-igg-oc and LongName is Li-Immunoglobuliini G, oligoklonaalinen ; [Presence] bcs value_missing_p is 100 and oligoclonal band test is qualitative ; in Cerebral spinal fluid bcs prefix li- means cerebrospinal fluid ; by Isoelectric focusing bcs no methodless Oligoclonal Bands IgG in CSF candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002182",
+          "reason": "Avoids adding the unstated method Isoelectric focusing, though it omits IgG from the component"
+        },
+        {
+          "omop_concept_id": "3012901",
+          "reason": "If the result is reported as an interpretive text rather than presence"
+        }
+      ]
+    },
+    {
+      "row_id": 11191,
+      "omop_concept_id": "3007798",
+      "omop_concept_name": "IgG/Albumin [Mass Ratio] in Cerebral spinal fluid",
+      "reasoning": "IgG/Albumin bcs TEST_NAME is li-igg/alb and LongName is Li-Immunoglobuliini G:n ja albumiinin suhde ; [Mass Ratio] bcs UNIT is osuus, value_deciles are [0.09..0.26], and reference_ranges are [,0.21] ; in Cerebral spinal fluid bcs prefix li- means cerebrospinal fluid",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11192,
+      "omop_concept_id": "3007164",
+      "omop_concept_name": "IgA [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgA bcs TEST_NAME is p-iga and LongName is P -Immunoglobuliini A ; [Mass/volume] bcs UNIT is g/l, value_deciles are [0.8..4.48], and reference_ranges are AF[0.52,4.02] AM[0.88,4.84] ; in Serum or Plasma bcs prefix p- means plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11193,
+      "omop_concept_id": "3007164",
+      "omop_concept_name": "IgA [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgA bcs TEST_NAME is p-iga and LongName is P -Immunoglobuliini A ; [Mass/volume] bcs pos_neg_p is BELOW 81% and reference_ranges are AF[0.52,4.02] AM[0.88,4.84] ; in Serum or Plasma bcs prefix p- means plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11194,
+      "omop_concept_id": "3005322",
+      "omop_concept_name": "IgE [Units/volume] in Serum or Plasma",
+      "reasoning": "IgE bcs TEST_NAME is p-ige and LongName is P -Immunoglobuliini E ; [Units/volume] bcs UNIT is u/ml, value_deciles are [6.2..618], and reference_ranges are [0,100] ; in Serum or Plasma bcs prefix p- means plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11195,
+      "omop_concept_id": "3005322",
+      "omop_concept_name": "IgE [Units/volume] in Serum or Plasma",
+      "reasoning": "IgE bcs TEST_NAME is p-ige and LongName is P -Immunoglobuliini E ; [Units/volume] bcs value_deciles are [6..303] and reference_ranges are [0,100] ; in Serum or Plasma bcs prefix p- means plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11196,
+      "omop_concept_id": "3005719",
+      "omop_concept_name": "IgG [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgG bcs TEST_NAME is p-igg and LongName is P -Immunoglobuliini G ; [Mass/volume] bcs UNIT is g/l, value_deciles are [5.1..16.6], and reference_ranges are [6.8,15] ; in Serum or Plasma bcs prefix p- means plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11197,
+      "omop_concept_id": "3005719",
+      "omop_concept_name": "IgG [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgG bcs TEST_NAME is p-igg and LongName is P -Immunoglobuliini G ; [Mass/volume] bcs reference_ranges are [6.8,15] and pos_neg_p shows BELOW 30% ; in Serum or Plasma bcs prefix p- means plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11198,
+      "omop_concept_id": "3028026",
+      "omop_concept_name": "IgM [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgM bcs TEST_NAME is p-igm and LongName is P -Immunoglobuliini M ; [Mass/volume] bcs UNIT is g/l, value_deciles are [0.27..3.62], and reference_ranges are AF[0.47,2.84] AM[0.36,2.59] ; in Serum or Plasma bcs prefix p- means plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11199,
+      "omop_concept_id": "3028026",
+      "omop_concept_name": "IgM [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgM bcs TEST_NAME is p-igm and LongName is P -Immunoglobuliini M ; [Mass/volume] bcs pos_neg_p is ABOVE 1%, BELOW 90% and reference_ranges are AF[0.47,2.84] AM[0.36,2.59] ; in Serum or Plasma bcs prefix p- means plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11200,
+      "omop_concept_id": "3007164",
+      "omop_concept_name": "IgA [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgA bcs TEST_NAME is p-immunoglobuliinia ; [Mass/volume] bcs UNIT is g/l, value_deciles are [1.1..3.85], and reference_ranges are AF[0.52,4.02] ; in Serum or Plasma bcs prefix p- means plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11201,
+      "omop_concept_id": "3005719",
+      "omop_concept_name": "IgG [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgG bcs TEST_NAME is p-immunoglobuliinig ; [Mass/volume] bcs UNIT is g/l and value_deciles are [5.3..15.8] ; in Serum or Plasma bcs prefix p- means plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11202,
+      "omop_concept_id": "3028026",
+      "omop_concept_name": "IgM [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgM bcs TEST_NAME is p-immunoglobuliinim ; [Mass/volume] bcs UNIT is g/l and value_deciles are [0.29..3.22] ; in Serum or Plasma bcs prefix p- means plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11203,
+      "omop_concept_id": "3007164",
+      "omop_concept_name": "IgA [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgA bcs TEST_NAME is s-iga and LongName is S -Immunoglobuliini A ; [Mass/volume] bcs UNIT is g/l, value_deciles are [1.05..3.68], and reference_ranges are AF[0.52,4] AM[0.88,4.8] ; in Serum or Plasma bcs prefix s- means serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11204,
+      "omop_concept_id": "3007164",
+      "omop_concept_name": "IgA [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgA bcs TEST_NAME is s-iga and LongName is S -Immunoglobuliini A ; [Mass/volume] bcs reference_ranges are AF[0.52,4.02] AM[0.88,4.84] and pos_neg_p shows BELOW 36% ; in Serum or Plasma bcs prefix s- means serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11205,
+      "omop_concept_id": "3016135",
+      "omop_concept_name": "IgD [Mass/volume] in Serum",
+      "reasoning": "IgD bcs TEST_NAME is s-igd and LongName is S -Immunoglobuliini D ; [Mass/volume] bcs UNIT is mg/l and value_deciles are [13..391] ; in Serum bcs prefix s- means serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11206,
+      "omop_concept_id": "3016135",
+      "omop_concept_name": "IgD [Mass/volume] in Serum",
+      "reasoning": "IgD bcs TEST_NAME is s-igd and LongName is S -Immunoglobuliini D ; [Mass/volume] bcs pos_neg_p is BELOW 79% and Finnish S-IgD is reported in mg/l ; in Serum bcs prefix s- means serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40759807",
+          "reason": "Alternative property [Units/volume] if reported in IU/ml rather than mg/l, since no unit is present on this row"
+        }
+      ]
+    },
+    {
+      "row_id": 11207,
+      "omop_concept_id": "3005322",
+      "omop_concept_name": "IgE [Units/volume] in Serum or Plasma",
+      "reasoning": "IgE bcs TEST_NAME is s-ige and LongName is S -Immunoglobuliini E ; [Units/volume] bcs UNIT is u/ml, value_deciles are [8..599], and reference_ranges are [0,110] ; in Serum or Plasma bcs prefix s- means serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11208,
+      "omop_concept_id": "3005322",
+      "omop_concept_name": "IgE [Units/volume] in Serum or Plasma",
+      "reasoning": "IgE bcs TEST_NAME is s-ige and LongName is S -Immunoglobuliini E ; [Units/volume] bcs pos_neg_p is ABOVE 3%, BELOW 61% and reference_ranges are [0,110] ; in Serum or Plasma bcs prefix s- means serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11209,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME s-ige-ps (S -Immunoglobuliini E, perusseulonta) is a basic allergen IgE screening panel in serum, and no general allergen IgE screening panel concept is present in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 11210,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME s-ige-pse (S -Immunoglobuliini E, perusseulonta ja erittely) is a basic allergen IgE screening and specification panel in serum, and no general allergen IgE panel concept is present in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 11211,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME s-ige-ss (S -Immunoglobuliini E, suunnattu seulonta) is a targeted allergen IgE screening test in serum with BELOW 85%, and no generic targeted allergen IgE Ab or screening concept is present in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 11212,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME s-ige-sse with UNIT u/ml and reference_ranges [,0.35] reports allergen-specific IgE Ab [Units/volume] in Serum, and the candidate list only includes specific single allergens, Multiple inhalant allergen IgE Ab, or Miscellaneous allergen IgE Ab rather than a generic allergen-specific IgE Ab concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 11213,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME s-ige-sse (S -Immunoglobuliini E, suunnattu seulonta ja erittely) with 100% missing values is the order/panel for targeted allergen IgE screening and specification, and no matching general allergen IgE panel concept is present in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 11214,
+      "omop_concept_id": "3005719",
+      "omop_concept_name": "IgG [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgG bcs TEST_NAME is s-igg and LongName is S -Immunoglobuliini G ; [Mass/volume] bcs UNIT is g/l, value_deciles are [5.6..16], and reference_ranges are [6.77,15] ; in Serum or Plasma bcs prefix s- means serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11215,
+      "omop_concept_id": "3005719",
+      "omop_concept_name": "IgG [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgG bcs TEST_NAME is s-igg and LongName is S -Immunoglobuliini G ; [Mass/volume] bcs reference_ranges are [6.77,15] and pos_neg_p shows BELOW 2% ; in Serum or Plasma bcs prefix s- means serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11216,
+      "omop_concept_id": "3005719",
+      "omop_concept_name": "IgG [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgG bcs TEST_NAME is s-igg-oc and analyte_meaning is Immunoglobuliini G, oligoklonaalinen ; [Mass/volume] bcs UNIT is g/l and value_deciles [6.9..13.3] are quantitative serum IgG mass concentration reported under the s-igg-oc code ; in Serum or Plasma bcs prefix s- means serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11217,
+      "omop_concept_id": "40759881",
+      "omop_concept_name": "Oligoclonal Bands IgG [Presence] in Serum or Plasma",
+      "reasoning": "Oligoclonal Bands IgG bcs TEST_NAME is s-igg-oc and analyte_meaning is Immunoglobuliini G, oligoklonaalinen ; [Presence] bcs value_missing_p is 75 and no unit is present ; in Serum or Plasma bcs prefix s- means serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048484",
+          "reason": "Oligoclonal bands [Presence] in Serum or Plasma has 1,720 records vs 0 for 40759881, though it omits IgG"
+        },
+        {
+          "omop_concept_id": "3018127",
+          "reason": "If the serum oligoclonal band result is reported as interpretive text rather than presence"
+        },
+        {
+          "omop_concept_id": "3005719",
+          "reason": "25% of records have numeric values which may represent quantitative serum IgG mass concentration"
+        }
+      ]
+    },
+    {
+      "row_id": 11218,
+      "omop_concept_id": "3050039",
+      "omop_concept_name": "IgG subclass panel [Mass/volume] - Serum",
+      "reasoning": "IgG subclass panel bcs TEST_NAME is s-igg-sc and LongName is S -Immunoglobuliini G, alaluokat ; [Mass/volume] bcs standard reporting for IgG subclasses in Finland is g/l ; - Serum bcs prefix s- means serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11219,
+      "omop_concept_id": "3027135",
+      "omop_concept_name": "IgG subclass 1 [Mass/volume] in Serum",
+      "reasoning": "IgG subclass 1 bcs TEST_NAME is s-igg1 and LongName is S -Immunoglobuliini G, alaluokka 1 ; [Mass/volume] bcs UNIT is g/l, value_deciles are [3.84..9.88], and reference_ranges are [4.9,11.4] ; in Serum bcs prefix s- means serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11220,
+      "omop_concept_id": "3028192",
+      "omop_concept_name": "IgG subclass 2 [Mass/volume] in Serum",
+      "reasoning": "IgG subclass 2 bcs TEST_NAME is s-igg2 and LongName is S -Immunoglobuliini G, alaluokka 2 ; [Mass/volume] bcs UNIT is g/l, value_deciles are [1.3..4.8], and reference_ranges are [1.5,6.4] ; in Serum bcs prefix s- means serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11221,
+      "omop_concept_id": "3024139",
+      "omop_concept_name": "IgG subclass 3 [Mass/volume] in Serum",
+      "reasoning": "IgG subclass 3 bcs TEST_NAME is s-igg3 and LongName is S -Immunoglobuliini G, alaluokka 3 ; [Mass/volume] bcs UNIT is g/l, value_deciles are [0.13..0.69], and reference_ranges are [0.2,1.1] ; in Serum bcs prefix s- means serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11222,
+      "omop_concept_id": "3024980",
+      "omop_concept_name": "IgG subclass 4 [Mass/volume] in Serum",
+      "reasoning": "IgG subclass 4 bcs TEST_NAME is s-igg4 and LongName is S -Immunoglobuliini G, alaluokka 4 ; [Mass/volume] bcs UNIT is g/l, value_deciles are [0.11..2.72], and reference_ranges are [0.08,1.4] ; in Serum bcs prefix s- means serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11223,
+      "omop_concept_id": "3024980",
+      "omop_concept_name": "IgG subclass 4 [Mass/volume] in Serum",
+      "reasoning": "IgG subclass 4 bcs TEST_NAME is s-igg4 and LongName is S -Immunoglobuliini G, alaluokka 4 ; [Mass/volume] bcs pos_neg_p is ABOVE 3%, BELOW 82% and reference_ranges are [0.08,1.4] ; in Serum bcs prefix s- means serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11224,
+      "omop_concept_id": "3028026",
+      "omop_concept_name": "IgM [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgM bcs TEST_NAME is s-igm and LongName is S -Immunoglobuliini M ; [Mass/volume] bcs UNIT is g/l, value_deciles are [0.31..2.54], and reference_ranges are AF[0.47,2.84] AM[0.36,2.59] ; in Serum or Plasma bcs prefix s- means serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11225,
+      "omop_concept_id": "3028026",
+      "omop_concept_name": "IgM [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgM bcs TEST_NAME is s-igm and LongName is S -Immunoglobuliini M ; [Mass/volume] bcs value_deciles are [0.31..5.5] and reference_ranges are AF[0.47,2.84] AM[0.36,2.59] ; in Serum or Plasma bcs prefix s- means serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11226,
+      "omop_concept_id": "3024139",
+      "omop_concept_name": "IgG subclass 3 [Mass/volume] in Serum",
+      "reasoning": "IgG subclass 3 bcs TEST_NAME is s-immunoglobuliini,alaluokkag3 ; [Mass/volume] bcs UNIT is g/l and value_deciles are [0.13..0.43] ; in Serum bcs prefix s- means serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11227,
+      "omop_concept_id": "3005719",
+      "omop_concept_name": "IgG [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgG bcs TEST_NAME is s-immunoglobuliini-g,summa ; [Mass/volume] bcs UNIT is g/l and value_deciles are [6.49..19.71] ; in Serum or Plasma bcs prefix s- means serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME includes summa (sum of IgG subclasses), so a by calculation concept would be more exact if one existed in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 11228,
+      "omop_concept_id": "3007164",
+      "omop_concept_name": "IgA [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgA bcs TEST_NAME is s-immunoglobuliinia ; [Mass/volume] bcs UNIT is g/l, value_deciles are [1.14..3.33], and reference_ranges are AF[0.52,4.02] AM[0.88,4.84] ; in Serum or Plasma bcs prefix s- means serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11229,
+      "omop_concept_id": "3007164",
+      "omop_concept_name": "IgA [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgA bcs TEST_NAME has s-immunoglobuliinia ; [Mass/volume] bcs Finnish serum IgA is reported in g/l ; in Serum or Plasma bcs prefix s- means serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "osatutkimusaitkeli (likely typo for osatutkimusartikkeli, subtest item) with 100% missing values and no unit or outcome may be an administrative subtest wrapper rather than a reported result"
+        }
+      ]
+    },
+    {
+      "row_id": 11230,
+      "omop_concept_id": "3005322",
+      "omop_concept_name": "IgE [Units/volume] in Serum or Plasma",
+      "reasoning": "IgE bcs TEST_NAME is s-immunoglobuliinie ; [Units/volume] bcs UNIT is u/ml, value_deciles are [7..429], and reference_ranges are [0,100] ; in Serum or Plasma bcs prefix s- means serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11231,
+      "omop_concept_id": "3050039",
+      "omop_concept_name": "IgG subclass panel [Mass/volume] - Serum",
+      "reasoning": "IgG subclass panel bcs TEST_NAME is s-immunoglobuliinig,alaluokat and value_missing_p is 100 ; [Mass/volume] bcs standard reporting for IgG subclasses in Finland is g/l ; - Serum bcs prefix s- means serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11232,
+      "omop_concept_id": "3027135",
+      "omop_concept_name": "IgG subclass 1 [Mass/volume] in Serum",
+      "reasoning": "IgG subclass 1 bcs TEST_NAME is s-immunoglobuliinig,alaluokka1 ; [Mass/volume] bcs UNIT is g/l and value_deciles are [4.02..10.1] ; in Serum bcs prefix s- means serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11233,
+      "omop_concept_id": "3028192",
+      "omop_concept_name": "IgG subclass 2 [Mass/volume] in Serum",
+      "reasoning": "IgG subclass 2 bcs TEST_NAME is s-immunoglobuliinig,alaluokka2 ; [Mass/volume] bcs UNIT is g/l and value_deciles are [1.46..5.17] ; in Serum bcs prefix s- means serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11234,
+      "omop_concept_id": "3024139",
+      "omop_concept_name": "IgG subclass 3 [Mass/volume] in Serum",
+      "reasoning": "IgG subclass 3 bcs TEST_NAME is s-immunoglobuliinig,alaluokka3 ; [Mass/volume] bcs UNIT is g/l and value_deciles are [0.16..0.79] ; in Serum bcs prefix s- means serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11235,
+      "omop_concept_id": "3024980",
+      "omop_concept_name": "IgG subclass 4 [Mass/volume] in Serum",
+      "reasoning": "IgG subclass 4 bcs TEST_NAME is s-immunoglobuliinig,alaluokka4 ; [Mass/volume] bcs UNIT is g/l and value_deciles are [0.1..2.71] ; in Serum bcs prefix s- means serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11236,
+      "omop_concept_id": "3024980",
+      "omop_concept_name": "IgG subclass 4 [Mass/volume] in Serum",
+      "reasoning": "IgG subclass 4 bcs TEST_NAME is s-immunoglobuliinig4 ; [Mass/volume] bcs UNIT is g/l and value_deciles are [0.127..3.83] ; in Serum bcs prefix s- means serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11237,
+      "omop_concept_id": "3017312",
+      "omop_concept_name": "HC gene rearrangements [Presence] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "HC gene rearrangements bcs TEST_NAME is ts-igh-d and LongName is Ts-Immunoglobuliinin raskaan ketjun geenin uudelleenjarjestymä (HC = immunoglobulin heavy chain) ; [Presence] bcs value_missing_p is 100 and test_outcome is N[43] ; in Blood or Tissue bcs prefix ts- means tissue ; by Molecular genetics method bcs suffix -d means DNA test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21492159",
+          "reason": "Uses HGNC symbol IGH, though its method is FISH whereas -d specifies a DNA/molecular genetics test"
+        }
+      ]
+    }
+  ],
+  "reflection": "Most of the 68 rows in group 260 (routine serum, plasma, CSF, and urine immunoglobulins, IgG subclasses, CSF IgG index, CSF IgG/albumin ratio, oligoclonal bands, and tissue IGH DNA rearrangement) mapped cleanly to standard `in_target` LOINC concepts. Seven rows could not be mapped due to missing concepts in the candidate list: `immunoglobuliinia,gjam,plasma` (11177, lacking a plain IgA+IgG+IgM panel without light/heavy-light chains or electrophoresis) and the six allergen IgE screening/panel/generic-Ab rows (`11179`, `11209`-`11213`, lacking generic allergen IgE screening/panel/antibody concepts). Notable edge cases included `s-igg-oc` with `g/l` (`11216`, which reports quantitative total serum IgG under an oligoclonal code), `li-igg` without units (`11186`, whose deciles show mixed `g/l` and `mg/l` reporting), `li-igg-oc` (`11190`, where no methodless CSF `Oligoclonal Bands IgG` candidate exists), and `s-immunoglobuliinia/osatutkimusaitkeli` (`11229`, likely a subtest wrapper). The earlier guesses were generally helpful, except for guessing non-existent generic `Allergen IgE ...` concepts and `IgG [Mass/volume] in Serum by calculation` (`11227`) which are absent from the retrieved candidates."
+}

@@ -1,0 +1,363 @@
+{
+  "rows": [
+    {
+      "row_id": 3142,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs digiekg in TEST_NAME names digital EKG ; no specimen stated in code (whole-patient study)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The trailing 'mak' suffix in digiekgmak is ambiguous (possibly billing/maksullinen or archiving) rather than a distinct clinical modality"
+        }
+      ]
+    },
+    {
+      "row_id": 3143,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs ekg in TEST_NAME directly names electrocardiogram ; N[1140] flags confirm clinical study reporting ; no lead count stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3144,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs ekg in TEST_NAME names electrocardiogram while omalab denotes own laboratory ; no lead count stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3145,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs ekg in TEST_NAME names electrocardiogram while oma denotes own recording ; no lead count stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3146,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-angirtg names an X-ray angiography study (angiografia röntgen), and the candidate table contains no angiography or radiology concepts",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3147,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-eeg-1 names a standard electroencephalogram, but the candidate list only offers overly specific SNOMED awake-and-asleep-with-stimulation EEG concepts or overly broad Neurology study",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3148,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-eegilta names an evening electroencephalogram, and the candidate list lacks a plain or evening EEG study concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3149,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs pt-ekg in TEST_NAME names patient electrocardiogram ; no lead count or qualifier stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3150,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs pt-ekg+ryt names EKG with rhythm strip (+ryt) ; no 12-lead+rhythm-strip concept is in the candidate list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "Standard Finnish Pt-EKG is commonly 12-lead, though 12 leads are not stated in pt-ekg+ryt"
+        },
+        {
+          "omop_concept_id": "3007355",
+          "reason": "Covers the rhythm segment interpretation part (+ryt), though it omits the main EKG study"
+        }
+      ]
+    },
+    {
+      "row_id": 3151,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs pt-ekg in TEST_NAME names electrocardiogram while tk denotes health center (terveyskeskus) ; no lead count stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3152,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG panel bcs pt-ekg-12 in TEST_NAME explicitly states both EKG and 12 leads ; N[25968] flags confirm routine reporting",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3153,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs pt-ekg-15 names a 15-lead EKG, and no 15-lead candidate is available so the broader EKG study avoids misstating 12 leads",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No 15 lead EKG panel concept is present in the candidate table"
+        }
+      ]
+    },
+    {
+      "row_id": 3154,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "Ambulatory cardiac rhythm monitor (Holter) study bcs pt-ekg-24a in TEST_NAME denotes 24-hour ambulatory EKG monitoring",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3155,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "Ambulatory cardiac rhythm monitor (Holter) study bcs pt-ekg-24h in TEST_NAME denotes 24-hour ambulatory EKG monitoring",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3156,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "Ambulatory cardiac rhythm monitor (Holter) study bcs pt-ekg-48l in TEST_NAME indicates a 48-hour prolonged ambulatory EKG recording",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013512",
+          "reason": "The trailing 'l' in 48l is slightly ambiguous if it denotes something other than ambulatory Holter monitoring"
+        }
+      ]
+    },
+    {
+      "row_id": 3157,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs pt-ekg-6tk in TEST_NAME names an EKG (likely 6-lead), and no 6-lead concept is in the candidate table",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No 6 lead EKG panel concept is present in the candidate table"
+        }
+      ]
+    },
+    {
+      "row_id": 3158,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs pt-ekg-atk in TEST_NAME names a computerized (ATK) EKG ; no computerized qualifier is in candidates and 12 leads is not stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "Finnish Pt-EKG-ATK is typically performed as a 12-lead computerized EKG"
+        }
+      ]
+    },
+    {
+      "row_id": 3159,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs pt-ekg in TEST_NAME names electrocardiogram ; the -fal suffix is an unclear local qualifier",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3160,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs pt-ekg in TEST_NAME names electrocardiogram ; the -fas suffix is an unclear local qualifier",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3161,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs pt-ekg-mon names EKG monitoring (monitorointi) ; no continuous EKG monitoring concept is in the candidate list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40771965",
+          "reason": "Cardiology monitoring captures the monitoring aspect (-mon) though it does not specify EKG and has 0 records"
+        },
+        {
+          "omop_concept_id": "3010479",
+          "reason": "Could apply if pt-ekg-mon represents ambulatory rhythm monitoring rather than inpatient telemetry"
+        }
+      ]
+    },
+    {
+      "row_id": 3162,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs pt-ekg-muu in TEST_NAME names other (muu) electrocardiogram ; no lead count stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3163,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs pt-ekg-oma in TEST_NAME names own (oma) electrocardiogram ; no lead count stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3164,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs pt-ekg-os in TEST_NAME names ward (osasto) electrocardiogram ; no lead count stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3165,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "Ambulatory cardiac rhythm monitor (Holter) study bcs pt-ekg-pa (pitkäaikais-EKG, suffix_meaning Long-term / prolonged) is the standard Finnish Holter EKG code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3166,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "Ambulatory cardiac rhythm monitor (Holter) study bcs pt-ekg-pa1 denotes 1-day prolonged ambulatory EKG (pitkäaikais-EKG)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3167,
+      "omop_concept_id": "4261794",
+      "omop_concept_name": "Electrocardiogram with exercise test",
+      "reasoning": "Electrocardiogram with exercise test bcs pt-ekg-ras names exercise stress EKG (rasitus) ; SNOMED chosen because LOINC 46235184 has property Type rather than the study itself",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235184",
+          "reason": "LOINC Cardiac stress test EKG study Type if the code records the type of stress study rather than the test itself"
+        }
+      ]
+    },
+    {
+      "row_id": 3168,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs pt-ekg in TEST_NAME names electrocardiogram ; -te suffix is ambiguous (telemetry or local unit)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3169,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs pt-ekg-tk in TEST_NAME names health center (terveyskeskus) electrocardiogram ; no lead count stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3170,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs pt-ekg/päi in TEST_NAME names emergency/on-call (päivystys) electrocardiogram ; no lead count stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3171,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs pt-ekg/päiv in TEST_NAME names emergency/on-call (päivystys) electrocardiogram ; no lead count stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3172,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG panel bcs pt-ekg12os explicitly states EKG and 12 leads (os = ward)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3173,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs pt-ekg15 names a 15-lead EKG, and no 15-lead candidate is available so the broader EKG study avoids misstating 12 leads",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No 15 lead EKG panel concept is present in the candidate table"
+        }
+      ]
+    },
+    {
+      "row_id": 3174,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs pt-ekgkipu in TEST_NAME names electrocardiogram performed for pain (kipu) ; no lead count stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3175,
+      "omop_concept_id": "3004451",
+      "omop_concept_name": "EKG impression Narrative",
+      "reasoning": "EKG impression Narrative bcs pt-ekgkons names an EKG consultation/interpretation (konsultaatio) ; chosen over 3020019 due to OHDSI usage (259,260 vs 0)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020019",
+          "reason": "EKG impression omits the unstated Narrative qualifier, though it has 0 record_count"
+        },
+        {
+          "omop_concept_id": "3013512",
+          "reason": "Use EKG study if pt-ekgkons represents the ordered EKG recording accompanying a consultation rather than the impression itself"
+        }
+      ]
+    },
+    {
+      "row_id": 3176,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs pt-ekgoma in TEST_NAME names own (oma) electrocardiogram ; no lead count stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3177,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-enmg names a combined electromyography and nerve conduction study (ENMG), whereas the candidate table only offers single-modality EMG or nerve conduction concepts or overly broad Electrodiagnostic test",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3178,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-sik has analyte_meaning 'EKG, sikiö' (fetal EKG), whereas all fetal concepts in the candidate table are fetal ultrasound (US) observations",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Most rows in group 70 were `Pt-EKG` variants and mapped cleanly to `EKG study` (3013512), `12 lead EKG panel` (3044889), `Ambulatory cardiac rhythm monitor (Holter) study` (3010479), `EKG impression Narrative` (3004451), or SNOMED `Electrocardiogram with exercise test` (4261794).\n\nSix rows could not be mapped because the candidate list lacked the right concept:\n- `pt-angirtg` (3146): no angiography/X-ray concepts were retrieved.\n- `pt-eeg-1` (3147) and `pt-eegilta` (3148): only overly specific SNOMED EEG concepts (`awake and asleep with stimulation`) or overly broad `Neurology study` appeared, with no plain `EEG study`.\n- `pt-enmg` (3177): no combined EMG + nerve conduction study concept appeared, only separate EMG and nerve conduction panels.\n- `pt-sik` (3178): fetal EKG was missing; the search only retrieved fetal ultrasound (`US`) concepts.\n\nAdditionally, 15-lead (`pt-ekg-15`, `pt-ekg15`) and 6-lead (`pt-ekg-6tk`) EKG panel concepts were missing from the candidates, forcing fallback to the broader `EKG study`. Note also that for `pt-ekg-atk` (3158), the earlier guess suggested `12 lead EKG panel`, which was not supported by the code string itself."
+}

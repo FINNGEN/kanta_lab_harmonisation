@@ -1,0 +1,277 @@
+{
+  "rows": [
+    {
+      "row_id": 6555,
+      "omop_concept_id": "3004840",
+      "omop_concept_name": "Cytomegalovirus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Cytomegalovirus bcs cmv and LongName Cytomegalovirus ; [Presence] bcs qualitative culture with 100% missing numeric values ; in Specimen bcs empty specimen prefix (-) ; by Organism specific culture bcs suffix vi and LongName viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6556,
+      "omop_concept_id": "3011927",
+      "omop_concept_name": "Cytomegalovirus DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Cytomegalovirus DNA bcs cytomegalovirusnukl.haponos. (nucleic acid detection) ; [Presence] bcs pos_neg_p NEG 100% ; in Cerebral spinal fluid bcs prefix li- ; by NAA with probe detection bcs nukl.haponos. and standard PCR probe assay though non-probe is possible",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493355",
+          "reason": "Cytomegalovirus DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection if non-probe NAA was used, as nukl.haponos. does not specify probe vs non-probe"
+        }
+      ]
+    },
+    {
+      "row_id": 6557,
+      "omop_concept_id": "3016472",
+      "omop_concept_name": "Cytomegalovirus Ab [Presence] in Serum or Plasma",
+      "reasoning": "Cytomegalovirus Ab bcs cmvab and LongName Cytomegalovirus, vasta-aineet ; [Presence] bcs evidence_level name with 100% missing numeric values and N/A flags (19,510 records in OHDSI vs 0 for Units/volume) ; in Serum or Plasma bcs prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009594",
+          "reason": "Quantitative [Units/volume] if numeric results were not carried through in this extract"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "S-CMVAb in Finnish laboratories can be an order/panel bundling IgG and IgM rather than a single antibody result"
+        }
+      ]
+    },
+    {
+      "row_id": 6558,
+      "omop_concept_id": "3010130",
+      "omop_concept_name": "Cytomegalovirus IgG Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Cytomegalovirus IgG Ab bcs cmvabg and LongName IgG-vasta-aineet ; [Units/volume] bcs UNIT au/ml and value_deciles [50..230] ; in Serum or Plasma bcs prefix s- ; no method bcs none stated in code or unit",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6559,
+      "omop_concept_id": "3005356",
+      "omop_concept_name": "Cytomegalovirus IgG Ab [Units/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Cytomegalovirus IgG Ab bcs cmvabg and LongName IgG-vasta-aineet ; [Units/volume] bcs UNIT eiu and value_deciles [21..103] ; in Serum or Plasma bcs prefix s- ; by Immunoassay bcs UNIT eiu (Enzyme Immunoassay Units)",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010130",
+          "reason": "Methodless concept if EIU unit is not treated as specifying by Immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 6560,
+      "omop_concept_id": "3010130",
+      "omop_concept_name": "Cytomegalovirus IgG Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Cytomegalovirus IgG Ab bcs cmvabg and LongName IgG-vasta-aineet ; [Units/volume] bcs UNIT u/ml, value_deciles [58..160], and reference_ranges [0,12] ; in Serum or Plasma bcs prefix s- ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6561,
+      "omop_concept_id": "3010130",
+      "omop_concept_name": "Cytomegalovirus IgG Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Cytomegalovirus IgG Ab bcs cmvabg and LongName IgG-vasta-aineet ; [Units/volume] bcs pos_neg_p ABOVE 33% + BELOW 48% (81% >= 50%), value_deciles [25.9..180], and reference_ranges [0,12] ; in Serum or Plasma bcs prefix s- ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6562,
+      "omop_concept_id": "3015635",
+      "omop_concept_name": "Cytomegalovirus IgM Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Cytomegalovirus IgM Ab bcs cmvabm and LongName IgM-vasta-aineet ; [Units/volume] bcs UNIT u/ml and value_deciles [6.02..53] ; in Serum or Plasma bcs prefix s- ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6563,
+      "omop_concept_id": "3013332",
+      "omop_concept_name": "Cytomegalovirus IgM Ab [Presence] in Serum or Plasma",
+      "reasoning": "Cytomegalovirus IgM Ab bcs cmvabm and LongName IgM-vasta-aineet ; [Presence] bcs pos_neg_p POS 7% + NEG 81% (88% >= 80%) and 99.04% missing numeric values ; in Serum or Plasma bcs prefix s- ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015635",
+          "reason": "Quantitative [Units/volume] because ~1% of records carry numeric values [5.28..29.5] and reference range AF[,18]"
+        }
+      ]
+    },
+    {
+      "row_id": 6564,
+      "omop_concept_id": "3010130",
+      "omop_concept_name": "Cytomegalovirus IgG Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Cytomegalovirus IgG Ab bcs cytomegalovirus,iggvasta-aineet ; [Units/volume] bcs routine Finnish CMV IgG quantitative reporting supported by ABOVE 6% + BELOW 20% censored numbers and unit_share 45% ; in Serum or Plasma bcs prefix s- ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016816",
+          "reason": "Qualitative [Presence] if this un-united subset of records is reported qualitatively (15% POS+NEG)"
+        }
+      ]
+    },
+    {
+      "row_id": 6565,
+      "omop_concept_id": "3013332",
+      "omop_concept_name": "Cytomegalovirus IgM Ab [Presence] in Serum or Plasma",
+      "reasoning": "Cytomegalovirus IgM Ab bcs cytomegalovirus,igmvasta-aineet ; [Presence] bcs 75% POS+NEG (POS 4%, NEG 71%), 100% missing numeric values, and 100% unit_share without unit ; in Serum or Plasma bcs prefix s- ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015635",
+          "reason": "Quantitative [Units/volume] because POS+NEG is 75% (below 80%) and 2% BELOW censored values are present"
+        }
+      ]
+    },
+    {
+      "row_id": 6566,
+      "omop_concept_id": "3016472",
+      "omop_concept_name": "Cytomegalovirus Ab [Presence] in Serum or Plasma",
+      "reasoning": "Cytomegalovirus Ab bcs cytomegalovirus,vasta-aineet ; [Presence] bcs evidence_level name with 100% missing values and highest OHDSI usage among Cytomegalovirus Ab candidates ; in Serum or Plasma bcs prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009594",
+          "reason": "Quantitative [Units/volume] if numeric results were lost"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Could be a panel/order bundling IgG and IgM rather than a single result"
+        }
+      ]
+    },
+    {
+      "row_id": 6567,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate represents Puumala virus total/unspecified Ab [Presence] or an IgG+IgM panel; candidates only include quantitative Hantavirus puumala IgG+IgM Ab [Units/volume] (3021990), separate IgG/IgM concepts, or Hantaan virus Ab",
+      "certainty": "",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021990",
+          "reason": "Hantavirus puumala IgG+IgM Ab [Units/volume] in Serum if this code measures combined IgG+IgM quantitatively rather than ordering a bundle or qualitative screen"
+        }
+      ]
+    },
+    {
+      "row_id": 6568,
+      "omop_concept_id": "3007471",
+      "omop_concept_name": "Hantavirus puumala IgG Ab [Units/volume] in Serum",
+      "reasoning": "Hantavirus puumala IgG Ab bcs puumabg and LongName Puumala-virus, IgG-vasta-aineet ; [Units/volume] bcs value_deciles [0.11..3.05], H[61] flags, BELOW 15%, and POS+NEG 74% (<80%) ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37173653",
+          "reason": "SNOMED qualitative IgG immunoassay result given 74% POS+NEG and 93.48% missing numeric values"
+        },
+        {
+          "omop_concept_id": "42868545",
+          "reason": "LOINC [Presence] by Immunofluorescence if IFA was used, though decimal values [0.11..3.05] point to EIA"
+        }
+      ]
+    },
+    {
+      "row_id": 6569,
+      "omop_concept_id": "42868544",
+      "omop_concept_name": "Hantavirus puumala IgM Ab [Presence] in Serum or Plasma by Immunofluorescence",
+      "reasoning": "Hantavirus puumala IgM Ab bcs puumabm and LongName Puumala-virus, IgM-vasta-aineet ; [Presence] bcs pos_neg_p POS 8% + NEG 81% (89% >= 80%) ; in Serum or Plasma bcs prefix s- ; by Immunofluorescence chosen only because no methodless or immunoassay [Presence] LOINC candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3006454",
+          "reason": "Quantitative [Units/volume] in Serum supported by numeric deciles [0.22..3.65] and H[74] flags"
+        },
+        {
+          "omop_concept_id": "3964760",
+          "reason": "LOINC [Presence] by Line blot if line blot was used instead of immunofluorescence"
+        }
+      ]
+    },
+    {
+      "row_id": 6570,
+      "omop_concept_id": "42868544",
+      "omop_concept_name": "Hantavirus puumala IgM Ab [Presence] in Serum or Plasma by Immunofluorescence",
+      "reasoning": "Hantavirus puumala IgM Ab bcs puumabo and LongName Puumala-virus, IgM-vasta-aineet (kval) ; [Presence] bcs suffix -o, LongName (kval), and 100% missing numeric values ; in Serum or Plasma bcs prefix s- ; by Immunofluorescence chosen because no methodless [Presence] LOINC candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3964760",
+          "reason": "LOINC [Presence] by Line blot if line blot was used; method is unstated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 6571,
+      "omop_concept_id": "3007471",
+      "omop_concept_name": "Hantavirus puumala IgG Ab [Units/volume] in Serum",
+      "reasoning": "Hantavirus puumala IgG Ab bcs puumalavirus,iggvasta-aineet ; [Units/volume] bcs POS+NEG 71% (<80%) and BELOW 9% censored numeric reporting ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "37173653",
+          "reason": "SNOMED qualitative IgG immunoassay result given 71% POS+NEG and 100% missing numeric values"
+        },
+        {
+          "omop_concept_id": "42868545",
+          "reason": "LOINC [Presence] by Immunofluorescence if performed qualitatively by IFA"
+        }
+      ]
+    },
+    {
+      "row_id": 6572,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pikatesti explicitly specifies a rapid test (rapid immunoassay) with POS+NEG 80%, but the candidate list lacks any methodless or rapid immunoassay Hantavirus puumala IgM Ab [Presence] concept; available [Presence] candidates specify Immunofluorescence or Line blot, which contradict pikatesti",
+      "certainty": "",
+      "alternatives": [
+        {
+          "omop_concept_id": "42868544",
+          "reason": "Only non-blot LOINC [Presence] candidate for Puumala IgM, but by Immunofluorescence contradicts rapid test"
+        }
+      ]
+    },
+    {
+      "row_id": 6573,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pikatesti explicitly specifies a rapid test (rapid immunoassay) for Puumala virus (myyrakuume) IgM with POS+NEG 84%, but the candidate list lacks any methodless or rapid immunoassay [Presence] concept; Immunofluorescence and Line blot contradict pikatesti",
+      "certainty": "",
+      "alternatives": [
+        {
+          "omop_concept_id": "42868544",
+          "reason": "Only non-blot LOINC [Presence] candidate for Puumala IgM, but by Immunofluorescence contradicts rapid test"
+        }
+      ]
+    },
+    {
+      "row_id": 6574,
+      "omop_concept_id": "42868544",
+      "omop_concept_name": "Hantavirus puumala IgM Ab [Presence] in Serum or Plasma by Immunofluorescence",
+      "reasoning": "Hantavirus puumala IgM Ab bcs puumalavirus,igmvasta-aineet ; [Presence] bcs pos_neg_p POS 12% + NEG 79% (91% >= 80%) and 100% missing numeric values ; in Serum or Plasma bcs prefix s- ; by Immunofluorescence chosen because no methodless [Presence] LOINC candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3964760",
+          "reason": "LOINC [Presence] by Line blot if line blot was used"
+        },
+        {
+          "omop_concept_id": "3006454",
+          "reason": "Quantitative [Units/volume] in Serum if numeric values were not carried through"
+        }
+      ]
+    },
+    {
+      "row_id": 6575,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate represents Puumala virus total/unspecified Ab [Presence] or an IgG+IgM panel; candidates only include quantitative Hantavirus puumala IgG+IgM Ab [Units/volume] (3021990), separate IgG/IgM concepts, or Hantaan virus Ab",
+      "certainty": "",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021990",
+          "reason": "Hantavirus puumala IgG+IgM Ab [Units/volume] in Serum if this represents a quantitative combined IgG+IgM assay rather than a bundle or qualitative total Ab screen"
+        }
+      ]
+    }
+  ],
+  "reflection": "All 12 Cytomegalovirus rows (`6555`–`6566`) and 5 Puumala IgG/IgM rows (`6568`–`6571`, `6574`) could be mapped, while 4 Puumala rows were left unmapped (`6567`, `6572`, `6573`, `6575`). Two clear vocabulary/candidate gaps emerged for Puumala virus: (1) there is no methodless or rapid-immunoassay `Hantavirus puumala IgM Ab [Presence] in Serum` concept in the candidate list (forcing `low` certainty `by Immunofluorescence` on `6569`/`6570`/`6574`, and blocking `6572`/`6573` where `pikatesti` contradicts IFA and Line blot), and (2) there is no `Hantavirus puumala Ab [Presence]` or `IgG and IgM panel` concept for `s-puumab` (`6567`) and `s-puumalavirus,vasta-aineet` (`6575`), where the search only returned `IgG+IgM Ab [Units/volume]` and Hantaan virus concepts. The `pos_neg_p` column was decisive for separating quantitative from qualitative rows without units (`6561` with 81% `ABOVE+BELOW` vs `6563` with 88% `POS+NEG`)."
+}

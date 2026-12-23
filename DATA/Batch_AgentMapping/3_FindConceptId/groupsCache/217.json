@@ -1,0 +1,211 @@
+{
+  "rows": [
+    {
+      "row_id": 9648,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs keliakiaseulonta (celiac disease screening) is ordered as a serology bundle with no numeric values ; in Serum bcs celiac serology is routinely performed on serum, though no specimen is stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4310351",
+          "reason": "SNOMED Celiac disease screen matches screening without assuming Serum specimen or panel structure and has 83,730 network records"
+        }
+      ]
+    },
+    {
+      "row_id": 9649,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs keliakiatutkimus,laaja (broad celiac disease study) orders a multi-test panel with no values ; in Serum bcs celiac serology is routinely performed on serum, though no specimen is stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36660558",
+          "reason": "Broad celiac study (laaja) could include HLA typing alongside serology, though HLA is not stated in the code"
+        },
+        {
+          "omop_concept_id": "4310351",
+          "reason": "SNOMED Celiac disease screen avoids assuming Serum specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 9650,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "keliakiatutkimus,lausunto denotes a narrative interpretation (lausunto) of a celiac disease study, but no general celiac disease [Interpretation] concept is in the candidate list; 42870587 specifies Tissue transglutaminase IgA + Gliadin peptides IgA and IgG which are not stated in the code, and 36660697 is an order panel rather than an interpretation",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9651,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs keliakiatutkimus,medium (medium celiac disease study) orders a serology bundle with no values ; in Serum bcs celiac serology is routinely performed on serum, though no specimen is stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870586",
+          "reason": "A medium celiac package could test tTG IgA and gliadin peptides IgA and IgG specifically, though the code does not name those analytes"
+        },
+        {
+          "omop_concept_id": "4310351",
+          "reason": "SNOMED Celiac disease screen avoids assuming Serum specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 9652,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs keliakiatutkimus,seulonta (celiac disease screening study) orders a screening panel with no values ; in Serum bcs celiac serology is routinely performed on serum, though no specimen is stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4310351",
+          "reason": "SNOMED Celiac disease screen matches screening without assuming Serum specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 9653,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs keliakiatutkimus,suppea (limited celiac disease study) orders a panel with no values ; in Serum bcs celiac serology is routinely performed on serum, though no specimen is stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034859",
+          "reason": "A limited (suppea) celiac study could measure only tissue transglutaminase antibodies, though the code does not name them"
+        },
+        {
+          "omop_concept_id": "4310351",
+          "reason": "SNOMED Celiac disease screen avoids assuming Serum specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 9654,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs keliakiatutkimusseulonta (celiac disease screening study) orders a screening panel with no values ; in Serum bcs celiac serology is routinely performed on serum, though no specimen is stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4310351",
+          "reason": "SNOMED Celiac disease screen matches screening without assuming Serum specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 9655,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs pt-keliakiatutkimus,seulonta(sis.s-iga,s-ttgaba) orders a screening panel comprising S-IgA and S-tTGAbA ; in Serum bcs both listed component codes carry the s- (serum) prefix despite the pt- order prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034859",
+          "reason": "Tissue transglutaminase Ab panel - Serum covers tTG antibodies but omits the explicitly listed S-IgA component"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No candidate represents an exact IgA + Tissue transglutaminase IgA Ab panel"
+        }
+      ]
+    },
+    {
+      "row_id": 9656,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs s-keliakia,seulonta orders a celiac screening panel with no numeric values ; in Serum bcs the s- prefix states Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4310351",
+          "reason": "SNOMED Celiac disease screen has 83,730 network records if a non-panel screen concept is preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 9657,
+      "omop_concept_id": "3007164",
+      "omop_concept_name": "IgA [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgA bcs totaaliiga names total immunoglobulin A ; [Mass/volume] bcs Finnish laboratories routinely report serum total IgA in g/l and ABOVE 24% indicates quantitative cut-off reporting (no unit is present in this extract) ; in Serum or Plasma bcs the s- prefix states Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3047712",
+          "reason": "IgA [Units/volume] in Serum could apply if reported in arbitrary units, since UNIT and value_deciles are empty"
+        }
+      ]
+    },
+    {
+      "row_id": 9658,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs s-keliakiapakmedium (serum celiac package medium) orders a serology panel with no values ; in Serum bcs the s- prefix states Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870586",
+          "reason": "Medium package could correspond to tTG IgA + gliadin peptides IgA and IgG panel, though the code does not name those analytes"
+        }
+      ]
+    },
+    {
+      "row_id": 9659,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs s-keliakiapakseulonta (serum celiac screening package) orders a serology panel with no values ; in Serum bcs the s- prefix states Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4310351",
+          "reason": "SNOMED Celiac disease screen has 83,730 network records if a general screen concept is preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 9660,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs s-keliakiaseulonta (serum celiac screening) orders a serology panel with no values ; in Serum bcs the s- prefix states Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4310351",
+          "reason": "SNOMED Celiac disease screen has 83,730 network records if a general screen concept is preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 9661,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs s-keliakiatutkimus,suppea (limited serum celiac study) orders a serology panel with no values ; in Serum bcs the s- prefix states Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034859",
+          "reason": "Limited (suppea) serum celiac study could be a tissue transglutaminase antibody panel, though exact analytes are not stated"
+        }
+      ]
+    },
+    {
+      "row_id": 9662,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs s-s-keliakia,seulonta (duplicated s- prefix typo for s-keliakia,seulonta) orders a celiac screening panel with no values ; in Serum bcs the s- prefix states Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4310351",
+          "reason": "SNOMED Celiac disease screen has 83,730 network records if a general screen concept is preferred"
+        }
+      ]
+    }
+  ],
+  "reflection": "Mapped 14 of 15 rows in group 217: 13 celiac disease screening/panel codes (including the duplicated-prefix typo s-s-keliakia,seulonta and pt-keliakiatutkimus,seulonta(sis.s-iga,s-ttgaba)) mapped to LOINC Celiac disease serology panel - Serum (36660697), and s-keliakia,totaaliiga (9657) mapped to IgA [Mass/volume] in Serum or Plasma (3007164) supported by ABOVE 24% indicating quantitative reporting. Left row 9650 (keliakiatutkimus,lausunto) unmapped because the candidate list lacks a general celiac disease [Interpretation] concept and the only interpretation candidate (42870587) assumes specific antibodies (tTG IgA + gliadin peptides IgA and IgG) not supported by the code. Candidate gaps also include an exact IgA and Tissue transglutaminase IgA Ab panel concept for row 9655, and all rows in this group had evidence_level=name with 100% missing numeric values and empty LongName."
+}

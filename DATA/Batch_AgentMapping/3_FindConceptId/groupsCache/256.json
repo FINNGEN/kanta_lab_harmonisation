@@ -1,0 +1,415 @@
+{
+  "rows": [
+    {
+      "row_id": 11020,
+      "omop_concept_id": "3002173",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial blood",
+      "reasoning": "Hemoglobin bcs hemoglobiini,kokonais- in TEST_NAME ; [Mass/volume] bcs UNIT g/l and value_deciles 93-152 ; in Arterial blood bcs ab- prefix and prefix_meaning Arterial blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11021,
+      "omop_concept_id": "3018738",
+      "omop_concept_name": "Hemoglobin F/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin F/Hemoglobin.total bcs hb-f in TEST_NAME and LongName B -Hemoglobiini, fetaali ; fraction property bcs UNIT % and value_deciles 0-30 ; in Blood bcs b- prefix and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11022,
+      "omop_concept_id": "3018738",
+      "omop_concept_name": "Hemoglobin F/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin F/Hemoglobin.total bcs hb-f in TEST_NAME and LongName B -Hemoglobiini, fetaali ; quantitative fraction bcs pos_neg_p BELOW 97% indicating values below a detection limit ; in Blood bcs b- prefix and prefix_meaning Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and numeric values are missing, though BELOW 97% confirms a quantitative fraction"
+        }
+      ]
+    },
+    {
+      "row_id": 11023,
+      "omop_concept_id": "3032868",
+      "omop_concept_name": "Hemoglobin electrophoresis panel in Blood",
+      "reasoning": "Hemoglobin panel bcs hb-fr in TEST_NAME and LongName B -Hemoglobiini, fraktiot ; in Blood bcs b- prefix and prefix_meaning Blood ; by electrophoresis bcs no plain Blood hemoglobin fractions panel without method exists in candidates and electrophoresis is the most common mapped panel",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36659666",
+          "reason": "Hemoglobin panel - Blood by HPLC is an equally plausible method-qualified panel when TEST_NAME does not specify the method"
+        },
+        {
+          "omop_concept_id": "36659964",
+          "reason": "Hemoglobin HPLC and electrophoresis panel - Blood covers both fractionation methods"
+        },
+        {
+          "omop_concept_id": "1989112",
+          "reason": "Hemoglobinopathy panel has no method qualifier, though it lacks Blood in the name and uses a clinical rather than fraction naming"
+        }
+      ]
+    },
+    {
+      "row_id": 11024,
+      "omop_concept_id": "3004410",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c in TEST_NAME and LongName B -Hemoglobiini-A1c ; fraction property bcs UNIT %, value_deciles 5.3-8.5, and reference_ranges AF[4,6] AM[4,6] ; in Blood bcs b- prefix and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11025,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c in TEST_NAME and LongName B -Hemoglobiini-A1c ; in Blood bcs b- prefix and prefix_meaning Blood ; by IFCC protocol bcs value_deciles 34-61 and reference_ranges AF[20,42] AM[20,42] fit IFCC mmol/mol despite truncated UNIT mmol",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is truncated as mmol rather than mmol/mol, though values 34-61 and reference range 20-42 confirm IFCC mmol/mol"
+        }
+      ]
+    },
+    {
+      "row_id": 11026,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c in TEST_NAME and LongName B -Hemoglobiini-A1c ; in Blood bcs b- prefix and prefix_meaning Blood ; by IFCC protocol bcs value_deciles 32-43 and reference_ranges AF[20,42] AM[20,42] fit IFCC mmol/mol and contradict erroneous UNIT mmol/l",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT mmol/l is erroneous for mmol/mol, though values 32-43 and reference range 20-42 confirm IFCC mmol/mol"
+        }
+      ]
+    },
+    {
+      "row_id": 11027,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c in TEST_NAME and LongName B -Hemoglobiini-A1c ; in Blood bcs b- prefix and prefix_meaning Blood ; by IFCC protocol bcs value_deciles 32-45 and reference_ranges AF[20,42] AM[20,42] fit IFCC mmol/mol and contradict erroneous UNIT mmol/ml",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT mmol/ml is erroneous for mmol/mol, though values 32-45 and reference range 20-42 confirm IFCC mmol/mol"
+        }
+      ]
+    },
+    {
+      "row_id": 11028,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c in TEST_NAME and LongName B -Hemoglobiini-A1c ; in Blood bcs b- prefix and prefix_meaning Blood ; by IFCC protocol bcs UNIT mmol/mol, value_deciles 33-60, and reference_ranges AF[20,42] AM[20,42]",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11029,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c in TEST_NAME and LongName B -Hemoglobiini-A1c ; in Blood bcs b- prefix and prefix_meaning Blood ; by IFCC protocol bcs reference_ranges AF[20,42] AM[20,42] MF[20,42] MM[20,42] match IFCC mmol/mol",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and values are missing, though reference range AF[20,42] indicates IFCC mmol/mol"
+        }
+      ]
+    },
+    {
+      "row_id": 11030,
+      "omop_concept_id": "3004410",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c-o in TEST_NAME ; quantitative despite -o suffix bcs value_missing_p 36.5 with value_deciles 6.1-10.1 at deciles 1-6 and 38-61 at deciles 7-9 ; in Blood bcs b- prefix and prefix_meaning Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40762352",
+          "reason": "Upper deciles 38-61 are in IFCC mmol/mol while lower deciles 6.1-10.1 are in DCCT %"
+        }
+      ]
+    },
+    {
+      "row_id": 11031,
+      "omop_concept_id": "3005081",
+      "omop_concept_name": "Hemoglobin S/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin S/Hemoglobin.total bcs hbs in TEST_NAME and LongName B -Hemoglobiini S, osuus ; fraction property bcs UNIT % ; in Blood bcs b- prefix and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11032,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hemoglobiini(oma) in TEST_NAME ; [Mass/volume] bcs UNIT g/l, value_deciles 102-151, and reference_ranges AF[117,155] AM[134,167] ; in Blood bcs b- prefix and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11033,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hemoglobiini-a1c in TEST_NAME ; in Blood bcs b- prefix and prefix_meaning Blood ; by IFCC protocol bcs UNIT mmol/mol, value_deciles 33-57, and reference_ranges AF[20,42] AM[20,42]",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11034,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hemoglobiini-a1c in TEST_NAME ; in Blood bcs b- prefix and prefix_meaning Blood ; by IFCC protocol bcs reference_ranges AF[20,42] AM[20,42] match IFCC mmol/mol",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is missing and 90.7% of values are missing, though reference range AF[20,42] indicates IFCC mmol/mol"
+        }
+      ]
+    },
+    {
+      "row_id": 11035,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hemoglobiinipvk:nosana in TEST_NAME (single component reported from PVK) ; [Mass/volume] bcs UNIT g/l, value_deciles 128-155, and reference_ranges AF[117,155] AM[134,167] ; in Blood bcs b- prefix and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11036,
+      "omop_concept_id": "3035941",
+      "omop_concept_name": "MCH [Entitic mass]",
+      "reasoning": "MCH bcs e-hemoglobiini(massa) in TEST_NAME and prefix_meaning Erythrocyte ; [Entitic mass] bcs UNIT pg, value_deciles 28-33, and reference_ranges AF[27,33] ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11037,
+      "omop_concept_id": "3035941",
+      "omop_concept_name": "MCH [Entitic mass]",
+      "reasoning": "MCH bcs e-hemoglobiini,keskimassa in TEST_NAME and prefix_meaning Erythrocyte ; [Entitic mass] bcs UNIT pg, value_deciles 28-33, and reference_ranges AF[27,33] ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11038,
+      "omop_concept_id": "3035941",
+      "omop_concept_name": "MCH [Entitic mass]",
+      "reasoning": "MCH bcs e-hemoglobiini,keskimassa in TEST_NAME and prefix_meaning Erythrocyte ; [Entitic mass] bcs reference_ranges AF[27,33] AM[27,33] matching pg ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and values are missing, though reference range AF[27,33] matches pg"
+        }
+      ]
+    },
+    {
+      "row_id": 11039,
+      "omop_concept_id": "3035941",
+      "omop_concept_name": "MCH [Entitic mass]",
+      "reasoning": "MCH bcs e-hemoglobiinikeskimassa in TEST_NAME and prefix_meaning Erythrocyte ; [Entitic mass] bcs UNIT pg, value_deciles 28-32, and reference_ranges AF[27,33] ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11040,
+      "omop_concept_id": "3035941",
+      "omop_concept_name": "MCH [Entitic mass]",
+      "reasoning": "MCH bcs e-mch in TEST_NAME and LongName E -Hemoglobiini, keskimassa ; [Entitic mass] bcs value_deciles 29-32 match pg and contradict erroneous UNIT fl ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT fl contradicts values 29-32 which match MCH in pg"
+        }
+      ]
+    },
+    {
+      "row_id": 11041,
+      "omop_concept_id": "3035941",
+      "omop_concept_name": "MCH [Entitic mass]",
+      "reasoning": "MCH bcs e-mch in TEST_NAME and LongName E -Hemoglobiini, keskimassa ; [Entitic mass] bcs value_deciles 27.6-31.9 and reference_ranges AF[27,33] match pg and contradict erroneous UNIT g/l ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT g/l contradicts values 27.6-31.9 and reference range 27-33 which match MCH in pg"
+        }
+      ]
+    },
+    {
+      "row_id": 11042,
+      "omop_concept_id": "3035941",
+      "omop_concept_name": "MCH [Entitic mass]",
+      "reasoning": "MCH bcs e-mch in TEST_NAME and LongName E -Hemoglobiini, keskimassa ; [Entitic mass] bcs UNIT pg, value_deciles 28-33, and reference_ranges AF[27,33] ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11043,
+      "omop_concept_id": "3035941",
+      "omop_concept_name": "MCH [Entitic mass]",
+      "reasoning": "MCH bcs e-mch in TEST_NAME and LongName E -Hemoglobiini, keskimassa ; [Entitic mass] bcs UNIT pg/cell, value_deciles 27.4-32.4, and reference_ranges AF[27,33] ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11044,
+      "omop_concept_id": "3035941",
+      "omop_concept_name": "MCH [Entitic mass]",
+      "reasoning": "MCH bcs e-mch in TEST_NAME and LongName E -Hemoglobiini, keskimassa ; [Entitic mass] bcs reference_ranges AF[27,33] AM[27,33] matching pg ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and values are missing, though reference range AF[27,33] matches pg"
+        }
+      ]
+    },
+    {
+      "row_id": 11045,
+      "omop_concept_id": "3016251",
+      "omop_concept_name": "Hemoglobin.gastrointestinal [Presence] in Stool",
+      "reasoning": "Hemoglobin.gastrointestinal bcs f-hb-o in TEST_NAME and LongName F -Hemoglobiini (kval) ; [Presence] bcs -o suffix, value_missing_p 100, and pos_neg_p POS 25%, NEG 68% ; in Stool bcs f- prefix and prefix_meaning Feces",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11046,
+      "omop_concept_id": "3016251",
+      "omop_concept_name": "Hemoglobin.gastrointestinal [Presence] in Stool",
+      "reasoning": "Hemoglobin.gastrointestinal bcs f-hemoglobiini(kval)(ko) in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, value_missing_p 100, and pos_neg_p POS 12%, NEG 88% ; in Stool bcs f- prefix and prefix_meaning Feces",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11047,
+      "omop_concept_id": "3004410",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c in TEST_NAME and analyte_meaning Hemoglobiini-A1c ; no method stated in code or unit/values ; in Blood bcs no specimen stated in code, HbA1c is measured in blood",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40762352",
+          "reason": "No unit or reference range is present to distinguish IFCC mmol/mol from DCCT %"
+        }
+      ]
+    },
+    {
+      "row_id": 11048,
+      "omop_concept_id": "3035941",
+      "omop_concept_name": "MCH [Entitic mass]",
+      "reasoning": "MCH bcs hemoglobiini,keskimassa in TEST_NAME ; [Entitic mass] bcs UNIT pg, value_deciles 28-32, and reference_ranges AF[27,33] ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11049,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hemoglobiini,pikatesti in TEST_NAME (no rapid-test candidate exists) ; [Mass/volume] bcs UNIT g/l and value_deciles 114-158 ; in Blood bcs no specimen stated in code, inferred from values",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not explicitly stated in TEST_NAME and the rapid/POC qualifier has no matching candidate"
+        }
+      ]
+    },
+    {
+      "row_id": 11050,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hemoglobiini,pikatesti,veri in TEST_NAME (no rapid-test candidate exists) ; [Mass/volume] bcs UNIT g/l and value_deciles 113-156 ; in Blood bcs veri in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11051,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hemoglobiini,pikatesti,veri in TEST_NAME (no rapid-test candidate exists) ; [Mass/volume] bcs value_deciles 87-143 in g/l ; in Blood bcs veri in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11052,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hemoglobiini,tk:ntekemä in TEST_NAME ; [Mass/volume] bcs value_deciles 104-152 in g/l ; in Blood bcs no specimen stated in code, inferred from values",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and specimen are not stated in the row, inferred as Blood g/l from values 104-152"
+        }
+      ]
+    },
+    {
+      "row_id": 11053,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hemoglobiini-a1c in TEST_NAME ; in Blood bcs no specimen stated in code, HbA1c is measured in blood ; by IFCC protocol bcs UNIT mmol/mol, value_deciles 33-49, and reference_ranges AF[20,42] AM[20,42]",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11054,
+      "omop_concept_id": "3004410",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hemoglobiini-a1c in TEST_NAME ; no method stated in code or unit/values ; in Blood bcs no specimen stated in code, HbA1c is measured in blood",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40762352",
+          "reason": "No unit or reference range is present to distinguish IFCC mmol/mol from DCCT %"
+        }
+      ]
+    },
+    {
+      "row_id": 11055,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hemoglobiininpikamittaus in TEST_NAME (no rapid-test candidate exists) ; [Mass/volume] bcs UNIT g/l and value_deciles 82-152 ; in Blood bcs no specimen stated in code, inferred from values",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not explicitly stated in TEST_NAME and the rapid-measurement qualifier has no matching candidate"
+        }
+      ]
+    },
+    {
+      "row_id": 11056,
+      "omop_concept_id": "3003344",
+      "omop_concept_name": "Hemoglobin [Presence] in Urine",
+      "reasoning": "Hemoglobin bcs u-hb-o in TEST_NAME and LongName U -Hemoglobiini (kval) ; [Presence] bcs pos_neg_p POS 81% and -o suffix ; in Urine bcs u- prefix and prefix_meaning Urine ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Values 1-3 with UNIT estimate represent semi-quantitative grades rather than pure presence, though POS 81% and -O support [Presence]"
+        }
+      ]
+    },
+    {
+      "row_id": 11057,
+      "omop_concept_id": "3003344",
+      "omop_concept_name": "Hemoglobin [Presence] in Urine",
+      "reasoning": "Hemoglobin bcs u-hb-o in TEST_NAME and LongName U -Hemoglobiini (kval) ; [Presence] bcs -o suffix, value_missing_p 100, and pos_neg_p POS 28%, NEG 70% ; in Urine bcs u- prefix and prefix_meaning Urine ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11058,
+      "omop_concept_id": "3003344",
+      "omop_concept_name": "Hemoglobin [Presence] in Urine",
+      "reasoning": "Hemoglobin bcs u-hemoglobiini(kval) in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, value_missing_p 98.14, and pos_neg_p POS 32%, NEG 66% ; in Urine bcs u- prefix and prefix_meaning Urine ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 39 rows in group 256 were mappable using the candidate list. Key observations: (1) For `b-hb-fr` (`11023`, Hemoglobin fractions panel), the candidate pool had no method-free `Hemoglobin fractions panel - Blood` LOINC concept, forcing a low-certainty choice among method-specific panels (`3032868` electrophoresis vs `36659666` HPLC vs `36659964` HPLC and electrophoresis) and `1989112` (`Hemoglobinopathy panel`). (2) Several `b-hba1c` and `e-mch` rows had clearly corrupted units (`mmol`, `mmol/l`, `mmol/ml` on HbA1c IFCC rows `11025`-`11027` with values 32-61 and ref ranges 20-42; `fl` and `g/l` on MCH rows `11040`-`11041` with values 27-32 and ref ranges 27-33), where values and reference ranges were essential to override the wrong unit. (3) For `40762352` (`Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol`), the `target_unit` in the candidate table is listed as `%` even though IFCC protocol HbA1c in Finland is reported in `mmol/mol` (`11028`, `11033`, `11053`), which should be noted during downstream unit harmonization. (4) `b-hba1c-o` (`11030`) has mixed quantitative values spanning DCCT `%` (6.1-10.1) in the lower deciles and IFCC `mmol/mol` (38-61) in the upper deciles."
+}

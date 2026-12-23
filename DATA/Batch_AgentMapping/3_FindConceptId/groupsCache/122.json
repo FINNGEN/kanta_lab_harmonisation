@@ -1,0 +1,510 @@
+{
+  "rows": [
+    {
+      "row_id": 5558,
+      "omop_concept_id": "3019724",
+      "omop_concept_name": "CD34 cells [#/volume] in Blood",
+      "reasoning": "CD34 cells bcs cd34 and kantasolut in TEST_NAME and LongName ; [#/volume] bcs UNIT e6/l ; in Blood bcs b- prefix ; no FC method candidate available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5559,
+      "omop_concept_id": "3019724",
+      "omop_concept_name": "CD34 cells [#/volume] in Blood",
+      "reasoning": "CD34 cells bcs cd34 and kantasolut in TEST_NAME and LongName ; [#/volume] bcs standard Finnish reporting for B-CD34-Fc without unit ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023256",
+          "reason": "Without a unit, CD34 could be reported as a percentage of cells rather than concentration."
+        }
+      ]
+    },
+    {
+      "row_id": 5560,
+      "omop_concept_id": "3018738",
+      "omop_concept_name": "Hemoglobin F/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin F/Hemoglobin.total bcs hbf and fetaalihemoglobiini in TEST_NAME and LongName and BELOW 70% indicating quantitative fraction ; in Blood bcs b- prefix ; no Flow cytometry candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "B-HbF-Fc specifically uses flow cytometry (possibly counting F-cells rather than HbF/Hb.total), and no flow cytometry HbF concept is in the candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 5561,
+      "omop_concept_id": "3966204",
+      "omop_concept_name": "Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)",
+      "reasoning": "Leukemia and lymphoma immunophenotyping bcs hemafc and Immunofenotyypitys, veritauti in LongName ; in Specimen Document bcs generic specimen concept when Blood-specific immunophenotyping concept is absent ; by Flow cytometry (FC) bcs fc in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME specifies Blood (b-), whereas the candidate uses generic Specimen Document."
+        }
+      ]
+    },
+    {
+      "row_id": 5562,
+      "omop_concept_id": "3966204",
+      "omop_concept_name": "Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)",
+      "reasoning": "Leukemia and lymphoma immunophenotyping bcs b-lmark and analyte_meaning Immunofenotyypitys, veritauti ; in Specimen Document bcs generic specimen concept when Blood-specific concept is absent ; by Flow cytometry (FC) bcs standard method for immunophenotyping though not explicit in b-lmark",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME specifies Blood (b-) and does not explicitly state FC in the string."
+        }
+      ]
+    },
+    {
+      "row_id": 5563,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "LongName specifies memory B cells (B-muistisolut) in Blood by Flow cytometry, and no single-analyte memory B-cell concept was returned in the candidate list (only broader B-cell subset panels).",
+      "certainty": "",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493686",
+          "reason": "If B-SmB-Fc orders the full memory B-cell CD27 and IgD subset panel rather than a single memory B-cell result."
+        }
+      ]
+    },
+    {
+      "row_id": 5564,
+      "omop_concept_id": "3966204",
+      "omop_concept_name": "Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)",
+      "reasoning": "Leukemia and lymphoma immunophenotyping bcs hemafc and Immunofenotyypitys, veritauti in LongName ; in Specimen Document bcs UNIT form indicates a report document and no Bone marrow-specific concept is in candidates ; by Flow cytometry (FC) bcs fc in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME specifies Bone marrow (bm-), whereas the candidate uses generic Specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 5565,
+      "omop_concept_id": "3966204",
+      "omop_concept_name": "Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)",
+      "reasoning": "Leukemia and lymphoma immunophenotyping bcs hemafc and Immunofenotyypitys, veritauti in LongName ; in Specimen Document bcs generic specimen concept when Bone marrow-specific concept is absent ; by Flow cytometry (FC) bcs fc in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME specifies Bone marrow (bm-), whereas the candidate uses generic Specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 5566,
+      "omop_concept_id": "3966204",
+      "omop_concept_name": "Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)",
+      "reasoning": "Leukemia and lymphoma immunophenotyping bcs immunofenotyypitys,veritauti in TEST_NAME ; in Specimen Document bcs generic specimen concept when Bone marrow-specific concept is absent ; by Flow cytometry (FC) bcs standard method for hematologic immunophenotyping though not explicit in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME specifies Bone marrow (bm-, luuydin), whereas the candidate uses generic Specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 5567,
+      "omop_concept_id": "3966204",
+      "omop_concept_name": "Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)",
+      "reasoning": "Leukemia and lymphoma immunophenotyping bcs bm-lmark and analyte_meaning Immunofenotyypitys, veritauti ; in Specimen Document bcs generic specimen concept when Bone marrow-specific concept is absent ; by Flow cytometry (FC) bcs standard method for immunophenotyping though not explicit in bm-lmark",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME specifies Bone marrow (bm-), whereas the candidate uses generic Specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 5568,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/status code (eitullut = ei tullut, sample or result did not arrive), not a laboratory test.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5569,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epit.solut in TEST_NAME ; [#/volume] bcs continuous decimal value_deciles [0.1..9.6] matching 10*6/L ; in Urine bcs no specimen stated in code, Urine is standard for epithelial cell volume counts",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix or unit is present in the row."
+        }
+      ]
+    },
+    {
+      "row_id": 5570,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epiteelit in TEST_NAME ; [#/volume] bcs UNIT e6/l and values [0.3..18.9] with ref range [0,10] ; in Urine bcs no specimen stated in code, Urine inferred from e6/l and [0,10] ref range",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix is present in TEST_NAME."
+        }
+      ]
+    },
+    {
+      "row_id": 5571,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epiteelit in TEST_NAME ; [#/volume] bcs continuous decimal value_deciles [0.3..17.1] matching 10*6/L ; in Urine bcs no specimen stated in code, Urine inferred from value distribution",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix or unit is present in the row."
+        }
+      ]
+    },
+    {
+      "row_id": 5572,
+      "omop_concept_id": "3966204",
+      "omop_concept_name": "Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)",
+      "reasoning": "Leukemia and lymphoma immunophenotyping bcs immunofenotyypitys,veritauti in TEST_NAME ; in Specimen Document bcs no specimen stated in code ; by Flow cytometry (FC) bcs standard method for immunophenotyping though not explicit in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5573,
+      "omop_concept_id": "3009220",
+      "omop_concept_name": "Epithelial cells.squamous [#/volume] in Urine sediment",
+      "reasoning": "Epithelial cells.squamous bcs levyepiteelit in TEST_NAME ; [#/volume] bcs UNIT e6/l and ref range [,10] ; in Urine sediment bcs no specimen stated in code, Urine sediment is closest methodless #/volume concept",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029879",
+          "reason": "Uses target_unit 10*6/L and System Urine without sediment, but adds unstated Automated count method."
+        }
+      ]
+    },
+    {
+      "row_id": 5574,
+      "omop_concept_id": "3009220",
+      "omop_concept_name": "Epithelial cells.squamous [#/volume] in Urine sediment",
+      "reasoning": "Epithelial cells.squamous bcs levyepiteelit in TEST_NAME ; [#/volume] bcs quantitative assumed when no qualitative code/pos_neg_p evidence exists ; in Urine sediment bcs no specimen stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092089",
+          "reason": "With 100% missing values and no unit, some records might be qualitative presence."
+        },
+        {
+          "omop_concept_id": "3029879",
+          "reason": "Alternative #/volume concept in Urine by Automated count."
+        }
+      ]
+    },
+    {
+      "row_id": 5575,
+      "omop_concept_id": "3966204",
+      "omop_concept_name": "Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)",
+      "reasoning": "Leukemia and lymphoma immunophenotyping bcs li-lmark and LongName Li-Immunofenotyypitys, veritauti ; in Specimen Document bcs generic specimen concept when CSF-specific concept is absent ; by Flow cytometry (FC) bcs standard method for immunophenotyping though not explicit in li-lmark",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME specifies Cerebrospinal fluid (li-), whereas the candidate uses generic Specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 5576,
+      "omop_concept_id": "1176291",
+      "omop_concept_name": "B-cell phenotyping panel - Blood",
+      "reasoning": "B-cell phenotyping panel bcs ly-bsc-fc and LongName B-solut alaluokat, laaja ; in Blood bcs clinical specimen for lymphocyte immunophenotyping despite ly- prefix ; no Flow cytometry qualifier on this panel concept",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493686",
+          "reason": "More specific to CD27/IgD memory B-cell subsets, if laaja B-cell panel covers primarily those."
+        },
+        {
+          "omop_concept_id": "1175938",
+          "reason": "If the panel also includes general lymphocyte subsets alongside B-cell phenotyping."
+        }
+      ]
+    },
+    {
+      "row_id": 5577,
+      "omop_concept_id": "36031400",
+      "omop_concept_name": "T-cell naive and memory and activated subsets panel - Blood",
+      "reasoning": "T-cell naive and memory and activated subsets panel bcs ly-tsc-fc and LongName T-solut alaluokat, laaja (extended T-cell subsets) ; in Blood bcs clinical specimen for lymphocyte immunophenotyping despite ly- prefix ; no Flow cytometry qualifier on this panel concept",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493689",
+          "reason": "Specifically names CD27 and CD45RA naive/memory/effector T-cell subsets without activated subsets."
+        },
+        {
+          "omop_concept_id": "40768448",
+          "reason": "Basic CD4/CD8 T-cell panel, though LongName specifies laaja (extended)."
+        }
+      ]
+    },
+    {
+      "row_id": 5578,
+      "omop_concept_id": "3030306",
+      "omop_concept_name": "Epithelial cells.non-squamous [#/volume] in Urine by Automated count",
+      "reasoning": "Epithelial cells.non-squamous bcs pienetepiteelisolut (small/non-squamous epithelial cells) ; [#/volume] bcs UNIT e6/l and ref range [,10] ; in Urine bcs no specimen stated in code, inferred from e6/l and ref range ; by Automated count bcs only #/volume non-squamous candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix is stated in TEST_NAME, and Automated count is not stated."
+        }
+      ]
+    },
+    {
+      "row_id": 5579,
+      "omop_concept_id": "3030306",
+      "omop_concept_name": "Epithelial cells.non-squamous [#/volume] in Urine by Automated count",
+      "reasoning": "Epithelial cells.non-squamous bcs pienetepiteelisolut ; [#/volume] bcs BELOW 56% (>50%) indicates censored numeric values ; in Urine bcs no specimen stated in code ; by Automated count bcs only #/volume non-squamous candidate available",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092007",
+          "reason": "pos_neg_p also shows POS 42%, indicating a mix of qualitative and censored numeric reporting."
+        }
+      ]
+    },
+    {
+      "row_id": 5580,
+      "omop_concept_id": "3966204",
+      "omop_concept_name": "Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)",
+      "reasoning": "Leukemia and lymphoma immunophenotyping bcs hemafc and Immunofenotyypitys, veritauti in LongName ; in Specimen Document bcs UNIT form fits report document and no Tissue-specific concept is in candidates ; by Flow cytometry (FC) bcs fc in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME specifies Tissue (ts-), whereas the candidate uses generic Specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 5581,
+      "omop_concept_id": "3966204",
+      "omop_concept_name": "Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)",
+      "reasoning": "Leukemia and lymphoma immunophenotyping bcs hemafc and Immunofenotyypitys, veritauti in LongName ; in Specimen Document bcs generic specimen concept when Tissue-specific concept is absent ; by Flow cytometry (FC) bcs fc in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME specifies Tissue (ts-), whereas the candidate uses generic Specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 5582,
+      "omop_concept_id": "3966204",
+      "omop_concept_name": "Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)",
+      "reasoning": "Leukemia and lymphoma immunophenotyping bcs ts-lmark and analyte_meaning Immunofenotyypitys, veritauti ; in Specimen Document bcs generic specimen concept when Tissue-specific concept is absent ; by Flow cytometry (FC) bcs standard method for immunophenotyping though not explicit in ts-lmark",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME specifies Tissue (ts-), whereas the candidate uses generic Specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 5583,
+      "omop_concept_id": "3009220",
+      "omop_concept_name": "Epithelial cells.squamous [#/volume] in Urine sediment",
+      "reasoning": "Epithelial cells.squamous bcs epilevy in TEST_NAME ; [#/volume] bcs UNIT e6/l and values [0..11.6] with ref range [0,10] ; in Urine sediment bcs u- prefix (closest methodless #/volume candidate uses Urine sediment)",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029879",
+          "reason": "Uses Urine without sediment and target_unit 10*6/L, but adds unstated Automated count method."
+        }
+      ]
+    },
+    {
+      "row_id": 5584,
+      "omop_concept_id": "3009220",
+      "omop_concept_name": "Epithelial cells.squamous [#/volume] in Urine sediment",
+      "reasoning": "Epithelial cells.squamous bcs epilevy in TEST_NAME ; [#/volume] bcs ref range AF[0,10] and ABOVE 7% indicate quantitative concentration ; in Urine sediment bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029879",
+          "reason": "Alternative #/volume concept in Urine by Automated count."
+        }
+      ]
+    },
+    {
+      "row_id": 5585,
+      "omop_concept_id": "3030306",
+      "omop_concept_name": "Epithelial cells.non-squamous [#/volume] in Urine by Automated count",
+      "reasoning": "Epithelial cells.non-squamous bcs epipien in TEST_NAME ; [#/volume] bcs UNIT e6/l and values [0.1..5.2] with ref range [0,1] ; in Urine bcs u- prefix ; by Automated count bcs only #/volume non-squamous candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Automated count method is not stated in TEST_NAME."
+        }
+      ]
+    },
+    {
+      "row_id": 5586,
+      "omop_concept_id": "3030306",
+      "omop_concept_name": "Epithelial cells.non-squamous [#/volume] in Urine by Automated count",
+      "reasoning": "Epithelial cells.non-squamous bcs epipien in TEST_NAME ; [#/volume] bcs quantitative assumed when code is not qualitative ; in Urine bcs u- prefix ; by Automated count bcs only #/volume non-squamous candidate available",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092007",
+          "reason": "With 100% missing values and no unit, qualitative presence cannot be ruled out."
+        }
+      ]
+    },
+    {
+      "row_id": 5587,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epiteelisolu in TEST_NAME ; [#/volume] bcs UNIT e6/l and values [0.3..18.8] with ref range [0,10] ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5588,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epiteelisolut in TEST_NAME ; [#/volume] bcs UNIT e6/l and values [0.3..16.1] with ref range [0,10] ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5589,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epiteelisolut in TEST_NAME ; [#/volume] bcs values [0..3.3], ref range [0,10], and ABOVE 11% matching 10*6/L ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5590,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epiteelit in TEST_NAME ; [#/volume] bcs UNIT e6/l and values [0.2..12.9] with ref range [0,10] ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5591,
+      "omop_concept_id": "1091601",
+      "omop_concept_name": "Epithelial cells [#/area] in Urine sediment",
+      "reasoning": "Epithelial cells bcs epitel in TEST_NAME ; [#/area] bcs UNIT u/field and integer values [0..2] with ref range [0,4] ; in Urine sediment bcs u- prefix and area-count sediment context without stated microscopy magnification",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010189",
+          "reason": "Much higher record_count (71.4M) and /[HPF] target_unit matching typical 0-4 reference range, though HPF microscopy is not stated in code."
+        },
+        {
+          "omop_concept_id": "3043366",
+          "reason": "Microscopy low power field concept if u/field represents LPF."
+        }
+      ]
+    },
+    {
+      "row_id": 5592,
+      "omop_concept_id": "1091601",
+      "omop_concept_name": "Epithelial cells [#/area] in Urine sediment",
+      "reasoning": "Epithelial cells bcs epitel in TEST_NAME ; [#/area] bcs UNIT u/field and integer values [0..2] ; in Urine sediment bcs u- prefix and area-count sediment context without stated microscopy magnification",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010189",
+          "reason": "Much higher record_count (71.4M) by Microscopy high power field, though method is not stated in code."
+        },
+        {
+          "omop_concept_id": "3043366",
+          "reason": "Microscopy low power field concept if u/field represents LPF."
+        }
+      ]
+    },
+    {
+      "row_id": 5593,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epit in u-epitla ; [#/volume] bcs UNIT e6/l and values [0..14] with ref range [,10] ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The trailing -la in u-epitla is ambiguous, though e6/l values and [,10] reference range match total epithelial cells."
+        }
+      ]
+    },
+    {
+      "row_id": 5594,
+      "omop_concept_id": "3009220",
+      "omop_concept_name": "Epithelial cells.squamous [#/volume] in Urine sediment",
+      "reasoning": "Epithelial cells.squamous bcs levyepiteelisolut in TEST_NAME ; [#/volume] bcs UNIT e6/l and values [0..10] with ref range [,10] ; in Urine sediment bcs u- prefix (closest methodless #/volume candidate uses Urine sediment)",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029879",
+          "reason": "Uses Urine without sediment and target_unit 10*6/L, but adds unstated Automated count method."
+        }
+      ]
+    },
+    {
+      "row_id": 5595,
+      "omop_concept_id": "3009220",
+      "omop_concept_name": "Epithelial cells.squamous [#/volume] in Urine sediment",
+      "reasoning": "Epithelial cells.squamous bcs levyepiteelisolut in TEST_NAME ; [#/volume] bcs ref range AF[,10] and ABOVE 8%, BELOW 7% indicate quantitative concentration ; in Urine sediment bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029879",
+          "reason": "Alternative #/volume concept in Urine by Automated count."
+        }
+      ]
+    },
+    {
+      "row_id": 5596,
+      "omop_concept_id": "3030306",
+      "omop_concept_name": "Epithelial cells.non-squamous [#/volume] in Urine by Automated count",
+      "reasoning": "Epithelial cells.non-squamous bcs pienetepiteelisolut ; [#/volume] bcs UNIT e6/l and values [0..4] with ref range [,10] ; in Urine bcs u- prefix ; by Automated count bcs only #/volume non-squamous candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Automated count method is not stated in TEST_NAME."
+        }
+      ]
+    },
+    {
+      "row_id": 5597,
+      "omop_concept_id": "3030306",
+      "omop_concept_name": "Epithelial cells.non-squamous [#/volume] in Urine by Automated count",
+      "reasoning": "Epithelial cells.non-squamous bcs pienetepiteelisolut ; [#/volume] bcs quantitative assumed when POS is only 2% and code is not qualitative ; in Urine bcs u- prefix ; by Automated count bcs only #/volume non-squamous candidate available",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092007",
+          "reason": "With 98% missing values and no unit, qualitative presence cannot be ruled out."
+        }
+      ]
+    }
+  ],
+  "reflection": "In group 122, 38 of 40 rows were mapped: the urine epithelial cell codes (total, squamous, and non-squamous) mapped cleanly to `#/volume` and `#/area` LOINC concepts, and the CD34, HbF, B-cell/T-cell subset panels, and hematologic immunophenotyping codes mapped to their nearest LOINC matches. Two rows were left unmapped: `eitullut` (5568), which is a local administrative/status string (`ei tullut`, sample not received), and `b-smb-fc` (5563), because the candidate table contained only B-cell subset panels (`21493686`, `1176291`) and lacked a single-analyte memory B-cell (`B cells.memory`) concept. Notable candidate gaps included: (1) specimen-specific leukemia/lymphoma immunophenotyping concepts for Blood, Bone marrow, Tissue, and CSF (forcing reliance on `3966204` in `Specimen Document`), (2) a methodless `Epithelial cells.non-squamous [#/volume] in Urine` concept (only `by Automated count` `3030306` was available), (3) a methodless `Epithelial cells.squamous [#/volume] in Urine` concept without `sediment` (only `3009220` with `target_unit = 10*3/L` vs `3029879` with `Automated count`), and (4) a flow cytometry HbF concept for `b-hbf-fc`. Also, for `ly-bsc-fc` and `ly-tsc-fc`, the `Ly-` prefix was decoded as `Lymphocyte` specimen, even though clinically the specimen is Blood."
+}

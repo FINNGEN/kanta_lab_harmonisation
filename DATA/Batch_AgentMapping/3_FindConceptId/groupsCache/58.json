@@ -1,0 +1,465 @@
+{
+  "rows": [
+    {
+      "row_id": 2693,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search returned nothing for Nuclear matrix protein 2 Ab (NXP2); candidate 3029058 is Nuclear matrix protein 22 in Urine, which is a different analyte",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2694,
+      "omop_concept_id": "3031569",
+      "omop_concept_name": "Natriuretic peptide B [Mass/volume] in Blood",
+      "reasoning": "Natriuretic peptide B bcs bnp in b-bnp-v ; [Mass/volume] bcs value_deciles [27.5..1860] matching ng/L ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "suffix -v is ambiguous between vieritesti (POCT) and vapaa (free), and unit is absent"
+        }
+      ]
+    },
+    {
+      "row_id": 2695,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "code is too truncated to identify: b- indicates Blood and dna indicates DNA, but bpg cannot be identified as a known analyte",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2696,
+      "omop_concept_id": "4038339",
+      "omop_concept_name": "Gene mutation analysis",
+      "reasoning": "Gene mutation analysis bcs dnamut in b-dnamut ; specimen b- (Blood) and UNIT form (report form) are not represented in this SNOMED concept, and no generic LOINC concept without unstated Gene XXX or targeted qualifiers exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035792",
+          "reason": "LOINC concept that includes Blood, though it adds unstated Gene XXX, targeted, and Molecular genetics method"
+        },
+        {
+          "omop_concept_id": "3040246",
+          "reason": "UNIT is form, which could indicate a narrative genetic report rather than the mutation analysis itself"
+        }
+      ]
+    },
+    {
+      "row_id": 2697,
+      "omop_concept_id": "4038339",
+      "omop_concept_name": "Gene mutation analysis",
+      "reasoning": "Gene mutation analysis bcs dnamut in b-dnamut ; specimen b- (Blood) is not represented in this SNOMED concept, and no generic LOINC concept without unstated Gene XXX or targeted qualifiers exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035792",
+          "reason": "LOINC concept that includes Blood, though it adds unstated Gene XXX, targeted, and Molecular genetics method"
+        }
+      ]
+    },
+    {
+      "row_id": 2698,
+      "omop_concept_id": "3000285",
+      "omop_concept_name": "Sodium [Moles/volume] in Blood",
+      "reasoning": "Sodium bcs na in b-na-pt ; [Moles/volume] bcs UNIT mmol/l and value_deciles [133..142] with reference_ranges [137,144] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2699,
+      "omop_concept_id": "3000285",
+      "omop_concept_name": "Sodium [Moles/volume] in Blood",
+      "reasoning": "Sodium bcs na in b-na-pt ; [Moles/volume] bcs value_deciles [133..142] and reference_ranges AF[137,144] indicating mmol/l ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2700,
+      "omop_concept_id": "3000285",
+      "omop_concept_name": "Sodium [Moles/volume] in Blood",
+      "reasoning": "Sodium bcs na in b-na-v ; [Moles/volume] bcs UNIT mmol/l and value_deciles [128..140] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2701,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "code is too garbled/truncated to identify: b- indicates Blood, but nil cannot be identified as a laboratory analyte",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2702,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "generic local panel code in Blood (b-panel-l) without specifying which analytes are bundled, so no specific panel candidate can be chosen",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2703,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "generic local panel code in Blood (b-panel-m) without specifying which analytes are bundled, so no specific panel candidate can be chosen",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2704,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "generic local panel code in Blood (b-panel-s) without specifying which analytes are bundled, so no specific panel candidate can be chosen",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2705,
+      "omop_concept_id": "40758294",
+      "omop_concept_name": "Paroxysmal nocturnal panel - Blood",
+      "reasoning": "Paroxysmal nocturnal panel bcs pnh-la (paroxysmal nocturnal hemoglobinuria extensive panel) and 100% missing values ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1175525",
+          "reason": "-la (laaja, extensive) often corresponds to GPI-linked WBC and RBC antigen testing, though -la does not explicitly name those antigens"
+        }
+      ]
+    },
+    {
+      "row_id": 2706,
+      "omop_concept_id": "3033745",
+      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Blood",
+      "reasoning": "Troponin I.cardiac bcs tni in b-tni-v ; [Mass/volume] bcs pos_neg_p BELOW 86% indicating numeric results below a detection limit ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469723",
+          "reason": "if -v denotes vieritesti (POCT rapid immunoassay), though -v is ambiguous and rapid concept has 0 records"
+        }
+      ]
+    },
+    {
+      "row_id": 2707,
+      "omop_concept_id": "4038339",
+      "omop_concept_name": "Gene mutation analysis",
+      "reasoning": "Gene mutation analysis bcs dnamut in bm-dnamut ; specimen bm- (Bone marrow) is not captured, and all Bone marrow LOINC candidates name specific genes not stated here",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2708,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "not a specific laboratory analyte: dna-läh is a referral/send-out code (lähete) for an unspecified DNA test",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2709,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "not a laboratory test/measurement: dnauut1 (DNA-uutto) is a pre-analytical DNA extraction procedure",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2710,
+      "omop_concept_id": "649445",
+      "omop_concept_name": "Total score Reported.MNA-SF",
+      "reasoning": "Total score Reported.MNA-SF bcs mna-lyhyt (Mini Nutritional Assessment short form) and 25% numeric records (value_missing_p 75); chosen despite in_target FALSE because no in_target concept represents MNA-SF",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "645117",
+          "reason": "represents the MNA-SF panel/questionnaire itself rather than the total score (also in_target FALSE)"
+        },
+        {
+          "omop_concept_id": "619477",
+          "reason": "in_target SNOMED concept for full MNA, though it drops the short-form qualifier"
+        }
+      ]
+    },
+    {
+      "row_id": 2711,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search returned nothing for Nuclear matrix protein 2 Ab (NXP2); candidate 3029058 is Nuclear matrix protein 22 in Urine, which is a different analyte",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2712,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs na in p-na-pa ; [Moles/volume] bcs UNIT mmol/l, value_deciles [136..145], and reference_ranges [137,144] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2713,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs na in p-na-pt ; [Moles/volume] bcs UNIT mmol/l and value_deciles [135..142] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2714,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs na in p-na. ; [Moles/volume] bcs UNIT mmol/l, value_deciles [135..144], and reference_ranges AF[137,145] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2715,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs na in p-na: ; [Moles/volume] bcs UNIT mmol/l and value_deciles [132..142] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2716,
+      "omop_concept_id": "3045783",
+      "omop_concept_name": "Sodium and Potassium panel [Moles/volume] - Serum or Plasma",
+      "reasoning": "Sodium and Potassium panel bcs nak in p-nak and 100% missing values ; [Moles/volume] bcs standard electrolyte reporting ; Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2717,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs na in p-nap ; [Moles/volume] bcs UNIT mmol/l, value_deciles [133..145], and reference_ranges [137,145] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2718,
+      "omop_concept_id": "3966310",
+      "omop_concept_name": "Neurofilament light chain [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Neurofilament light chain bcs nfl in p-nfl ; [Mass/volume] bcs UNIT ng/l and value_deciles [7..61.9] ; in Serum or Plasma bcs p- prefix ; by Immunoassay bcs only LOINC Serum or Plasma concept available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2719,
+      "omop_concept_id": "3029187",
+      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma",
+      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs pbnp in p-pbnp-lb and reference_ranges [,125] ; [Mass/volume] bcs UNIT ng/l and value_deciles [112..3782] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2720,
+      "omop_concept_id": "3029187",
+      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma",
+      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs pbnp in p-pbnp-lb ; [Mass/volume] bcs pos_neg_p ABOVE 20%, BELOW 76% (quantitative censored results) and reference_ranges AM[,125] matching ng/L ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2721,
+      "omop_concept_id": "4087260",
+      "omop_concept_name": "Peak expiratory flow rate",
+      "reasoning": "Peak expiratory flow rate bcs peak and test_outcome L[31] indicating low quantitative flow flags; no LOINC PEF candidate was returned",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4106714",
+          "reason": "alternative SNOMED concept (Peak expiratory flow measurement) with higher record count"
+        }
+      ]
+    },
+    {
+      "row_id": 2722,
+      "omop_concept_id": "3007625",
+      "omop_concept_name": "Streptococcus pneumoniae Ag [Presence] in Specimen",
+      "reasoning": "Streptococcus pneumoniae Ag bcs pneag ; [Presence] bcs pos_neg_p NEG 96% ; in Specimen bcs no specimen stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011363",
+          "reason": "if pneag is an unprefixed urine pneumococcal antigen test, the most common clinical specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 2723,
+      "omop_concept_id": "3033319",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat",
+      "reasoning": "Streptococcus pyogenes Ag bcs nieluag (Finnish throat Strep A antigen test) ; [Presence] bcs antigen screening test with pos_neg_p NEG 4% and 100% missing values ; in Throat bcs ps- (Pharyngeal secretion) and nielu (throat)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21491660",
+          "reason": "throat Strep A antigen is typically a rapid immunoassay, though not explicitly stated in ps-nieluag"
+        }
+      ]
+    },
+    {
+      "row_id": 2724,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "code is too truncated to identify: pt- indicates Patient, but nselv cannot be identified and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2725,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "code is too truncated to identify: pt- indicates Patient, but näesiv cannot be identified and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2726,
+      "omop_concept_id": "1617093",
+      "omop_concept_name": "Nuclear antibody panel - Serum",
+      "reasoning": "Nuclear antibody panel bcs anaty-jt (ANA typing follow-up) and 100% missing values ; Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029075",
+          "reason": "Finnish S-ANAty-JT typically represents reflex ENA antibody subtyping"
+        },
+        {
+          "omop_concept_id": "3012537",
+          "reason": "if ty refers to ANA fluorescence pattern interpretation rather than an antibody panel"
+        }
+      ]
+    },
+    {
+      "row_id": 2727,
+      "omop_concept_id": "3966310",
+      "omop_concept_name": "Neurofilament light chain [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Neurofilament light chain bcs nfl in s-nfl ; [Mass/volume] bcs UNIT ng/l and value_deciles [8.75..64.2] ; in Serum or Plasma bcs s- prefix ; by Immunoassay bcs only LOINC Serum or Plasma concept available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2728,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search returned nothing for Nuclear matrix protein 2 Ab (NXP2) in Serum; candidate 3029058 is Nuclear matrix protein 22 in Urine, which is a different analyte",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2729,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in snabb-crp ; [Mass/volume] bcs value_deciles [3.7..84], reference_ranges [0,8], and BELOW 34% matching mg/L ; in Serum, Plasma or Blood bcs no specimen stated in code ; by Rapid immunoassay bcs snabb (Swedish for rapid/POCT)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "if rapid method is omitted, though snabb explicitly states rapid"
+        },
+        {
+          "omop_concept_id": "3051387",
+          "reason": "POCT snabb-CRP is often performed on capillary blood, though specimen is not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 2730,
+      "omop_concept_id": "3032080",
+      "omop_concept_name": "INR in Blood by Coagulation assay",
+      "reasoning": "INR bcs inr in snabb-inr and value_deciles [1.8..3.2] ; in Blood bcs snabb-INR (POCT INR) is performed on whole blood, though specimen is not explicitly stated ; by Coagulation assay bcs standard LOINC INR method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042605",
+          "reason": "covers either Platelet poor plasma or blood since specimen is not explicitly stated in snabb-inr"
+        },
+        {
+          "omop_concept_id": "3051593",
+          "reason": "POCT snabb-INR is frequently capillary blood, though not explicitly stated"
+        }
+      ]
+    },
+    {
+      "row_id": 2731,
+      "omop_concept_id": "3008607",
+      "omop_concept_name": "Semen analysis panel",
+      "reasoning": "Semen analysis panel bcs sp- (Sperm/semen) and anal (analysis) with 100% missing values",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40757362",
+          "reason": "if -s indicates a fertility/subfertility semen panel"
+        }
+      ]
+    },
+    {
+      "row_id": 2732,
+      "omop_concept_id": "3004540",
+      "omop_concept_name": "DNA index in Specimen by Flow cytometry (FC)",
+      "reasoning": "DNA index bcs dnaflow (DNA flow cytometry / ploidy analysis) ; in Specimen bcs ts- (Tissue) is covered by Specimen since no Tissue DNA index/flow cytometry concept is in the candidates ; by Flow cytometry (FC) bcs flow in ts-dnaflow",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "37398967",
+          "reason": "ts-dnaflow may represent a broader tissue DNA ploidy/cell-cycle report rather than specifically DNA index"
+        }
+      ]
+    },
+    {
+      "row_id": 2733,
+      "omop_concept_id": "4038339",
+      "omop_concept_name": "Gene mutation analysis",
+      "reasoning": "Gene mutation analysis bcs dnamut in ts-dnamut ; specimen ts- (Tissue) and UNIT form are not captured in this SNOMED concept, and no generic Tissue LOINC concept without Gene XXX or targeted qualifiers exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035792",
+          "reason": "LOINC concept including Tissue, though it adds unstated Gene XXX, targeted, and Molecular genetics method"
+        }
+      ]
+    },
+    {
+      "row_id": 2734,
+      "omop_concept_id": "4038339",
+      "omop_concept_name": "Gene mutation analysis",
+      "reasoning": "Gene mutation analysis bcs dnamut in ts-dnamut ; specimen ts- (Tissue) is not captured in this SNOMED concept, and no generic Tissue LOINC concept without Gene XXX or targeted qualifiers exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035792",
+          "reason": "LOINC concept including Tissue, though it adds unstated Gene XXX, targeted, and Molecular genetics method"
+        }
+      ]
+    },
+    {
+      "row_id": 2735,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search returned only site-specific fine needle aspirate concepts (Soft tissue, Breast, Thyroid, Lymph node, etc.), whereas ts-fnab-p is an unspecified-site tissue fine needle aspiration biopsy",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2736,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "generic local panel code in Tissue (ts-panel-l) without specifying the component analytes or method, and no generic Tissue panel candidate exists",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2737,
+      "omop_concept_id": "3011363",
+      "omop_concept_name": "Streptococcus pneumoniae Ag [Presence] in Urine",
+      "reasoning": "Streptococcus pneumoniae Ag bcs pneuag in u-pneuag ; [Presence] bcs pos_neg_p POS 6%, NEG 94% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 58, 30 of 45 rows could be mapped, with high confidence on routine electrolytes (`b-na-pt`, `b-na-v`, `p-na-pa`, `p-na-pt`, `p-na.`, `p-na:`, `p-nak`, `p-nap`), `p-pbnp-lb`, `p-nfl`, `s-nfl`, and `u-pneuag`. Several unmapped rows fell into clear vocabulary/retrieval gaps: the three anti-NXP2 antibody rows (`-nxp2`, `nxp2`, `s-nxp2-o`) had no NXP2 antibody candidate (retrieval brought in `Nuclear matrix protein 22` in Urine instead); `ts-fnab-p` lacked a site-unspecified FNA LOINC concept (all candidates were anatomical-site-specific); `peak` lacked a LOINC Peak expiratory flow rate candidate and fell back to SNOMED; and `mna-lyhyt` had only out-of-target (`in_target = FALSE`) MNA-SF LOINC candidates. Other unmapped rows were non-analyte or unidentifiable local codes: pre-analytical/referral codes (`dnauut1`, `dna-läh`), generic local panels (`b-panel-l`, `b-panel-m`, `b-panel-s`, `ts-panel-l`), and opaque truncated codes (`b-nil`, `b-dnabpg`, `pt-nselv`, `pt-näesiv`). Additionally, Swedish-language POCT codes (`snabb-crp`, `snabb-inr`) and `UNIT = form` on `dnamut` codes highlighted places where automated prefix/suffix decoding (`-v` as free, `-p` as upright, `-s` as stimulated) would mislead if taken over the actual code."
+}

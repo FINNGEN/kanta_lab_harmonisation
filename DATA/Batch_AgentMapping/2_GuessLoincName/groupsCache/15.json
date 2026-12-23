@@ -1,0 +1,137 @@
+{
+  "rows": [
+    {
+      "row_id": 675,
+      "loinc_name_guess": "Ku Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 676,
+      "loinc_name_guess": "NUDT15 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 677,
+      "loinc_name_guess": "Surgical pathology study"
+    },
+    {
+      "row_id": 678,
+      "loinc_name_guess": "Total score [AUDIT]"
+    },
+    {
+      "row_id": 679,
+      "loinc_name_guess": "Total score [AUDIT]"
+    },
+    {
+      "row_id": 680,
+      "loinc_name_guess": "Total score [AUDIT-C]"
+    },
+    {
+      "row_id": 681,
+      "loinc_name_guess": "Total score [AUDIT]"
+    },
+    {
+      "row_id": 682,
+      "loinc_name_guess": "Buprenorphine [Presence] in Urine"
+    },
+    {
+      "row_id": 683,
+      "loinc_name_guess": "Buprenorphine [Presence] in Urine"
+    },
+    {
+      "row_id": 684,
+      "loinc_name_guess": "Ku Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 685,
+      "loinc_name_guess": "Audiometry panel"
+    },
+    {
+      "row_id": 686,
+      "loinc_name_guess": "Audiometry panel"
+    },
+    {
+      "row_id": 687,
+      "loinc_name_guess": "Audiometry panel"
+    },
+    {
+      "row_id": 688,
+      "loinc_name_guess": "Audiometry panel"
+    },
+    {
+      "row_id": 689,
+      "loinc_name_guess": "Audiometry panel"
+    },
+    {
+      "row_id": 690,
+      "loinc_name_guess": "Audiometry panel"
+    },
+    {
+      "row_id": 691,
+      "loinc_name_guess": "Total score [AUDIT]"
+    },
+    {
+      "row_id": 692,
+      "loinc_name_guess": "Histocompatibility study"
+    },
+    {
+      "row_id": 693,
+      "loinc_name_guess": "Ultraviolet B phototherapy"
+    },
+    {
+      "row_id": 694,
+      "loinc_name_guess": "Mugwort (Artemisia vulgaris) IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 695,
+      "loinc_name_guess": "Mugwort (Artemisia vulgaris) IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 696,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 697,
+      "loinc_name_guess": "Ku Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 698,
+      "loinc_name_guess": "Tissue Ab panel - Serum"
+    },
+    {
+      "row_id": 699,
+      "loinc_name_guess": "Mugwort (Artemisia vulgaris) IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 700,
+      "loinc_name_guess": "Mugwort (Artemisia vulgaris) IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 701,
+      "loinc_name_guess": "Surgical pathology study"
+    },
+    {
+      "row_id": 702,
+      "loinc_name_guess": "Surgical pathology study"
+    },
+    {
+      "row_id": 703,
+      "loinc_name_guess": "Buprenorphine [Presence] in Urine"
+    },
+    {
+      "row_id": 704,
+      "loinc_name_guess": "Buprenorphine [Presence] in Urine"
+    },
+    {
+      "row_id": 705,
+      "loinc_name_guess": "Epithelial cells.renal [#/area] in Urine sediment by Microscopy high power field"
+    },
+    {
+      "row_id": 706,
+      "loinc_name_guess": "Epithelial cells.renal [#/area] in Urine sediment"
+    },
+    {
+      "row_id": 707,
+      "loinc_name_guess": "Epithelial cells.renal [#/area] in Urine sediment by Microscopy high power field"
+    }
+  ],
+  "reflection": "This group contains several non-chemistry and procedure-like codes (`pt-audio*`, `pt-uvb`, `ts-tupa15`, `audit*`) alongside autoimmune (`ku72/86`, `s-kuab-o`, `s-kudosab`) and allergen (`pujo`, `s-pujospe`) tests. Key ambiguities and data quirks: (1) `s-kuab-o` (697) could represent either anti-Ku (`Ku Ab`) or general tissue antibodies (`S-KudosAb`), though its `POS 1%, NEG 98%` distribution closely mirrors `ku72/86` (675, 684) rather than `s-kudosab` (698). (2) `u-bupre-0` (704) uses `-0` (digit zero) instead of the `-O` suffix, causing `suffix_meaning` to miss the qualitative flag; normalising `-0` at the end of a code to `-O` or checking `pos_neg_p` catches this. (3) `-nudt15` (676) has `value_deciles` all equal to `16` despite `97.63%` missing numeric values, likely an internal coded star-allele or status value rather than a real measurement. (4) `s-kb-lop` (696) has no `LongName`, no values, and no `pos_neg_p`, making the `kb-lop` abbreviation uninterpretable beyond a serum specimen (likely an administrative/final-report code). (5) `pt-kudsop` (692) and `ts-tupa15` (701-702) are local/national codes missing `LongName`; having the Kuntaliitto `LongName` or sample text results would confirm whether `pt-kudsop` is histocompatibility and what level of pathology `tupa15` represents."
+}

@@ -1,0 +1,504 @@
+{
+  "rows": [
+    {
+      "row_id": 3651,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "unidentifiable local code: pt-tutkn-2 only indicates a generic patient investigation (tutkimus) with no analyte, no LongName, no unit, and no values",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3652,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "unidentifiable local code: pt-tutkn-3 only indicates a generic patient investigation (tutkimus) with no analyte, no LongName, no unit, and no values",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3653,
+      "omop_concept_id": "1091847",
+      "omop_concept_name": "Trichomonas vaginalis [Presence] in Specimen",
+      "reasoning": "Trichomonas vaginalis bcs trik in trik-od ; [Presence] bcs NEG 76% in pos_neg_p and N[384] in test_outcome ; in Specimen bcs no specimen prefix in trik-od ; no method bcs -od is ambiguous (local detection vs Swedish odling)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3047204",
+          "reason": "Direct microscopy (Wet preparation) is commonly used for Trichomonas vaginalis detection and has high OHDSI record_count if -od denotes direct examination"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "If -od stands for Swedish odling (culture), no Trichomonas vaginalis culture concept is present in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 3654,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "unidentifiable truncated code: tutk: only means study/investigation with no analyte, no specimen, no unit, and no values",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3655,
+      "omop_concept_id": "3011397",
+      "omop_concept_name": "Hemoglobin [Presence] in Urine by Test strip",
+      "reasoning": "Hemoglobin bcs bld (blood) in u-tutk-1,bld ; [Presence] bcs POS 20% in pos_neg_p and chemical screening panel ; in Urine bcs u- prefix ; by Test strip bcs tutk-1 denotes the Finnish urine dipstick screening panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003344",
+          "reason": "Methodless Hemoglobin [Presence] in Urine if tutk-1 is not treated as explicitly stating Test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 3656,
+      "omop_concept_id": "3011397",
+      "omop_concept_name": "Hemoglobin [Presence] in Urine by Test strip",
+      "reasoning": "Hemoglobin bcs eryt (erythrocytes/blood on dipstick) in u-tutk-1,eryt ; [Presence] bcs POS 23%, NEG 66% and 1-3 ordinal dipstick grades in value_deciles ; in Urine bcs u- prefix ; by Test strip bcs tutk-1 and ordinal 1-3 dipstick grades",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3657,
+      "omop_concept_id": "3011397",
+      "omop_concept_name": "Hemoglobin [Presence] in Urine by Test strip",
+      "reasoning": "Hemoglobin bcs eryt in u-tutk-1,eryt-0 ; [Presence] bcs -0 (qualitative -O) and POS 47% in pos_neg_p ; in Urine bcs u- prefix ; by Test strip bcs tutk-1 denotes the Finnish urine dipstick screening panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003344",
+          "reason": "Methodless Hemoglobin [Presence] in Urine if tutk-1 is not treated as explicitly stating Test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 3658,
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "Glucose bcs gluk in u-tutk-1,gluk ; [Presence] bcs value_missing_p 97.61 and POS 3%, NEG 42% ; in Urine bcs u- prefix ; by Test strip bcs tutk-1 denotes the Finnish urine dipstick screening panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020650",
+          "reason": "Methodless Glucose [Presence] in Urine if tutk-1 is not treated as explicitly stating Test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 3659,
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "Glucose bcs gluk in u-tutk-1,gluk-0 ; [Presence] bcs -0 (qualitative -O) and value_missing_p 100 ; in Urine bcs u- prefix ; by Test strip bcs tutk-1 denotes the Finnish urine dipstick screening panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020650",
+          "reason": "Methodless Glucose [Presence] in Urine if tutk-1 is not treated as explicitly stating Test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 3660,
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs keto in u-tutk-1,keto ; [Presence] bcs POS 7%, NEG 40% and 1-2 ordinal dipstick grades in value_deciles ; in Urine bcs u- prefix ; by Test strip bcs tutk-1 and ordinal 1-2 dipstick grades",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3661,
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs keto in u-tutk-1,keto-0 ; [Presence] bcs -0 (qualitative -O) and POS 5% in pos_neg_p ; in Urine bcs u- prefix ; by Test strip bcs tutk-1 denotes the Finnish urine dipstick screening panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028893",
+          "reason": "Methodless Ketones [Presence] in Urine if tutk-1 is not treated as explicitly stating Test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 3662,
+      "omop_concept_id": "3000348",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine by Test strip",
+      "reasoning": "Leukocyte esterase bcs leuk in u-tutk-1,leuk (dipstick leukocyte pad measures leukocyte esterase) ; [Presence] bcs POS 32%, NEG 31% and 1-4 ordinal dipstick grades in value_deciles ; in Urine bcs u- prefix ; by Test strip bcs tutk-1 and ordinal 1-4 dipstick grades",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3663,
+      "omop_concept_id": "3000348",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine by Test strip",
+      "reasoning": "Leukocyte esterase bcs leuk in u-tutk-1,leuk-0 (dipstick leukocyte pad) ; [Presence] bcs -0 (qualitative -O) and POS 40% in pos_neg_p ; in Urine bcs u- prefix ; by Test strip bcs tutk-1 denotes the Finnish urine dipstick screening panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045414",
+          "reason": "Methodless Leukocytes [Presence] in Urine if mapped strictly to Leukocytes without assuming dipstick esterase"
+        }
+      ]
+    },
+    {
+      "row_id": 3664,
+      "omop_concept_id": "3021601",
+      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
+      "reasoning": "Nitrite bcs nitr in u-tutk-1,nitr ; [Presence] bcs POS 12%, NEG 40% in pos_neg_p and value_missing_p 100 ; in Urine bcs u- prefix ; by Test strip bcs tutk-1 denotes the Finnish urine dipstick screening panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042812",
+          "reason": "Methodless Nitrite [Presence] in Urine if tutk-1 is not treated as explicitly stating Test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 3665,
+      "omop_concept_id": "3021601",
+      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
+      "reasoning": "Nitrite bcs nitr in u-tutk-1,nitr-0 ; [Presence] bcs -0 (qualitative -O) and POS 13% in pos_neg_p ; in Urine bcs u- prefix ; by Test strip bcs tutk-1 denotes the Finnish urine dipstick screening panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042812",
+          "reason": "Methodless Nitrite [Presence] in Urine if tutk-1 is not treated as explicitly stating Test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 3666,
+      "omop_concept_id": "3022621",
+      "omop_concept_name": "pH of Urine by Test strip",
+      "reasoning": "pH bcs ph in u-tutk-1,ph and 5.5-7 values ; [pH] bcs value_deciles [5.5..7] ; of Urine bcs u- prefix ; by Test strip bcs tutk-1 and 0.5 pH step resolution in value_deciles",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3667,
+      "omop_concept_id": "3014051",
+      "omop_concept_name": "Protein [Presence] in Urine by Test strip",
+      "reasoning": "Protein bcs prot in u-tutk-1,prot ; [Presence] bcs POS 10%, NEG 36% and 1-3 ordinal dipstick grades in value_deciles ; in Urine bcs u- prefix ; by Test strip bcs tutk-1 and ordinal 1-3 dipstick grades",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3668,
+      "omop_concept_id": "3014051",
+      "omop_concept_name": "Protein [Presence] in Urine by Test strip",
+      "reasoning": "Protein bcs prot in u-tutk-1,prot-0 ; [Presence] bcs -0 (qualitative -O) and POS 14% in pos_neg_p ; in Urine bcs u- prefix ; by Test strip bcs tutk-1 denotes the Finnish urine dipstick screening panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3037185",
+          "reason": "Methodless Protein [Presence] in Urine if tutk-1 is not treated as explicitly stating Test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 3669,
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs sg in u-tutk-1,sg ; dimensionless ratio bcs value_deciles [1.01..1.025] and reference_ranges [1,1.03] ; of Urine bcs u- prefix ; by Test strip bcs tutk-1 and 0.005 step resolution in value_deciles",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3670,
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "Glucose bcs u-gluk in u-tutk-1,u-gluk ; [Presence] bcs NEG 89% in pos_neg_p ; in Urine bcs u- prefix ; by Test strip bcs tutk-1 denotes the Finnish urine dipstick screening panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020650",
+          "reason": "Methodless Glucose [Presence] in Urine if tutk-1 is not treated as explicitly stating Test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 3671,
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs u-keto in u-tutk-1,u-keto ; [Presence] bcs NEG 94% in pos_neg_p ; in Urine bcs u- prefix ; by Test strip bcs tutk-1 denotes the Finnish urine dipstick screening panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028893",
+          "reason": "Methodless Ketones [Presence] in Urine if tutk-1 is not treated as explicitly stating Test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 3672,
+      "omop_concept_id": "3000348",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine by Test strip",
+      "reasoning": "Leukocyte esterase bcs u-leuk in u-tutk-1,u-leuk (dipstick leukocyte pad) ; [Presence] bcs NEG 73% in pos_neg_p and no numeric deciles ; in Urine bcs u- prefix ; by Test strip bcs tutk-1 denotes the Finnish urine dipstick screening panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045414",
+          "reason": "Methodless Leukocytes [Presence] in Urine if mapped strictly to Leukocytes without assuming dipstick esterase"
+        }
+      ]
+    },
+    {
+      "row_id": 3673,
+      "omop_concept_id": "3021601",
+      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
+      "reasoning": "Nitrite bcs u-nitr in u-tutk-1,u-nitr ; [Presence] bcs NEG 87% in pos_neg_p ; in Urine bcs u- prefix ; by Test strip bcs tutk-1 denotes the Finnish urine dipstick screening panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042812",
+          "reason": "Methodless Nitrite [Presence] in Urine if tutk-1 is not treated as explicitly stating Test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 3674,
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs u-omp (ominaispaino) in u-tutk-1,u-omp ; dimensionless ratio bcs value_deciles [1.015..1.025] and reference_ranges [1.01,1.04] ; of Urine bcs u- prefix ; by Test strip bcs tutk-1 and 0.005 step resolution in value_deciles",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3675,
+      "omop_concept_id": "3022621",
+      "omop_concept_name": "pH of Urine by Test strip",
+      "reasoning": "pH bcs u-ph in u-tutk-1,u-ph and 5.5-7.5 values ; [pH] bcs value_deciles [5.5..7.5] ; of Urine bcs u- prefix ; by Test strip bcs tutk-1 and 0.5 pH step resolution in value_deciles",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3676,
+      "omop_concept_id": "3014051",
+      "omop_concept_name": "Protein [Presence] in Urine by Test strip",
+      "reasoning": "Protein bcs u-prot in u-tutk-1,u-prot ; [Presence] bcs NEG 76% in pos_neg_p and no numeric deciles ; in Urine bcs u- prefix ; by Test strip bcs tutk-1 denotes the Finnish urine dipstick screening panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3037185",
+          "reason": "Methodless Protein [Presence] in Urine if tutk-1 is not treated as explicitly stating Test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 3677,
+      "omop_concept_id": "3011397",
+      "omop_concept_name": "Hemoglobin [Presence] in Urine by Test strip",
+      "reasoning": "Hemoglobin bcs u-veri (blood) in u-tutk-1,u-veri ; [Presence] bcs NEG 63% in pos_neg_p and no numeric deciles ; in Urine bcs u- prefix ; by Test strip bcs tutk-1 denotes the Finnish urine dipstick screening panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003344",
+          "reason": "Methodless Hemoglobin [Presence] in Urine if tutk-1 is not treated as explicitly stating Test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 3678,
+      "omop_concept_id": "3011397",
+      "omop_concept_name": "Hemoglobin [Presence] in Urine by Test strip",
+      "reasoning": "Hemoglobin bcs blo (blood) in u-tutk-1-,blo ; [Presence] bcs POS 41%, NEG 34% and 1-3 ordinal dipstick grades in value_deciles ; in Urine bcs u- prefix ; by Test strip bcs tutk-1 and ordinal 1-3 dipstick grades",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3679,
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "Glucose bcs glu in u-tutk-1-,glu ; [Presence] bcs POS 4%, NEG 57% in pos_neg_p and value_missing_p 96.84 ; in Urine bcs u- prefix ; by Test strip bcs tutk-1 denotes the Finnish urine dipstick screening panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020650",
+          "reason": "Methodless Glucose [Presence] in Urine if tutk-1 is not treated as explicitly stating Test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 3680,
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs ket in u-tutk-1-,ket ; [Presence] bcs POS 7%, NEG 56% in pos_neg_p and value_missing_p 97.55 ; in Urine bcs u- prefix ; by Test strip bcs tutk-1 denotes the Finnish urine dipstick screening panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028893",
+          "reason": "Methodless Ketones [Presence] in Urine if tutk-1 is not treated as explicitly stating Test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 3681,
+      "omop_concept_id": "3000348",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine by Test strip",
+      "reasoning": "Leukocyte esterase bcs leu in u-tutk-1-,leu (dipstick leukocyte pad) ; [Presence] bcs POS 30%, NEG 41% and 1-3 ordinal dipstick grades in value_deciles ; in Urine bcs u- prefix ; by Test strip bcs tutk-1 and ordinal 1-3 dipstick grades",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3682,
+      "omop_concept_id": "3021601",
+      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
+      "reasoning": "Nitrite bcs nit in u-tutk-1-,nit ; [Presence] bcs POS 12%, NEG 53% in pos_neg_p and value_missing_p 100 ; in Urine bcs u- prefix ; by Test strip bcs tutk-1 denotes the Finnish urine dipstick screening panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042812",
+          "reason": "Methodless Nitrite [Presence] in Urine if tutk-1 is not treated as explicitly stating Test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 3683,
+      "omop_concept_id": "3022621",
+      "omop_concept_name": "pH of Urine by Test strip",
+      "reasoning": "pH bcs ph in u-tutk-1-,ph and 5.5-7 values ; [pH] bcs value_deciles [5.5..7] ; of Urine bcs u- prefix ; by Test strip bcs tutk-1 and 0.5 pH step resolution in value_deciles",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3684,
+      "omop_concept_id": "3014051",
+      "omop_concept_name": "Protein [Presence] in Urine by Test strip",
+      "reasoning": "Protein bcs pro in u-tutk-1-,pro ; [Presence] bcs POS 15%, NEG 50% and 1-2 ordinal dipstick grades in value_deciles ; in Urine bcs u- prefix ; by Test strip bcs tutk-1 and ordinal 1-2 dipstick grades",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3685,
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs sg in u-tutk-1-,sg ; dimensionless ratio bcs value_deciles [1.01..1.025] ; of Urine bcs u- prefix ; by Test strip bcs tutk-1 and 0.005 step resolution in value_deciles",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3686,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs u-tutk-1-oma with no subcomponent, no unit, and value_missing_p 100 (panel order for urine dipstick screening) ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3687,
+      "omop_concept_id": "3011397",
+      "omop_concept_name": "Hemoglobin [Presence] in Urine by Test strip",
+      "reasoning": "Hemoglobin bcs blo (blood) in u-tutk-1-oma,blo ; [Presence] bcs POS 38%, NEG 35% and 1-3 ordinal dipstick grades in value_deciles ; in Urine bcs u- prefix ; by Test strip bcs tutk-1 and ordinal 1-3 dipstick grades",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3688,
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "Glucose bcs glu in u-tutk-1-oma,glu ; [Presence] bcs POS 6%, NEG 54% and 1-3 ordinal dipstick grades in value_deciles ; in Urine bcs u- prefix ; by Test strip bcs tutk-1 and ordinal 1-3 dipstick grades",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3689,
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs ket in u-tutk-1-oma,ket ; [Presence] bcs POS 6%, NEG 54% in pos_neg_p and value_missing_p 97.49 ; in Urine bcs u- prefix ; by Test strip bcs tutk-1 denotes the Finnish urine dipstick screening panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028893",
+          "reason": "Methodless Ketones [Presence] in Urine if tutk-1 is not treated as explicitly stating Test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 3690,
+      "omop_concept_id": "3000348",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine by Test strip",
+      "reasoning": "Leukocyte esterase bcs leu in u-tutk-1-oma,leu (dipstick leukocyte pad) ; [Presence] bcs POS 31%, NEG 39% and 1-3 ordinal dipstick grades in value_deciles ; in Urine bcs u- prefix ; by Test strip bcs tutk-1 and ordinal 1-3 dipstick grades",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3691,
+      "omop_concept_id": "3021601",
+      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
+      "reasoning": "Nitrite bcs nit in u-tutk-1-oma,nit ; [Presence] bcs POS 12%, NEG 51% in pos_neg_p and value_missing_p 100 ; in Urine bcs u- prefix ; by Test strip bcs tutk-1 denotes the Finnish urine dipstick screening panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042812",
+          "reason": "Methodless Nitrite [Presence] in Urine if tutk-1 is not treated as explicitly stating Test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 3692,
+      "omop_concept_id": "3022621",
+      "omop_concept_name": "pH of Urine by Test strip",
+      "reasoning": "pH bcs ph in u-tutk-1-oma,ph and 5.5-7.5 values ; [pH] bcs value_deciles [5.5..7.5] ; of Urine bcs u- prefix ; by Test strip bcs tutk-1 and 0.5 pH step resolution in value_deciles",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3693,
+      "omop_concept_id": "3014051",
+      "omop_concept_name": "Protein [Presence] in Urine by Test strip",
+      "reasoning": "Protein bcs pro in u-tutk-1-oma,pro ; [Presence] bcs POS 15%, NEG 47% and 1-2 ordinal dipstick grades in value_deciles ; in Urine bcs u- prefix ; by Test strip bcs tutk-1 and ordinal 1-2 dipstick grades",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3694,
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs sg in u-tutk-1-oma,sg ; dimensionless ratio bcs value_deciles [1.01..1.025] ; of Urine bcs u- prefix ; by Test strip bcs tutk-1 and 0.005 step resolution in value_deciles",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3695,
+      "omop_concept_id": "3036941",
+      "omop_concept_name": "Urinalysis complete panel - Urine",
+      "reasoning": "Urinalysis panel bcs tutk in u-tutk-ped with no unit and value_missing_p 100 (pediatric urinalysis order) ; in Urine bcs u- prefix ; closest unmethoded general urinalysis panel in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3037467",
+          "reason": "Urinalysis macro (dipstick) panel - Urine if u-tutk-ped orders only chemical dipstick screening"
+        },
+        {
+          "omop_concept_id": "40760139",
+          "reason": "Urinalysis dipstick W Reflex Microscopic panel - Urine if pediatric urinalysis reflexes to microscopy"
+        }
+      ]
+    },
+    {
+      "row_id": 3696,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis screening panel bcs tutkesi (esitutkimus = preliminary urine screening) with no unit and value_missing_p 100 ; in Urine bcs u- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760138",
+          "reason": "Urinalysis dipstick W Reflex Culture panel - Urine if U-TutkEsi triggers urine bacterial culture when positive"
+        },
+        {
+          "omop_concept_id": "40760139",
+          "reason": "Urinalysis dipstick W Reflex Microscopic panel - Urine if U-TutkEsi reflexes to urine sediment microscopy"
+        },
+        {
+          "omop_concept_id": "3036941",
+          "reason": "Urinalysis complete panel - Urine if U-TutkEsi represents full urinalysis"
+        }
+      ]
+    }
+  ],
+  "reflection": "Group 82 consists mainly of subcomponents and panel orders for the Finnish urine chemical dipstick screening test (`u-tutk-1`, `u-tutk-1-`, `u-tutk-1-oma`), plus two additional urinalysis panels (`u-tutk-ped`, `u-tutkesi`), one Trichomonas test (`trik-od`), and three unidentifiable administrative/truncated codes (`pt-tutkn-2`, `pt-tutkn-3`, `tutk:`).\n\n- **Mapped rows (43/46):** All 40 `u-tutk-1` component rows mapped cleanly to the corresponding urine dipstick LOINC concepts (`Hemoglobin`, `Glucose`, `Ketones`, `Leukocyte esterase`, `Nitrite`, `pH`, `Protein`, `Specific gravity`). Notably, `pH` (0.5 steps) and `SG` (0.005 steps) deciles plus `1-3`/`1-4` ordinal grades alongside `POS`/`NEG` directly confirmed the `by Test strip` method and prevented misreading ordinal `+` counts as quantitative concentration units. The `-0` suffixes (`eryt-0`, `gluk-0`, etc.) represent the Finnish `-O` qualitative suffix typed as zero.\n- **Unmapped rows (3/46):** `pt-tutkn-2`, `pt-tutkn-3`, and `tutk:` lack any identifiable analyte or LongName.\n- **Candidate gaps & uncertainty:** A plain `Urinalysis panel - Urine` (guessed for `u-tutk-ped` and `u-tutkesi`) was absent from the candidate list, leaving ambiguity between `Urinalysis macro (dipstick) panel - Urine`, `Urinalysis complete panel - Urine`, and reflex panels (`W Reflex Culture` / `W Reflex Microscopic`). For `trik-od`, `-od` could denote either direct detection or Swedish *odling* (culture), and no Trichomonas culture concept was offered in the candidates."
+}

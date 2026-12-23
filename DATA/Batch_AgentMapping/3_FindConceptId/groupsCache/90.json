@@ -1,0 +1,457 @@
+{
+  "rows": [
+    {
+      "row_id": 4084,
+      "omop_concept_id": "3036768",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Specimen",
+      "reasoning": "Bilirubin.total bcs LongName -Bilirubiini and TEST_NAME -bil ; [Moles/volume] bcs UNIT umol/l and deciles 8 to 425 ; in Specimen bcs no specimen stated in the code (leading hyphen only)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3006140",
+          "reason": "If -bil represents routine serum or plasma bilirubin rather than an unspecified specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 4085,
+      "omop_concept_id": "3006140",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.total bcs TEST_NAME bilirubiini ; [Moles/volume] bcs UNIT umol/l and deciles 5 to 24 ; in Serum or Plasma bcs no specimen stated in code but AF[5,25] matches routine serum/plasma bilirubin",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036768",
+          "reason": "No specimen is explicitly stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 4086,
+      "omop_concept_id": "3006140",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.total bcs TEST_NAME bilirubiini ; [Moles/volume] bcs reference_ranges AF[5,25] and BELOW 6% ; in Serum or Plasma bcs no specimen stated in code but AF[5,25] matches routine serum/plasma bilirubin",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036768",
+          "reason": "No specimen is explicitly stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 4087,
+      "omop_concept_id": "1616780",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Capillary blood",
+      "reasoning": "Bilirubin.total bcs LongName cB-Bilirubiini ; [Moles/volume] bcs UNIT umol/l and deciles 11 to 214 ; in Capillary blood bcs prefix cb- (Capillary blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4088,
+      "omop_concept_id": "1616780",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Capillary blood",
+      "reasoning": "Bilirubin.total bcs LongName cB-Bilirubiini ; [Moles/volume] bcs BELOW 20% and standard Finnish SI reporting in umol/l ; in Capillary blood bcs prefix cb- (Capillary blood)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4089,
+      "omop_concept_id": "3001122",
+      "omop_concept_name": "Ferritin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Ferritin bcs TEST_NAME ferritiini ; [Mass/volume] bcs UNIT ug/l and deciles 20 to 235 ; in Serum or Plasma bcs no specimen stated in code but AF[13,150] AM[30,400] match routine serum/plasma ferritin",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011961",
+          "reason": "No specimen is stated in the code, though reference ranges fit serum or plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 4090,
+      "omop_concept_id": "3006140",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.total bcs analyte_meaning Bilirubiini ; [Moles/volume] bcs UNIT umol/l and deciles 5 to 27.4 ; in Serum or Plasma bcs prefix fp- (Fasting plasma, no --fasting bilirubin candidate exists)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4091,
+      "omop_concept_id": "3009413",
+      "omop_concept_name": "Insulin [Units/volume] in Serum or Plasma --fasting",
+      "reasoning": "Insulin bcs LongName fP-Insuliini ; [Units/volume] bcs UNIT mu/l and deciles 4 to 36 ; in Serum or Plasma --fasting bcs prefix fp- (Fasting plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4092,
+      "omop_concept_id": "3009413",
+      "omop_concept_name": "Insulin [Units/volume] in Serum or Plasma --fasting",
+      "reasoning": "Insulin bcs LongName fP-Insuliini ; [Units/volume] bcs deciles 7 to 34 and AF[2.6,25] AM[2.6,25] matching mU/l ; in Serum or Plasma --fasting bcs prefix fp- (Fasting plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4093,
+      "omop_concept_id": "3010370",
+      "omop_concept_name": "Gastrin [Moles/volume] in Serum or Plasma",
+      "reasoning": "Gastrin bcs LongName fS-Gastriini ; [Moles/volume] bcs UNIT pmol/l and deciles 7 to 144.4 ; in Serum or Plasma bcs prefix fs- (Fasting serum, no --fasting molar gastrin candidate exists)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting (fS-) but candidate list lacks Gastrin [Moles/volume] in Serum or Plasma --fasting"
+        }
+      ]
+    },
+    {
+      "row_id": 4094,
+      "omop_concept_id": "3010370",
+      "omop_concept_name": "Gastrin [Moles/volume] in Serum or Plasma",
+      "reasoning": "Gastrin bcs LongName fS-Gastriini ; [Moles/volume] bcs ABOVE 19% BELOW 50% indicating quantitative assay and Finnish SI reporting in pmol/l ; in Serum or Plasma bcs prefix fs- (Fasting serum, no --fasting molar candidate exists)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009482",
+          "reason": "Has --fasting qualifier if local lab reported mass concentration (ng/L) instead of pmol/L"
+        }
+      ]
+    },
+    {
+      "row_id": 4095,
+      "omop_concept_id": "3009413",
+      "omop_concept_name": "Insulin [Units/volume] in Serum or Plasma --fasting",
+      "reasoning": "Insulin bcs LongName fS-Insuliini ; [Units/volume] bcs UNIT mu/l and deciles 4.8 to 22.9 ; in Serum or Plasma --fasting bcs prefix fs- (Fasting serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4096,
+      "omop_concept_id": "3006140",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.total bcs LongName P -Bilirubiini ; [Moles/volume] bcs UNIT umol/l and deciles 5 to 25 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4097,
+      "omop_concept_id": "3006140",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.total bcs LongName P -Bilirubiini ; [Moles/volume] bcs BELOW 69% and reference_ranges AF[5,21] AM[5,21] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4098,
+      "omop_concept_id": "3005772",
+      "omop_concept_name": "Bilirubin.conjugated [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.conjugated bcs LongName P -Bilirubiinikonjugaatit and suffix -kj ; [Moles/volume] bcs UNIT umol/l and deciles 3 to 25 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4099,
+      "omop_concept_id": "3005772",
+      "omop_concept_name": "Bilirubin.conjugated [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.conjugated bcs LongName P -Bilirubiinikonjugaatit and suffix -kj ; [Moles/volume] bcs BELOW 86% and reference_ranges AF[0,5] AM[0,5] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4100,
+      "omop_concept_id": "3006140",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.total bcs TEST_NAME p-bilirubiini ; [Moles/volume] bcs UNIT umol/l and deciles 5 to 26 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4101,
+      "omop_concept_id": "3006140",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.total bcs TEST_NAME p-bilirubiini ; [Moles/volume] bcs BELOW 58% and reference_ranges AF[0,21] AM[0,21] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4102,
+      "omop_concept_id": "3005772",
+      "omop_concept_name": "Bilirubin.conjugated [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.conjugated bcs TEST_NAME p-bilirubiinikonjugaatit ; [Moles/volume] bcs UNIT umol/l and deciles 3 to 28 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4103,
+      "omop_concept_id": "3005772",
+      "omop_concept_name": "Bilirubin.conjugated [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.conjugated bcs TEST_NAME p-bilirubiinikonjugaatit ; [Moles/volume] bcs BELOW 90% and reference_ranges AF[0,5] AM[0,5] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4104,
+      "omop_concept_id": "3001122",
+      "omop_concept_name": "Ferritin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Ferritin bcs LongName P -Ferritiini ; [Mass/volume] bcs UNIT ug/l and deciles 14 to 389 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4105,
+      "omop_concept_id": "3001122",
+      "omop_concept_name": "Ferritin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Ferritin bcs LongName P -Ferritiini ; [Mass/volume] bcs reference_ranges AF[15,125] AM[30,400] matching ug/l ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4106,
+      "omop_concept_id": "3001122",
+      "omop_concept_name": "Ferritin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Ferritin bcs TEST_NAME p-ferritiini ; [Mass/volume] bcs UNIT ug/l and deciles 15 to 327 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4107,
+      "omop_concept_id": "3016244",
+      "omop_concept_name": "Insulin [Units/volume] in Serum or Plasma",
+      "reasoning": "Insulin bcs LongName P -Insuliini ; [Units/volume] bcs UNIT mu/l and deciles 4 to 153 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4108,
+      "omop_concept_id": "3006140",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.total bcs LongName S -Bilirubiini ; [Moles/volume] bcs UNIT umol/l and deciles 5.6 to 22.3 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4109,
+      "omop_concept_id": "3006140",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.total bcs LongName S -Bilirubiini ; [Moles/volume] bcs BELOW 64% and reference_ranges AF[5,25] AM[5,25] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4110,
+      "omop_concept_id": "3005772",
+      "omop_concept_name": "Bilirubin.conjugated [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.conjugated bcs LongName S -Bilirubiinikonjugaatit and suffix -kj ; [Moles/volume] bcs UNIT umol/l and deciles 2.2 to 9 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4111,
+      "omop_concept_id": "3005772",
+      "omop_concept_name": "Bilirubin.conjugated [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.conjugated bcs LongName S -Bilirubiinikonjugaatit and suffix -kj ; [Moles/volume] bcs BELOW 95% and reference_ranges AF[,5] AM[,5] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4112,
+      "omop_concept_id": "3001122",
+      "omop_concept_name": "Ferritin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Ferritin bcs LongName S -Ferritiini ; [Mass/volume] bcs UNIT ug/l and deciles 14 to 194 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4113,
+      "omop_concept_id": "3001122",
+      "omop_concept_name": "Ferritin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Ferritin bcs LongName S -Ferritiini ; [Mass/volume] bcs deciles 6 to 371 and AF[15,125] AM[20,195] matching ug/l ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4114,
+      "omop_concept_id": "3001122",
+      "omop_concept_name": "Ferritin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Ferritin bcs TEST_NAME s-ferritiini ; [Mass/volume] bcs UNIT ug/l and deciles 9 to 167 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4115,
+      "omop_concept_id": "3001122",
+      "omop_concept_name": "Ferritin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Ferritin bcs TEST_NAME s-ferritiini(pi) ; [Mass/volume] bcs UNIT ug/l and deciles 20 to 207 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unclear qualifier (pi) in TEST_NAME s-ferritiini(pi)"
+        }
+      ]
+    },
+    {
+      "row_id": 4116,
+      "omop_concept_id": "42870325",
+      "omop_concept_name": "Hepcidin 25 amino acid peptide [Moles/volume] in Serum or Plasma",
+      "reasoning": "Hepcidin 25 amino acid peptide bcs LongName S -Hepsidiini (bioactive form) ; [Moles/volume] bcs UNIT nmol/l and deciles 1 to 15.9 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code states Hepsidiini without specifying 25 amino acid peptide, though that is the clinically measured molar form"
+        }
+      ]
+    },
+    {
+      "row_id": 4117,
+      "omop_concept_id": "42870325",
+      "omop_concept_name": "Hepcidin 25 amino acid peptide [Moles/volume] in Serum or Plasma",
+      "reasoning": "Hepcidin 25 amino acid peptide bcs LongName S -Hepsidiini ; [Moles/volume] bcs BELOW 63% and reference_ranges AF[0.4,9.2] matching nmol/l ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unit missing in this row and code does not explicitly specify 25 amino acid peptide"
+        }
+      ]
+    },
+    {
+      "row_id": 4118,
+      "omop_concept_id": "3016115",
+      "omop_concept_name": "Histidine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Histidine bcs TEST_NAME s-histidiini ; [Moles/volume] bcs UNIT mmol/l and deciles 0.074 to 0.093 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4119,
+      "omop_concept_id": "3045781",
+      "omop_concept_name": "Inhibin B [Mass/volume] in Serum or Plasma",
+      "reasoning": "Inhibin B bcs LongName S -Inhibiini B ; [Mass/volume] bcs UNIT ng/l and deciles 18 to 237 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4120,
+      "omop_concept_id": "3045781",
+      "omop_concept_name": "Inhibin B [Mass/volume] in Serum or Plasma",
+      "reasoning": "Inhibin B bcs LongName S -Inhibiini B ; [Mass/volume] bcs ABOVE 1% BELOW 93% confirming quantitative and Finnish standard unit ng/l ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009325",
+          "reason": "No unit is recorded in this row, though ng/l is standard in Finland"
+        }
+      ]
+    },
+    {
+      "row_id": 4121,
+      "omop_concept_id": "3016244",
+      "omop_concept_name": "Insulin [Units/volume] in Serum or Plasma",
+      "reasoning": "Insulin bcs LongName S -Insuliini ; [Units/volume] bcs UNIT mu/l and deciles 4 to 131 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4122,
+      "omop_concept_id": "3016244",
+      "omop_concept_name": "Insulin [Units/volume] in Serum or Plasma",
+      "reasoning": "Insulin bcs LongName S -Insuliini ; [Units/volume] bcs deciles 3.6 to 44.8 and AF[2,20] matching mU/l ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4123,
+      "omop_concept_id": "3033882",
+      "omop_concept_name": "Carnitine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Carnitine bcs LongName S -Karnitiini (total) ; [Moles/volume] bcs UNIT umol/l and deciles 18 to 56 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4124,
+      "omop_concept_id": "3000722",
+      "omop_concept_name": "Carnitine free (C0) [Moles/volume] in Serum or Plasma",
+      "reasoning": "Carnitine free (C0) bcs LongName S -Karnitiini, vapaa and suffix -v ; [Moles/volume] bcs UNIT umol/l and deciles 12 to 43 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4125,
+      "omop_concept_id": "3037826",
+      "omop_concept_name": "lamoTRIgine [Moles/volume] in Serum or Plasma",
+      "reasoning": "lamoTRIgine bcs LongName S -Lamotrigiini ; [Moles/volume] bcs UNIT umol/l and deciles 5.1 to 34 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4126,
+      "omop_concept_id": "3037826",
+      "omop_concept_name": "lamoTRIgine [Moles/volume] in Serum or Plasma",
+      "reasoning": "lamoTRIgine bcs LongName S -Lamotrigiini ; [Moles/volume] bcs deciles 5.1 to 30.9 and AF[10,60] matching umol/l ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4127,
+      "omop_concept_id": "3037826",
+      "omop_concept_name": "lamoTRIgine [Moles/volume] in Serum or Plasma",
+      "reasoning": "lamoTRIgine bcs TEST_NAME s-lamotrigiini ; [Moles/volume] bcs UNIT umol/l and deciles 5 to 31 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4128,
+      "omop_concept_id": "3012310",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Body fluid",
+      "reasoning": "Bilirubin.total bcs analyte_meaning Bilirubiini ; [Moles/volume] bcs UNIT umol/l and deciles 9 to 329 ; in Body fluid bcs prefix se- (Secretion)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4129,
+      "omop_concept_id": "3012310",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Body fluid",
+      "reasoning": "Bilirubin.total bcs analyte_meaning Bilirubiini ; [Moles/volume] bcs BELOW 53% confirming quantitative and Finnish SI reporting in umol/l ; in Body fluid bcs prefix se- (Secretion)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4130,
+      "omop_concept_id": "3011258",
+      "omop_concept_name": "Bilirubin.total [Presence] in Urine",
+      "reasoning": "Bilirubin.total bcs analyte_meaning Bilirubiini ; [Presence] bcs urine bilirubin is typically a qualitative dipstick test and all 441 records lack units and numeric values ; in Urine bcs prefix u- (Urine)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "42868673",
+          "reason": "TEST_NAME u-bil lacks the -O suffix and has no pos_neg_p data, so quantitative urine bilirubin cannot be ruled out"
+        }
+      ]
+    },
+    {
+      "row_id": 4131,
+      "omop_concept_id": "3011258",
+      "omop_concept_name": "Bilirubin.total [Presence] in Urine",
+      "reasoning": "Bilirubin.total bcs LongName U -Bilirubiini (kval) ; [Presence] bcs suffix -o and UNIT estimate (semi-quantitative/qualitative, no concentration unit) ; in Urine bcs prefix u- (Urine)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018834",
+          "reason": "UNIT estimate and value_missing_p 3.04% suggest semi-quantitative dipstick ordinal values, though method is not stated in code"
+        }
+      ]
+    },
+    {
+      "row_id": 4132,
+      "omop_concept_id": "3011258",
+      "omop_concept_name": "Bilirubin.total [Presence] in Urine",
+      "reasoning": "Bilirubin.total bcs LongName U -Bilirubiini (kval) ; [Presence] bcs suffix -o and POS 2% NEG 93% ; in Urine bcs prefix u- (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 49 rows in Group 90 were mapped to in-target LOINC concepts. Key challenges and gaps observed: (1) Fasting gastrin in molar units (`fS-Gastriini`, rows 4093–4094) lacks a `Gastrin [Moles/volume] in Serum or Plasma --fasting` candidate in the list (only `--fasting` in `[Mass/volume]` was present), requiring fallback to the plain molar gastrin concept `3010370`. (2) Similarly, `fp-bil` (row 4090) has a fasting prefix not represented in LOINC bilirubin concepts and mapped cleanly to the plain concept `3006140`. (3) For `-bil` (row 4084) and `bilirubiini` (rows 4085–4086), the code lacks a specimen prefix; `3036768` (`in Specimen`) was used for `-bil` (whose high deciles reach 425 umol/l), whereas `AF[5,25]` on `bilirubiini` supported `Serum or Plasma`. (4) `u-bil-o` with `UNIT = estimate` (row 4131) had `value_missing_p = 3.04` (likely ordinal dipstick coding) without a semi-quantitative `[Arbitrary]` LOINC candidate, so `[Presence]` (`3011258`) was chosen. (5) `s-ferritiini(pi)` (row 4115) carries an undocumented `(pi)` suffix, and `u-bil` (row 4130) lacks `-O` and any units/values/POS-NEG breakdown."
+}

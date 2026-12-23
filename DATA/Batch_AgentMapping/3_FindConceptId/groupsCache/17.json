@@ -1,0 +1,607 @@
+{
+  "rows": [
+    {
+      "row_id": 761,
+      "omop_concept_id": "36661376",
+      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and SARS-CoV-2 (COVID-19) panel bcs -inabcv19 names InA/B and CV19 ; RNA by NAA with probe detection bcs multiplex respiratory panels without Ag/poc are typically PCR ; in Respiratory system specimen bcs no specimen stated in the code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1761840",
+          "reason": "Generic Specimen instead of Respiratory system specimen since no specimen is stated in -inabcv19"
+        },
+        {
+          "omop_concept_id": "36033643",
+          "reason": "Could be a rapid antigen multiplex panel instead of an RNA NAA panel"
+        }
+      ]
+    },
+    {
+      "row_id": 762,
+      "omop_concept_id": "3013023",
+      "omop_concept_name": "Jo-1 extractable nuclear Ab [Presence] in Serum",
+      "reasoning": "Jo-1 extractable nuclear Ab bcs -jo-1 ; [Presence] bcs NEG 97% in pos_neg_p ; in Serum bcs no specimen stated in the code, inferred as serum autoantibody",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 763,
+      "omop_concept_id": "1092311",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs cv19 in -paksucv19, though paksu prefix is unclear and RNA vs Ag is not stated ; [Presence] bcs viral detection test ; in Specimen bcs no specimen stated in the code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1259611",
+          "reason": "Respiratory system specimen if assumed respiratory COVID-19 testing"
+        },
+        {
+          "omop_concept_id": "723477",
+          "reason": "Could be rapid antigen test if paksu refers to a local POC/rapid workflow"
+        }
+      ]
+    },
+    {
+      "row_id": 764,
+      "omop_concept_id": "42529059",
+      "omop_concept_name": "PM-SCL-100 IgG Ab [Presence] in Serum by Line blot",
+      "reasoning": "PM-SCL-100 IgG Ab bcs -pmscl10 is truncated -pmscl100, IgG not stated in code ; [Presence] bcs no values/units and blot subcomponent ; in Serum bcs no specimen stated in code ; by Line blot bcs not stated in code, closest PM-SCL-100 presence concept",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003810",
+          "reason": "Omits unstated IgG and Line blot qualifiers but loses the specific PM-SCL-100 subunit"
+        },
+        {
+          "omop_concept_id": "1092287",
+          "reason": "Quantitative [Units/volume] without IgG/method if this code reports numeric units"
+        }
+      ]
+    },
+    {
+      "row_id": 765,
+      "omop_concept_id": "43055558",
+      "omop_concept_name": "PM-SCL-75 IgG Ab [Presence] in Serum or Plasma by Immunoassay",
+      "reasoning": "PM-SCL-75 IgG Ab bcs -pmscl75, IgG not stated in code ; [Presence] bcs no values/units and blot subcomponent ; in Serum or Plasma bcs no specimen stated in code ; by Immunoassay bcs not stated in code, only PM-SCL-75 candidate",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003810",
+          "reason": "Omits unstated IgG and Immunoassay qualifiers but loses the specific PM-SCL-75 subunit"
+        }
+      ]
+    },
+    {
+      "row_id": 766,
+      "omop_concept_id": "723477",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ag bcs cv19 and poc (point-of-care antigen test) in -poccv19 ; [Presence] bcs POS 2%, NEG 97% ; in Respiratory system specimen bcs no specimen stated in code ; by Rapid immunoassay bcs poc",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 767,
+      "omop_concept_id": "1092311",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs cv19 in -rajcv19, raj prefix unclear and RNA vs Ag not stated ; [Presence] bcs NEG 100% ; in Specimen bcs no specimen stated in the code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1259611",
+          "reason": "Respiratory system specimen if assumed respiratory sampling"
+        },
+        {
+          "omop_concept_id": "706163",
+          "reason": "Most widely used SARS-CoV-2 PCR concept if NAA with probe detection in respiratory specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 768,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "12510 is an unidentifiable numeric local code with no LongName or analyte_meaning, and no candidate in the table represents a umol/l metabolite/analyte matching values 0.05-1.4 umol/l",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 769,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "12510 is an unidentifiable numeric local code with no LongName, analyte_meaning, unit, or values, and no matching candidate exists",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 770,
+      "omop_concept_id": "3023596",
+      "omop_concept_name": "Amphetamines [Presence] in Urine by Screen method",
+      "reasoning": "Amphetamines bcs amp in amp300 ; [Presence] bcs drug screen cutoff 300 ; in Urine bcs no specimen prefix, inferred from 300 ng/mL urine drug screen convention ; by Screen method bcs 300 cutoff immunoassay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000144",
+          "reason": "Singular Amphetamine [Presence] in Urine by Screen method"
+        }
+      ]
+    },
+    {
+      "row_id": 771,
+      "omop_concept_id": "3010503",
+      "omop_concept_name": "CD19 cells [#/volume] in Blood",
+      "reasoning": "CD19 cells bcs b-cd19 in b-b-cd19 ; [#/volume] bcs UNIT e6/l, deciles 11-394, ref range [80,616] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 772,
+      "omop_concept_id": "3010503",
+      "omop_concept_name": "CD19 cells [#/volume] in Blood",
+      "reasoning": "CD19 cells bcs b-cd19 in b-b-cd19 ; [#/volume] bcs UNIT e9/l and deciles 0-0.47 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 773,
+      "omop_concept_id": "3010503",
+      "omop_concept_name": "CD19 cells [#/volume] in Blood",
+      "reasoning": "CD19 cells bcs b-cd19 in b-b-cd19 ; [#/volume] bcs ref range [80,616] and BELOW 52% ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 774,
+      "omop_concept_id": "3010503",
+      "omop_concept_name": "CD19 cells [#/volume] in Blood",
+      "reasoning": "CD19 cells bcs cd19 in b-cd19 ; [#/volume] bcs UNIT e6/l, deciles 0-363, ref range [90,660] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 775,
+      "omop_concept_id": "3010503",
+      "omop_concept_name": "CD19 cells [#/volume] in Blood",
+      "reasoning": "CD19 cells bcs cd19 in b-cd19 ; [#/volume] bcs UNIT e9/l, deciles 0-0.31, ref range [0.09,0.51] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 776,
+      "omop_concept_id": "3010503",
+      "omop_concept_name": "CD19 cells [#/volume] in Blood",
+      "reasoning": "CD19 cells bcs cd19 in b-cd19 ; [#/volume] bcs ref range [0.09,0.51] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 777,
+      "omop_concept_id": "42868624",
+      "omop_concept_name": "Benzodiazepines [Presence] in Urine by Screen method >300 ng/mL",
+      "reasoning": "Benzodiazepines bcs bzd in bzd300 ; [Presence] bcs POS 10%, NEG 90% ; in Urine bcs no specimen prefix, inferred from 300 ng/mL urine drug screen convention ; by Screen method >300 ng/mL bcs 300",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3007682",
+          "reason": "Plainer Benzodiazepines [Presence] in Urine by Screen method without the >300 ng/mL cutoff qualifier"
+        }
+      ]
+    },
+    {
+      "row_id": 778,
+      "omop_concept_id": "3018060",
+      "omop_concept_name": "Cocaine [Presence] in Urine by Screen method",
+      "reasoning": "Cocaine bcs coc in coc300 ; [Presence] bcs drug screen cutoff 300 ; in Urine bcs no specimen prefix, inferred from 300 ng/mL urine drug screen convention ; by Screen method bcs 300 cutoff screen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014798",
+          "reason": "Cocaine urine screens often detect the metabolite Benzoylecgonine"
+        },
+        {
+          "omop_concept_id": "3032259",
+          "reason": "Cocaine+Benzoylecgonine [Presence] in Urine by Screen method"
+        }
+      ]
+    },
+    {
+      "row_id": 779,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "jak1 appears to be JAK1 gene mutation analysis (or an unclear local code), and no JAK1 concept is in the candidate list (only JAK2 and JAK3)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 780,
+      "omop_concept_id": "3013023",
+      "omop_concept_name": "Jo-1 extractable nuclear Ab [Presence] in Serum",
+      "reasoning": "Jo-1 extractable nuclear Ab bcs jo-1 (analyte_meaning Fonokardiografia, suppea is a false code-table collision contradicted by POS/NEG) ; [Presence] bcs POS 1%, NEG 85% ; in Serum bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 781,
+      "omop_concept_id": "40759850",
+      "omop_concept_name": "Jo-1 extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Jo-1 extractable nuclear Ab bcs jo-1 in jo-1-ib ; [Presence] bcs NEG 100% ; in Serum bcs no specimen stated in code ; by Immunoblot bcs -ib suffix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 782,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "jäku is an unidentifiable local Finnish abbreviation with no LongName, unit, or values, and no matching candidate exists in the table",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 783,
+      "omop_concept_id": "1092118",
+      "omop_concept_name": "CD19 cells/Lymphocytes in Blood",
+      "reasoning": "CD19 cells/Lymphocytes bcs ly- prefix (Lymphocyte) and b-cd19, UNIT %, deciles 0-19, ref range [5,22] ; in Blood bcs flow cytometry blood lymphocyte subset",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016228",
+          "reason": "Legacy LOINC concept CD19 cells/cells in Blood widely used (204,270 records) for CD19 % of lymphocytes"
+        }
+      ]
+    },
+    {
+      "row_id": 784,
+      "omop_concept_id": "1092118",
+      "omop_concept_name": "CD19 cells/Lymphocytes in Blood",
+      "reasoning": "CD19 cells/Lymphocytes bcs ly- prefix (Lymphocyte) and b-cd19, ref range [5,22], BELOW 34% ; in Blood bcs flow cytometry blood lymphocyte subset",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016228",
+          "reason": "Legacy LOINC concept CD19 cells/cells in Blood widely used (204,270 records) for CD19 % of lymphocytes"
+        }
+      ]
+    },
+    {
+      "row_id": 785,
+      "omop_concept_id": "1092118",
+      "omop_concept_name": "CD19 cells/Lymphocytes in Blood",
+      "reasoning": "CD19 cells/Lymphocytes bcs ly- prefix (Lymphocyte) and cd19, UNIT %, deciles 0-20, ref range [6,25] ; in Blood bcs flow cytometry blood lymphocyte subset",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016228",
+          "reason": "Legacy LOINC concept CD19 cells/cells in Blood widely used (204,270 records) for CD19 % of lymphocytes"
+        }
+      ]
+    },
+    {
+      "row_id": 786,
+      "omop_concept_id": "1092118",
+      "omop_concept_name": "CD19 cells/Lymphocytes in Blood",
+      "reasoning": "CD19 cells/Lymphocytes bcs ly- prefix (Lymphocyte) and cd19, ref range [6,25] ; in Blood bcs flow cytometry blood lymphocyte subset",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016228",
+          "reason": "Legacy LOINC concept CD19 cells/cells in Blood widely used (204,270 records) for CD19 % of lymphocytes"
+        }
+      ]
+    },
+    {
+      "row_id": 787,
+      "omop_concept_id": "3011402",
+      "omop_concept_name": "Methamphetamine [Presence] in Urine by Screen method",
+      "reasoning": "Methamphetamine bcs met in met300 ; [Presence] bcs drug screen cutoff 300 ; in Urine bcs no specimen prefix, inferred from 300 ng/mL urine drug screen convention ; by Screen method bcs 300 cutoff screen",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 788,
+      "omop_concept_id": "42868627",
+      "omop_concept_name": "Methadone [Presence] in Urine by Screen method >300 ng/mL",
+      "reasoning": "Methadone bcs mtd in mtd300 ; [Presence] bcs drug screen cutoff 300 ; in Urine bcs no specimen prefix, inferred from 300 ng/mL urine drug screen convention ; by Screen method >300 ng/mL bcs 300",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028707",
+          "reason": "Plainer Methadone [Presence] in Urine by Screen method without the >300 ng/mL cutoff qualifier"
+        }
+      ]
+    },
+    {
+      "row_id": 789,
+      "omop_concept_id": "36033641",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Rapid immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ag bcs pik (rapid antigen test) and cv19 in np-pikcv19 ; [Presence] bcs POS 1%, NEG 90% ; in Upper respiratory specimen bcs np- (nasopharynx) ; by Rapid immunoassay bcs pik (pikatesti)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "723477",
+          "reason": "More common Respiratory system specimen concept (3.6M records) though less specific to np- than Upper respiratory specimen"
+        },
+        {
+          "omop_concept_id": "3965594",
+          "reason": "Specifically Nasopharynx specimen but adds unstated Immunofluorescence method"
+        }
+      ]
+    },
+    {
+      "row_id": 790,
+      "omop_concept_id": "3039651",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma --pre dialysis",
+      "reasoning": "Potassium bcs k in p-ked. ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs p- prefix ; --pre dialysis bcs ed. (ennen dialyysia)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 791,
+      "omop_concept_id": "3015066",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma --post dialysis",
+      "reasoning": "Potassium bcs k in p-kjd. ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs p- prefix ; --post dialysis bcs jd. (jalkeen dialyysin)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 792,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs na in p-naed. ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs p- prefix ; --pre dialysis (ed.) omitted because Sodium --pre dialysis is absent from candidate list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Exact concept Sodium [Moles/volume] in Serum or Plasma --pre dialysis is missing from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 793,
+      "omop_concept_id": "44816586",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma --post dialysis",
+      "reasoning": "Sodium bcs na in p-najd. ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs p- prefix ; --post dialysis bcs jd. (jalkeen dialyysin)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 794,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "p-nkäs10 is an unidentifiable local abbreviation (possibly sample handling naytteenkasittely or an unclear plasma test at 1:10) with no LongName, unit, or values, and no matching candidate exists",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 795,
+      "omop_concept_id": "42529059",
+      "omop_concept_name": "PM-SCL-100 IgG Ab [Presence] in Serum by Line blot",
+      "reasoning": "PM-SCL-100 IgG Ab bcs pm-sc1100 (OCR typo for pm-scl100), IgG not stated in code ; [Presence] bcs NEG 67% ; in Serum bcs no specimen stated in code ; by Line blot bcs not stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003810",
+          "reason": "Omits unstated IgG and Line blot qualifiers but loses the PM-SCL-100 subunit"
+        },
+        {
+          "omop_concept_id": "40759840",
+          "reason": "PM-SCL extractable nuclear Ab [Presence] in Serum by Immunoblot without IgG"
+        }
+      ]
+    },
+    {
+      "row_id": 796,
+      "omop_concept_id": "43055558",
+      "omop_concept_name": "PM-SCL-75 IgG Ab [Presence] in Serum or Plasma by Immunoassay",
+      "reasoning": "PM-SCL-75 IgG Ab bcs pm-sc175 (OCR typo for pm-scl75), IgG not stated in code ; [Presence] bcs NEG 66% ; in Serum or Plasma bcs no specimen stated in code ; by Immunoassay bcs not stated in code, only PM-SCL-75 candidate",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003810",
+          "reason": "Omits unstated IgG and Immunoassay qualifiers but loses the PM-SCL-75 subunit"
+        }
+      ]
+    },
+    {
+      "row_id": 797,
+      "omop_concept_id": "42529059",
+      "omop_concept_name": "PM-SCL-100 IgG Ab [Presence] in Serum by Line blot",
+      "reasoning": "PM-SCL-100 IgG Ab bcs pm-scl100, IgG not stated in code ; [Presence] bcs POS 2%, NEG 97% ; in Serum bcs no specimen stated in code ; by Line blot bcs not stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003810",
+          "reason": "Omits unstated IgG and Line blot qualifiers but loses the PM-SCL-100 subunit"
+        },
+        {
+          "omop_concept_id": "40759840",
+          "reason": "PM-SCL extractable nuclear Ab [Presence] in Serum by Immunoblot without IgG"
+        }
+      ]
+    },
+    {
+      "row_id": 798,
+      "omop_concept_id": "43055558",
+      "omop_concept_name": "PM-SCL-75 IgG Ab [Presence] in Serum or Plasma by Immunoassay",
+      "reasoning": "PM-SCL-75 IgG Ab bcs pm-scl75, IgG not stated in code ; [Presence] bcs POS 3%, NEG 96% ; in Serum or Plasma bcs no specimen stated in code ; by Immunoassay bcs not stated in code, only PM-SCL-75 candidate",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003810",
+          "reason": "Omits unstated IgG and Immunoassay qualifiers but loses the PM-SCL-75 subunit"
+        }
+      ]
+    },
+    {
+      "row_id": 799,
+      "omop_concept_id": "1092311",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs cv19 in rajcv19, raj prefix unclear and RNA vs Ag not stated ; [Presence] bcs SARS-CoV-2 detection ; in Specimen bcs no specimen stated in the code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1259611",
+          "reason": "Respiratory system specimen if assumed respiratory sampling"
+        },
+        {
+          "omop_concept_id": "706163",
+          "reason": "Most widely used SARS-CoV-2 PCR concept if NAA with probe detection in respiratory specimen"
+        },
+        {
+          "omop_concept_id": "723477",
+          "reason": "Could be rapid antigen test if rajcv19 is an antigen assay"
+        }
+      ]
+    },
+    {
+      "row_id": 800,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-kid10 represents a general kidney tissue autoantibody screen (1:10 dilution) and no general Kidney Ab concept is in the candidate list (only specific Liver kidney microsomal Ab)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 801,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-liv2x10 represents a general liver tissue autoantibody screen (2x10 / 1:20 dilution) and no general Liver Ab concept is in the candidate list (only specific Liver cytosol Ab, Soluble liver Ab, or Liver kidney microsomal Ab)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 802,
+      "omop_concept_id": "3033443",
+      "omop_concept_name": "Salmonella paratyphi B O Ab [Titer] in Serum",
+      "reasoning": "Salmonella paratyphi B O Ab bcs o4.5.12 (Salmonella group B O-antigens 4,5,12) ; [Titer] bcs ref range [,160] and BELOW 83% ; in Serum bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011418",
+          "reason": "Adds by Agglutination which fits Widal O4,5,12 testing though w- is not in s-o4.5.12"
+        },
+        {
+          "omop_concept_id": "3036071",
+          "reason": "Generic Salmonella sp Ab [Titer] in Serum since O4,5,12 covers all group B serovars including S. typhimurium"
+        }
+      ]
+    },
+    {
+      "row_id": 803,
+      "omop_concept_id": "3000307",
+      "omop_concept_name": "PM-SCL extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "PM-SCL extractable nuclear Ab bcs pm-scl in s-pm-scl ; [Units/volume] bcs UNIT u/ml, deciles 1-3, ref range [,7] ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 804,
+      "omop_concept_id": "3000307",
+      "omop_concept_name": "PM-SCL extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "PM-SCL extractable nuclear Ab bcs pm-scl in s-pm-scl ; [Units/volume] bcs no -o qualitative suffix and no pos_neg_p, assumed quantitative antibody assay ; in Serum bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003810",
+          "reason": "Qualitative PM-SCL extractable nuclear Ab [Presence] in Serum if reported qualitatively without -o"
+        }
+      ]
+    },
+    {
+      "row_id": 805,
+      "omop_concept_id": "42529059",
+      "omop_concept_name": "PM-SCL-100 IgG Ab [Presence] in Serum by Line blot",
+      "reasoning": "PM-SCL-100 IgG Ab bcs pm100 in s-pm100-o, IgG not stated in code ; [Presence] bcs -o suffix and NEG 97% ; in Serum bcs s- prefix ; by Line blot bcs not stated in code, closest PM-SCL-100 presence candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003810",
+          "reason": "Omits unstated IgG and Line blot qualifiers but loses the PM-SCL-100 specificity"
+        }
+      ]
+    },
+    {
+      "row_id": 806,
+      "omop_concept_id": "3044607",
+      "omop_concept_name": "Salmonella paratyphi C O Ab [Titer] in Serum by Agglutination",
+      "reasoning": "Salmonella paratyphi C O Ab bcs o6.7 (Salmonella group C1 O-antigens 6,7) ; [Titer] bcs ref range [,160] and BELOW 97% ; in Serum bcs s- prefix ; by Agglutination bcs w- (Widal)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028857",
+          "reason": "Salmonella paratyphi C O Ab [Titer] in Serum without Agglutination method"
+        },
+        {
+          "omop_concept_id": "3036071",
+          "reason": "Generic Salmonella sp Ab [Titer] in Serum since O6,7 covers other group C1 serovars besides S. paratyphi C"
+        }
+      ]
+    },
+    {
+      "row_id": 807,
+      "omop_concept_id": "3004652",
+      "omop_concept_name": "Salmonella typhi O D Ab [Titer] in Serum by Agglutination",
+      "reasoning": "Salmonella typhi O D Ab bcs o9.12 (Salmonella group D O-antigens 9,12) ; [Titer] bcs UNIT titre, deciles 80-320, ref range [,160] ; in Serum bcs s- prefix ; by Agglutination bcs w- (Widal)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044621",
+          "reason": "Salmonella typhi O Ab [Titer] in Serum by Agglutination without explicit D group"
+        },
+        {
+          "omop_concept_id": "3043892",
+          "reason": "Salmonella typhi O D Ab [Titer] in Serum without Agglutination method"
+        }
+      ]
+    },
+    {
+      "row_id": 808,
+      "omop_concept_id": "3004652",
+      "omop_concept_name": "Salmonella typhi O D Ab [Titer] in Serum by Agglutination",
+      "reasoning": "Salmonella typhi O D Ab bcs o9.12 (Salmonella group D O-antigens 9,12) ; [Titer] bcs ref range [,160] and BELOW 96% ; in Serum bcs s- prefix ; by Agglutination bcs w- (Widal)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044621",
+          "reason": "Salmonella typhi O Ab [Titer] in Serum by Agglutination without explicit D group"
+        },
+        {
+          "omop_concept_id": "3043892",
+          "reason": "Salmonella typhi O D Ab [Titer] in Serum without Agglutination method"
+        }
+      ]
+    },
+    {
+      "row_id": 809,
+      "omop_concept_id": "3013542",
+      "omop_concept_name": "traMADol [Presence] in Urine by Screen method",
+      "reasoning": "traMADol bcs tml in tml100 ; [Presence] bcs POS 2%, NEG 98% ; in Urine bcs no specimen prefix, inferred from 100 ng/mL urine drug screen convention ; by Screen method bcs 100 cutoff screen",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 810,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs om.p. (ominaispaino) and deciles 1.01-1.025 ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 811,
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs om.p. (ominaispaino) and deciles 1.01-1.025 ; in Urine bcs u- prefix ; by Test strip bcs -o suffix (semi-quantitative dipstick) and 0.005-step deciles",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 812,
+      "omop_concept_id": "3002148",
+      "omop_concept_name": "Methylenedioxymethamphetamine [Presence] in Urine by Screen method",
+      "reasoning": "Methylenedioxymethamphetamine bcs xtc/mdm in xtc/mdm500 ; [Presence] bcs NEG 100% ; in Urine bcs no specimen prefix, inferred from 500 ng/mL urine drug screen convention ; by Screen method bcs 500 cutoff screen",
+      "certainty": "medium",
+      "alternatives": []
+    }
+  ],
+  "reflection": "### Group 17 Summary\n- **Mapped (45 of 52 rows):**\n  - **High certainty (12 rows):** `b-b-cd19` (771–773) and `b-cd19` (774–776) to `CD19 cells [#/volume] in Blood`; dialysis electrolytes `p-ked.`, `p-kjd.`, `p-najd.` (790, 791, 793); `s-pm-scl` with `u/ml` (803); and `u-om.p.` / `u-om.p.-o` (810–811).\n  - **Medium/Low certainty (33 rows):**\n    - Urine drug screens (`amp300`, `bzd300`, `coc300`, `met300`, `mtd300`, `tml100`, `xtc/mdm500`): `bzd300` and `mtd300` matched exact `>300 ng/mL` LOINC concepts (`42868624`, `42868627`), whereas the other drug screens lacked cutoff-specific candidates and specimen prefixes (`U-`).\n    - Lymphocyte CD19% (`ly-b-cd19`, `ly-cd19`, rows 783–786): mapped to `1092118` (`CD19 cells/Lymphocytes in Blood`) because `ly-` explicitly denotes lymphocytes, with the high-count legacy `3016228` (`CD19 cells/cells in Blood`) noted as an alternative.\n    - COVID-19 (`-inabcv19`, `-paksucv19`, `-poccv19`, `-rajcv19`, `np-pikcv19`, `rajcv19`), Jo-1 (`-jo-1`, `jo-1`, `jo-1-ib`), PM-Scl (`-pmscl10`, `-pmscl75`, `pm-sc1100`, `pm-sc175`, `pm-scl100`, `pm-scl75`, `s-pm-scl`, `s-pm100-o`), and Salmonella Widal O-titers (`s-o4.5.12`, `s-w-o6.7`, `s-w-o9.12`).\n- **Unmapped (7 rows):**\n  - `12510` (768, 769), `jäku` (782), and `p-nkäs10` (794): opaque local numeric/abbreviated codes with no `LongName` or analyte metadata.\n  - `jak1` (779): no `JAK1` concept in the candidate list (only `JAK2`/`JAK3`).\n  - `s-kid10` (800) and `s-liv2x10` (801): general kidney/liver tissue autoantibody screens lacking matching general candidates (only specific antigens like LKM or liver cytosol were returned).\n- **Candidate gaps & metadata issues:**\n  - `Sodium [Moles/volume] in Serum or Plasma --pre dialysis` was missing for `p-naed.` (792), forcing fallback to plain `Sodium [Moles/volume] in Serum or Plasma` (`3019550`).\n  - Plain `PM-SCL-100 Ab [Presence] in Serum` and `PM-SCL-75 Ab [Presence] in Serum` without `IgG`/method qualifiers were missing.\n  - `jo-1` (780) carried an erroneous `analyte_meaning` (`Fonokardiografia, suppea`) from a code collision, which was correctly overridden by the test name and `POS/NEG` values."
+}

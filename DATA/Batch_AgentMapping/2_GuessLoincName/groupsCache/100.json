@@ -1,0 +1,57 @@
+{
+  "rows": [
+    {
+      "row_id": 4531,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4532,
+      "loinc_name_guess": "Addendum Note"
+    },
+    {
+      "row_id": 4533,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4534,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4535,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4536,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4537,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4538,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4539,
+      "loinc_name_guess": "Addendum Note"
+    },
+    {
+      "row_id": 4540,
+      "loinc_name_guess": "Addendum Note"
+    },
+    {
+      "row_id": 4541,
+      "loinc_name_guess": "Addendum Note"
+    },
+    {
+      "row_id": 4542,
+      "loinc_name_guess": "Cytology study"
+    },
+    {
+      "row_id": 4543,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Tissue by Histology"
+    }
+  ],
+  "reflection": "This group consists entirely of Finnish `lisä-` ('additional' / 'supplementary') local codes, most of which are administrative, workflow, or placeholder codes (`-lisäma1`, `lisäpyyntö` = add-on request, `lisätutkim` = additional study, `lisävast` / `lisävast2` / `lisävast3` = additional result, `lisäv2`) with 100% missing numeric values and no `LongName` or `analyte_meaning`. The `Pt-` and `Ts-` codes (`pt-lisälau`, `pt-lisäla2`, `pt-lisäla3`, `pt-lisäsyt`, `ts-lisähis`) clearly come from pathology/cytology/histology workflows, evidenced by the high proportion of `AA` (critically abnormal) flags in `test_outcome`. Numbered local variants (`lisäla2`, `lisäla3`, `lisävast2`, `lisävast3`) are merely duplicate slots for multi-part addenda or results and cannot be distinguished in LOINC. Having a flag or sample of free-text result headers (when `value_missing_p` is 100% and `pos_neg_p` is empty) would clarify whether `lisätutkim` or `lisävast` ever carry a specific clinical domain or are purely administrative placeholders, and whether `pt-lisälau` is specifically a pathology addendum versus a general clinical/lab addendum."
+}

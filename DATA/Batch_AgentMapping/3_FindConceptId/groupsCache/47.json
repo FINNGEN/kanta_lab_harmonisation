@@ -1,0 +1,440 @@
+{
+  "rows": [
+    {
+      "row_id": 2134,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs pvk (perusverenkuva) ; in Blood bcs b- prefix ; by Automated count bcs no methodless CBC panel - Blood candidate is available while (pi) likely denotes rapid or emergency testing",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The method Automated count is not stated in the code and (pi) may indicate point-of-care or capillary testing; plain CBC panel - Blood (without method) is absent from the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 2135,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate panel covers both CBC (pvk) and Eosinophils (+eo) together; mapping to CBC panel alone would silently drop Eosinophils, and mapping to a full differential panel would add unrequested leukocyte classes.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2136,
+      "omop_concept_id": "40760140",
+      "omop_concept_name": "CBC W Auto Differential panel - Blood",
+      "reasoning": "CBC W Auto Differential panel bcs pvk+kd (perusverenkuva + koneellinen diffi) ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2137,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate panel covers CBC (pvk) together with Neutrophils (+ne); mapping to CBC panel alone would drop Neutrophils, and a full differential panel would add unrequested cell types.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2138,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate panel covers CBC (pvk) together with Neutrophils and Reticulocytes (+ner).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2139,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate panel covers CBC (pvk) together with Neutrophils (+neut); mapping to CBC panel alone would drop Neutrophils.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2140,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate panel covers CBC with Platelets (pvk+t) together with Eosinophils (+e).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2141,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate panel covers CBC with Platelets (pvk+t) together with Neutrophils (+n).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2142,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate panel covers CBC with Platelets (pvk+t) together with Neutrophils (+ne).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2143,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate panel covers CBC with Platelets (pvk+t) together with Reticulocytes (+r).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2144,
+      "omop_concept_id": "40760140",
+      "omop_concept_name": "CBC W Auto Differential panel - Blood",
+      "reasoning": "CBC W Auto Differential panel bcs pvk+tk likely represents perusverenkuva + trombosyytit + koneellinen diffi (truncated tkd) ; in Blood bcs b- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870592",
+          "reason": "If tk does not specifically specify automated differential, method-unspecified differential panel could apply."
+        },
+        {
+          "omop_concept_id": "40761511",
+          "reason": "If tk only stands for trombosyytit and a local qualifier rather than differential, plain CBC panel would apply."
+        }
+      ]
+    },
+    {
+      "row_id": 2145,
+      "omop_concept_id": "3013869",
+      "omop_concept_name": "Basophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Basophils/Leukocytes bcs ,baso and percentage values 0.1-0.9 with ref 0-1 ; [%] bcs UNIT % ; in Blood bcs b- prefix ; by Automated count bcs kd (koneellinen diffi) in pvk+tkd",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2146,
+      "omop_concept_id": "3013429",
+      "omop_concept_name": "Basophils [#/volume] in Blood by Automated count",
+      "reasoning": "Basophils bcs ,baso ; [#/volume] bcs UNIT e9/l and values 0.01-0.06 with ref 0-0.09 ; in Blood bcs b- prefix ; by Automated count bcs kd (koneellinen diffi) in pvk+tkd",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2147,
+      "omop_concept_id": "3010457",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Eosinophils/Leukocytes bcs ,eo and percentage values 0.3-5.7 with ref 1-6 ; [%] bcs UNIT % ; in Blood bcs b- prefix ; by Automated count bcs kd (koneellinen diffi) in pvk+tkd",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2148,
+      "omop_concept_id": "3028615",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood by Automated count",
+      "reasoning": "Eosinophils bcs ,eo ; [#/volume] bcs UNIT e9/l and values 0.02-0.39 with ref 0.01-0.4 ; in Blood bcs b- prefix ; by Automated count bcs kd (koneellinen diffi) in pvk+tkd",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2149,
+      "omop_concept_id": "3026361",
+      "omop_concept_name": "Erythrocytes [#/volume] in Blood",
+      "reasoning": "Erythrocytes bcs ,eryt ; [#/volume] bcs UNIT e12/l and values 3.7-5.1 with ref 3.9-5.7 ; in Blood bcs b- prefix ; no method bcs kd in pvk+tkd refers to the leukocyte differential rather than red cell count",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020416",
+          "reason": "Since the whole b-pvk+tkd panel is run on an automated hematology analyzer, automated count may be intended."
+        }
+      ]
+    },
+    {
+      "row_id": 2150,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs ,hb ; [Mass/volume] bcs UNIT g/l and values 110-152 with ref 117-167 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2151,
+      "omop_concept_id": "3023314",
+      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by Automated count",
+      "reasoning": "Hematocrit bcs ,hkr ; [Volume Fraction] bcs UNIT ratio and values 0.34-0.445 with ref 0.35-0.5 ; of Blood bcs b- prefix ; by Automated count bcs no methodless Hematocrit candidate is available and b-pvk+tkd is an automated analyzer panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009542",
+          "reason": "Hematocrit on automated analyzers is often calculated from RBC and MCV, and this concept has higher record_count."
+        },
+        {
+          "omop_concept_id": "42869588",
+          "reason": "Pure volume fraction matches the unscaled ratio unit 0.34-0.445 directly, though it has no target_unit and very few records."
+        }
+      ]
+    },
+    {
+      "row_id": 2152,
+      "omop_concept_id": "42869452",
+      "omop_concept_name": "Immature granulocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "Immature granulocytes/Leukocytes bcs ,ig and percentage values 0-0.7 ; [%] bcs UNIT % ; in Blood bcs b- prefix ; by Automated count bcs kd (koneellinen diffi) in pvk+tkd",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2153,
+      "omop_concept_id": "3041084",
+      "omop_concept_name": "Immature granulocytes [#/volume] in Blood by Automated count",
+      "reasoning": "Immature granulocytes bcs ,ig ; [#/volume] bcs UNIT e9/l and values 0-0.06 ; in Blood bcs b- prefix ; by Automated count bcs kd (koneellinen diffi) in pvk+tkd",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2154,
+      "omop_concept_id": "3037511",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "Lymphocytes/Leukocytes bcs ,lymph and percentage values 14.6-42.6 with ref 18-52 ; [%] bcs UNIT % ; in Blood bcs b- prefix ; by Automated count bcs kd (koneellinen diffi) in pvk+tkd",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2155,
+      "omop_concept_id": "3004327",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood by Automated count",
+      "reasoning": "Lymphocytes bcs ,lymph ; [#/volume] bcs UNIT e9/l and values 1.07-3.02 with ref 1.2-3.5 ; in Blood bcs b- prefix ; by Automated count bcs kd (koneellinen diffi) in pvk+tkd",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2156,
+      "omop_concept_id": "3035941",
+      "omop_concept_name": "MCH [Entitic mass]",
+      "reasoning": "MCH bcs ,mch ; [Entitic mass] bcs UNIT pg and values 27-32 with ref 27-33 ; no method bcs kd in pvk+tkd refers to the differential rather than MCH",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3012030",
+          "reason": "Since b-pvk+tkd is measured on an automated analyzer, by Automated count may be intended."
+        }
+      ]
+    },
+    {
+      "row_id": 2157,
+      "omop_concept_id": "3003338",
+      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
+      "reasoning": "MCHC bcs ,mchc ; [Entitic Mass/volume] bcs UNIT g/l and values 317-349 with ref 320-355 ; in Red Blood Cells bcs MCHC is an erythrocyte property (b- prefix denotes blood sample) ; no method bcs kd refers to the differential",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009744",
+          "reason": "Since b-pvk+tkd is measured on an automated analyzer, by Automated count may be intended."
+        }
+      ]
+    },
+    {
+      "row_id": 2158,
+      "omop_concept_id": "3024731",
+      "omop_concept_name": "MCV [Entitic mean volume] in Red Blood Cells",
+      "reasoning": "MCV bcs ,mcv ; [Entitic mean volume] bcs UNIT fl and values 84-96 with ref 82-98 ; in Red Blood Cells bcs MCV is an erythrocyte property (b- prefix denotes blood sample) ; no method bcs kd refers to the differential",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023599",
+          "reason": "Since b-pvk+tkd is measured on an automated analyzer, by Automated count may be intended."
+        }
+      ]
+    },
+    {
+      "row_id": 2159,
+      "omop_concept_id": "3011948",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "Monocytes/Leukocytes bcs ,mono and percentage values 6.4-13.1 with ref 4-12 ; [%] bcs UNIT % ; in Blood bcs b- prefix ; by Automated count bcs kd (koneellinen diffi) in pvk+tkd",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2160,
+      "omop_concept_id": "3033575",
+      "omop_concept_name": "Monocytes [#/volume] in Blood by Automated count",
+      "reasoning": "Monocytes bcs ,mono ; [#/volume] bcs UNIT e9/l and values 0.41-1.03 with ref 0.2-0.8 ; in Blood bcs b- prefix ; by Automated count bcs kd (koneellinen diffi) in pvk+tkd",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2161,
+      "omop_concept_id": "3008342",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Neutrophils/Leukocytes bcs ,neut and percentage values 43.3-74.3 with ref 35-72 ; [%] bcs UNIT % ; in Blood bcs b- prefix ; by Automated count bcs kd (koneellinen diffi) in pvk+tkd",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2162,
+      "omop_concept_id": "3013650",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood by Automated count",
+      "reasoning": "Neutrophils bcs ,neut ; [#/volume] bcs UNIT e9/l and values 2.18-7.36 with ref 1.6-6.3 ; in Blood bcs b- prefix ; by Automated count bcs kd (koneellinen diffi) in pvk+tkd",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2163,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs ,rdw and percentage values 12.5-16.5 with ref 0-15 ; [%] bcs UNIT % ; in Red Blood Cells bcs RDW is an erythrocyte property (b- prefix denotes blood sample) ; no method bcs kd refers to the differential",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019897",
+          "reason": "Since b-pvk+tkd is measured on an automated analyzer, by Automated count may be intended."
+        }
+      ]
+    },
+    {
+      "row_id": 2164,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs ,trom (trombosyytit) ; [#/volume] bcs UNIT e9/l and values 164-371 with ref 150-360 ; in Blood bcs b- prefix ; no method bcs t in tkd only specifies platelets while kd refers to the differential",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024929",
+          "reason": "Platelets in b-pvk+tkd are counted on an automated analyzer and this concept has higher record_count."
+        }
+      ]
+    },
+    {
+      "row_id": 2165,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs pvk (perusverenkuva, with -päi indicating emergency/stat order) ; in Blood bcs b- prefix ; by Automated count bcs no methodless CBC panel - Blood candidate is available",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Automated count method is not explicitly stated in the code; plain CBC panel - Blood is absent from the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 2166,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs pvk-t (perusverenkuva + trombosyytit, standard CBC with platelets) ; in Blood bcs b- prefix ; by Automated count bcs no methodless CBC panel - Blood candidate is available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Automated count method is not stated in the code; plain CBC panel - Blood is absent from the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 2167,
+      "omop_concept_id": "40760140",
+      "omop_concept_name": "CBC W Auto Differential panel - Blood",
+      "reasoning": "CBC W Auto Differential panel bcs pvk-tkd (perusverenkuva + trombosyytit + koneellinen diffi) ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2168,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs pvkt (perusverenkuva + trombosyytit, standard CBC with platelets) ; in Blood bcs b- prefix ; by Automated count bcs no methodless CBC panel - Blood candidate is available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Automated count method is not stated in the code; plain CBC panel - Blood is absent from the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 2169,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate panel covers CBC with Platelets (pvkt) together with Reticulocytes (+re).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2170,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate panel covers CBC W Auto Differential (pvktkd) together with Reticulocytes (r).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2171,
+      "omop_concept_id": "40760892",
+      "omop_concept_name": "CBC W Ordered Manual Differential panel - Blood",
+      "reasoning": "CBC W Ordered Manual Differential panel bcs pvktmd (perusverenkuva + trombosyytit + manuaalinen diffi) is an ordered panel code ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4261983",
+          "reason": "SNOMED concept does not distinguish ordered vs reflex manual differential, if the trailing l alters that."
+        },
+        {
+          "omop_concept_id": "40760141",
+          "reason": "If the trailing l indicates a reflex/laboratory-initiated manual differential rather than directly ordered."
+        }
+      ]
+    },
+    {
+      "row_id": 2172,
+      "omop_concept_id": "40760892",
+      "omop_concept_name": "CBC W Ordered Manual Differential panel - Blood",
+      "reasoning": "CBC W Ordered Manual Differential panel bcs pvktmd (perusverenkuva + trombosyytit + manuaalinen diffi) is an ordered panel code ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4261983",
+          "reason": "SNOMED concept does not distinguish ordered vs reflex manual differential."
+        },
+        {
+          "omop_concept_id": "40760141",
+          "reason": "If the trailing p indicates a reflex manual differential rather than directly ordered."
+        }
+      ]
+    },
+    {
+      "row_id": 2173,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate panel covers CBC with Platelets (pvkt) together with Neutrophils and Eosinophils (nee).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2174,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs pvkt (perusverenkuva + trombosyytit, with trailing p likely denoting päivystys/stat or local variant) ; in Blood bcs b- prefix ; by Automated count bcs no methodless CBC panel - Blood candidate is available",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Trailing p is ambiguous and automated count method is not stated; plain CBC panel - Blood is absent from the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 2175,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate panel covers CBC W Differential (tvk, täydellinen verenkuva) together with Reticulocytes (+r).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2176,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate panel covers CBC (pvk) together with Neutrophils (+neut); mapping to CBC panel alone would drop Neutrophils.",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 47, all 20 individual analyte rows (`2145`–`2164`, components reported under `b-pvk+tkd,...`) mapped cleanly using their units, decile distributions, and reference ranges; `kd` (*koneellinen diffi*) justified `by Automated count` for the leukocyte differential components, while methodless concepts were preferred for the red cell and platelet parameters (`eryt`, `mch`, `mchc`, `mcv`, `rdw`, `trom`). Two candidate-list gaps affected the panel rows: first, plain `CBC panel - Blood` (LOINC 58410-2, without `by Automated count`) and methodless `Hematocrit [Volume Fraction] of Blood` were missing from the candidate table, forcing reliance on `by Automated count` for `b-pvk(pi)`, `b-pvk-päi`, `b-pvk-t`, `b-pvkt`, `b-pvktp`, and `b-pvk+tkd,hkr`. Second, 13 Finnish composite panel codes combining CBC with specific subsets (`+eo`, `+ne`, `+neut`, `+t+e`, `+t+n`, `+t+ne`, `nee`) or with reticulocytes (`+r`, `+re`, `+ner`, `kdr`, `tvk+r`) had to be left unmapped because no candidate panels cover those analyte combinations—the earlier pass's guesses (`CBC and Neutrophils panel - Blood`, `CBC and Reticulocytes panel - Blood`, etc.) did not retrieve matching OMOP concepts."
+}

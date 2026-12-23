@@ -1,0 +1,453 @@
+{
+  "rows": [
+    {
+      "row_id": 4737,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes bcs mono in -mono ; /Leukocytes (%) bcs unit ratio and deciles 0.069-0.139 represent 6.9%-13.9% of leukocytes ; in Blood bcs no specimen stated in -mono and values match blood monocyte fraction",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix in -mono; Blood is inferred from typical monocyte fraction values 0.069-0.139"
+        }
+      ]
+    },
+    {
+      "row_id": 4738,
+      "omop_concept_id": "3022764",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Peritoneal fluid",
+      "reasoning": "Mononuclear cells bcs mononuk in as-mononuk ; /Leukocytes (%) bcs UNIT % and deciles 21-93 ; in Peritoneal fluid bcs as- (ascitic fluid) prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4739,
+      "omop_concept_id": "3022764",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Peritoneal fluid",
+      "reasoning": "Mononuclear cells bcs mononuk in as-mononuk ; /Leukocytes (%) bcs standard body fluid differential reporting when unit/values are missing ; in Peritoneal fluid bcs as- (ascitic fluid) prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031467",
+          "reason": "No unit or values in row; could be absolute count [#/volume] if not reported as percentage"
+        }
+      ]
+    },
+    {
+      "row_id": 4740,
+      "omop_concept_id": "3001604",
+      "omop_concept_name": "Monocytes [#/volume] in Blood",
+      "reasoning": "Monocytes bcs mon in b-mon ; [#/volume] bcs UNIT e9/l and deciles 0.37-0.91 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4741,
+      "omop_concept_id": "3001604",
+      "omop_concept_name": "Monocytes [#/volume] in Blood",
+      "reasoning": "Monocytes bcs mon in b-mon,tmd ; [#/volume] bcs UNIT e3/ul (= 10*9/L) and deciles 0.2-0.7 ; in Blood bcs b- prefix ; local suffix ,tmd has no matching qualifier",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The local suffix ,tmd in b-mon,tmd is unrecognized and could indicate a specific instrument or method"
+        }
+      ]
+    },
+    {
+      "row_id": 4742,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes bcs mono in b-mono ; /Leukocytes (%) bcs UNIT %, deciles 6-14, and ref [1,11] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4743,
+      "omop_concept_id": "3001604",
+      "omop_concept_name": "Monocytes [#/volume] in Blood",
+      "reasoning": "Monocytes bcs mono in b-mono ; [#/volume] bcs UNIT e9/l, deciles 0.33-0.94, and ref [0.2,0.8] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4744,
+      "omop_concept_id": "3001604",
+      "omop_concept_name": "Monocytes [#/volume] in Blood",
+      "reasoning": "Monocytes bcs mono in b-mono ; [#/volume] bcs reference_ranges AF[0.1,1] AM[0.16,1] match 10*9/L ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4745,
+      "omop_concept_id": "40761896",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Peritoneal dialysis fluid",
+      "reasoning": "Mononuclear cells bcs ly+mono (lymphocytes + monocytes) in di-ly+mono ; /Leukocytes (%) bcs standard fluid differential reporting (no unit or values) ; in Peritoneal dialysis fluid bcs di- (dialysis fluid) where cell differentials are typically PD effluent and no general Dialysis fluid mononuclear concept exists in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033861",
+          "reason": "Broader Body fluid concept if di- is not strictly peritoneal dialysis fluid"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or values in row, and candidates lack Mononuclear cells/Leukocytes in Dialysis fluid"
+        }
+      ]
+    },
+    {
+      "row_id": 4746,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes bcs lmono (likely typo for mono) in l-lmono ; /Leukocytes (%) bcs UNIT %, deciles 5.8-10.6, and ref [2,9] ; in Blood bcs l- (leukocyte differential) prefix and blood ref range",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Extra l in lmono could be a typo for mono or a local prefix/variant"
+        }
+      ]
+    },
+    {
+      "row_id": 4747,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes bcs mon in l-mon ; /Leukocytes (%) bcs UNIT %, deciles 5.8-13, and ref [1,11] ; in Blood bcs l- (leukocyte differential) prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4748,
+      "omop_concept_id": "3001604",
+      "omop_concept_name": "Monocytes [#/volume] in Blood",
+      "reasoning": "Monocytes bcs mon in l-mon ; [#/volume] bcs UNIT e9/l, deciles 0.4-1, and ref [0.2,0.8] ; in Blood bcs l- (leukocyte) prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4749,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes bcs mono in l-mono ; /Leukocytes (%) bcs UNIT %, deciles 4-14, and ref [3,11] ; in Blood bcs l- (leukocyte differential) prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4750,
+      "omop_concept_id": "3001604",
+      "omop_concept_name": "Monocytes [#/volume] in Blood",
+      "reasoning": "Monocytes bcs mono in l-mono ; [#/volume] bcs UNIT e9/l, deciles 0.38-1.07, and ref [0.2,0.8] ; in Blood bcs l- (leukocyte) prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4751,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes bcs mono in l-mono ; /Leukocytes (%) bcs reference_ranges AF[2,11] AM[2,11] match percentage ; in Blood bcs l- (leukocyte differential) prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4752,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Component mono+muu means Monocytes + other cells (e.g. mid-range cells), and no candidate concept covers Monocytes+Other cells or mid-range cells in Blood",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4753,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes bcs mono in l-mono-hy ; /Leukocytes (%) bcs UNIT % and deciles 3-8 ; in Blood bcs l- (leukocyte differential) prefix ; local suffix -hy has no matching qualifier",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Local suffix -hy in l-mono-hy is not explained by the available candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 4754,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes bcs mono in l-mono-kd ; /Leukocytes (%) bcs UNIT % and ref AM[1,8] ; in Blood bcs l- (leukocyte differential) prefix ; local suffix -kd has no matching qualifier",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Local suffix -kd in l-mono-kd is not explained by the available candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 4755,
+      "omop_concept_id": "3022407",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood by Manual count",
+      "reasoning": "Monocytes bcs mono in l-mono-m ; /Leukocytes (%) bcs UNIT % and deciles 1-12 ; in Blood bcs l- (leukocyte differential) prefix ; by Manual count bcs -m suffix (mikroskopointi in hematology, overriding misdecoded Supine suffix_meaning) and lower manual monocyte deciles (median 5%)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4756,
+      "omop_concept_id": "3022407",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood by Manual count",
+      "reasoning": "Monocytes bcs monos in l-monos-m ; /Leukocytes (%) bcs UNIT %, deciles 1.5-14, and ref [4,12] ; in Blood bcs l- (leukocyte differential) prefix ; by Manual count bcs -m suffix (mikroskopointi in Kuntaliitto L-Monos-m, overriding misdecoded Supine suffix_meaning) and manual median 6%",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4757,
+      "omop_concept_id": "3022407",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood by Manual count",
+      "reasoning": "Monocytes bcs monos in l-monos-m ; /Leukocytes (%) bcs deciles 1-15 and ref [4,12] ; in Blood bcs l- (leukocyte differential) prefix ; by Manual count bcs -m suffix (mikroskopointi in L-Monos-m, overriding misdecoded Supine suffix_meaning) and manual median 5%",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4758,
+      "omop_concept_id": "21493350",
+      "omop_concept_name": "Listeria monocytogenes DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection",
+      "reasoning": "Listeria monocytogenes DNA bcs limonho (Listeria monocytogenes) in li-limonho ; [Presence] bcs -o qualitative suffix and pos_neg_p NEG 94% ; in Cerebral spinal fluid bcs li- prefix ; by NAA with non-probe detection bcs nh (nucleic acid) in code and higher record_count (14,420 vs 0) when probe vs non-probe is unstated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988744",
+          "reason": "Probe detection PCR is equally consistent with li-limonho since probe vs non-probe is not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 4759,
+      "omop_concept_id": "21493350",
+      "omop_concept_name": "Listeria monocytogenes DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection",
+      "reasoning": "Listeria monocytogenes DNA bcs lmonnho (Listeria monocytogenes) in li-lmonnho ; [Presence] bcs -o qualitative suffix and 100% missing numeric values ; in Cerebral spinal fluid bcs li- prefix ; by NAA with non-probe detection bcs nh (nucleic acid) in code and higher record_count (14,420 vs 0) when probe vs non-probe is unstated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988744",
+          "reason": "Probe detection PCR is equally consistent with li-lmonnho since probe vs non-probe is not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 4760,
+      "omop_concept_id": "3033306",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Cerebral spinal fluid",
+      "reasoning": "Mononuclear cells bcs mononuk in li-mononuk ; /Leukocytes (%) bcs UNIT %, deciles 19-100, and ref [94,100] ; in Cerebral spinal fluid bcs li- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4761,
+      "omop_concept_id": "3033306",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Cerebral spinal fluid",
+      "reasoning": "Mononuclear cells bcs mononuk in li-mononuk ; /Leukocytes (%) bcs reference_ranges AF[94,100] AM[94,100] ; in Cerebral spinal fluid bcs li- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4762,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes bcs mon ; /Leukocytes (%) bcs UNIT % and deciles 3.7-6.9 ; in Blood bcs no specimen stated in mon and values fit blood monocyte percentage",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix in mon; Blood is inferred from typical monocyte percentage values"
+        }
+      ]
+    },
+    {
+      "row_id": 4763,
+      "omop_concept_id": "3001604",
+      "omop_concept_name": "Monocytes [#/volume] in Blood",
+      "reasoning": "Monocytes bcs mon ; [#/volume] bcs UNIT e9/l and deciles 0.2-0.5 ; in Blood bcs no specimen stated in mon and values fit blood monocyte count",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix in mon; Blood is inferred from typical monocyte count values"
+        }
+      ]
+    },
+    {
+      "row_id": 4764,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes bcs mono ; /Leukocytes (%) bcs UNIT %, deciles 5.9-14, and ref [1,11] ; in Blood bcs no specimen stated in mono, inferred from blood ref range [1,11]",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix in mono; Blood is inferred from values and reference range [1,11]"
+        }
+      ]
+    },
+    {
+      "row_id": 4765,
+      "omop_concept_id": "3001604",
+      "omop_concept_name": "Monocytes [#/volume] in Blood",
+      "reasoning": "Monocytes bcs mono ; [#/volume] bcs UNIT e9/l, deciles 0.38-1, and ref [0.2,0.8] ; in Blood bcs no specimen stated in mono, inferred from blood ref range [0.2,0.8]",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix in mono; Blood is inferred from values and reference range [0.2,0.8]"
+        }
+      ]
+    },
+    {
+      "row_id": 4766,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes bcs mono ; /Leukocytes (%) bcs standard blood differential reporting and slightly higher record_count when unit/values are missing ; in Blood bcs no specimen stated in mono",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001604",
+          "reason": "No unit or values in row; bare mono could equally be absolute monocyte count [#/volume] in Blood"
+        }
+      ]
+    },
+    {
+      "row_id": 4767,
+      "omop_concept_id": "3033861",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Body fluid",
+      "reasoning": "Mononuclear cells bcs mononuk ; /Leukocytes (%) bcs UNIT osuus (fraction) and deciles 0.18-0.97 representing 18%-97% ; in Body fluid bcs no specimen stated in mononuk and values fit body fluid mononuclear fraction",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specific fluid specimen stated in mononuk"
+        }
+      ]
+    },
+    {
+      "row_id": 4768,
+      "omop_concept_id": "40761896",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Peritoneal dialysis fluid",
+      "reasoning": "Mononuclear cells bcs mononuk in pd-mononuk ; /Leukocytes (%) bcs UNIT % ; in Peritoneal dialysis fluid bcs pd- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4769,
+      "omop_concept_id": "40761896",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Peritoneal dialysis fluid",
+      "reasoning": "Mononuclear cells bcs mononuk in pd-mononuk ; /Leukocytes (%) bcs standard PD fluid differential reporting when unit/values are missing ; in Peritoneal dialysis fluid bcs pd- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "44786796",
+          "reason": "No unit or values in row; could be [#/volume] if reported as absolute count"
+        }
+      ]
+    },
+    {
+      "row_id": 4770,
+      "omop_concept_id": "3034459",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Pleural fluid",
+      "reasoning": "Mononuclear cells bcs ly+mono (lymphocytes + monocytes) in pf-ly+mono ; /Leukocytes (%) bcs UNIT % and deciles 27.7-97.7 ; in Pleural fluid bcs pf- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4771,
+      "omop_concept_id": "3034459",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Pleural fluid",
+      "reasoning": "Mononuclear cells bcs mononuk in pf-mononuk ; /Leukocytes (%) bcs UNIT % and deciles 23-98 ; in Pleural fluid bcs pf- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4772,
+      "omop_concept_id": "3034459",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Pleural fluid",
+      "reasoning": "Mononuclear cells bcs mononuk in pf-mononuk ; /Leukocytes (%) bcs standard pleural fluid differential reporting when unit/values are missing ; in Pleural fluid bcs pf- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or values in row to confirm percentage vs absolute count"
+        }
+      ]
+    },
+    {
+      "row_id": 4773,
+      "omop_concept_id": "3012215",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Synovial fluid",
+      "reasoning": "Mononuclear cells bcs ly+mono (lymphocytes + monocytes) in sy-ly+mono ; /Leukocytes (%) bcs UNIT % and deciles 6.8-91.3 ; in Synovial fluid bcs sy- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4774,
+      "omop_concept_id": "3012215",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Synovial fluid",
+      "reasoning": "Mononuclear cells bcs ly+mono in sy-ly+mono ; /Leukocytes (%) bcs standard synovial fluid differential reporting when unit/values are missing ; in Synovial fluid bcs sy- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000541",
+          "reason": "No unit or values in row; could be [#/volume] if reported as absolute count"
+        }
+      ]
+    },
+    {
+      "row_id": 4775,
+      "omop_concept_id": "3012215",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Synovial fluid",
+      "reasoning": "Mononuclear cells bcs monon in sy-monon ; /Leukocytes (%) bcs UNIT % and deciles 5-92 ; in Synovial fluid bcs sy- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4776,
+      "omop_concept_id": "3012215",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Synovial fluid",
+      "reasoning": "Mononuclear cells bcs mononuk in sy-mononuk ; /Leukocytes (%) bcs UNIT % and deciles 6-89 ; in Synovial fluid bcs sy- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4777,
+      "omop_concept_id": "3012215",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Synovial fluid",
+      "reasoning": "Mononuclear cells bcs mononuk in sy-mononuk ; /Leukocytes (%) bcs UNIT osuus (fraction 0.06-0.86, equivalent to 6%-86%) without inventing Manual count ; in Synovial fluid bcs sy- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055312",
+          "reason": "Matches Pure number fraction (osuus) directly, but adds unstated Manual count and has 0 record_count"
+        }
+      ]
+    },
+    {
+      "row_id": 4778,
+      "omop_concept_id": "3012215",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Synovial fluid",
+      "reasoning": "Mononuclear cells bcs mononuk in sy-mononuk ; /Leukocytes (%) bcs deciles [0.18, 0.38, 0.75, 4, 11, 18, 27, 50, 66] showing percentage/fraction of leukocytes ; in Synovial fluid bcs sy- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4779,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes bcs mono in xxmono ; /Leukocytes (%) bcs UNIT %, deciles 6-11, and ref [1,11] ; in Blood bcs xx is a placeholder prefix and values/ref [1,11] match blood monocytes",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Prefix xx- does not state a specimen; Blood is inferred from values and reference range"
+        }
+      ]
+    }
+  ],
+  "reflection": "Mapped 42 of 43 rows in group 105 covering blood monocytes (`B-Mon`, `B-Mono`, `L-Mon`, `L-Mono`, `Mono`), manual blood monocytes (`L-Mono-m`, `L-Monos-m`), body-fluid mononuclear cells (`As-Mononuk`, `Li-Mononuk`, `Pd-Mononuk`, `Pf-Ly+Mono`, `Pf-Mononuk`, `Sy-Ly+Mono`, `Sy-Mononuk`, `Di-Ly+Mono`, `Mononuk`), and CSF *Listeria monocytogenes* DNA (`Li-LiMoNhO`, `Li-LMonNhO`). Left `4752` (`l-mono+muu`, Monocytes + other cells) unmapped because no candidate covers `+Other cells` or mid-range cells in blood. Notable candidate gaps and data issues: (1) `4745` (`di-ly+mono`) lacked a `Mononuclear cells/Leukocytes in Dialysis fluid` concept, so it was mapped with low certainty to `Peritoneal dialysis fluid` (`40761896`); (2) the Kuntaliitto suffix decoder misread `-m` on `l-mono-m` and `l-monos-m` (`4755`-`4757`) as `Supine (lying down)`, whereas in hematology (`L-Monos-m`) `-m` denotes *mikroskopointi* (manual count), which is also confirmed by the lower median deciles (5%-6% vs 9% automated); (3) `4758`-`4759` (`li-limonho`/`li-lmonnho`) do not distinguish probe vs non-probe NAA detection, forcing a tie-break on `record_count` (`21493350` over `1988744`)."
+}

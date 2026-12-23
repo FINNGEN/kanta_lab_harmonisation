@@ -1,0 +1,65 @@
+{
+  "rows": [
+    {
+      "row_id": 7226,
+      "loinc_name_guess": "Human papilloma virus high risk DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7227,
+      "loinc_name_guess": "Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7228,
+      "loinc_name_guess": "Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7229,
+      "loinc_name_guess": "Human papilloma virus DNA [Presence] in Mouth by NAA with probe detection"
+    },
+    {
+      "row_id": 7230,
+      "loinc_name_guess": "Human papilloma virus 16 DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7231,
+      "loinc_name_guess": "Human papilloma virus 18 DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7232,
+      "loinc_name_guess": "BK virus and JC virus DNA panel - Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7233,
+      "loinc_name_guess": "Human papilloma virus high risk DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7234,
+      "loinc_name_guess": "Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7235,
+      "loinc_name_guess": "Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7236,
+      "loinc_name_guess": "Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7237,
+      "loinc_name_guess": "Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7238,
+      "loinc_name_guess": "Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7239,
+      "loinc_name_guess": "Human papilloma virus high risk DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7240,
+      "loinc_name_guess": "Cervical cytology and Human papilloma virus high risk DNA panel - Cervix"
+    }
+  ],
+  "reflection": "Most rows in this group are qualitative HPV nucleic acid tests with no specimen prefix (leading hyphen or omitted prefix), so they map naturally to `in Specimen` unless a site is explicitly appended (`suu` = Mouth in row 7229) or implied by gynecologic screening (`pt-papahpv` in row 7240). One ambiguity is whether local `-hpvnho` / `papilloomavirus, nukleiinihappo (kval)` codes represent generic HPV or high-risk HPV screening in practice, since LOINC distinguishes `Human papilloma virus DNA` from `Human papilloma virus high risk DNA` and `Probe with signal amplification` from `NAA with probe detection`. Another gotcha is row 7232 (`-polyomavirus(jcv,bkv),nukleiinihaponos.(pcr)kvant.`): it names both JCV and BKV and states `kvant.`, but has `value_missing_p` = 100 and no unit, making it ambiguous between a duplex panel order and a combined viral load result without seeing the reported sub-components or units."
+}

@@ -1,0 +1,187 @@
+{
+  "rows": [
+    {
+      "row_id": 3297,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-vasp denotes the platelet reactivity index by VASP phosphorylation in % (value_deciles 16 to 75); no candidate represents VASP platelet reactivity index (candidates only include a VASP gene variant and unrelated platelet aggregation or PDW concepts)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3298,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs vrab = blood group antibodies and -ne likely denotes a screening subcode such as maternity clinic (neuvola) ; [Presence] bcs qualitative blood group antibody test with no numeric values ; in Serum or Plasma bcs LOINC models blood group antibody testing in serum or plasma (b- indicates whole blood drawn and no plain in Blood candidate exists)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036472",
+          "reason": "Could be antibody identification if -ne denotes an identification subcode rather than a screen"
+        },
+        {
+          "omop_concept_id": "3964735",
+          "reason": "Could be newborn antibody screen if -ne stands for newborn rather than neuvola or negative"
+        }
+      ]
+    },
+    {
+      "row_id": 3299,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs vrab = blood group antibodies and tnä likely denotes a verification sample (tarkistusnäyte) ; [Presence] bcs qualitative blood group antibody test with no numeric values ; in Serum or Plasma bcs LOINC models blood group antibody testing in serum or plasma (b- indicates whole blood drawn and no plain in Blood candidate exists)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036472",
+          "reason": "Could be antibody identification if tnä stands for tunnistusnäyte (identification sample)"
+        }
+      ]
+    },
+    {
+      "row_id": 3300,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs vrab = blood group antibodies with unclear tsp qualifier ; [Presence] bcs qualitative blood group antibody test with no numeric values ; in Serum or Plasma bcs LOINC models blood group antibody testing in serum or plasma (b- indicates whole blood drawn and no plain in Blood candidate exists)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036472",
+          "reason": "Could be antibody identification if tsp denotes tunnistus (identification) + sp"
+        }
+      ]
+    },
+    {
+      "row_id": 3301,
+      "omop_concept_id": "3036472",
+      "omop_concept_name": "Blood group antibodies identified in Serum or Plasma",
+      "reasoning": "Blood group antibodies identified bcs vrab = blood group antibodies and tu = tunnistus (identification), supported by test_outcome N[64];A[64] ; in Serum or Plasma bcs LOINC models blood group antibody identification in serum or plasma (b- indicates whole blood drawn and no plain in Blood candidate exists)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001079",
+          "reason": "Could be a screen if local usage differs from standard Finnish VRAbTu = identification"
+        }
+      ]
+    },
+    {
+      "row_id": 3302,
+      "omop_concept_id": "3036472",
+      "omop_concept_name": "Blood group antibodies identified in Serum or Plasma",
+      "reasoning": "Blood group antibodies identified bcs vrab = blood group antibodies and tu = tunnistus (identification) with local suffix 4 ; in Serum or Plasma bcs LOINC models blood group antibody identification in serum or plasma (b- indicates whole blood drawn and no plain in Blood candidate exists)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029549",
+          "reason": "Local suffix 4 could denote a specific subtest such as titration"
+        }
+      ]
+    },
+    {
+      "row_id": 3303,
+      "omop_concept_id": "3036472",
+      "omop_concept_name": "Blood group antibodies identified in Serum or Plasma",
+      "reasoning": "Blood group antibodies identified bcs vrab = blood group antibodies and tu = tunnistus (identification) with local suffix 5 ; in Serum or Plasma bcs LOINC models blood group antibody identification in serum or plasma (b- indicates whole blood drawn and no plain in Blood candidate exists)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001079",
+          "reason": "test_outcome shows only N[656] with no abnormal flags, which could indicate a screening subcode"
+        }
+      ]
+    },
+    {
+      "row_id": 3304,
+      "omop_concept_id": "3036472",
+      "omop_concept_name": "Blood group antibodies identified in Serum or Plasma",
+      "reasoning": "Blood group antibodies identified bcs vrab = blood group antibodies and tu = tunnistus (identification) with local suffix a ; in Serum or Plasma bcs LOINC models blood group antibody identification in serum or plasma (b- indicates whole blood drawn and no plain in Blood candidate exists)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unclear suffix a could denote autocontrol or another sub-component rather than full antibody identification"
+        }
+      ]
+    },
+    {
+      "row_id": 3305,
+      "omop_concept_id": "3036472",
+      "omop_concept_name": "Blood group antibodies identified in Serum or Plasma",
+      "reasoning": "Blood group antibodies identified bcs vrab = blood group antibodies and tu = tunnistus (identification) with local suffix s ; in Serum or Plasma bcs LOINC models blood group antibody identification in serum or plasma (b- indicates whole blood drawn and no plain in Blood candidate exists)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001079",
+          "reason": "Suffix s could indicate seulonta (screen) rather than an identification subcode"
+        }
+      ]
+    },
+    {
+      "row_id": 3306,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs vrab = blood group antibodies and -0 represents -O qualitative screen ; [Presence] bcs -0 suffix, pos_neg_p POS 5%, NEG 91%, and test_outcome N[848];A[8] ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3307,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs vrab = blood group antibodies with ne likely denoting maternity (neuvola) screening ; [Presence] bcs pos_neg_p NEG 94% ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The ne suffix is an unconfirmed local qualifier"
+        }
+      ]
+    },
+    {
+      "row_id": 3308,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs vrab = blood group antibodies and o = -O qualitative screen ; [Presence] bcs o suffix and pos_neg_p NEG 92% ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3309,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs vrab = blood group antibodies and o = -O qualitative screen (sp = local/SPR qualifier) ; [Presence] bcs o suffix, pos_neg_p POS 7%, NEG 93%, and test_outcome N[553] ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3310,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-vartspq (Patient prefix) is too abbreviated to identify without LongName or other evidence, and the candidate table has no patient-level physiological or questionnaire concepts",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3311,
+      "omop_concept_id": "3036472",
+      "omop_concept_name": "Blood group antibodies identified in Serum or Plasma",
+      "reasoning": "Blood group antibodies identified bcs vrab = blood group antibodies and tu = tunnistus (identification) ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3312,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs bak = bakteeri (bacteria) ; in Urine bcs u- prefix (Urine) ; by Culture bcs not explicitly stated in code, inferred from Finnish urine varabak (reserve sample for urine bacterial culture)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "vara = reserve sample, so this may be an administrative specimen-reservation order rather than a performed bacterial culture result"
+        }
+      ]
+    }
+  ],
+  "reflection": "Most rows in group 74 (13 of 16) are Finnish blood group antibody (`vrab`) codes. The plasma screen variants (`p-vrab-0`, `p-vrabo`, `p-vrabosp`, `p-vrabne`) mapped cleanly to `3001079` (`Blood group antibody screen [Presence] in Serum or Plasma`), supported by `pos_neg_p` (`NEG 91-94%`). The blood-prefixed codes (`b-vrab*`) reflect EDTA whole blood drawn for plasma/serum blood-bank testing; LOINC models these tests `in Serum or Plasma` (`3001079` and `3036472`), and no plain `in Blood` candidates exist, though the earlier pass guessed `in Blood` for them. Several `b-vrab*` subcodes (`-ne`, `tnä`, `tsp`, `tu4`, `tu5`, `tua`, `tus`) lack `LongName` entries and had to be mapped with `low` certainty. Row `3297` (`b-vasp`) could not be mapped because the candidate pool lacked a VASP platelet reactivity index concept (returning only a VASP gene variant and unrelated platelet concepts), and row `3310` (`pt-vartspq`) was unidentifiable without a `LongName`. Row `3312` (`u-varabak`) was mapped to `3026008` with `low` certainty because `vara` denotes a reserve urine sample for bacterial culture."
+}

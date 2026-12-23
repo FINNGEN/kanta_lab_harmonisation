@@ -72,16 +72,20 @@ How to work:
    commit. If `DATA/` has uncommitted changes, ask the user to commit them and wait.
 2. **Select** the errors to work on: from the dashboard, a `*.validation.md`, `mapping_status` /
    `harmonisation_values_status` of the step 4 and 5 tables, or the user (the `next-errors` skill).
-3. **Suggest** fixes (the `fix-errors` skill): it evaluates the error type, gathers the evidence, tests each
-   scenario in its own git worktree (`.worktrees/S1`, `S2`, ...) with the pair as accepted, evaluates the real
-   effects against `HEAD`, side effects included, and presents ranked suggestions in a fixed case report.
+3. **Fix** (the `fix-errors` skill): given the pairs and optional hints, it iterates: reads their status,
+   fetches only the evidence that helps (repo and batch mapping first, then the web and Hecate), tests each
+   scenario in its own git worktree (`.worktrees/S1`, `S2`, ...) with the pairs as accepted, evaluates the real
+   effects against `HEAD`, side effects included, and repeats (at most `fix_errors.max_rounds` rounds) until each
+   pair is `MAPPED` or `UNDECIDED` with its options, then gives one case report.
    Every `concept_id` it gives a pair, `ignore_undecided` it sets and warning `ignore` = `TRUE` it sets is
    listed under "Decisions for you".
-4. **Accept or reject** (the `accept-fix` skill, only when the user picks): copies the chosen scenario to the
-   main tree, reruns, checks the result is the one reviewed, and removes the worktrees.
-5. **Commit** when the user asks (the `commit` skill): the case report becomes the body of the commit, and the
-   commit is logged against each changed pair in `DATA/6_TrackChanges/TestCodeUnitChanges.tsv` (the Change Log
-   of the dashboard).
+4. **Accept or reject** (the `accept-fix` skill, only when the user picks a scenario): merges the chosen scenario
+   into the main tree, reruns, checks the result is the one reviewed and each pair is `MAPPED` or `UNDECIDED`,
+   **commits** it (the case report is the body of the commit; picking the scenario is the user's request to
+   commit), logs the commit against each changed pair in `DATA/6_TrackChanges/TestCodeUnitChanges.tsv` with the
+   `correction_source` (asked from the user), `correction_reason`, its confidence and the number of iterations (shown in the Mapping Notes hover of the
+   dashboard), and removes the worktrees.
+5. **Commit** anything else when the user asks (the `commit` skill).
 
 The skills `next-errors`, `fix-errors` and `accept-fix` (`.claude/skills/`) hold the full procedure.
 
@@ -93,6 +97,7 @@ this mode: report it to the user.
 **NEVER COMMIT UNLESS THE USER SAYS SO.** Leave every change in the working tree, so the user can review
 the diff of what the agent did before it is committed. Finishing a task, or a step running without errors,
 is not a request to commit.
+The one exception is the `accept-fix` skill: when the user picks a scenario ("accept S2"), that is the request to merge it and commit it.
 
 When the user asks to commit, use the `commit` skill (`.claude/skills/commit/SKILL.md`): it groups the
 changes by area (Infra, SCRIPTS, Docs, DATA), writes the messages, and logs the commits that change pairs in

@@ -1,0 +1,332 @@
+{
+  "rows": [
+    {
+      "row_id": 5661,
+      "omop_concept_id": "3046572",
+      "omop_concept_name": "Appearance of Specimen",
+      "reasoning": "Appearance bcs unäkö (ulkonäkö) in TEST_NAME ; of Specimen bcs empty specimen prefix before leading hyphen in -unäkö-n",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014429",
+          "reason": "The -unäkö-n naming pattern mirrors body fluid appearance codes (as-unäkö-n, li-unäkö-n, pf-unäkö-n, sy-unäkö-n), so this may represent an unspecified body fluid."
+        }
+      ]
+    },
+    {
+      "row_id": 5662,
+      "omop_concept_id": "3029473",
+      "omop_concept_name": "pH of Arterial blood adjusted to patient's actual temperature",
+      "reasoning": "pH bcs happamuusaste (acidity) and values 7.32-7.49 ; of Arterial blood bcs prefix ab- ; adjusted to patient's actual temperature bcs lämpötilakorjattu",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5663,
+      "omop_concept_id": "3022803",
+      "omop_concept_name": "Oxygen [Partial pressure] adjusted to patient's actual temperature in Arterial blood",
+      "reasoning": "Oxygen bcs happi ; [Partial pressure] bcs osapaine, unit kpa, and values 7.4-14.4 ; adjusted to patient's actual temperature bcs lämpötilakorjattu ; in Arterial blood bcs prefix ab-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5664,
+      "omop_concept_id": "3045156",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Arterial blood",
+      "reasoning": "Carbon dioxide bcs hiilidioksidi ; [Partial pressure] bcs osapaine, unit kpa, and values 3.73-6.65 ; adjusted to patient's actual temperature bcs lämpötilakorjattu ; in Arterial blood bcs prefix ab-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5665,
+      "omop_concept_id": "21490587",
+      "omop_concept_name": "Arterial blood temperature",
+      "reasoning": "temperature bcs lämpö, unit °c, and values 36.8-37.7 ; Arterial blood bcs prefix ab-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020891",
+          "reason": "In blood gas analyzers, aB-Lämpö often records the patient's body temperature entered for gas temperature correction (note values clustered at 37 °C)."
+        }
+      ]
+    },
+    {
+      "row_id": 5666,
+      "omop_concept_id": "21490587",
+      "omop_concept_name": "Arterial blood temperature",
+      "reasoning": "temperature bcs lämpöti (lämpötila), unit °c, and values 36.4-37.4 ; Arterial blood bcs prefix ab-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020891",
+          "reason": "In blood gas analyzers, aB-Lämpöti often records the patient's body temperature entered for gas temperature correction."
+        }
+      ]
+    },
+    {
+      "row_id": 5667,
+      "omop_concept_id": "3006511",
+      "omop_concept_name": "Appearance of Amniotic fluid",
+      "reasoning": "Appearance bcs unäkö (ulkonäkö) and test_outcome N[52] ; of Amniotic fluid bcs prefix am-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5668,
+      "omop_concept_id": "3015421",
+      "omop_concept_name": "Appearance of Peritoneal fluid",
+      "reasoning": "Appearance bcs unäkö (ulkonäkö) ; of Peritoneal fluid bcs prefix as- (ascitic/peritoneal fluid)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5669,
+      "omop_concept_id": "3015421",
+      "omop_concept_name": "Appearance of Peritoneal fluid",
+      "reasoning": "Appearance bcs unäkö and LongName As-Ulkonäkö (kval) with suffix -o and test_outcome N[626] ; of Peritoneal fluid bcs prefix as- (ascitic fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5670,
+      "omop_concept_id": "3034157",
+      "omop_concept_name": "Drugs identified in Blood by Screen method Nominal",
+      "reasoning": "Drugs identified bcs lääk-hu (lääke- ja huumausaineet) and test_outcome N[72] ; in Blood bcs prefix b- ; by Screen method Nominal bcs closest non-panel blood drug screen candidate",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "43533384",
+          "reason": "If b-lääk-hu is used as a screening order bundle rather than a single nominal result, the panel concept could fit, though N[72] suggests a single reported result."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "A generic 'Drugs of abuse [Presence] in Blood' concept is missing from the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 5671,
+      "omop_concept_id": "40760944",
+      "omop_concept_name": "Appearance of Dialysis fluid",
+      "reasoning": "Appearance bcs unäkö, analyte_meaning Ulkonäkö (kval), and suffix -o ; of Dialysis fluid bcs prefix di-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5672,
+      "omop_concept_id": "3023410",
+      "omop_concept_name": "Appearance of Cerebral spinal fluid",
+      "reasoning": "Appearance bcs unäkö (ulkonäkö) ; of Cerebral spinal fluid bcs prefix li-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5673,
+      "omop_concept_id": "3023410",
+      "omop_concept_name": "Appearance of Cerebral spinal fluid",
+      "reasoning": "Appearance bcs unäkö (ulkonäkö) and test_outcome N[2436] ; of Cerebral spinal fluid bcs prefix li-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5674,
+      "omop_concept_id": "3023410",
+      "omop_concept_name": "Appearance of Cerebral spinal fluid",
+      "reasoning": "Appearance bcs unäkö, LongName Li-Ulkonäkö (kval), suffix -o, and test_outcome N[2294] ; of Cerebral spinal fluid bcs prefix li-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5675,
+      "omop_concept_id": "3033870",
+      "omop_concept_name": "Appearance of Spun Cerebral spinal fluid",
+      "reasoning": "Appearance bcs unäkö ; of Spun bcs suffix -s (supernatantti/sentrifugoitu, as opposed to -n natiivi) ; Cerebral spinal fluid bcs prefix li-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023410",
+          "reason": "If the local suffix -s does not indicate centrifuged supernatant (the suffix table decoded it as stimulated), the plain CSF appearance concept would fit."
+        }
+      ]
+    },
+    {
+      "row_id": 5676,
+      "omop_concept_id": "3020891",
+      "omop_concept_name": "Body temperature",
+      "reasoning": "Body temperature bcs lämpöt. (lämpötila), unit °c, and values 37",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5677,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "lääkmää (lääkemäärä) with unit mg/24h and values 150-700 represents a daily medication dose; no candidate has the right analyte and property (40768505 is [Mass/volume] rather than [Mass/time], and 1092036 specifies total daily effective dose)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5678,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "lääkmää (lääkemäärä) represents a medication dose/amount; no candidate matches a generic medication dose (40768505 is [Mass/volume] concentration of dose, and 1092036 adds total daily effective)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5679,
+      "omop_concept_id": "3041209",
+      "omop_concept_name": "Appearance of Peritoneal dialysis fluid",
+      "reasoning": "Appearance bcs unäkö, analyte_meaning Ulkonäkö (kval), and suffix -o ; of Peritoneal dialysis fluid bcs prefix pd-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5680,
+      "omop_concept_id": "3014891",
+      "omop_concept_name": "Appearance of Pleural fluid",
+      "reasoning": "Appearance bcs unäkö (ulkonäkö) ; of Pleural fluid bcs prefix pf-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5681,
+      "omop_concept_id": "3014891",
+      "omop_concept_name": "Appearance of Pleural fluid",
+      "reasoning": "Appearance bcs unäkö, LongName Pf-Ulkonäkö (kval), suffix -o, and test_outcome N[1675] ; of Pleural fluid bcs prefix pf-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5682,
+      "omop_concept_id": "3020891",
+      "omop_concept_name": "Body temperature",
+      "reasoning": "Body temperature bcs poikkeavalämpötila (deviant/abnormal body temperature entered for analyzer), unit °c, and values 37",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5683,
+      "omop_concept_id": "3020891",
+      "omop_concept_name": "Body temperature",
+      "reasoning": "Body temperature bcs potilaanlämpötila (patient's temperature), unit °c, and values 37",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5684,
+      "omop_concept_id": "3020891",
+      "omop_concept_name": "Body temperature",
+      "reasoning": "Body temperature bcs potilaanlämpötila (patient's temperature) ; no unit or values present",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5685,
+      "omop_concept_id": "3020891",
+      "omop_concept_name": "Body temperature",
+      "reasoning": "Body temperature bcs prefix pt- (Patient) and lämpöt (lämpötila), unit °c, and values 36.3-37.7",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5686,
+      "omop_concept_id": "3020891",
+      "omop_concept_name": "Body temperature",
+      "reasoning": "Body temperature bcs prefix pt- (Patient), lämpöt (lämpötila), and Celsius-range values 36.3-37.2",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5687,
+      "omop_concept_id": "3020891",
+      "omop_concept_name": "Body temperature",
+      "reasoning": "Body temperature bcs prefix pt- (Patient) and lämpötila, unit °c, and values 36.8-37",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5688,
+      "omop_concept_id": "4237318",
+      "omop_concept_name": "Vision screening",
+      "reasoning": "Vision bcs näkö ; screening bcs truncated -s (seulonta) and prefix pt- (Patient)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5689,
+      "omop_concept_id": "3024263",
+      "omop_concept_name": "Appearance of Synovial fluid",
+      "reasoning": "Appearance bcs ulkonäkö(kval) and test_outcome N[6] ; of Synovial fluid bcs prefix sy-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5690,
+      "omop_concept_id": "3024263",
+      "omop_concept_name": "Appearance of Synovial fluid",
+      "reasoning": "Appearance bcs unäkö, suffix -0 (typo for -o qualitative), and test_outcome N[24] ; of Synovial fluid bcs prefix sy-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5691,
+      "omop_concept_id": "3024263",
+      "omop_concept_name": "Appearance of Synovial fluid",
+      "reasoning": "Appearance bcs unäkö and test_outcome N[26] ; of Synovial fluid bcs prefix sy-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5692,
+      "omop_concept_id": "3024263",
+      "omop_concept_name": "Appearance of Synovial fluid",
+      "reasoning": "Appearance bcs unäkö, LongName Sy-Ulkonäkö (kval), suffix -o, and test_outcome N[2719] ; of Synovial fluid bcs prefix sy-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5693,
+      "omop_concept_id": "40761781",
+      "omop_concept_name": "Temperature of Urine",
+      "reasoning": "Temperature bcs lämpötila (and 92.2% numeric values implied by value_missing_p 7.8) ; of Urine bcs prefix u- (urine drug screen huum-10 specimen temperature check)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5694,
+      "omop_concept_id": "3007876",
+      "omop_concept_name": "Appearance of Urine",
+      "reasoning": "Appearance bcs unäkö, LongName U -Ulkonäkö (kval), suffix -o, and test_outcome N[23] ; of Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5695,
+      "omop_concept_id": "3046572",
+      "omop_concept_name": "Appearance of Specimen",
+      "reasoning": "Appearance bcs ulkonäkö ; of Specimen bcs no specimen stated in TEST_NAME",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014429",
+          "reason": "If ulkonäkö is only used for body fluid samples in this source system, Appearance of Body fluid could fit."
+        }
+      ]
+    },
+    {
+      "row_id": 5696,
+      "omop_concept_id": "21490769",
+      "omop_concept_name": "Venous blood temperature",
+      "reasoning": "temperature bcs lämpöti (lämpötila), unit °c, and values 37 ; Venous blood bcs prefix vb-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020891",
+          "reason": "In blood gas analyzers, vB-Lämpöti often records the patient's body temperature entered for gas temperature correction (values are all 37 °C)."
+        }
+      ]
+    }
+  ],
+  "reflection": "### Group 124 Summary\n\n- **Mapped (34/36 rows):** Most rows belong to three clear clusters: body/blood/urine temperatures (`3020891`, `21490587`, `21490769`, `40761781`), temperature-adjusted arterial blood gases (`3029473`, `3022803`, `3045156`), and fluid/specimen appearances (`am-`, `as-`, `di-`, `li-`, `pd-`, `pf-`, `sy-`, `u-`, and generic `ulkonäkö`). One vision screening code (`pt-näkös`) mapped to SNOMED `4237318`.\n- **Unmapped (2/36 rows):** `5677` (`lääkmää`, `mg/24h`) and `5678` (`lääkmää`) could not be mapped because no candidate represents a generic medication dose or daily dose (`[Mass/time]`): `40768505` is `Medication [Mass/volume] Dose` (wrong property) and `1092036` is `Medication total daily effective dose [Dosage] Medication` (over-qualified).\n- **Candidate gaps & ambiguities:**\n  - For `5670` (`b-lääk-hu`), the earlier guess (`Drugs of abuse [Presence] in Blood`) was not in the candidate pool, forcing a low-certainty choice of `3034157` (`Drugs identified in Blood by Screen method Nominal`).\n  - For `5675` (`li-unäkö-s`), the suffix parser misread `-s` as `Stimulation, stimulated`, whereas in CSF appearance diagnostics `-s` contrasts with `-n` (`natiivi`) and likely denotes supernatant/centrifuged CSF (`3033870` `Appearance of Spun Cerebral spinal fluid`).\n  - `ab-lämpö`/`ab-lämpöti` (`5665`, `5666`) and `vb-lämpöti` (`5696`) sit between literal blood-specimen temperature concepts (`21490587`, `21490769`) and `Body temperature` (`3020891`), as analyzers often store patient body temperature under these codes."
+}

@@ -1,0 +1,157 @@
+{
+  "rows": [
+    {
+      "row_id": 4361,
+      "loinc_name_guess": "Influenza virus A Ag [Presence] in Specimen by Rapid immunoassay"
+    },
+    {
+      "row_id": 4362,
+      "loinc_name_guess": "Influenza virus B Ag [Presence] in Specimen by Rapid immunoassay"
+    },
+    {
+      "row_id": 4363,
+      "loinc_name_guess": "INR in Capillary blood by Coagulation assay"
+    },
+    {
+      "row_id": 4364,
+      "loinc_name_guess": "INR in Blood by Coagulation assay"
+    },
+    {
+      "row_id": 4365,
+      "loinc_name_guess": "Respiratory syncytial virus Ag [Presence] in Specimen by Rapid immunoassay"
+    },
+    {
+      "row_id": 4366,
+      "loinc_name_guess": "INR in Blood by Coagulation assay"
+    },
+    {
+      "row_id": 4367,
+      "loinc_name_guess": "INR in Blood by Coagulation assay"
+    },
+    {
+      "row_id": 4368,
+      "loinc_name_guess": "INR in Blood by Coagulation assay"
+    },
+    {
+      "row_id": 4369,
+      "loinc_name_guess": "INR in Blood by Coagulation assay"
+    },
+    {
+      "row_id": 4370,
+      "loinc_name_guess": "INR in Blood by Coagulation assay"
+    },
+    {
+      "row_id": 4371,
+      "loinc_name_guess": "INR in Capillary blood by Coagulation assay"
+    },
+    {
+      "row_id": 4372,
+      "loinc_name_guess": "INR in Capillary blood by Coagulation assay"
+    },
+    {
+      "row_id": 4373,
+      "loinc_name_guess": "INR in Capillary blood by Coagulation assay"
+    },
+    {
+      "row_id": 4374,
+      "loinc_name_guess": "INR in Capillary blood by Coagulation assay"
+    },
+    {
+      "row_id": 4375,
+      "loinc_name_guess": "INR in Capillary blood by Coagulation assay"
+    },
+    {
+      "row_id": 4376,
+      "loinc_name_guess": "INR in Capillary blood by Coagulation assay"
+    },
+    {
+      "row_id": 4377,
+      "loinc_name_guess": "INR in Capillary blood by Coagulation assay"
+    },
+    {
+      "row_id": 4378,
+      "loinc_name_guess": "INR in Blood by Coagulation assay"
+    },
+    {
+      "row_id": 4379,
+      "loinc_name_guess": "INR in Blood by Coagulation assay"
+    },
+    {
+      "row_id": 4380,
+      "loinc_name_guess": "INR in Blood by Coagulation assay"
+    },
+    {
+      "row_id": 4381,
+      "loinc_name_guess": "INR in Blood by Coagulation assay"
+    },
+    {
+      "row_id": 4382,
+      "loinc_name_guess": "INR in Blood by Coagulation assay"
+    },
+    {
+      "row_id": 4383,
+      "loinc_name_guess": "Fibrin D-dimer [Mass/volume] in Platelet poor plasma"
+    },
+    {
+      "row_id": 4384,
+      "loinc_name_guess": "INR and Time in therapeutic range panel - Platelet poor plasma"
+    },
+    {
+      "row_id": 4385,
+      "loinc_name_guess": "INR in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 4386,
+      "loinc_name_guess": "INR in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 4387,
+      "loinc_name_guess": "INR in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 4388,
+      "loinc_name_guess": "INR in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 4389,
+      "loinc_name_guess": "INR in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 4390,
+      "loinc_name_guess": "INR in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 4391,
+      "loinc_name_guess": "INR in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 4392,
+      "loinc_name_guess": "INR in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 4393,
+      "loinc_name_guess": "INR in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 4394,
+      "loinc_name_guess": "INR and Time in therapeutic range panel - Platelet poor plasma"
+    },
+    {
+      "row_id": 4395,
+      "loinc_name_guess": "INR in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 4396,
+      "loinc_name_guess": "INR in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 4397,
+      "loinc_name_guess": "INR in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 4398,
+      "loinc_name_guess": "Troponin T.cardiac [Mass/volume] in Serum or Plasma"
+    }
+  ],
+  "reflection": "This group is dominated by local point-of-care and lab INR variants (`b-inr-*`, `cb-inr-*`, `p-inr-*`, `-inrc-vt`, `-inrs-vt`), alongside a few non-INR codes pulled in by string similarity (`p-fiddosoitus`, `p-tnt-poc`, and three respiratory rapid antigen codes). Key gotchas: (1) `p-inr-pika` (row 4390) carries `%` as its unit, which contradicts its deciles `[1.9..3.5]`—clearly INR values mislabeled with `%` (likely confused with prothrombin time % / Owren P&P). (2) Many POC INR codes carry `p-` (`p-inr-pika`, `p-inr-poc`) even though POC meters often sample capillary/whole blood, creating ambiguity between `Platelet poor plasma`, `Blood`, and `Capillary blood`. (3) `-ircagvt` (row 4365) appears alongside `-inaagvt` and `-inbagvt` with almost identical record/subject counts (300/214 vs 297/213), pointing to a 3rd respiratory rapid antigen (RSV or SARS-CoV-2), though its exact abbreviation and missing `pos_neg_p` make the pathogen ambiguous. (4) `p-inr+ttr` and `p-inr-ttr` both have 100% missing numeric values, leaving ambiguity as to whether they are panel orders or text-formatted Time in Therapeutic Range reports. Adding sample text snippets for qualitative/100%-missing rows and keeping the original source system or local long name when `LongName` is empty would resolve `-ircagvt` and `p-inr-ttr` cleanly."
+}

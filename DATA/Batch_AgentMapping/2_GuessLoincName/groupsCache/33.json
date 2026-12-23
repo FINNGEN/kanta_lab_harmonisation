@@ -1,0 +1,125 @@
+{
+  "rows": [
+    {
+      "row_id": 1528,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1529,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1530,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1531,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1532,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 1533,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 1534,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 1535,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 1536,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1537,
+      "loinc_name_guess": "INR in Capillary blood by Coagulation assay"
+    },
+    {
+      "row_id": 1538,
+      "loinc_name_guess": "Bicarbonate [Moles/volume] in Capillary blood"
+    },
+    {
+      "row_id": 1539,
+      "loinc_name_guess": "Carbon dioxide [Partial pressure] in Capillary blood"
+    },
+    {
+      "row_id": 1540,
+      "loinc_name_guess": "Oxygen [Partial pressure] in Capillary blood"
+    },
+    {
+      "row_id": 1541,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1542,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1543,
+      "loinc_name_guess": "C reactive protein and Hemoglobin panel - Blood"
+    },
+    {
+      "row_id": 1544,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1545,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1546,
+      "loinc_name_guess": "Creatinine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1547,
+      "loinc_name_guess": "Creatinine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1548,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1549,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1550,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1551,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1552,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1553,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1554,
+      "loinc_name_guess": "Creatinine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1555,
+      "loinc_name_guess": "Troponin.cardiac [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1556,
+      "loinc_name_guess": "Urea [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1557,
+      "loinc_name_guess": "Carbon dioxide [Partial pressure] in Venous blood"
+    }
+  ],
+  "reflection": "This group consists entirely of point-of-care (`pika`/`pik`) codes, where none of the national lookup columns (`LongName`, `analyte_meaning`) were populated and `prefix_meaning` failed to decode unhyphenated capillary/venous blood prefixes (`cbhco3pika`, `cbpco2pika`, `cbpo2pika`, `vbpco2pika`) as well as leading-hyphen artifacts (`-crp-pika`, `-crppika`). A notable data pattern is that several CRP codes split into two rows: one with `mg/l` and numeric deciles, and one with missing unit/values but high `BELOW` percentages (55-96%) representing results below the POC assay floor (e.g., `<5` or `<8 mg/l`). Key ambiguities include: `tropopika` (row 1555), where `BELOW 73%` confirms a quantitative assay with a detection limit rather than qualitative presence, but the code does not distinguish Troponin T from Troponin I; `crphbpika` (row 1543), which has 100% missing values and likely represents the combined QuikRead CRP+Hb POC bundle; and `ca-ionpika` (row 1536), which could be measured in whole blood or serum/plasma."
+}
