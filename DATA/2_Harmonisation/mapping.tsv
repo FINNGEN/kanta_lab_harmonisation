@@ -1298,7 +1298,6 @@ p-ps	%	3036669			87	medium	Protein S bcs ps in p-ps and P -Proteiini S ; actual/
 pf-eryt	e6/l	3028308			267	high	Erythrocytes bcs eryt in TEST_NAME and LongName ; [#/volume] bcs UNIT e6/l and value_deciles 300-109000 ; in Pleural fluid bcs prefix pf-	
 inrvieri	inr	3032080			113	medium	INR bcs inr in inrvieri ; dimensionless ratio bcs inr unit and deciles 1.8-3.3 ; in Blood bcs no specimen stated in inrvieri, standard POC INR specimen ; by Coagulation assay bcs standard LOINC method for INR	3042605 INR in Platelet poor plasma or blood by Coagulation assay: Platelet poor plasma or blood fits when specimen is unstated in inrvieri
 p-lh/fsh		3045209			114	high	Lutropin/Follitropin bcs lh/fsh in p-lh/fsh ; [Ratio] bcs slash ratio in code and deciles 0.5-2.8 ; in Serum or Plasma bcs prefix p- (Plasma)	
-p-uraat	mmol/l	3026493			59	high	Urate bcs LongName 'P -Uraatti' and 'uraat' ; [Moles/volume] bcs value_deciles [244..503] and reference_ranges AF[155,400] AM[230,480] show umol/l (UNIT 'mmol/l' at 1% share is a unit typo) ; in Serum or Plasma bcs 'p-'	doubt: UNIT is 'mmol/l' (1% share) whereas values [244..503] and reference ranges [155,400]/[230,480] are umol/l, property [Moles/volume] is unaffected
 s-trypt	ug/l	3019420			81	high	Tryptase bcs s-trypt ; [Mass/volume] bcs UNIT ug/l, values [2.7..44.4], and ref [,13.5] ; in Serum or Plasma bcs s- prefix	
 s-tryptaasi	ug/l	3019420			81	high	Tryptase bcs s-tryptaasi ; [Mass/volume] bcs UNIT ug/l, values [3..21.2], and ref [,11] ; in Serum or Plasma bcs s- prefix	
 ab-o2hb	%	3014007			38	high	Oxyhemoglobin/Hemoglobin.total bcs o2hb in TEST_NAME ; [Pure mass fraction] bcs UNIT is % and values are 88.5-96.8 with ref AM[95,100] ; in Arterial blood bcs ab- prefix	
@@ -3186,7 +3185,6 @@ s-ttgaba(celikey)jas-iga	titre	40758059
 fs-reumafaktori,määritys(kvant)	iu/ml	3021614						
 s-etosux	umol/l	3012787						
 s-aldos-m	pmol/l	3004280						
-s-uraat	mmol/l	3026493						
 as-trigly	mmol/l	40769427						
 s-testo	nmol	0						
 s-meoh	mmol/l	3008402						

@@ -16594,7 +16594,7 @@ MAPPED	p-tyroksiini,vapaa(ko)				3008486		14920-3	Thyroxine (T4) free [Moles/vol
 MAPPED	p-tyroksiini,vapaa(pi)	pmol/l	pmol/l		3008486		14920-3	Thyroxine (T4) free [Moles/volume] in Serum or Plasma	LOINC	FALSE	Thyroxine free	Substance Concentration	40653839	LG2976-1	Thyroxine.free|Substance Concentration|Moment in time|Blood, Serum or Plasma	pmol/L	lab2clean	pmol/L	1	
 MAPPED	p-tyroksiini,vapaa(pi)				3008486		14920-3	Thyroxine (T4) free [Moles/volume] in Serum or Plasma	LOINC	FALSE	Thyroxine free	Substance Concentration	40653839	LG2976-1	Thyroxine.free|Substance Concentration|Moment in time|Blood, Serum or Plasma	pmol/L	lab2clean			
 NOT-MAPPED	p-tyroksiini,vapaa,plasmasta				0															
-MAPPED	p-uraat	mmol/l	mmol/l		3026493		14933-6	Urate [Moles/volume] in Serum or Plasma	LOINC	FALSE	Urate	Substance Concentration				umol/L	lab2clean	umol/L	1000	
+MAPPED	p-uraat	mmol/l	umol/l	deciles 244-503 and ranges AF[155,400] AM[230,480] are umol/l, as p-uraat[umol/l]	3026493		14933-6	Urate [Moles/volume] in Serum or Plasma	LOINC	FALSE	Urate	Substance Concentration				umol/L	lab2clean	umol/L	1	
 MAPPED	p-uraat	umol/l	umol/l		3026493		14933-6	Urate [Moles/volume] in Serum or Plasma	LOINC	FALSE	Urate	Substance Concentration				umol/L	lab2clean	umol/L	1	
 MAPPED	p-uraat				3026493		14933-6	Urate [Moles/volume] in Serum or Plasma	LOINC	FALSE	Urate	Substance Concentration				umol/L	lab2clean			
 NOT-MAPPED	p-uraatlä	umol/l	umol/l		0															
@@ -25267,7 +25267,7 @@ MAPPED	s-tyypin2diabetesriski	%	%		36031264		95546-8	Diabetes 8Y risk [Likelihoo
 MAPPED	s-tyypin2diabetesriskinpisteytys				36659912		94560-0	Diabetes risk [Score] Calculated	LOINC	FALSE	Diabetes risk	Score								
 MAPPED	s-ucrp	mg/l	mg/l		3010156		30522-7	C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method	LOINC	FALSE	C reactive protein	Mass Concentration				mg/L	lab2clean	mg/L	1	
 MAPPED	s-ucrp				3010156		30522-7	C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method	LOINC	FALSE	C reactive protein	Mass Concentration				mg/L	lab2clean			
-MAPPED	s-uraat	mmol/l	mmol/l		3026493		14933-6	Urate [Moles/volume] in Serum or Plasma	LOINC	FALSE	Urate	Substance Concentration				umol/L	lab2clean	umol/L	1000	
+MAPPED	s-uraat	mmol/l	umol/l	reference ranges AF[155,350] AM[230,480] are umol/l, as s-uraat[umol/l]	3026493		14933-6	Urate [Moles/volume] in Serum or Plasma	LOINC	FALSE	Urate	Substance Concentration				umol/L	lab2clean	umol/L	1	
 MAPPED	s-uraat	umol/l	umol/l		3026493		14933-6	Urate [Moles/volume] in Serum or Plasma	LOINC	FALSE	Urate	Substance Concentration				umol/L	lab2clean	umol/L	1	
 MAPPED	s-uraat				3026493		14933-6	Urate [Moles/volume] in Serum or Plasma	LOINC	FALSE	Urate	Substance Concentration				umol/L	lab2clean			
 MAPPED	s-uraatti	umol/l	umol/l		3026493		14933-6	Urate [Moles/volume] in Serum or Plasma	LOINC	FALSE	Urate	Substance Concentration				umol/L	lab2clean	umol/L	1	
