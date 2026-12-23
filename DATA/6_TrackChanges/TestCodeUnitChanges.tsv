@@ -20,6 +20,8 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -extem/a15	mm	3a98a49	Fix errors one by one	ROTEM EXTEM clot firmness at 15 min (A15); the target has no timed clot firmness concept, only MCF (3039607), a different parameter	high	1
 -extem/a5	mm	3a98a49	Fix errors one by one	ROTEM EXTEM clot firmness at 5 min (A5); the target has no timed clot firmness concept, only MCF (3039607), a different parameter	high	1
 -fibtem/mcf	mm	3a98a49	Fix errors one by one	Not mapped; ROTEM FIBTEM maximum clot firmness (dash spelling of fibtem/mcf), mapped to its Rotational TEG concept as the EXTEM siblings and heptem/ml	high	1
+-generik		d74550a	Fix errors one by one	Generic special-test order code that names no analyte; left UNDECIDED suggesting IGNORE (Non-test metadata/admin field), as paketinosa (UNDECIDED)	high	1
+-generik	form	d74550a	Fix errors one by one	Generic special-test order code that names no analyte; left UNDECIDED suggesting IGNORE (Non-test metadata/admin field), as paketinosa (UNDECIDED)	high	1
 -genläh		24e2f6a	Map NOT-MAPPED by records	Genetic test referral field, no value or flag; an ordering field, not a lab result	medium	1
 -genpyy		24e2f6a	Map NOT-MAPPED by records	Genetic test request field, no value or flag; an ordering field, not a lab result	medium	1
 -gluk-tbr	%	8455fb3	Fix errors one by one	No rule for Time Fraction in %; added the property rule % -> % x1 (target % from lab2clean)	high	1
@@ -50,6 +52,7 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -kemerik		ed1b0fb	Fix errors one by one	Catch-all order line or free-text field naming no analyte; left undecided with Suggest IGNORE (Non-test metadata/admin field) as muut[]	medium	1
 -kemerik	form	ed1b0fb	Fix errors one by one	Catch-all order line or free-text field naming no analyte; left undecided with Suggest IGNORE (Non-test metadata/admin field) as muut[]	medium	1
 -kiire		5a66ade	Map NOT-MAPPED by records	Urgency modifier of a request, not a lab result; Suggest IGNORE (Non-test metadata/admin field) as kiire[] and pt-kiire[]	high	1
+-kiiretutk		d74550a	Fix errors one by one	Urgent examination modifier (kiireellinen tutkimus), not a lab result; left UNDECIDED suggesting IGNORE, as -kiire (UNDECIDED) and kiire (IGNORE)	high	1
 -kskäynt		8d96b3e	Map NOT-MAPPED by records	Visit (käynti) code, not a lab result; Suggest IGNORE (Non-test metadata/admin field)	medium	1
 -kvriski		8455fb3				
 -lab-läh		e091071	Fix errors one by one	Laboratory referral (lähete), an ordering field; left undecided suggesting IGNORE (Non-test metadata/admin field)	high	1
@@ -77,6 +80,7 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -nt		0755520				
 -nt	mm	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to mm	high	1
 -nxp2		8361b9e	Map NOT-MAPPED by records	Anti-NXP2 of the myositis panel; the only NXP2 concept (648947) is not in the target, so it cannot be mapped yet	high	1
+-näytkäs		d74550a	Fix errors one by one	Sample handling (näytteen käsittely) code, not a lab result; left UNDECIDED suggesting IGNORE, as u-näytkäs (UNDECIDED) and s-prkäsit (IGNORE)	high	1
 -pakfin1		1a69947	Map NOT-MAPPED by records	Package-like order code (with -pakfinag3, paketinosa) not identified; no value or flag	medium	1
 -pakfinag1		99cc6fd	Fix errors one by one	One of the numbered series -pakfinag1-4 with no value, unit or flags, possibly a package; content unknown, left UNDECIDED	high	1
 -pakfinag2		99cc6fd	Fix errors one by one	One of the numbered series -pakfinag1-4 with no value, unit or flags, possibly a package; content unknown, left UNDECIDED	high	1
@@ -417,6 +421,7 @@ b-dnaex		5a66ade	Map NOT-MAPPED by records	DNA extraction from a blood sample, a
 b-dnaex	form	5a66ade	Map NOT-MAPPED by records	DNA extraction from a blood sample (unit form), not a lab result; Suggest IGNORE (Sample collection/processing code) as b-dnaex[]	high	1
 b-dnamut	form	0755520	Batch error fixing	Report, not a unit; unitFix form to no unit	medium	1
 b-dpyd-d	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
+b-edt		d74550a	Fix errors one by one	Truncated code of an EDTA blood tube, not a lab result; left UNDECIDED suggesting IGNORE, as b-edta (UNDECIDED) and näyte (IGNORE)	high	1
 b-edta		1a35f53	Map NOT-MAPPED by records	EDTA blood tube, not a lab result; Suggest IGNORE (Sample collection/processing code) as b-edtanäy[]	high	1
 b-edta-blo		5a66ade	Map NOT-MAPPED by records	EDTA blood tube, not a lab result; Suggest IGNORE (Sample collection/processing code) as b-edta[]	high	1
 b-edta-nä		e091071	Fix errors one by one	EDTA blood sample tube code, not a lab result; left undecided suggesting IGNORE (Sample collection/processing code) as b-edtanäy	high	1
@@ -837,6 +842,7 @@ erytrosyytit		81a409f	Batch error fixing	Generic name for two specimens told apa
 erytrosyytit	e12/l	81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
 erytrosyytit	e6/l	81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
 ex-bakteeri,viljely(ysköksestä,sisältäävärjäyksen)		5435611	Fix errors one by one	Sputum bacterial culture (stain included) was unmapped; mapped to the sputum culture concept as ex-bakteeri,viljelyysköksestä[]	high	1
+extra		d74550a	Fix errors one by one	Extra (reserve) sample tube, not a lab result; left UNDECIDED suggesting IGNORE, as s-extra (UNDECIDED) and näyte (IGNORE)	high	1
 f-cldivit		b53329e	Map NOT-MAPPED by records	C. difficile culture and toxin detection in stool (NEG flags); mapped to the toxin A+B concept of f-cldivtx[] and f-clditox[]	medium	1
 f-hemoglobiini,ihmisen(kvan)		0755520				
 f-hemoglobiini,ihmisen(kvant)		0755520				
@@ -985,6 +991,11 @@ hyperkolesterolemia,vuosikontrolli		212bfa6	Fix errors one by one	Hypercholester
 iga+g+m		b6b2469	Fix errors one by one	IgA+IgG+IgM panel order (no value); mapped as p-iga+g+m[]	high	1
 iga/prealb		93cd6d8	Map NOT-MAPPED by records	IgA/Prealbumin ratio (deciles 5-39, ref <50); no such ratio concept in the target	high	1
 ikär.paketti(lipa,s-gt,s-alat,fs-gluk,pvk)		0fe57f9	Fix errors one by one	Named check-up package order with no value and no matching panel in the target; left undecided, Suggest IGNORE (Bundled test package)	high	1
+ikäryhmä		d74550a	Fix errors one by one	Age group (ikäryhmä) is a patient attribute, not a lab analyte; no values; left UNDECIDED suggesting IGNORE (Patient characteristic/vital sign), as tupakka (IGNORE)	high	1
+ikäryhmä	%	d74550a	Fix errors one by one	Age group (ikäryhmä) is a patient attribute, not a lab analyte; no values; left UNDECIDED suggesting IGNORE (Patient characteristic/vital sign), as tupakka (IGNORE)	high	1
+ikäryhmä	e9/l	d74550a	Fix errors one by one	Age group (ikäryhmä) is a patient attribute, not a lab analyte; no values; left UNDECIDED suggesting IGNORE (Patient characteristic/vital sign), as tupakka (IGNORE)	high	1
+ikäryhmä	mmol/l	d74550a	Fix errors one by one	Age group (ikäryhmä) is a patient attribute, not a lab analyte; no values; left UNDECIDED suggesting IGNORE (Patient characteristic/vital sign), as tupakka (IGNORE)	high	1
+ikäryhmä	u/l	d74550a	Fix errors one by one	Age group (ikäryhmä) is a patient attribute, not a lab analyte; no values; left UNDECIDED suggesting IGNORE (Patient characteristic/vital sign), as tupakka (IGNORE)	high	1
 immi		99cc6fd	Fix errors one by one	Immunohistochemistry tier I order (immi/immii/immiii), a pathology procedure with no value; left UNDECIDED suggesting IGNORE	medium	1
 immii		99cc6fd	Fix errors one by one	Immunohistochemistry tier II order (immi/immii/immiii), a pathology procedure with no value; left UNDECIDED suggesting IGNORE	medium	1
 immiii		99cc6fd	Fix errors one by one	Immunohistochemistry tier III order (immi/immii/immiii), a pathology procedure with no value; left UNDECIDED suggesting IGNORE	medium	1
@@ -1006,6 +1017,7 @@ k2-vitamiini,menakinoni-7(mk7)osatutkimus	ug/l	b74dd17	Fix errors one by one	No 
 kardiolipiini,iggvasta-aineet,plasma	gpl	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 kardiolipiini,igmvasta-aineet,plasma	mpl	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 keliakiatutkimus,lausunto		212bfa6	Fix errors one by one	Statement on a celiac serology study; mapped to the only celiac serology interpretation concept (tTG IgA + DGP IgA/IgG, the antibodies of the Finnish celiac packages)	medium	1
+kemianerikoistutkimukset		d74550a	Fix errors one by one	Catch-all order code for special clinical chemistry tests that names no analyte; left UNDECIDED suggesting IGNORE (Non-test metadata/admin field), as paketinosa (UNDECIDED)	high	1
 keuhkoahtaumatautiriski(tupakoivilla)		bcf6a10	Map NOT-MAPPED by records	COPD risk group (smokers) of the blood-test risk report; the target has no COPD risk concept; left undecided, Suggest IGNORE as an option	high	1
 keuhkoahtaumatautiriski(tupakoivilla),vertailu		bcf6a10	Map NOT-MAPPED by records	Risk compared with people of the same age and sex; a relative risk group with no value and no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
 keuhkosyöpäriski(tupakoivilla)		bcf6a10	Map NOT-MAPPED by records	Lung cancer risk group (smokers); the target has only other named calculators (QCancer, PLCOm2012); left undecided, Suggest IGNORE as an option	high	1
@@ -1023,6 +1035,7 @@ kolesterolinjahdl-kolest.suhde		020e472	Manual mapping differences	Cholesterol t
 kolesterolinjahdl-kolesterolinsuhde		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
 kolonoskopianäyte,suolistosyöpäseulonta		564daf9	Map NOT-MAPPED by records	Name of Ts-ColSeul, histology of colorectal cancer screening colonoscopy samples; mapped as ts-colseul[] (no colon pathology report in the target)	medium	1
 kolonoskopianäytteenhistologinentutkimus		564daf9	Map NOT-MAPPED by records	Free-text spelling of kolonoskopianäytteidenhistologinentutkimus[], which is IGNORE; Suggest IGNORE (Histology/pathology procedure)	high	1
+konsulf		d74550a	Fix errors one by one	Clinical physiology consultation, not a lab result; left UNDECIDED suggesting IGNORE (Diagnostic procedure), as pt-ekgkons (IGNORE)	high	1
 konsultaatiopyyntöerikoislääkärille		f487030	Fix errors one by one	Referral, dispatch or consultation request with no value, not a lab result; left UNDECIDED, Suggest IGNORE, as lähetefysikaaliseenhoitoon[] (UNDECIDED) and pt-lisälau[] (IGNORE)	high	1
 kreatiniini		81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
 kreatiniini	mmol/l	81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
@@ -1039,6 +1052,7 @@ la-cd34	e6/kg	3006e50	Batch error fixing	Unit e6/kg had no rule for Number Conte
 laajatutkimuspaketti,mies		141db0b	Map NOT-MAPPED by records	Comprehensive male check-up package of unstated content, no value; Suggest IGNORE (Bundled test package) as tark1/tark2	medium	2
 laajatutkimuspaketti,nainen		141db0b	Map NOT-MAPPED by records	Comprehensive female check-up package of unstated content, no value; Suggest IGNORE (Bundled test package) as tark1/tark2	medium	2
 lausunto,hemostaasi-jatrombosyyttitutkimukset		212bfa6	Fix errors one by one	Specialist statement on hemostasis and platelet studies; mapped to Coagulation specialist review of results, as hyytlaus[]	high	1
+lausuntotutkimusvsvalausunto		d74550a	Fix errors one by one	Statement/billing code naming no analyte, not a lab result; left UNDECIDED suggesting IGNORE (Non-test metadata/admin field), as lisälausuntotutkimukselle (UNDECIDED)	medium	1
 li-adenabg		17329d1	Fix errors one by one	CSF adenovirus IgG and the target has no CSF adenovirus IgG concept; options drop the IgG class	medium	1
 li-bio		007eddf	Map NOT-MAPPED by records	Biobank CSF sample, not a lab result; Suggest IGNORE (Sample collection/processing code) as b-bio[]	high	1
 li-borrabg	u	81146ba	Fix errors one by one	Unit 'u' (deciles 6-2240, scale of the wme pair) had no rule; concept rule relabels it to 10*3.[arb'U]/L x1	medium	1
@@ -1093,6 +1107,7 @@ ly-tbspppd	spot/e6lymfos	85e88f1	Map NOT-MAPPED by records	PPD-stimulated gamma 
 lähetefysikaaliseenhoitoon		6a4662f	Map NOT-MAPPED by records	Referral to physical therapy, not a lab result; left UNDECIDED, Suggest IGNORE (Non-test metadata/admin field) as pt-lisälau	high	1
 lähetetyöpsykologille		f487030	Fix errors one by one	Referral, dispatch or consultation request with no value, not a lab result; left UNDECIDED, Suggest IGNORE, as lähetefysikaaliseenhoitoon[] (UNDECIDED) and pt-lisälau[] (IGNORE)	high	1
 läheteyleislääkärille		ed1b0fb	Fix errors one by one	Special agreement, referral, DNA send-out, ordering unit or analyser name, not a lab result; left undecided with Suggest IGNORE (Non-test metadata/admin field)	high	1
+lähetys		d74550a	Fix errors one by one	Dispatch/referral (lähetys) logistics field, not a lab result; left UNDECIDED suggesting IGNORE, as pt-lähetys (UNDECIDED)	high	1
 lääkmää	mg/24h	f487030	Fix errors one by one	Daily medication dose (150-700 mg/24h) given with a drug level request, not a lab result, as tupakka[u/24h] (IGNORE); left UNDECIDED, Suggest IGNORE; the target has no [Mass/time] dose concept	high	1
 marevan-hoidonseur.tatesti,hoitoyksikkötekeesormenpäänäyte		b081607				
 mbo-paketti		0fe57f9	Fix errors one by one	Metabolic syndrome test package with no stated content and no value, as mbopak-7 and fs-mbopak9; left undecided, Suggest IGNORE (Bundled test package)	high	1
@@ -1106,6 +1121,7 @@ met		99cc6fd	Fix errors one by one	Unidentified 3-letter code met with no prefix
 metabolinenikä		bcf6a10	Map NOT-MAPPED by records	Metabolic age (years) calculated from the disease risks; not a lab measurement, no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
 microsporumspp.,nho		44e4186	Map NOT-MAPPED by records	Microsporum genus PCR target; the target has no Microsporum sp DNA concept, only species concepts or Dermatophytes DNA	medium	1
 microsporumspp.,nukleiinihappo(kval)		44e4186	Map NOT-MAPPED by records	Microsporum genus PCR target; the target has no Microsporum sp DNA concept, only species concepts or Dermatophytes DNA	medium	1
+mikrobiologianerikoistutkimuk		d74550a	Fix errors one by one	Catch-all order code for special microbiology tests that names no analyte; left UNDECIDED suggesting IGNORE (Non-test metadata/admin field), as paketinosa (UNDECIDED)	high	1
 mittaustulos(mg/l)		ed1b0fb	Fix errors one by one	Generic 'measurement result' field labelled only by its unit, no analyte or specimen; left undecided with Suggest IGNORE as its sibling mittaustulos(mmol/l)[] (IGNORE)	high	1
 mittaustulos(nmol/l)		ed1b0fb	Fix errors one by one	Generic 'measurement result' field labelled only by its unit, no analyte or specimen; left undecided with Suggest IGNORE as its sibling mittaustulos(mmol/l)[] (IGNORE)	high	1
 mittaustulos(pmol/l)		ed1b0fb	Fix errors one by one	Generic 'measurement result' field labelled only by its unit, no analyte or specimen; left undecided with Suggest IGNORE as its sibling mittaustulos(mmol/l)[] (IGNORE)	high	1
@@ -1147,6 +1163,7 @@ nxp2		8361b9e	Map NOT-MAPPED by records	Anti-NXP2 of the myositis panel; the onl
 nxp2,vasta-aine		8361b9e	Map NOT-MAPPED by records	Anti-NXP2 of the myositis panel; the only NXP2 concept (648947) is not in the target, so it cannot be mapped yet	high	1
 näyt.ot-1		e091071	Fix errors one by one	Sample collection (näytteenotto) code, not a lab result; left undecided suggesting IGNORE (Sample collection/processing code)	high	1
 näytekulje		007eddf	Map NOT-MAPPED by records	Sample transport code, not a lab result; Suggest IGNORE (Sample collection/processing code) as näyt.käsit[]	high	1
+näytteenlausunto		d74550a	Fix errors one by one	Statement on a sample (näytteen lausunto), a report field, not a lab result; left UNDECIDED suggesting IGNORE, as lisälausuntotutkimukselle (UNDECIDED)	medium	1
 näytteenot		5a66ade	Map NOT-MAPPED by records	Sampling (näytteenotto), not a lab result; Suggest IGNORE (Sample collection/processing code) as näytteenotto[]	high	1
 näytteenottoislab		5a66ade	Map NOT-MAPPED by records	Sampling at ISLAB, not a lab result; Suggest IGNORE (Sample collection/processing code) as näytteenotto[]	high	1
 näytteenottomaksu		212bfa6	Fix errors one by one	Sampling fee, a billing code, not a lab result; left UNDECIDED suggesting IGNORE, as pt-näytteenottomaksu(oletus)	high	1
@@ -1165,6 +1182,7 @@ oma-glu(glukoosi)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no
 oma-hba1c	mmol	aa46947,3006e50	Batch error fixing	MEASUREMENT_UNIT 'mmol' is not the unit of the values; unitFix to mmol/mol, checked against the deciles	high	1
 oma-hba1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 oma-hct(hematokriitti)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to %, checked against the deciles	high	1
+oma-i-stat		d74550a	Fix errors one by one	Names a point-of-care analyser (i-STAT), not an analyte; no value; left UNDECIDED suggesting IGNORE (Non-test metadata/admin field)	medium	1
 oma-k+(kalium)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mmol/l, checked against the deciles	high	1
 oma-kreaepoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to umol/l, checked against the deciles	high	1
 oma-lac(laktaatti)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mmol/l, checked against the deciles	high	1
@@ -1213,6 +1231,7 @@ p-gluk-vt	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit
 p-gluk-vt-0min		befb314	Fix errors one by one	No unit given; baseline glucose deciles 4.3-5.3 are mmol/l; unit fixed to mmol/l (KS 0.4)	high	1
 p-gluk60	mmol/l	befb314				
 p-hae		63ae229	Fix errors one by one	HAE investigation code on plasma, no values; mapped like its serum sibling s-hae[] (MAPPED on 3003245); no HAE panel concept in the target	medium	1
+p-haglund		d74550a	Fix errors one by one	Code named after a surname (Haglund), serum/plasma twin with no value; not a lab result, left UNDECIDED suggesting IGNORE (Sample collection/processing code); decoding not confirmed	low	1
 p-hbcfdn		1e21d96	Map NOT-MAPPED by records	Helsinki Biobank cell-free DNA sample, not a lab result; Suggest IGNORE (Sample collection/processing code) as biopankkinäyte,veri,helsinginbiobankki[]	high	1
 p-hbcfdna		1b9718f	Fix errors one by one	No-value sample/storage/handling code, not a lab result; left UNDECIDED with Suggest IGNORE (Sample collection/processing code), following the precedents of its series	high	1
 p-hcvnh		05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
@@ -1286,6 +1305,7 @@ papilloomavirus,tyyppi16,nukleiinihappo(kval)		ed604e5	Fix errors one by one	Spe
 papilloomavirus,tyyppi18,nukleiinihappo(kval)		ed604e5	Fix errors one by one	Spelling of -papilloomavirus,tyyppi18,nukleiinihappo(kval)[]; same concept	high	1
 patologianlaskutus,päijät-häme		e091071	Fix errors one by one	Pathology billing record; left undecided suggesting IGNORE (Non-test metadata/admin field)	high	1
 patologianlisävastaus1		564daf9	Map NOT-MAPPED by records	First pathology addendum report; mapped as patologianlisävastaus[]	medium	1
+patologiannäytteenkäsittely		d74550a	Fix errors one by one	Pathology specimen handling, not a lab result; left UNDECIDED suggesting IGNORE (Histology/pathology procedure), as pt-konsulp (UNDECIDED)	high	1
 paxgene		5a66ade	Map NOT-MAPPED by records	PAXgene blood stabilisation tube, not a lab result; Suggest IGNORE (Sample collection/processing code) as b-edta[]	high	1
 perus-screen		0fe57f9	Fix errors one by one	Check-up package order with no stated content and no value, like tark1/tark2 (IGNORE); left undecided, Suggest IGNORE (Bundled test package)	high	1
 perusverenkuva,trombosyytitjaneutrofiilit,verestä		8a9105a	Map NOT-MAPPED by records	Blood count + neutrophils order; no LOINC panel for CBC plus neutrophils, mapped to the CBC panel as b-pvk+ne[] (d30854f)	medium	1
@@ -1348,6 +1368,8 @@ pt-kauvduä		a1ea974	Fix errors one by one	Imaging study (PET, angiography, caro
 pt-klr-tau		6a4662f	Map NOT-MAPPED by records	Clinical exercise test (klr series) of an undecoded variant; left UNDECIDED with the options 4065416 or Diagnostic procedure, not lab test	medium	1
 pt-klr-tjm		a1ea974	Fix errors one by one	Clinical exercise test whose variant letter m is not decoded; left UNDECIDED as pt-klr-tau, options 4065416 Exercise tolerance test or Suggest IGNORE	medium	1
 pt-kons-1		a1ea974	Fix errors one by one	Consultation or statement code with flags but no value; left UNDECIDED, Suggest IGNORE (Non-test metadata/admin field) as pt-konsul and pt-lisälau	medium	1
+pt-konsn-1		d74550a	Fix errors one by one	Statement on a clinical neurophysiology study, not a lab result; left UNDECIDED suggesting IGNORE (Diagnostic procedure), as pt-ekgkons (IGNORE)	high	1
+pt-konsnh		d74550a	Fix errors one by one	Nurse's clinical neurophysiology consultation, not a lab result; left UNDECIDED suggesting IGNORE (Diagnostic procedure), as pt-ekgkons (IGNORE)	high	1
 pt-konsul		6a4662f	Map NOT-MAPPED by records	Consultation request, not a lab result; left UNDECIDED, Suggest IGNORE (Non-test metadata/admin field), the kind of consultation is not stated	medium	1
 pt-konsulp		8d96b3e	Map NOT-MAPPED by records	Pathology consultation, not a lab result; Suggest IGNORE (Histology/pathology procedure)	high	1
 pt-krea-cl		81a409f	Batch error fixing	Clearance with no duration in the name; remapped to unspecified duration (3035532)	medium	1
@@ -1515,6 +1537,7 @@ s-glutamyylitransferaasi-desialotransferriini		85e88f1	Map NOT-MAPPED by records
 s-gt-cdt		ba4ec5c	Fix errors one by one	Not CDT %: deciles 2.6-4.8 are the combined GGT-CDT index, like gt-cdt-ind[] (UNDECIDED); the target has no GGT-CDT index concept, so the CDT % concept is removed and the pair left undecided	high	1
 s-gt-cdt	%	ba4ec5c	Fix errors one by one	Same TEST_NAME as s-gt-cdt[] (GGT-CDT index, not CDT %), 13 records with no deciles; moves with it to undecided	medium	1
 s-haaraketjuistenaminohappojen(leusiini+isole	mmol/l	63ae229	Fix errors one by one	Total branched-chain amino acids (median 0.409 = leucine 0.120 + isoleucine 0.055 + valine 0.233 mmol/l); the target has no serum BCAA sum concept	high	1
+s-haglund		d74550a	Fix errors one by one	Code named after a surname (Haglund), serum/plasma twin with no value; not a lab result, left UNDECIDED suggesting IGNORE (Sample collection/processing code); decoding not confirmed	low	1
 s-hcgbsuh		0fdb2cc	Fix errors one by one	Free beta-hCG/total hCG ratio; the target has no ratio concept, as for -hcgbsuh[] (UNDECIDED)	high	1
 s-hcgbsuh	%	0fdb2cc	Fix errors one by one	Free beta-hCG/total hCG ratio; the target has no ratio concept, as for -hcgbsuh[] (UNDECIDED)	high	1
 s-hcvnh		05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
@@ -1779,10 +1802,12 @@ tarkastuspaketti1		1a69947	Map NOT-MAPPED by records	Check-up package 1, the lon
 tarkastuspaketti3		6a4662f	Map NOT-MAPPED by records	Numbered check-up package with no stated content and no value; left UNDECIDED, Suggest IGNORE (Bundled test package) as tarkastuspaketti1 and tark1/tark2	high	1
 tehtyposantutk.rek.siirtoavarten	ug/l	ed604e5	Fix errors one by one	Garbled transfer code (result done elsewhere, for register transfer); ug/l deciles 0.4-2.2 fit PSA or free PSA but the analyte is not named	medium	1
 tekonivelpotilaanlaboratoriotutkimuspaketti		0fe57f9	Fix errors one by one	Named check-up package order with no value and no matching panel in the target; left undecided, Suggest IGNORE (Bundled test package)	high	1
+terveystarkeipaastoa		d74550a	Fix errors one by one	Non-fasting health check package whose content is not stated; left UNDECIDED suggesting IGNORE (Bundled test package), as tarkastuspaketti1 (UNDECIDED) and tark1 (IGNORE)	high	1
 tif1y		8361b9e	Map NOT-MAPPED by records	Anti-TIF1-gamma of the myositis line-blot panel (NEG/POS, no unit); mapped to the in-target Presence by Line blot concept, as the MDA5 and Mi-2 results of the same panel	high	1
 tif1y,vasta-aine		8361b9e	Map NOT-MAPPED by records	Anti-TIF1-gamma of the myositis line-blot panel (NEG/POS, no unit); mapped to the in-target Presence by Line blot concept, as the MDA5 and Mi-2 results of the same panel	high	1
 til.yks.		ed1b0fb	Fix errors one by one	Special agreement, referral, DNA send-out, ordering unit or analyser name, not a lab result; left undecided with Suggest IGNORE (Non-test metadata/admin field)	high	1
 toimitusdg		e091071	Fix errors one by one	Referral diagnosis field of the request; left undecided suggesting IGNORE (Non-test metadata/admin field) as -diagn.	high	1
+toinenlisälausuntoilmanlaboratoriotyötä		d74550a	Fix errors one by one	Second additional statement without lab work, not a lab result; left UNDECIDED suggesting IGNORE, as pt-lisälausuntoilmanlaboratoriotyötä (UNDECIDED)	high	1
 transferiininrautakyllästeisyys,seerumista,paastotilassa	osuus	8455fb3	Fix errors one by one	osuus is a fraction (deciles 0.09-0.43); unit fixed to ratio as fs-trfesat[osuus->ratio], converted x100 to %	high	1
 trichophytonmentagrophytescomplex,nho		44e4186	Map NOT-MAPPED by records	T. mentagrophytes complex PCR; mapped as trichophytonmentagrophytescomplex[]	high	1
 trichophytonrubrumcomplex,nho		44e4186	Map NOT-MAPPED by records	T. rubrum complex PCR; mapped as trichophytonrubrumcomplex[]	high	1
@@ -1928,6 +1953,7 @@ u-valvott		1a35f53	Map NOT-MAPPED by records	Supervised urine collection, not a 
 ulosteenhemoglobiini		0755520				
 ulosteenveri(kvant)		0755520				
 ultramaxtutkimusvastaanotolla		1a69947	Map NOT-MAPPED by records	'Ultramax examination at the clinic visit', not identified as a lab test; no value or flag	medium	1
+vainaja		d74550a	Fix errors one by one	Deceased patient (vainaja) administrative code, not a lab result; left UNDECIDED suggesting IGNORE, as pt-vainaja (UNDECIDED)	high	1
 valvottuvirtsanäytteenotto		007eddf	Map NOT-MAPPED by records	Supervised urine sampling, not a lab result; Suggest IGNORE (Sample collection/processing code) as valv.notto[]	high	1
 varanäytepyyntö,likvori		f487030	Fix errors one by one	Sample collection, spare or biobank sample, or test preparation code with no value, not a lab result; left UNDECIDED, Suggest IGNORE (Sample collection/processing code), as pt-näytteenotto,normaali[] (IGNORE)	high	1
 varanäytepyyntö,seerumi		007eddf	Map NOT-MAPPED by records	Request for a spare serum sample, not a lab result; Suggest IGNORE (Sample collection/processing code) as li-vara[]	high	1
