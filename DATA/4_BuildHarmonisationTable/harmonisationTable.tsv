@@ -10127,7 +10127,7 @@ NOT-MAPPED	hemoglobiinivastaanotolla				0
 NOT-MAPPED	hemokromatoosi,dna-tutkimus				0															
 NOT-MAPPED	hemokromatoosimutaatioc282y,dna-tutkimusverestä				0															
 NOT-MAPPED	hemokromatoosimutaatiotcys282tyrjahis63asp,dna-tutkimusverestä				0															
-MAPPED	hemolyysi-indeksi				3052851		46424-8	Hemolysis interference index of Serum or Plasma	LOINC	FALSE	Hemolysis interference index	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			
+UNDECIDED	hemolyysi-indeksi				3052851	Suggest IGNORE (Sample quality index, mixed scales and no unit in Kanta): hemolysis index of the sample, not a patient result; no unit in Kanta (deciles 0-0.1, 1432 records) while -h-ind[index] on the same concept 3052851 has deciles 0-6 and is IGNORE with this reason; the target unit 10*3.[arb'U]/L has no rule from these values	46424-8	Hemolysis interference index of Serum or Plasma	LOINC	FALSE	Hemolysis interference index	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			
 MAPPED	hengalp				4036125		15435001	Inhalation bronchial challenge testing	SNOMED	FALSE	Immunologic substance									
 NOT-MAPPED	hengitysteidenmetakoliinialtistus				0															
 NOT-MAPPED	hepakäsma				0															
@@ -12900,7 +12900,7 @@ IGNORE	linkkiweblabiin				0	Non-test metadata/admin field
 MAPPED	linoleenihappo	%	%		1175841		90917-6	Linoleate (C18:2w6)/Fatty acids.C14-C22 in Blood	LOINC	FALSE	Linoleate/Fatty acids.C14-C22	Mass fraction				%	lab2clean	%	1	
 NOT-MAPPED	linssi	u/ml	u/ml		0															
 NOT-MAPPED	lipaasi,plasmasta,paastotilassa	u/l	u/l		0															
-MAPPED	lipemia-indeksi				3051611		46425-5	Lipemic interference index of Serum or Plasma	LOINC	FALSE	Lipemic interference index	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			
+UNDECIDED	lipemia-indeksi				3051611	Suggest IGNORE (Sample quality index, mixed scales and no unit in Kanta): lipemia index of the sample, not a patient result; no unit in Kanta and negative values (deciles -0.04-0.17, 1100 records) while -l-ind[index] on the same concept 3051611 has deciles 0.01-22 and is IGNORE with this reason; the target unit 10*3.[arb'U]/L has no rule from these values	46425-5	Lipemic interference index of Serum or Plasma	LOINC	FALSE	Lipemic interference index	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			
 NOT-MAPPED	lipidiarvox:lle				0															
 MAPPED	lipidipaketti				1761868		100898-6	Lipid panel - Serum or Plasma	LOINC	TRUE	Lipid panel	-					panel			
 NOT-MAPPED	lipidipaketti-pa				0															
