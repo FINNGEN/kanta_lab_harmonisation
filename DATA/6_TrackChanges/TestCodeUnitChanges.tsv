@@ -193,6 +193,7 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 14228		12818bd	Fix errors one by one	Local numeric code with no name, unit, value or flag in Kanta; the analyte cannot be identified, left UNDECIDED until the sending lab's local code list names it	high	1
 14286	ng/l	52c37e4	Fix errors one by one	Local numeric code with ng/l values 3820-12400 that fit no common test; not identified	high	1
 14288		12818bd	Fix errors one by one	Local numeric code with no name, unit, value or flag in Kanta; the analyte cannot be identified, left UNDECIDED until the sending lab's local code list names it	high	1
+14350	g/l	a65b12b	Fix errors one by one	Mapping right; deciles 1.8-4.8 g/l fit its own range 0.9-3.4 g/l, same lab range as s-beta-2-fraktio; differs from the 2.1-5.2 g/l lab; range warning accepted	high	1
 14355	g/l	1f23bcf	Fix errors one by one	Next code of the serum electrophoresis panel after M-protein bands 2 (14353) and 3 (14354), all-zero values like them; mapped to Protein.monoclonal band 4	medium	1
 14401	ug/l	af53acf	Fix errors one by one	Local numeric code with ug/l or mg/l results but too few subjects for deciles and no reference range; the analyte cannot be checked	high	1
 14416		af53acf	Fix errors one by one	Local numeric code with no name, unit, value or flag in Kanta; the analyte cannot be identified	high	1
@@ -771,6 +772,7 @@ b2-vitentsyymiaktiivisuus		b74dd17	Fix errors one by one	Vitamin B2 enzyme activ
 b6-vitentsyymiaktiivisuus		b74dd17	Fix errors one by one	B6 activation ratio of erythrocyte AST has no target concept; the generic AST concept is mostly serum AST; a person must choose	medium	1
 bakteeri,viljely(ysköksestä,sisältäävärjäyksen)		5435611	Fix errors one by one	Sputum bacterial culture (stain included) was unmapped; mapped to the sputum culture concept as bakteeri,viljely,ysköksestä[]	high	1
 bakteeri,viljelyjanuk		d72e09a	Fix errors one by one	Truncated name of the stool bacteria culture and nucleic acid test; every variant that names a specimen names stool, mapped as f-bakteeri,viljelyjanukleiinihappoulosteesta	medium	2
+beta2-glob	g/l	a65b12b	Fix errors one by one	Mapping right; deciles 1.7-3.8 g/l fit its own range 1-3 g/l; differs from the 2.1-5.2 g/l lab; range warning accepted	high	1
 bi-inflamm		99cc6fd	Fix errors one by one	Unidentified code bi-inflamm (bi- is not a national prefix) with only N flags and no value; left UNDECIDED	high	1
 bio-nla-b		8d96b3e	Map NOT-MAPPED by records	Biobank blood sample of the bio-nla-b/p/s series, not a lab result; Suggest IGNORE (Sample collection/processing code)	medium	1
 bio-nla-p		8d96b3e	Map NOT-MAPPED by records	Biobank plasma sample of the bio-nla-b/p/s series, not a lab result; Suggest IGNORE (Sample collection/processing code)	medium	1
@@ -1765,6 +1767,9 @@ s-aripi		0755520
 s-aripi	nmol/l	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to nmol/L	high	1
 s-aripipr	nmol/l	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to nmol/L	high	1
 s-b12-vitamiini,transkobalamiiniii:eensitoutunut		8956fd3	Fix errors one by one	No unit given; active B12 deciles 58..203 with reference range [38,] are pmol/L like the [pmol/l] pairs of the concept; unit fixed to pmol/l, concept kept, now agrees	high	1
+s-beta-2	g/l	a65b12b	Fix errors one by one	Mapping right; this lab writes the beta-2 fraction range 2.1-5.2 g/l, other labs 0.9-3.4 or 1-3 g/l; KS 0.2 agrees, the range difference is a lab method difference; range warning accepted	high	1
+s-beta-2-fraktio	g/l	a65b12b	Fix errors one by one	Mapping right; its range 0.9-3.4 g/l fits its deciles (median 2.8) but differs from the 2.1-5.2 g/l of the dominant s-beta-2 lab; range warning accepted	high	1
+s-beta2	g/l	a65b12b	Fix errors one by one	Mapping right; deciles 2-5.3 g/l agree with the reference (KS 0.1); its lab writes a wide range 2-8 g/l, outside the 1.5 margin of the 1-3.4 g/l reference; range warning accepted	medium	1
 s-bio		8d96b3e	Map NOT-MAPPED by records	Biobank serum sample, not a lab result; Suggest IGNORE (Sample collection/processing code)	high	1
 s-biofmc		1a35f53	Map NOT-MAPPED by records	Biobank serum sample (bio prefix; fmc not decoded with certainty), no value; Suggest IGNORE (Sample collection/processing code)	medium	1
 s-biol		5a66ade	Map NOT-MAPPED by records	Likely a biobank serum sample of the s-bio series (batch group with them), not a lab result; Suggest IGNORE (Sample collection/processing code), not confirmed by a Finnish source	medium	1
