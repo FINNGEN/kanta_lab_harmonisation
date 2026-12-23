@@ -15,6 +15,7 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -aspeag		1e21d96	Map NOT-MAPPED by records	Aspergillus antigen (galactomannan, POS/NEG/BELOW, index sibling) in an unstated specimen; mapped to Galactomannan Ag in Specimen	medium	1
 -bakt-he		3fec779	Fix errors one by one	Bacterial susceptibility order with no antibiotic named; mapped to the generic bacterial susceptibility panel as u-resist.	high	1
 -borrnho		1e21d96	Map NOT-MAPPED by records	Borrelia nucleic acid (POS/NEG) in an unstated specimen; Lyme Borrelia is the genus Borreliella; mapped to its DNA Presence in Specimen (b-borrnho is on the Blood concept)	medium	1
+-cd4-solujensuhdecd8-soluihin		ce68fb0	Fix errors one by one	No unit given; CD4/CD8 cell ratio deciles 0.27-2.9 are a plain ratio like cd4/cd8[->ratio]; unit fixed to ratio so the values are converted	high	1
 -ckdrc		aeba5e9	Fix errors one by one	Code form of a Nightingale disease risk (ALD, CKD, COPD or lung cancer), as its UNDECIDED long-name sibling; no fitting concept in the target	high	2
 -copdrc		aeba5e9	Fix errors one by one	Code form of a Nightingale disease risk (ALD, CKD, COPD or lung cancer), as its UNDECIDED long-name sibling; no fitting concept in the target	high	2
 -cvdrc		aeba5e9	Fix errors one by one	Code form of the Nightingale CVD risk (sydän-javerisuonitautiriski[]); mapped to the same concept	medium	2
@@ -1242,13 +1243,17 @@ lisävastauslaskutuskuitatullenäytteelle		5a66ade	Map NOT-MAPPED by records	Bil
 lks-kokeet		a865707	Fix errors one by one	Local test bundle order (LKS tests) with unstated content, no value; left UNDECIDED suggesting IGNORE (Bundled test package)	high	1
 luov.seul.		2e15e30	Fix errors one by one	Donor infection screening package, not one result; the target has no donor screening panel	medium	1
 ly-cd4/cd8		05bd082				
+ly-cd4/cd8suhde		ce68fb0	Fix errors one by one	No unit given; CD4/CD8 ratio deciles 0.45-3.69 are a plain ratio like ly-cd4/cd8[->ratio]; unit fixed to ratio so the values are converted	high	1
+ly-lymfosyytit,t-cd4/cd8-suhde		ce68fb0	Fix errors one by one	No unit given; T-cell CD4/CD8 ratio deciles 0.5-2.8 are a plain ratio like ly-t-cd4/8[ratio]; unit fixed to ratio so the values are converted	high	1
 ly-t-cd4/8	ratio	05bd082				
+ly-t-cd4/cd8,t-auttaja/estäjäsolujensuhde		ce68fb0	Fix errors one by one	No unit given; helper/suppressor (CD4/CD8) ratio deciles 0.9-4.3 are a plain ratio like ly-t-cd4/8[ratio]; unit fixed to ratio so the values are converted	high	1
 ly-tbspota	spot/e6lymfos	983e1e9	Fix errors one by one	T-SPOT.TB spot count reported with the unit spot/e6lymfos; rule Number (count) spot/e6lymfos -> 1 x1	medium	1
 ly-tbspotb	spot/e6lymfos	983e1e9	Fix errors one by one	T-SPOT.TB spot count reported with the unit spot/e6lymfos; rule Number (count) spot/e6lymfos -> 1 x1	medium	1
 ly-tbspppd		85e88f1	Map NOT-MAPPED by records	PPD-stimulated gamma interferon spot count of T-SPOT (deciles 0-330); the target has ESAT-6 and CFP10 spot counts but no PPD spot count	high	2
 ly-tbspppd	sp/e6lym	85e88f1	Map NOT-MAPPED by records	PPD-stimulated gamma interferon spot count of T-SPOT (deciles 6-553); the target has ESAT-6 and CFP10 spot counts but no PPD spot count	high	2
 ly-tbspppd	spot/e6ly	85e88f1	Map NOT-MAPPED by records	PPD-stimulated gamma interferon spot count of T-SPOT; the target has ESAT-6 and CFP10 spot counts but no PPD spot count	high	2
 ly-tbspppd	spot/e6lymfos	85e88f1	Map NOT-MAPPED by records	PPD-stimulated gamma interferon spot count of T-SPOT (deciles 0-531); the target has ESAT-6 and CFP10 spot counts but no PPD spot count	high	2
+ly-tcd4/8.		ce68fb0	Fix errors one by one	No unit given; CD4/CD8 ratio deciles 0.5-3.2 are a plain ratio like ly-t-cd4/8[ratio]; unit fixed to ratio, concept kept, now agrees with the concept	high	1
 lähetefysikaaliseenhoitoon		6a4662f	Map NOT-MAPPED by records	Referral to physical therapy, not a lab result; left UNDECIDED, Suggest IGNORE (Non-test metadata/admin field) as pt-lisälau	high	1
 lähetetyöpsykologille		f487030	Fix errors one by one	Referral, dispatch or consultation request with no value, not a lab result; left UNDECIDED, Suggest IGNORE, as lähetefysikaaliseenhoitoon[] (UNDECIDED) and pt-lisälau[] (IGNORE)	high	1
 läheteyleislääkärille		ed1b0fb	Fix errors one by one	Special agreement, referral, DNA send-out, ordering unit or analyser name, not a lab result; left undecided with Suggest IGNORE (Non-test metadata/admin field)	high	1
