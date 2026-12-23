@@ -1455,6 +1455,7 @@ p-hok2		99cc6fd	Fix errors one by one	Second variant of the unidentified code p-
 p-ig		1e21d96	Map NOT-MAPPED by records	Immunoglobulins (IgA, IgG, IgM) panel order in plasma; mapped to the Immunoglobulin panel	medium	1
 p-iga+g+m		e0c7dec	Map NOT-MAPPED by records	IgA, IgG and IgM order, no value; mapped to Immunoglobulin panel [Mass/volume] - Serum as p-ig[]	medium	1
 p-inr	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to inr, checked against the deciles	high	1
+p-inr	inr	7308726	Fix errors one by one	Mapping right; this code gives the therapeutic range [2,3] while the reference mixes the normal range [0.9,1.2]: range warning accepted	high	1
 p-inr	ng	3006e50	Batch error fixing	MEASUREMENT_UNIT 'ng' is not the unit of the values; unitFix to inr, checked against the deciles	high	1
 p-inr(pikamittari)		81a409f,279f676	Fix errors one by one	Point-of-care INR under a p- code was on INR in PPP or blood, unlike every other p- INR code; both rows remapped to INR in Platelet poor plasma	medium	1
 p-inr-hy,hoitoyksikkö	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to inr, checked against the deciles	high	1
@@ -1506,7 +1507,9 @@ p-tnl	ng/l	05bd082	Manual mapping differences	The batch concept 36306105 Troponi
 p-tnl	ug/l	05bd082				
 p-transferriinireseptori		241b93d	Fix errors one by one	No unit given; deciles 2.2-6.3 with reference range 1.7-4.1 match soluble transferrin receptor in mg/l like s-transferriinireseptori[mg/l]; unit fixed to mg/l, concept kept, now agrees	high	1
 p-tromboplastiiniaika,inr-tulos	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to inr, checked against the deciles	high	1
+p-tromboplastiiniaika,inr-tulos	inr	7308726	Fix errors one by one	Mapping right; the code gives the normal INR range [0.9,1.2], the reference the therapeutic range [2,3]: range warning accepted	high	1
 p-tromboplastiiniaika,nycotest,pt,inr-tuloste	inr	a288265	Batch error fixing	Plasma prefix on INR in Blood; remapped to INR in Platelet poor plasma, as cp-inr	high	1
+p-tt-inr	inr	7308726	Fix errors one by one	Mapping right; labs give either the normal INR range [0.9,1.2] or the warfarin therapeutic range [2,3], so the range mismatch is not an error: warning accepted	high	1
 p-ttinrspr	inr	a288265	Batch error fixing	Plasma prefix on INR in Blood; remapped to INR in Platelet poor plasma, as cp-inr	high	1
 p-uraat	mmol/l	e617a23	Fix errors one by one	Deciles 244-503 and ranges AF[155,400] AM[230,480] are umol/l although the unit says mmol/l; unitFix mmol/l -> umol/l removes the x1000 conversion	high	1
 p-veriryhmävasta-aineet,tunnistus		8739e0d	Map NOT-MAPPED by records	Blood group antibody identification, as s-vrabtu[]	high	2
@@ -2158,9 +2161,12 @@ transferiininrautakyllästeisyys,seerumista,paastotilassa	osuus	8455fb3	Fix erro
 trichophytonmentagrophytescomplex,nho		44e4186	Map NOT-MAPPED by records	T. mentagrophytes complex PCR; mapped as trichophytonmentagrophytescomplex[]	high	1
 trichophytonrubrumcomplex,nho		44e4186	Map NOT-MAPPED by records	T. rubrum complex PCR; mapped as trichophytonrubrumcomplex[]	high	1
 trichophytontonsurans,nho		44e4186	Map NOT-MAPPED by records	T. tonsurans PCR; mapped as trichophytontonsurans[] and -trichophytontonsuransnho[]	high	1
+tromboplastiiniaika,inr-tulos	inr	7308726	Fix errors one by one	Mapping right; the code gives the normal INR range [0.9,1.2], the reference the therapeutic range [2,3]: range warning accepted	high	1
 tromboplastiiniaika,inr-tulostus	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to inr, checked against the deciles	high	1
+tromboplastiiniaika,inr-tulostus	inr	7308726	Fix errors one by one	Mapping right; the code gives the normal INR range [0.9,1.2], the reference the therapeutic range [2,3]: range warning accepted	high	1
 tromboplastiiniaika,inr-tulostus,kapillaariverestä		b081607				
 tromboplastiiniaika,inr-tulostus,laaduntarkkailu	inr	d72e09a	Fix errors one by one	Venous laboratory INR taken to check a patient's point-of-care INR device (laaduntarkkailu), all results flagged A as on warfarin; mapped to INR in plasma, not to a control specimen	medium	2
+tromboplastiiniaika,inr-tulostus,plasma	inr	7308726	Fix errors one by one	Mapping right; the code gives the normal INR range [0.9,1.2], the reference the therapeutic range [2,3]: range warning accepted	high	1
 tromboplastiiniaika,inr-tulostusjahoitotasapaino		d72e09a	Fix errors one by one	INR result order with an assessment of warfarin treatment balance (hoitotasapaino), no value; mapped to INR as the other tromboplastiiniaika,inr-tulostus codes	medium	2
 trombosyytit,funktiotutkimus,pfa		861980b	Fix errors one by one	PFA-100 platelet function order with no values (100% missing); mapped to the PFA panel concept 43055222, as b-trfupfa[]	high	2
 tropo		3e3908d	Fix errors one by one	Qualitative troponin (POS 8, NEG 225) without T/I; Finnish POC troponin is TnT (tropopika[], trop-t[] are TnT), so mapped to Troponin T [Presence] in Blood	medium	1
