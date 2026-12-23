@@ -1483,6 +1483,7 @@ p-transferriinireseptori		241b93d	Fix errors one by one	No unit given; deciles 2
 p-tromboplastiiniaika,inr-tulos	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to inr, checked against the deciles	high	1
 p-tromboplastiiniaika,nycotest,pt,inr-tuloste	inr	a288265	Batch error fixing	Plasma prefix on INR in Blood; remapped to INR in Platelet poor plasma, as cp-inr	high	1
 p-ttinrspr	inr	a288265	Batch error fixing	Plasma prefix on INR in Blood; remapped to INR in Platelet poor plasma, as cp-inr	high	1
+p-uraat	mmol/l	e617a23	Fix errors one by one	Deciles 244-503 and ranges AF[155,400] AM[230,480] are umol/l although the unit says mmol/l; unitFix mmol/l -> umol/l removes the x1000 conversion	high	1
 p-veriryhmävasta-aineet,tunnistus		8739e0d	Map NOT-MAPPED by records	Blood group antibody identification, as s-vrabtu[]	high	2
 p-viskos	mpas	3006e50	Batch error fixing	Unit mpas had no rule for Viscosity; rule added (mpas = cP)	high	1
 p-vkorsol	nmol/l	58eafab	Fix errors one by one	Adrenal vein sampling cortisol (right/left adrenal vein or inferior vena cava) has no own concept in the target; mapped to Serum or Plasma cortisol, as the adrenal vein aldosterone codes s-oaldos, s-valdos, s-aaldos	medium	1
@@ -2024,6 +2025,7 @@ s-ttpaka		0fe57f9	Fix errors one by one	Numbered occupational health or fasting-
 s-tulehdus		63ae229	Fix errors one by one	Composite index of the Nightingale NMR panel, like metabolinenikä[]; no concept in the target; suggest IGNORE (Calculated risk index, not measured)	high	1
 s-tyydyttyneidenrasvahappojensuhdekokonaisrasv	%	1d464e1	Map NOT-MAPPED by records	Serum saturated fatty acids % of total; the target has only a Moles/volume concept, no fraction concept	high	2
 s-tyypin2diabetesriski	%	8455fb3	Fix errors one by one	The only diabetes Likelihood concept had no target unit; it gets % and the Likelihood % -> % x1 rule (deciles 1-12 %)	medium	1
+s-uraat	mmol/l	e617a23	Fix errors one by one	Reference ranges AF[155,350] AM[230,480] are umol/l although the unit says mmol/l; unitFix mmol/l -> umol/l removes the x1000 conversion	medium	1
 s-valkosoluvasta-aineet,värjäytymiskuvioc-anca		c56404f	Fix errors one by one	c-ANCA staining pattern (värjäytymiskuvio) by immunofluorescence, no titre unit; mapped to 3016193 as s-anca,sytoplasminenvärjäytymiskuvio[]	high	1
 s-valpr	%	983e1e9	Fix errors one by one	Unit % is not a valproate unit and the deciles are suppressed; unit fix to umol/l only if a lab confirms	high	1
 s-vara		007eddf	Map NOT-MAPPED by records	Spare serum tube (varanäyte), not a lab result; Suggest IGNORE (Sample collection/processing code) as li-vara[]	high	1
