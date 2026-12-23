@@ -12031,7 +12031,7 @@ s-tuma,liukoisetantigeenit,vasta-aineet,laaja		3013293			136	medium	Extractable 
 tau-proteiini,217-fosforyloitu	ng/l	1092155			242	medium	Tau protein.phosphorylated 217 bcs tau-proteiini,217-fosforyloitu ; [Mass/volume] bcs unit ng/l, values 0.106-0.752, and ref range <=0.19 ; in Serum or Plasma bcs blood-based ref range (no specimen stated in code) ; by Immunoassay bcs sole mass-concentration candidate available	
 tuberkuloosibakteeri,värjäysjaviljely,muunäyte		36659777			183	high	Mycobacterial stain and culture panel bcs tuberkuloosibakteeri,värjäysjaviljely in TEST_NAME ; Specimen bcs muunäyte (other specimen)	
 u-kemseu,ket		3035350			9	medium	Ketones bcs ket ; [Presence] bcs value_missing_p 100% and POS 6% ; in Urine bcs u- prefix ; by Test strip bcs kemseu (chemical screening dipstick)	3028893 Ketones [Presence] in Urine: Plain Ketones [Presence] in Urine without method if kemseu is not treated as stating Test strip.
-u-spice-o		0			211	medium	Cannabinoids synthetic bcs 'spice' ; [Presence] bcs '-o' suffix ; in Urine bcs 'u-' prefix ; no method stated (note: chosen concept has in_target=FALSE, gap in target list)	40769760 Cannabinoids synthetic [Presence] in Urine by Confirmatory method: in_target=TRUE LOINC concept, but adds 'by Confirmatory method' which is not stated in 'u-spice-o'
+u-spice-o		0	UNDECIDED	Synthetic cannabinoids (spice) qualitative urine screen (-o; test_outcome N[185], no values); the target has no method-free 'Cannabinoids synthetic [Presence] in Urine' (gap noted by the batch); options: 40769760 Cannabinoids synthetic [Presence] in Urine by Confirmatory method: for, the only in-target synthetic cannabinoid presence concept and urine synthetic cannabinoids are usually detected by mass spectrometry; against, the code states no confirmatory method and no Finnish source on the method was found; a method-free concept if added to the target	211	medium	Cannabinoids synthetic bcs 'spice' ; [Presence] bcs '-o' suffix ; in Urine bcs 'u-' prefix ; no method stated (note: chosen concept has in_target=FALSE, gap in target list)	40769760 Cannabinoids synthetic [Presence] in Urine by Confirmatory method: in_target=TRUE LOINC concept, but adds 'by Confirmatory method' which is not stated in 'u-spice-o'
 virtsanliuskatutkimukset		3037467			275	high	Urinalysis macro (dipstick) panel bcs 'virtsanliuskatutkimukset' (urine dipstick tests, plural) ; in Urine bcs 'virtsan' (of urine) in TEST_NAME ; no automated method stated	
 -mrsrivi		3019902			112	low	Methicillin resistant Staphylococcus aureus bcs mrs in -mrsrivi (likely MRSA variant/typo) ; [Presence] bcs NEG 54% and value_missing_p 100 ; in Specimen bcs no anatomical site stated in -mrsrivi ; by Organism specific culture bcs vi (viljely) in -mrsrivi	doubt: mrsrivi has unclear middle characters ri, assumed to be a local MRSA screening culture code
 af-baktvi		3043614			184	high	Bacteria identified bcs analyte_meaning Bakteeri, viljely and bakt in TEST_NAME ; in Aspirate bcs prefix af- and prefix_meaning Aspiration fluid ; by Culture bcs vi in TEST_NAME and analyte_meaning viljely	
@@ -15384,8 +15384,8 @@ s-varicella-zostervirus,igmvasta-aineet		0
 s-veriryhmävasta-aineet,tunnistus		3036472						
 s-ypstu3		0						
 u-baktalv,mesillin		0						
-u-kokaiinit,kvalitatiivinen		0						
-u-metadoni-o		0						
+u-kokaiinit,kvalitatiivinen		3016879						
+u-metadoni-o		3036180						
 -dmriski		0						
 -leuk		0						
 -liik.pr		0						
@@ -15932,7 +15932,7 @@ s-statrae	u/ml	0
 s-vedolitsumabi,vasta-aineet		0						
 sk-sieni,viljely(iho,kynnet,hiukset)		0						
 sy-erytrosyytit,nivelnesteestä	e6/l	0						
-u-opiaatit,huumeseula		0						
+u-opiaatit,huumeseula		3027008						
 -buptulos		0						
 9120e-punasolujenkokojakaumaosatutk.	%	0						
 adrenokortikotropiini	ng/l	0						
@@ -16016,7 +16016,7 @@ se-bilirubiini	umol/l	0
 staphylococcusaureus,metisil		0						
 suolistoisoentsyymi		0						
 u-amf-ena		0						
-u-amfetamiini,huumeseula		0						
+u-amfetamiini,huumeseula		3027944						
 vb-cvo2sat	%	0						
 -bopevip		0						
 -crneag		0						
@@ -16050,9 +16050,9 @@ ts-nt1mut		0
 ts-padtria		0						
 u-albkrea	mg/mmol/l	0						
 u-ds5c		0						
-u-kannabis,huumeseula		0						
-u-kokaiini,huumeseula		0						
-u-metamfetamiinit(kval)		0						
+u-kannabis,huumeseula		3028300						
+u-kokaiini,huumeseula		3016879						
+u-metamfetamiinit(kval)		3014814						
 u-muuta2		0						
 u-seul-ospkl		0						
 -influenssaa,bjacovid-19-koronavirustauti,nukleiini		0						
@@ -16136,7 +16136,7 @@ s-tria14e	u/ml	0
 s-vehnäek,vehnäjauhojakomponentit/f4)igevasta-aineet)		0						
 se-pmn	%	0						
 tryptaasi,seerumista	ug/l	0						
-u-buprenorfiini,varmistus		0						
+u-buprenorfiini,varmistus		3014603						
 u-ketoaineet		0						
 u-leukosyyttiosoitus		0						
 u-nitriittiosoitus		0						
@@ -16283,9 +16283,9 @@ s-soijapapu,rekombinantti(rglym4pr-10,f353),igevasta-aineet		0
 se-pmn		0						
 tiivistutkimuspaketti		0						
 ts-kudosnäytteenhistolog.tutk.1-3näyt		0						
-u-bentsodiatsepiinit(k		0						
+u-bentsodiatsepiinit(k		3000764						
 u-epit-l		0						
-u-huumeseula+varmistus		0						
+u-huumeseula+varmistus		36305828						
 vb-vekaas5,ph		0						
 -cand		0						
 -cd138-solujeneristysluuydin-taiverinäytteestä		0						
@@ -16577,7 +16577,7 @@ s-van0/1		0
 s-vorikon		0						
 sikiönrhd-veriryhmäsuojaustavarten,verestä		1761368						
 u-kemseul-hoi		0						
-u-prega-o		0						
+u-prega-o		1092280						
 u-työpaikanhuumeseul5sisalv		0						
 ub-hb-pu	g/l	0						
 -hermosäietutkimus		0						
@@ -16684,7 +16684,7 @@ s-tuma,liukoisetantigeenit,vasta-aineet	ratio	0
 s-tyreoideavasta-aineet		0						
 s-äitiysneuvoloidenseulontatutkimus(paketinosana)		0						
 somaattistenmutaatioidenngs-		0						
-u-mdma		0						
+u-mdma		3022551						
 u-rstsup		0						
 u-trypg2o		0						
 voimatvähissä-laajatutkimuspaketti		0						
@@ -16828,7 +16828,7 @@ tromboplastiiniaika,inr-tulostus,pikatutkimus	inr	0
 tthp-crp+hb		0						
 työelämänhuumenäytteenotto,valvonnalinen		0						
 u-bakteeri,viljely,		0						
-u-mor		0						
+u-mor		3021043						
 valtimotauti/aikuistyypindiabetes,alkupaketti		0						
 venesektio		0						
 vieri-gluk		0						
@@ -16891,7 +16891,7 @@ tropt-pika		0
 tyreoglobuliini,seerumista	ug/l	0						
 työkykyriski		0						
 u-partik,epit(viite<10)		0						
-u-tramact		0						
+u-tramact		3009272						
 ulosteenshigella/eiec,nukleiinihaponosuus		0						
 vb-aniongap-vt		0						
 verialtistus,tutkimuksetvere		0						
@@ -16954,7 +16954,7 @@ tioguaani,veri		0
 troponiinii		0						
 troponiinit,vieritutkimus,plasmasta		0						
 ts-kudosnäyte,immunohistokemiallinentutk.		0						
-u-huume-jalääkeaineseulonta,laaja		0						
+u-huume-jalääkeaineseulonta,laaja		3011288						
 vavalausunto		0						
 vb-hb-vt	1	0						
 viim.pvk		0						
@@ -17826,7 +17826,7 @@ u-cd		0
 u-leuk-o	u/field	0						
 u-muuta1		0						
 u-porf-o		0						
-u-prega		0						
+u-prega		1092280						
 vb-gluk-vt,vieritutkimus		0						
 vb-happikyllästeisyys(hemoglobiinin,osuustoiminnallisesta␤hb:sta)	%	0						
 -bordetellaparapertussis,nukleiinihaponosoitus(kval)		0						
@@ -18775,7 +18775,7 @@ s-vapaantestosteroninindeksi	pmol/l	0
 troponiinit,pika		0						
 u-ds7		0						
 u-hva-lap		0						
-u-kanna-o		0						
+u-kanna-o		3028300						
 u-metam-0		0						
 u-momalap	ug/mg	0						
 u-osmolaliteetti,virtsasta	mosm/kgh2o	0						
@@ -19100,7 +19100,7 @@ tb1,osatutkimus6173		0
 timotei	mm	0						
 tnt-vt		0						
 turskae		0						
-u-bubre-o		0						
+u-bubre-o		1001926						
 u-epit-tu		0						
 u-makrofag		0						
 ua-verikaasuanalyysi,napavaltimoveri		0						
@@ -21046,14 +21046,14 @@ tthanemiantutkimuspaketti		0
 työpaikanhuumeseulontatp6		0						
 työterveyspaketti-11		0						
 u-albumiini-kreatiniinisuhde		0						
-u-bupr-o		0						
+u-bupr-o		1001926						
 u-chlamydiatrachjaneiseriagon,nukleiinihappo(kval)		0						
 u-chlamydiatrachomatis,nukleiinihappovirtsasta		0						
 u-neisseriagonorrhoeae,nukl.haponosoitus(kval)		0						
 u-neisseriagonorrhoese,nukleiinihappo(kval)		0						
 u-solut(analysaattori)		0						
 u-spma		0						
-u-tml-o		0						
+u-tml-o		3045284						
 u-tublier		0						
 uäänitutk		0						
 vainajansäilytys		0						
@@ -23554,7 +23554,7 @@ u-fentanyyli		0
 u-fyl-hy		0						
 u-gag-o		0						
 u-huumeseula6		0						
-u-huums-o		0						
+u-huums-o		42870589						
 u-kemiallinenseulonta(pi)		0						
 u-kokaiini,varmistus		0						
 u-koriongonadotropiini(kval),virtsa		0						
@@ -26006,7 +26006,7 @@ ttyroksiini,vapaa	pmol/l	0
 tuma,liukoisetva		0						
 tuma,vasta-aineet,analyysi		0						
 u-albumiinifraktionosuus,elektroforeesi	%	0						
-u-coc		0						
+u-coc		3016879						
 u-ghbct		0						
 u-globuliiniifraktionosuus,elektroforeesi	%	0						
 u-gluk-op		0						
@@ -30006,7 +30006,6 @@ u-bakteerit,osatutkimus		0
 u-baktrvi		0						
 u-bentsodiatsepiini(kval)		0						
 u-dysmorf		0						
-u-huuml-o	form	0						
 u-immunoglobuliini,kevyetketjut,kappa		0						
 u-immunoglobuliini,lambda-kevyetketjut		0						
 u-kemiallinenseula(kela65)		0						
