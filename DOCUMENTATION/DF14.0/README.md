@@ -15,7 +15,7 @@ Two tables define the harmonisation, one maps each lab test to a concept and the
 with tables that fix errors at either end: in the Kanta lab tests (a wrong or missing unit) and in the OMOP concepts (a
 missing or wrong harmonised unit). A pipeline validates these tables and checks every mapping against a set of rules
 and against the real distribution of the values, every error type is documented with its possible fixes, and every
-change is logged. With these guardrails in place, LLMs and agents could create and update the tables and fix the errors
+change is committed and logged, so that a later fix sees what was tried before and does not go back and forth. With these guardrails in place, LLMs and agents could create and update the tables and fix the errors
 within them. Three LLM techniques were applied, each on what the one before left:
 
 1. an **LLM mapping workflow**, a fixed pipeline of four steps, proposed a concept for each of the 12,094 lab tests:
@@ -196,6 +196,13 @@ Every change to a pair is logged in `DATA/6_TrackChanges/TestCodeUnitChanges.tsv
 ([6_TrackChanges](../../SCRIPTS/6_TrackChanges/README.md)): the commits that changed it, the `correction_source`
 (the step of this document), the `correction_reason`, its confidence and the number of iterations. The details of
 each change are in the body of its commit, and the dashboard shows them in the hover of the Mapping Notes.
+
+The history is also what keeps the fixes from going in circles. Every decision is one commit of the tables, with the
+case report (the evidence, the options tried and why one was chosen) in its body. Before a person or an agent fixes a
+pair again, the history of each of its rows is read first: the values the row has had, the commit that set each one,
+and a `CIRCLE` flag when a value comes back after it was changed (`showHistory.py` of the `fix-errors` skill). A row
+is never set back to a value it had before (A → B → A) unless the evidence that changed it is shown wrong, so a later
+attempt starts from what was already tried instead of repeating it.
 
 These guardrails are what make the LLM techniques usable: a proposal of an LLM or an agent enters only through the
 same tables, and the pipeline tells whether it holds.
