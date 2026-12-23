@@ -1057,6 +1057,7 @@ hba1cvieritestipoliklinikoille	mmol/mol	aa46947	Manual mapping differences	HbA1c
 hcgb-v/hcg		0fdb2cc	Fix errors one by one	hCGb-V/hCG is the free beta-hCG/total hCG ratio; the target has no ratio concept, as for -hcgbsuh[] (UNDECIDED)	high	1
 hcgb-v/hcg	%	0fdb2cc	Fix errors one by one	hCGb-V/hCG is the free beta-hCG/total hCG ratio; the target has no ratio concept, as for -hcgbsuh[] (UNDECIDED)	high	1
 hcgvb/dkmo		0fdb2cc	Fix errors one by one	hCG vapaa beta, Down screening corrected MoM (kmo); mapped like hcgbvkmom[ratio] to the free beta-hCG MoM concept	medium	1
+hct	%	98dba3c	Fix errors one by one	Values 0.34-0.46 and ranges AF[0.35,0.46] are a fraction although the unit says %; unitFix % -> ratio so they convert x100 to %	high	1
 hdl-kol/kol-suhde	ratio	020e472	Manual mapping differences	Cholesterol HDL/total ratio: Mass Ratio concept 3023884, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
 hemoglobiini,ihmisen(kvant.),ulosteesta		0755520				
 hemoglobiini,uloste(kvant)		0755520				
