@@ -1366,6 +1366,8 @@ s-chpnabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[
 s-chpnabm		a0d25b8	Fix errors one by one	No unit, and the deciles mix two kits: an index half (0.1-0.64, range [,0.9]) and a U/ml-like half (2.9-7.5); no single unit fits, so the unit cannot be fixed	high	1
 s-chpnabm	index	4cde30d	Fix errors one by one	Index result (cutoff ratio, not U/mL) on a [Units/volume] concept; no single-specimen index concept in the target; relabel to arb'U/L, a [Presence] concept or a new concept is for a person to choose	high	1
 s-cic	ugeq/ml	3006e50	Batch error fixing	Unit ugeq/ml had no rule for Mass Concentration; rule added (ugeq/ml = mg/L)	high	1
+s-cladher		7d03e2c	Fix errors one by one	Cladosporium herbarum (m2) IgE, mapped like s-allige,cladosporiumherbarum,home/mögel[]	high	1
+s-claher		7d03e2c	Fix errors one by one	Cladosporium herbarum (m2) IgE, mapped like s-allige,cladosporiumherbarum,home/mögel[]	high	1
 s-cmvabg		81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; other units remapped to 3010130 (Cytomegalovirus IgG Ab, no method)	high	1
 s-cmvabg	au/ml	81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; other units remapped to 3010130 (Cytomegalovirus IgG Ab, no method)	high	1
 s-cmvabg	eiu	48bd32d,81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; remapped to 3010130 (Cytomegalovirus IgG Ab, no method)	high	1
@@ -1384,6 +1386,7 @@ s-dgpabg	au	81146ba	Fix errors one by one	Kit arbitrary unit 'au' had no rule; r
 s-diabetesresistenssi		63ae229	Fix errors one by one	Composite index of the Nightingale NMR panel, like metabolinenikä[]; no concept in the target; suggest IGNORE (Calculated risk index, not measured)	high	1
 s-dokosaheksaeenihaponsuhdekokonaisrasvahappoih	%	8455fb3	Fix errors one by one	No rule for Substance Fraction in %; added the property rule % -> % x1	high	1
 s-ebvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-eläi1er		7d03e2c	Fix errors one by one	No-unit row of s-eläi1er, same concept as the MAPPED s-eläi1er[u/ml]	high	1
 s-enaab	ratio	8637630	Fix errors one by one	ENA screen as a cutoff ratio (ref under 0.7), not U/mL; no rule converts ratio to kU/L and the target has no ENA ratio concept	medium	1
 s-epstein-barrvirus,igmvasta-aineet		17329d1	Fix errors one by one	The long name of s-ebvabm (LongName 'Epstein-Barrin virus, IgM-vasta-aineet'); mapped to the concept of s-ebvabm[]	medium	1
 s-etoh	promille	2435887	Fix errors one by one	No rule from promille to mg/L; added promille -> mg/L x1000 for the plasma ethanol concept (values match s-etoh[g/l])	medium	1
@@ -1404,6 +1407,11 @@ s-hcgbsuh	%	0fdb2cc	Fix errors one by one	Free beta-hCG/total hCG ratio; the tar
 s-hcvnh		05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
 s-hcvnh	iu/ml	05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
 s-healthindex(nhi)		63ae229	Fix errors one by one	Composite index of the Nightingale NMR panel, like metabolinenikä[]; no concept in the target; suggest IGNORE (Calculated risk index, not measured)	high	1
+s-hein1er		7d03e2c	Fix errors one by one	No-unit row of s-hein1er, same concept	high	1
+s-hein1er	u/ml	7d03e2c	Fix errors one by one	Grass mix 1 (gx1) screen and breakdown mapped to the gx1 grass mix	high	1
+s-heinäer		7d03e2c	Fix errors one by one	No-unit row of s-heinäer, same concept	medium	1
+s-heinäer	u/ml	7d03e2c	Fix errors one by one	Grass pollen IgE screen and breakdown (heinäerittely, gx1) mapped to the gx1 grass mix	medium	1
+s-heinäry	u/ml	7d03e2c	Fix errors one by one	Grass pollen screening group (heinäryhmä, gx1) mapped to the gx1 grass mix	medium	1
 s-hepatiittib-virustutkimus,hbsab+hbcabjatarv.hbca		e0c7dec	Map NOT-MAPPED by records	Hepatitis B virus study order (HBsAb, HBcAb and reflex), no value; mapped to the HBV core and surface Ab and surface Ag panel as s-hbvtut[] and s-hbvpak[]	medium	1
 s-hepatiittib-virustutkimus,hbsag+hbcabjatarv.hbcabm		63ae229	Fix errors one by one	Hepatitis B study order (HBsAg + HBcAb, reflex HBcAb IgM), no values; mapped like its spellings on 46237023 (HBV core and surface Ab and surface Ag panel)	high	1
 s-hepatiittib-virustutkimus,hbsag,hbcab,hbcab		e0c7dec	Map NOT-MAPPED by records	Hepatitis B virus study order (HBsAg, HBcAb), no value; mapped to the HBV core and surface Ab and surface Ag panel as s-hbvtut[] and s-hbvpak[]	medium	1
@@ -1415,6 +1423,13 @@ s-hepyabg	index	81a409f,4cde30d	Fix errors one by one	Index result (cutoff ratio
 s-hepyabg	u/ml	81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; other units remapped to 3004806 (Helicobacter pylori IgG Ab, no method)	high	1
 s-hhv6abg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-hladsa		24e2f6a	Map NOT-MAPPED by records	HLA donor-specific Ab class I and II with N flags only; the combined DSA concept is not in the target and the in-target HLA Ab concepts lose donor specificity	medium	1
+s-home1er		7d03e2c	Fix errors one by one	No-unit row of s-home1er, same concept	high	1
+s-home1er	u/ml	7d03e2c	Fix errors one by one	Mold mix 1 (mx1) screen and breakdown, mapped to the mx1 mix like s-homeryh[u/ml]	high	1
+s-home1ry		7d03e2c	Fix errors one by one	No-unit row of s-home1ry, same concept	high	1
+s-home1ry	u/ml	7d03e2c	Fix errors one by one	Mold mix 1 (mx1) screening group, mapped to the mx1 mix like s-homeryh[u/ml]	high	1
+s-homeer		7d03e2c	Fix errors one by one	No-unit row of s-homeer, same concept as s-homeer[u/ml]	medium	1
+s-homeer	u/ml	7d03e2c	Fix errors one by one	Mold IgE screen and breakdown (homesienierittely, mx1) mapped to the mx1 mix, like s-homeryh[u/ml] and the other erittely codes (s-pölyer, s-eläi1er, s-ruok5er)	medium	1
+s-homeryh		7d03e2c	Fix errors one by one	No-unit row of s-homeryh, same concept as the MAPPED s-homeryh[u/ml]	high	1
 s-hsv1abg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-hsv1abg	index	4cde30d	Fix errors one by one	Index result (cutoff ratio, not U/mL) on a [Units/volume] concept; no single-specimen index concept in the target; relabel to arb'U/L, a [Presence] concept or a new concept is for a person to choose	high	1
 s-hsv2abg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
@@ -1428,6 +1443,7 @@ s-ige-sse		1e21d96	Map NOT-MAPPED by records	Allergen IgE targeted screening and
 s-ige-sse	u/ml	85e88f1	Map NOT-MAPPED by records	Targeted allergen IgE screening results (deciles 0.12-19.8 u/ml, ref <0.35); mapped to the generic quantitative allergen IgE concept as s-allige[u/ml] (4018041 has no unit)	medium	2
 s-ige2ruo		e0c7dec	Map NOT-MAPPED by records	Unitless rows of the food allergen IgE s-ige2ruo (deciles 0.02-1.15, ref <0.35); follow s-ige2ruo[u/ml] to Miscellaneous allergen IgE Ab [Units/volume], as s-ruokaer[]	medium	1
 s-ige2ruo	u/ml	e0c7dec	Map NOT-MAPPED by records	Food allergen IgE results in u/ml (deciles 0.01-0.4, as s-ruokaer[u/ml]); mapped to Miscellaneous allergen IgE Ab [Units/volume] as s-ruokaer and s-ige-sse	medium	1
+s-igesiru		7d03e2c	Fix errors one by one	HUS S-IgESiru: IgE microarray of over 100 allergen components under one code, no value; no single concept fits	medium	1
 s-igf1sds	nmol/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'nmol/l' is not the unit of the values; unitFix to ratio, checked against the deciles	high	1
 s-immfix	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
 s-immunoglobuliini,kevyetketjut,vapaat,kappa-lambda-suhde	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
@@ -1504,14 +1520,25 @@ s-parvavi	%	e0c7dec	Map NOT-MAPPED by records	Parvovirus B19 IgG avidity in %; t
 s-pcnaab		8637630	Fix errors one by one	Unitless row of s-pcnaab[u/ml] (no values); takes the concept of its unit row, which the target lacks	medium	1
 s-pcnaab	u/ml	8637630	Fix errors one by one	PCNA antibody in U/ml (deciles 1-3, ref under 7) like the fibrillarin, PM-Scl and RNA pol III U/ml siblings, but the target has no PCNA Ab [Units/volume] concept	high	1
 s-pdhab-o		1e21d96	Map NOT-MAPPED by records	Qualitative PDH antibody; the target has PDH Ab only as Units/volume, M2 Ab [Presence] names the antigen differently; a person must choose	medium	1
+s-pensppe		7d03e2c	Fix errors one by one	No-unit row of s-pensppe, same reason	medium	1
+s-pensppe	u/ml	7d03e2c	Fix errors one by one	Penicillium spp. (genus) IgE; the target has no genus-level Penicillium IgE concept and P. notatum has its own code s-pennote	medium	1
 s-pin1abg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-pisto1		6a4662f	Map NOT-MAPPED by records	Needlestick panel 1 (HIV/HBV/HCV), no such panel in the target; left UNDECIDED, Suggest IGNORE (Bundled test package) as s-pisto2	high	1
 s-pisto2		1a35f53	Map NOT-MAPPED by records	Needlestick follow-up panel 2 (HIV/HBV/HCV), no value, no panel in the target; Suggest IGNORE (Bundled test package)	medium	1
 s-pmdm-t		8637630	Fix errors one by one	Polymyositis/dermatomyositis antibody panel order with no values, as s-myosab[] (UNDECIDED); the target has no myositis Ab panel	medium	1
 s-pujoe	ucor	81146ba	Fix errors one by one	Deciles 2090-2960 are not kU/l (sibling u/ml 0.01-1.9) and no factor relates them; unit unknown	medium	1
+s-puu9er		7d03e2c	Fix errors one by one	No-unit row of s-puu9er, same concept	high	1
+s-puu9er	u/ml	7d03e2c	Fix errors one by one	Tree mix 9 (tx9) screen and breakdown mapped to the tx9 tree mix	high	1
+s-puu9ry	u/ml	7d03e2c	Fix errors one by one	Tree mix 9 (tx9) screening group mapped to the tx9 tree mix	high	1
+s-puuer		7d03e2c	Fix errors one by one	No-unit row of s-puuer, same concept	medium	1
+s-puuer	u/ml	7d03e2c	Fix errors one by one	Tree pollen IgE screen and breakdown (puuerittely, tx9) mapped to the tx9 tree mix	medium	1
 s-puumalavirus,vasta-aineet		17329d1	Fix errors one by one	The long name of s-puumab (LongName 'Puumala-virus, vasta-aineet'); mapped to the concept of s-puumab[]	high	1
 s-puumalavirus,vasta-aineet,aviditeetti		17329d1	Fix errors one by one	The long name of s-puumavi (Puumala IgG avidity), UNDECIDED; the target has no Puumala avidity concept	high	1
 s-puumavi		1e21d96	Map NOT-MAPPED by records	Puumala virus IgG avidity; the target has no hantavirus avidity concept	high	1
+s-puuryh	u/ml	7d03e2c	Fix errors one by one	Tree pollen screening group (puuryhmä, tx9) mapped to the tx9 tree mix	medium	1
+s-päh22er	u/ml	7d03e2c	Fix errors one by one	Nut mix 22 (fx22: cashew, pecan, walnut, pistachio) screen and breakdown mapped to the fx22 mix	high	1
+s-pähk1er		7d03e2c	Fix errors one by one	No-unit row of s-pähk1er, same concept	high	1
+s-pähk1er	u/ml	7d03e2c	Fix errors one by one	Nut mix 1 (fx1: peanut, Brazil nut, coconut, hazelnut, almond) screen and breakdown mapped to the fx1 mix	high	1
 s-päivke	ucarr	81146ba	Fix errors one by one	Deciles 310-537 are not kU/l (allergen IgE) and no factor relates them; unit unknown	medium	1
 s-raskaudenaikaisetinfektioseulonnat		6a4662f	Map NOT-MAPPED by records	Pregnancy infection screens order, no value; mapped to the Routine prenatal assessment panel as s-äitseul and s-äitiysneuvoloideninfektioseulontapaketti	medium	1
 s-rasvahappotasapaino		1d464e1	Map NOT-MAPPED by records	Serum fatty acid balance index (52-89, no unit) of unknown formula; no Finnish source and no concept in the target	medium	2
@@ -1568,6 +1595,7 @@ s-tyypin2diabetesriski	%	8455fb3	Fix errors one by one	The only diabetes Likelih
 s-valpr	%	983e1e9	Fix errors one by one	Unit % is not a valproate unit and the deciles are suppressed; unit fix to umol/l only if a lab confirms	high	1
 s-vara		007eddf	Map NOT-MAPPED by records	Spare serum tube (varanäyte), not a lab result; Suggest IGNORE (Sample collection/processing code) as li-vara[]	high	1
 s-varah		1b9718f	Fix errors one by one	No-value sample/storage/handling code, not a lab result; left UNDECIDED with Suggest IGNORE (Sample collection/processing code), following the precedents of its series	high	1
+s-varseer		7d03e2c	Fix errors one by one	Spare serum tube (varaseerumi), not a lab result; suggest IGNORE like s-vara[] and li-vara[]	high	1
 s-verikoh		1a35f53	Map NOT-MAPPED by records	Blood exposure panel of the exposed person (HIV/HBV/HCV), no value, no panel in the target; Suggest IGNORE (Bundled test package)	medium	1
 s-veriläh		1a35f53	Map NOT-MAPPED by records	Blood exposure panel of the source person (HIV/HBV/HCV), no value, no panel in the target; Suggest IGNORE (Bundled test package)	medium	1
 s-veriryhmävasta-aineet,tunnistus		8739e0d	Map NOT-MAPPED by records	Blood group antibody identification (tunnistus), as s-vrabtu[]	high	2
