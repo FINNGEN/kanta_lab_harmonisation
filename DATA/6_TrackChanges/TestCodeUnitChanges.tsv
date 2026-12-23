@@ -2010,11 +2010,11 @@ s-tk-äpkl		6a4662f	Map NOT-MAPPED by records	Health centre maternity clinic ser
 s-tocaab.	od	4cde30d	Fix errors one by one	Raw ELISA optical density (mostly 0) is not an arbitrary concentration; relabel to arb'U/L, a [Presence] concept or Suggest IGNORE is for a person to choose	high	1
 s-transglutaminaasivasta-aineet		b53329e	Map NOT-MAPPED by records	tTG Ab with no Ig class and no values; the <7 U/ml range fits IgA and IgG	medium	1
 s-trspab.	od	4cde30d	Fix errors one by one	Raw ELISA optical density (mostly 0) is not an arbitrary concentration; relabel to arb'U/L, a [Presence] concept or Suggest IGNORE is for a person to choose	high	1
-s-tsh-abr		05bd082	Manual mapping differences	The batch concept 3009201 Thyrotropin [Units/volume] in Serum or Plasma was in ERROR; took the hand mapping's 3017044 Thyrotropin receptor Ab [Units/volume] in Serum, which has no error	medium	1
-s-tsh-abr	iu/ml	05bd082	Manual mapping differences	The batch concept 3009201 Thyrotropin [Units/volume] in Serum or Plasma was in ERROR; took the hand mapping's 3017044 Thyrotropin receptor Ab [Units/volume] in Serum, which has no error	medium	1
-s-tsh-abr	mu/l	05bd082	Manual mapping differences	The batch concept 3009201 Thyrotropin [Units/volume] in Serum or Plasma was in ERROR; took the hand mapping's 3017044 Thyrotropin receptor Ab [Units/volume] in Serum, which has no error	medium	1
-s-tshrab	iu/l	05bd082				
-s-tshrab	u/l	05bd082				
+s-tsh-abr		05bd082,7ac9414	Fix errors one by one	Same TEST_NAME as s-tsh-abr[mu/l], which is TSH; moved to Thyrotropin with it	medium	1
+s-tsh-abr	iu/ml	05bd082,7ac9414	Fix errors one by one	Same TEST_NAME as s-tsh-abr[mu/l], which is TSH; moved with it (one TEST_NAME on one concept) with the dimensional conversion	low	1
+s-tsh-abr	mu/l	05bd082,7ac9414	Fix errors one by one	Deciles 0.52-4.95 mU/l match TSH, not TSH receptor Ab (x0.001 gave values 1000x too low); remapped to Thyrotropin as the batch had it	medium	1
+s-tshrab	iu/l	05bd082,7ac9414	Fix errors one by one	Mapping right; it disagreed only with s-tsh-abr[mu/l], a TSH code wrongly in the TRAb group	high	1
+s-tshrab	u/l	05bd082,7ac9414				
 s-ttgaba	form	81146ba	Fix errors one by one	'form' is no unit; deciles 0.2-2.1 and range [0,7] are those of s-ttgaba[u/ml], unit fixed to u/ml	high	1
 s-ttpaka		0fe57f9	Fix errors one by one	Numbered occupational health or fasting-serum test package with no stated content and no value, as fs-ttpaka and fs-tp-1; left undecided, Suggest IGNORE (Bundled test package)	high	1
 s-tulehdus		63ae229	Fix errors one by one	Composite index of the Nightingale NMR panel, like metabolinenikä[]; no concept in the target; suggest IGNORE (Calculated risk index, not measured)	high	1
