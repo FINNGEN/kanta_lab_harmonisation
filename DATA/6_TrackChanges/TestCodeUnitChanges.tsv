@@ -538,6 +538,7 @@ b-ghb-a1cv	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (m
 b-gluk/pika		befb314	Fix errors one by one	No unit given; rapid blood glucose deciles 5.3-11.9 and range 3.5-5.5 are mmol/l; unit fixed to mmol/l (KS 0.1, range match)	high	1
 b-glukoosi,hoitoyksikönvieritesti,kokoveri		befb314	Fix errors one by one	No unit given; point-of-care whole blood glucose deciles 5.6-13.3 are mmol/l; unit fixed to mmol/l (KS 0.2)	high	1
 b-hb	e9/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'e9/l' is not the unit of the values; unitFix to g/l, checked against the deciles	high	1
+b-hb,tk		5d620ca	Fix errors one by one	No unit given; blood hemoglobin deciles 99-150 are g/l as b-hb[g/l] (99-152); unit fixed to g/l, now agrees	high	1
 b-hb-a1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 b-hba1c		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 b-hba1c	mmol	aa46947,3006e50	Batch error fixing	MEASUREMENT_UNIT 'mmol' is not the unit of the values; unitFix to mmol/mol, checked against the deciles	high	1
@@ -1100,6 +1101,7 @@ huumn.otto		1a35f53	Map NOT-MAPPED by records	Drug screen sampling code, not a r
 hyperkineettisethäiriöt		336889e	Fix errors one by one	Order package named by a clinical problem (ADHD), no value; Suggest IGNORE (Bundled test package) as rytmihäiriöt	high	1
 hyperkolesterolemia,erotusdiagnostiikka		336889e	Fix errors one by one	Differential diagnosis package, no value; Suggest IGNORE (Bundled test package) as verenpainetauti,erotusdiagnostiikka	high	1
 hyperkolesterolemia,vuosikontrolli		212bfa6	Fix errors one by one	Hypercholesterolaemia yearly follow-up package with no value of its own; left UNDECIDED suggesting IGNORE	high	1
+i-stathct		5d620ca	Fix errors one by one	No unit given; i-STAT hematocrit deciles 0.34-0.52 are a volume fraction as b-hkr[osuus->ratio]; unit fixed to ratio (x100 to %), now agrees; a minority of values (top decile 40) are written in %	medium	1
 iga+g+m		b6b2469	Fix errors one by one	IgA+IgG+IgM panel order (no value); mapped as p-iga+g+m[]	high	1
 iga/prealb		93cd6d8	Map NOT-MAPPED by records	IgA/Prealbumin ratio (deciles 5-39, ref <50); no such ratio concept in the target	high	1
 ikär.paketti(lipa,s-gt,s-alat,fs-gluk,pvk)		0fe57f9	Fix errors one by one	Named check-up package order with no value and no matching panel in the target; left undecided, Suggest IGNORE (Bundled test package)	high	1
@@ -1519,6 +1521,7 @@ pf-polymorfonukleaarisetvalkosolut		3d5617e	Fix errors one by one	Unit-less row 
 pfosfatidyylietanoliverestä		0a2b9ae	Map NOT-MAPPED by records	Batch left PEth unmapped (umol/l, no Moles/volume concept); mapped to 44816559 as b-peth[], no unit so no values harmonised	medium	1
 pika-ghb-a,pika-hba1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 pika-ghb-a1c,pika-hba1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
+pikahb		5d620ca	Fix errors one by one	No unit given; point-of-care hemoglobin deciles 111-154 are g/l as hbpika[g/l] and b-hb/pika[g/l]; unit fixed to g/l, now agrees	high	1
 pituus	cm	e97fdba				
 pituus(cm)		e97fdba				
 plasmanph	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
