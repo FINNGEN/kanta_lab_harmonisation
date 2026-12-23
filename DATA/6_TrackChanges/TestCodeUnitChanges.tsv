@@ -1505,6 +1505,7 @@ p-sitr3.8		1a35f53	Map NOT-MAPPED by records	3.8 % citrate plasma tube, not a la
 p-talt.kn		1e21d96	Map NOT-MAPPED by records	Plasma sample saved for later (talteen), not a result; Suggest IGNORE (Sample collection/processing code)	medium	1
 p-talt.kt		1a35f53	Map NOT-MAPPED by records	Plasma sample saved for later (talteen), not a lab result; Suggest IGNORE (Sample collection/processing code) as p-talt.kn[]	high	1
 p-talteen.kttutkimusnäytteille		f487030	Fix errors one by one	Sample saved for research samples, no value, not a lab result; left UNDECIDED, Suggest IGNORE (Sample collection/processing code), as s-talteen[] (UNDECIDED) and näyte[] (IGNORE)	high	1
+p-tfr	mg/l	e19ea9a	Fix errors one by one	Range mismatch is assay-dependent: sTfR kits have no international standard (Fimlab P-TfR 1.8-4.7 mg/l vs 0.8-1.8 mg/l of s-tfr); mapping and unit kept, warning accepted	high	1
 p-tnl	ng/l	05bd082	Manual mapping differences	The batch concept 36306105 Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method was in ERROR; took the hand mapping's 3021337 Troponin I.cardiac [Mass/volume] in Serum or Plasma, which has no error	medium	1
 p-tnl	ug/l	05bd082				
 p-transferriinireseptori		241b93d	Fix errors one by one	No unit given; deciles 2.2-6.3 with reference range 1.7-4.1 match soluble transferrin receptor in mg/l like s-transferriinireseptori[mg/l]; unit fixed to mg/l, concept kept, now agrees	high	1
@@ -2043,6 +2044,7 @@ s-tati		85e88f1	Map NOT-MAPPED by records	Tumour-associated trypsin inhibitor (T
 s-tati	nmol/l	85e88f1	Map NOT-MAPPED by records	Tumour-associated trypsin inhibitor (TATI, SPINK1); the target has no TATI concept	high	2
 s-tati	ug/l	85e88f1	Map NOT-MAPPED by records	Tumour-associated trypsin inhibitor (TATI, SPINK1); the target has no TATI concept	high	2
 s-tbeabg	ru/ml	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-tfr	mg/l	e19ea9a	Fix errors one by one	Lab uses a lower-reading sTfR kit (ref 0.8-1.8 mg/l, as the Turku iron-replete range 0.9-2.4) than Fimlab P-TfR (1.8-4.7); unstandardised assays, warning accepted	high	1
 s-tif1g-o		8361b9e	Map NOT-MAPPED by records	Anti-TIF1-gamma of the myositis line-blot panel (NEG/POS, no unit); mapped to the in-target Presence by Line blot concept, as the MDA5 and Mi-2 results of the same panel	high	1
 s-tif1y		8361b9e	Map NOT-MAPPED by records	Anti-TIF1-gamma of the myositis line-blot panel (NEG/POS, no unit); mapped to the in-target Presence by Line blot concept, as the MDA5 and Mi-2 results of the same panel	high	1
 s-tk-äpkl		6a4662f	Map NOT-MAPPED by records	Health centre maternity clinic serum code, not identified; left UNDECIDED with the options sample routing code or maternity screen 1761394	medium	1
