@@ -89,6 +89,11 @@ How to work:
 
 The skills `next-errors`, `fix-errors` and `accept-fix` (`.claude/skills/`) hold the full procedure.
 
+A question about the mapping that changes nothing (what a pair is mapped to and why, which codes go to a concept)
+is answered with the read-only `ask-mapping` skill (`PLUGIN/skills/ask-mapping`, also published as the Claude Code
+plugin `kanta-lab` for users of the dashboard). It reads the evidence scripts of `fix-errors`: a change of their
+names, arguments or output must keep `ask-mapping` working.
+
 A problem in the input data itself (`DATA/1_Input/0_KantaAgregatedData/`) or in the code is not solved in
 this mode: report it to the user.
 

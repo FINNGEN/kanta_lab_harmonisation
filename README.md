@@ -11,6 +11,29 @@ the concept differ.
   reference ranges of the values).
 - **A dashboard** to evaluate the status of the mappings, as a summary and pair by pair.
 - **Skills for agents** to fix errors and add mappings so they pass the checks of the pipeline.
+- **A skill to ask about the mapping** (`ask-mapping`), for anyone using Claude: see
+  [Asking about the mapping](#asking-about-the-mapping).
+
+## Asking about the mapping
+
+The dashboard shows the status of every pair, but the reasons behind a mapping (the batch reasoning, the fixes and
+their evidence) are too much to read in a table. The `ask-mapping` skill answers questions about them instead: what a
+`TEST_NAME[unit]` is mapped to and why, which codes go to a `concept_id`, why a pair is `UNDECIDED` or in `ERROR`,
+when and why a mapping changed. It reads the tables and the git history of this repository at the version of the
+dashboard (a clone in `~/.cache/kanta_lab_harmonisation`, or the current clone), with the same evidence scripts as
+`fix-errors` (`.claude/skills/fix-errors/scripts/`), answers with its sources, and ends with a link to the dashboard
+filtered to the answer (its [URL parameters](SCRIPTS/7_BuildDashboard/README.md#url-parameters)). It only reads: a
+wrong mapping is reported as a GitHub issue that it drafts with the evidence and opens prefilled, for the
+maintainers to fix with `fix-errors`.
+
+- **Claude Code**: `/plugin install kanta-lab --marketplace FINNGEN/kanta_lab_harmonisation` (this repository is
+  the marketplace, `.claude-plugin/marketplace.json`; the plugin is `PLUGIN/`), then ask, or call
+  `/kanta-lab:ask-mapping`. Inside a clone of the repository the skill is also in `.claude/skills/ask-mapping` (a link
+  to `PLUGIN/skills/ask-mapping`).
+- **claude.ai**: upload `ask-mapping.zip` (published next to each dashboard) as a skill; code execution needs network
+  access to `github.com`.
+
+The skill is experimental (beta). The **✨ Connect to Claude (beta)** bubble after the title of the dashboard explains the same, with the commit the page was built from.
 
 ## Problem
 
