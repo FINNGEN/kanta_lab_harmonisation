@@ -11365,7 +11365,7 @@ s-maksa-1-isoentsyymi(afos)	u/l	3035062			223	high	Alkaline phosphatase.liver 1 
 s-maksa-2-isoentsyymi(afos)	u/l	3036185			223	high	Alkaline phosphatase.liver 2 bcs maksa-2-isoentsyymi(afos) ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [4..56] with ref AF[,12] AM[,12] ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum	
 vb-pco2-vt	kpa	3021447			128	high	Carbon dioxide bcs pco2 in vb-pco2-vt ; [Partial pressure] bcs unit kpa and values 4.29-6.61 ; in Venous blood bcs vb- prefix ; no method stated	
 -histologinensolublokkisytologisestanäytteestä		4098214			220	low	Histopathology bcs 'histologinensolublokki' in TEST_NAME ; test bcs procedure on 'sytologisestanäytteestä' ; no specific organ system stated in TEST_NAME	3964745 Pathology report microscopic observation in Specimen: LOINC Pathology report microscopic observation in Specimen covers microscopic pathology observation in an unspecified specimen; 4107184 Cytopathology interpretation: Sample originates from a cytological specimen ('sytologisestanäytteestä')
-b6-vitentsyymiaktiivisuus		0			245		The analyte is erythrocyte aspartate aminotransferase (B6-dependent enzyme activity), but value_deciles [0.43..0.78] show a dimensionless activation ratio whereas the only RBC AST candidate (3005435) has property [Enzymatic activity/volume] with target_unit U/L	
+b6-vitentsyymiaktiivisuus		0	UNDECIDED	b6 vitamin enzyme activity (erythrocyte aspartate aminotransferase activation, deciles 0.43-0.78, a dimensionless basal/stimulated ratio, test_outcome all N). Options: 4263457 Aspartate aminotransferase measurement (SNOMED, property-free like b1-vitentsyymiaktiivisuus -> 4196840 Red cell transketolase measurement) for: names the enzyme, against: the general AST test, overwhelmingly serum AST, so B6 ratios would sit under a liver-test concept; 4310338 Red cell vitamin B6 level (SNOMED) for: red cell B6 status, against: a level, not an enzyme activation ratio; 3005435 Aspartate aminotransferase [Enzymatic activity/volume] in Red Blood Cells against: U/L, not a ratio. No target concept for the EAST activation coefficient; a person must choose	245		The analyte is erythrocyte aspartate aminotransferase (B6-dependent enzyme activity), but value_deciles [0.43..0.78] show a dimensionless activation ratio whereas the only RBC AST candidate (3005435) has property [Enzymatic activity/volume] with target_unit U/L	
 ikäriski,trisomia		3049207			225	low	Fetal Trisomy 21 risk bcs trisomia commonly denotes Trisomy 21 in prenatal screening though not numbered in code ; [Likelihood] bcs ikäriski ; Based on maternal age bcs ikäriski means age risk	3052868 Fetal Trisomy 18 risk [Likelihood] Based on maternal age: Fetal Trisomy 18 risk [Likelihood] Based on maternal age if ikäriski,trisomia refers to Trisomy 18 rather than Trisomy 21; 46235244 Fetal Trisomy 21 prior risk [Likelihood] Based on maternal age: Fetal Trisomy 21 prior risk [Likelihood] Based on maternal age if categorized as prior risk
 pf-perust		4056996			43	low	Pleural fluid examination bcs prefix pf- (Pleural fluid) and -perust (perustutkimus, basic fluid analysis) ; SNOMED chosen bcs no general pleural fluid analysis LOINC panel is in candidates	3044282 Cell count and Differential panel - Pleural fluid: LOINC Cell count and Differential panel - Pleural fluid if pf-perust only orders cell counts and differential; 3045788 Cell count panel - Pleural fluid: LOINC Cell count panel - Pleural fluid if pf-perust only orders cell counts without differential
 s-c-peptidiaterianjälkeen	nmol/l	40759040			248	high	C peptide bcs TEST_NAME c-peptidi ; [Moles/volume] bcs UNIT nmol/l, deciles 0.4-2.7, and reference_ranges [0.7,1.6] ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum ; --post meal bcs TEST_NAME aterianjälkeen	
@@ -11587,7 +11587,7 @@ s-hepatiittia-virus,vasta-aineet		3016650			135	high	Hepatitis A virus Ab bcs he
 vb-verikaasuanalyysi,laskimoveri		3000991			253	high	Gas panel bcs verikaasuanalyysi ; in Venous blood bcs prefix vb- and word laskimoveri	
 -diagn..		0	UNDECIDED	Suggest IGNORE (Non-test metadata/admin field): diagnosis (diagnoosi) field of the request, not a lab result; no value, test_outcome N[99] only; as its sibling -diagn.[] (UNDECIDED, Suggest IGNORE) and lisävast[] (IGNORE)	103		Not a laboratory test; '-diagn..' is a local administrative/clinical code for diagnosis (diagnoosi) with no analyte or measurement.	
 -hinfnho		40764127			67	high	Haemophilus influenzae DNA bcs hinf in -hinfnho ; [Presence] bcs nho qualitative suffix and POS 5%, NEG 93% ; in Specimen bcs leading hyphen indicates unspecified specimen ; by NAA with probe detection bcs nho indicates nucleic acid amplification and probe detection is the only unspecified-specimen option	
-b2-vitentsyymiaktiivisuus		0			245	low	Glutathione reductase bcs b2-vitentsyymiaktiivisuus (vitamin B2 dependent enzyme activity) ; [Measurement] bcs value_deciles [0.69..0.97] are dimensionless activation ratios incompatible with available in_target candidates in 10*3.U/L or 10*3.U/kg (note: chosen concept has in_target=FALSE) ; in Red Blood Cells bcs standard specimen for B2 glutathione reductase activation	doubt: No in_target [Ratio] concept for erythrocyte glutathione reductase activation coefficient exists in the candidate list
+b2-vitentsyymiaktiivisuus		4020982			245	low	Glutathione reductase bcs b2-vitentsyymiaktiivisuus (vitamin B2 dependent enzyme activity) ; [Measurement] bcs value_deciles [0.69..0.97] are dimensionless activation ratios incompatible with available in_target candidates in 10*3.U/L or 10*3.U/kg (note: chosen concept has in_target=FALSE) ; in Red Blood Cells bcs standard specimen for B2 glutathione reductase activation	doubt: No in_target [Ratio] concept for erythrocyte glutathione reductase activation coefficient exists in the candidate list
 f-yersinia,viljely		3014765			181	high	Yersinia sp bcs TEST_NAME 'f-yersinia,viljely' ; identified bcs qualitative culture with N[295] and NEG 7% and no [Presence] Yersinia sp stool candidate exists ; in Stool bcs 'f-' prefix and prefix_meaning 'Feces' ; by Organism specific culture bcs 'viljely' for Yersinia	
 mycobacterium,viljelyjavärjäys		36659777			212	high	Mycobacterial stain and culture panel bcs TEST_NAME states mycobacterium, viljelyjavärjäys ; Specimen bcs no specimen stated in code	
 pt-ekg,12kytkentäälevossa(ot.tk:ssa)		3044889			209	high	12 lead EKG bcs TEST_NAME specifies 'pt-ekg,12kytkentäälevossa' (patient 12-lead resting ECG taken at health center) ; panel bcs standard Finnish 12-lead ECG code represents the full investigation	
@@ -12744,7 +12744,7 @@ asat/trombosyytit-indeksi		0			115		'asat/trombosyytit-indeksi' is the AST-to-pl
 b-protrombiinigeeni,dna-tutkimus		3025008			278	medium	F2 gene c.20210G>A bcs TEST_NAME 'protrombiinigeeni' ; [Genotype] and Nominal bcs DNA test with no numeric values ; in Blood or Tissue bcs prefix 'b-' and prefix_meaning 'Blood' ; by Molecular genetics method bcs TEST_NAME 'dna-tutkimus'	3011836 F2 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal: F2 gene mutations found [Identifier] Nominal does not assume the specific c.20210G>A variant, which is not explicitly stated in TEST_NAME
 b-tnt-o-p		3048529			85	medium	Troponin T.cardiac bcs tnt in b-tnt-o-p ; [Mass/volume] bcs pos_neg_p BELOW 70% (>=50%) and reference_ranges AF[0,2000] override -o ; in Blood bcs b- prefix	1469858 Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay: Trailing -p may be truncated pika (rapid immunoassay), consistent with the [0,2000] ng/L POC range
 beeta-2-glykoproteiini,igmvasta-aineet,plasma		3046171			153	medium	Beta 2 glycoprotein 1 IgM Ab bcs TEST_NAME beeta-2-glykoproteiini,igmvasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 91% indicating censored numeric reporting ; in Serum or Plasma bcs TEST_NAME plasma ; by Immunoassay bcs no methodless Serum or Plasma candidate exists	3014300 Beta 2 glycoprotein 1 IgM Ab [Units/volume] in Serum: Methodless concept, though specimen is Serum rather than Serum or Plasma
-k2-vitamiini,menakinoni-4(mk4)osatutkimus	ug/l	0			278		No Menaquinone-4 or Vitamin K2 concept is present in the candidate list (only Phytonadione/K1 and Menadione/K3)	
+k2-vitamiini,menakinoni-4(mk4)osatutkimus	ug/l	0	UNDECIDED	Vitamin K2 menaquinone-4 subtest (ug/l, part of the K1 and K2 package k-vitamiinitk1jak2,pakettitutkimus). The target has no menaquinone or vitamin K2 concept (findConcepts and Hecate: menaquinone only as drug concepts). Options: 37173660 Vitamin K mass concentration in serum (SNOMED, generic vitamin K) for: in target, against: MK-4, MK-7 and K1 would share one concept with different values; 3002431 Phytonadione (K1) or 3016220 Menadione (K3): wrong analyte. A gap of the target: a person must choose or add a concept	278		No Menaquinone-4 or Vitamin K2 concept is present in the candidate list (only Phytonadione/K1 and Menadione/K3)	
 kalium,plasma		3023103			198	medium	Potassium bcs kalium in TEST_NAME ; [Moles/volume] bcs Finnish routine electrolyte reporting in mmol/l (no unit or values in row) ; in Serum or Plasma bcs plasma in TEST_NAME	
 luuydintutkimus,mgg-jarautavärjäys		4243800			219	medium	Bone marrow bcs luuydintutkimus ; staining and interpretation bcs mgg-jarautavärjäys naming two stains (MGG and iron) with no LOINC concept covering both	3014837 Microscopic observation [Identifier] in Bone marrow by Wright Giemsa stain: Covers the MGG/Wright-Giemsa stain in LOINC but drops the iron stain; 3018543 Iron.microscopic observation [Identifier] in Bone marrow by Potassium ferrocyanide stain: Covers the iron stain in LOINC but drops the MGG stain
 s-infbabg	eiu	3016413			146	high	Influenza virus B IgG Ab bcs LongName 'S-Influenssa B -virus, IgG-vasta-aineet' and 'infbabg' ; [Units/volume] bcs UNIT 'eiu' and deciles 28-146 ; in Serum bcs prefix 's-'	
@@ -13031,7 +13031,7 @@ u-seul-os		3037467			44	medium	Urinalysis macro (dipstick) panel bcs seul-os (se
 afer-mns	e8/kg	36031359			78	high	Mononuclear cell dose in hematopoietic progenitor cell transfusion bcs mns in afer-mns ; [#/mass] bcs UNIT e8/kg and values 2.25-6.94 match MNC dose per kg recipient body weight	
 b-edta-nä		0			73		Not a laboratory measurement: b-edta-nä (blood EDTA-näyte) is an administrative/collection code for an EDTA blood sample, with no unit, values, or analyte.	
 j-papa		3025156			21	medium	Microscopic observation bcs j-papa is the Finnish Pap smear cytology code ; [Identifier] bcs qualitative cytology classification ; in Cervical or vaginal smear or scraping bcs Pap smear samples vaginal/cervical smear ; by Cyto stain bcs Papanicolaou stain	3025378 Microscopic observation [Identifier] in Cervix by Cyto stain: Microscopic observation [Identifier] in Cervix by Cyto stain has 2.28M records if reported specifically as cervix.; 3025991 Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain Narrative: Narrative form for cervical or vaginal smear or scraping by Cyto stain if results are free-text cytology reports.
-k2-vitamiini,menakinoni-7(mk7)osatutkimus	ug/l	0			278		No Menaquinone-7 or Vitamin K2 concept is present in the candidate list (only Phytonadione/K1 and Menadione/K3)	
+k2-vitamiini,menakinoni-7(mk7)osatutkimus	ug/l	0	UNDECIDED	Vitamin K2 menaquinone-7 subtest (ug/l, part of the K1 and K2 package k-vitamiinitk1jak2,pakettitutkimus). The target has no menaquinone or vitamin K2 concept (findConcepts and Hecate: menaquinone only as drug concepts). Options: 37173660 Vitamin K mass concentration in serum (SNOMED, generic vitamin K) for: in target, against: MK-4, MK-7 and K1 would share one concept with different values; 3002431 Phytonadione (K1) or 3016220 Menadione (K3): wrong analyte. A gap of the target: a person must choose or add a concept	278		No Menaquinone-7 or Vitamin K2 concept is present in the candidate list (only Phytonadione/K1 and Menadione/K3)	
 li-mononukleaarisetvalkosolut		3033306			208	low	Mononuclear cells bcs mononukleaarisetvalkosolut ; /Leukocytes (%) bcs most common CSF mononuclear differential representation (no unit or values in this row) ; in Cerebral spinal fluid bcs li- prefix ; no method stated in code	3021855 Mononuclear cells [#/volume] in Cerebral spinal fluid: Mononuclear cells [#/volume] in Cerebral spinal fluid could be right if reported as an absolute count (e6/l) rather than percentage
 li-polymorfonukleaarisetvalkosolut		0			208	low	Polymorphonuclear cells bcs polymorfonukleaarisetvalkosolut ; /100 leukocytes (%) bcs most common CSF differential representation (no unit or values in this row) ; in Cerebral spinal fluid bcs li- prefix ; chosen over in-target Granulocytes candidate (in_target=FALSE gap in target)	3042847 Granulocytes/Leukocytes in Cerebral spinal fluid: Granulocytes/Leukocytes in Cerebral spinal fluid is in_target=TRUE and used as the target-set equivalent for polymorphonuclear leukocytes; 3030884 Polymorphonuclear cells [#/volume] in Cerebral spinal fluid: Polymorphonuclear cells [#/volume] in Cerebral spinal fluid (in_target=FALSE) could be right if reported as an absolute count rather than percentage
 likvorivaraputki		0			276		Not a laboratory test: likvorivaraputki means a CSF backup/spare tube for specimen storage rather than a measurement.	
@@ -20219,7 +20219,7 @@ infliksimabipitoisuus,seerumista		0
 inrpikamittari		0						
 ipro2		0						
 isotrem		0						
-k2-vitamiini,menakinoni-7(mk7)osatutkimus		0						
+k2-vitamiini,menakinoni-7(mk7)osatutkimus		0	UNDECIDED	No unit; Vitamin K2 menaquinone-7 subtest (ug/l, part of the K1 and K2 package k-vitamiinitk1jak2,pakettitutkimus). The target has no menaquinone or vitamin K2 concept (findConcepts and Hecate: menaquinone only as drug concepts). Options: 37173660 Vitamin K mass concentration in serum (SNOMED, generic vitamin K) for: in target, against: MK-4, MK-7 and K1 would share one concept with different values; 3002431 Phytonadione (K1) or 3016220 Menadione (K3): wrong analyte. A gap of the target: a person must choose or add a concept				
 kardiolipiini,iggvasta-aineet,plasmasta		0						
 kardiolipiini,igmvasta-aineet,plasmasta	mpl	0						
 keliakianhla-tautiassosiaatio,nukleiinihappo		0						
@@ -24821,7 +24821,7 @@ immunofiksaatio		0
 immunoglobuliini,kevyetketjut,kappa,virtsa	g	0						
 immunoglobuliini,kevyetketjut,vapaat(kappajalambda)		0						
 intem		0						
-k2-vitamiini,menakinoni-4(mk4)osatutkimus		0						
+k2-vitamiini,menakinoni-4(mk4)osatutkimus		0	UNDECIDED	No unit; Vitamin K2 menaquinone-4 subtest (ug/l, part of the K1 and K2 package k-vitamiinitk1jak2,pakettitutkimus). The target has no menaquinone or vitamin K2 concept (findConcepts and Hecate: menaquinone only as drug concepts). Options: 37173660 Vitamin K mass concentration in serum (SNOMED, generic vitamin K) for: in target, against: MK-4, MK-7 and K1 would share one concept with different values; 3002431 Phytonadione (K1) or 3016220 Menadione (K3): wrong analyte. A gap of the target: a person must choose or add a concept				
 kaakao		0						
 kal		0						
 kalium,pikatesti,veri		0						
@@ -25216,7 +25216,7 @@ f-plesvi		0
 f-ulosteenparasiitit,nukleiinihappo(kval),ulosteesta		0						
 farmakogeneettinentestipaneeli		0						
 fb-glukoosi120	mmol/l	0						
-fe-b6-vitentsyymiaktiivisuus		0						
+fe-b6-vitentsyymiaktiivisuus		0	UNDECIDED	Spelling of b6-vitentsyymiaktiivisuus (fasting erythrocyte); follows its decision. b6 vitamin enzyme activity (erythrocyte aspartate aminotransferase activation, deciles 0.43-0.78, a dimensionless basal/stimulated ratio, test_outcome all N). Options: 4263457 Aspartate aminotransferase measurement (SNOMED, property-free like b1-vitentsyymiaktiivisuus -> 4196840 Red cell transketolase measurement) for: names the enzyme, against: the general AST test, overwhelmingly serum AST, so B6 ratios would sit under a liver-test concept; 4310338 Red cell vitamin B6 level (SNOMED) for: red cell B6 status, against: a level, not an enzyme activation ratio; 3005435 Aspartate aminotransferase [Enzymatic activity/volume] in Red Blood Cells against: U/L, not a ratio. No target concept for the EAST activation coefficient; a person must choose				
 forfatidyylietanoli,verestä		0						
 forfatidyylietanoli,verestä	umol/l	0						
 fp-alfalinoleenihappo	%	0						
@@ -25646,7 +25646,7 @@ f-hemoglobiini(kval),ulosteesta		0
 f-rotadeag		0						
 fb-b6-vitamiini(pyridoksaali-5-fosfaatti)	nmol/l	0						
 fc-gluk-oliuska		0						
-fe-b1-vitentsyymiaktiivisuus		0						
+fe-b1-vitentsyymiaktiivisuus		4196840						
 fibriinind-dimeerit,vieritestikokoverestä		0						
 fibrosis-4indeksi(paketinosa)	1	0						
 fish,veri		0						
@@ -28075,7 +28075,7 @@ f-hemoglobiini(kval),ulosteesta,toinennäyte		0
 f-kamp-vi		0						
 f-vre-vi		0						
 farmakogeneettinenpaneeli,dna-		0						
-fe-b2-vitentsyymiaktiivisuus		0						
+fe-b2-vitentsyymiaktiivisuus		4020982						
 fentanyyli,kval,osatutk11880		0						
 fenyylimerkaptuurihappo		0						
 fibriinid-dimeerit,plasmasta,pikatutkimus	mg/l	0						
@@ -29556,7 +29556,7 @@ fgf14-geenintoistojaksolaajentuma,jatkotutkimus		0
 fish-tutkimus,hematologinen,luuytimestä		0						
 fp-aldos-p	pmol/l	0						
 fp-glukoosi(0)	mmol/l	0						
-fp-k2-vitamiini,menakinoni-7(mk7)	ug/l	0						
+fp-k2-vitamiini,menakinoni-7(mk7)	ug/l	0	UNDECIDED	Fasting plasma; Vitamin K2 menaquinone-7 subtest (ug/l, part of the K1 and K2 package k-vitamiinitk1jak2,pakettitutkimus). The target has no menaquinone or vitamin K2 concept (findConcepts and Hecate: menaquinone only as drug concepts). Options: 37173660 Vitamin K mass concentration in serum (SNOMED, generic vitamin K) for: in target, against: MK-4, MK-7 and K1 would share one concept with different values; 3002431 Phytonadione (K1) or 3016220 Menadione (K3): wrong analyte. A gap of the target: a person must choose or add a concept				
 fp-ld	u/l	0						
 fp-porf-o		0						
 fp-rauta,plasmasta,paastotilassa	umol/l	0						

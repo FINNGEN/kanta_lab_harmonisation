@@ -5602,12 +5602,12 @@ NOT-MAPPED	b12-vitamiini,transkobalamiiniii:eensit.,seerumista	pmol/l	pmol/l		0
 NOT-MAPPED	b12-vitamiini,transkobalamiiniii:eensit.,seerumista				0															
 NOT-MAPPED	b12-vitamiini,transkobalamiiniii:eensitoutunut				0															
 NOT-MAPPED	b2-vitamiini	nmol/l	nmol/l		0															
-NOT-MAPPED	b2-vitentsyymiaktiivisuus				0															
+MAPPED	b2-vitentsyymiaktiivisuus				4020982		104703003	Glutathione reductase measurement	SNOMED	FALSE	Glutathione reductase (NAD(P)H)									
 MAPPED	b3-vitamiini(niasiini)	umol/l	umol/l		3044011		34342-6	Niacin [Moles/volume] in Serum or Plasma	LOINC	FALSE	Niacin	Substance Concentration	40653419	LG14187-5	Niacin|Substance Concentration|Moment in time|Blood, Serum or Plasma	umol/L	lab2clean	umol/L	1	
 NOT-MAPPED	b5-vitamiini(pantoteenihappo)	umol/l	umol/l		0															
 NOT-MAPPED	b6-vitamiini	nmol/l	nmol/l		0															
 NOT-MAPPED	b6-vitamiini(pyridoksaaiifosfaatti)	nmol/l	nmol/l		0															
-NOT-MAPPED	b6-vitentsyymiaktiivisuus				0															
+UNDECIDED	b6-vitentsyymiaktiivisuus				0	b6 vitamin enzyme activity (erythrocyte aspartate aminotransferase activation, deciles 0.43-0.78, a dimensionless basal/stimulated ratio, test_outcome all N). Options: 4263457 Aspartate aminotransferase measurement (SNOMED, property-free like b1-vitentsyymiaktiivisuus -> 4196840 Red cell transketolase measurement) for: names the enzyme, against: the general AST test, overwhelmingly serum AST, so B6 ratios would sit under a liver-test concept; 4310338 Red cell vitamin B6 level (SNOMED) for: red cell B6 status, against: a level, not an enzyme activation ratio; 3005435 Aspartate aminotransferase [Enzymatic activity/volume] in Red Blood Cells against: U/L, not a ratio. No target concept for the EAST activation coefficient; a person must choose														
 NOT-MAPPED	bacteroidesfragilis,nukleiinihaponosoitusosatutk.				0															
 NOT-MAPPED	bakt				0															
 NOT-MAPPED	bakt.				0															
@@ -8509,10 +8509,10 @@ NOT-MAPPED	fc-glu-o	mmol/lliuska	mmol/lliuska		0
 NOT-MAPPED	fc-gluk-o				0															
 NOT-MAPPED	fc-gluk-oliuska				0															
 MAPPED	fd-syto				3016825		11068-4	Microscopic observation [Identifier] in Body fluid by Cyto stain	LOINC	FALSE	Observation	Presence or Identity								
-NOT-MAPPED	fe-b1-vitentsyymiaktiivisuus				0															
+MAPPED	fe-b1-vitentsyymiaktiivisuus				4196840		313535002	Red cell transketolase measurement	SNOMED	FALSE	Transketolase									
 MAPPED	fe-b2-vit	ug/l	ug/l		4308989		391489002	Red cell vitamin B2 level	SNOMED	FALSE	Hematinic					ug/L	SNOMED concept with no unit; red cell vitamin B2 is reported in ug/L	ug/L	1	
-NOT-MAPPED	fe-b2-vitentsyymiaktiivisuus				0															
-NOT-MAPPED	fe-b6-vitentsyymiaktiivisuus				0															
+MAPPED	fe-b2-vitentsyymiaktiivisuus				4020982		104703003	Glutathione reductase measurement	SNOMED	FALSE	Glutathione reductase (NAD(P)H)									
+UNDECIDED	fe-b6-vitentsyymiaktiivisuus				0	Spelling of b6-vitentsyymiaktiivisuus (fasting erythrocyte); follows its decision. b6 vitamin enzyme activity (erythrocyte aspartate aminotransferase activation, deciles 0.43-0.78, a dimensionless basal/stimulated ratio, test_outcome all N). Options: 4263457 Aspartate aminotransferase measurement (SNOMED, property-free like b1-vitentsyymiaktiivisuus -> 4196840 Red cell transketolase measurement) for: names the enzyme, against: the general AST test, overwhelmingly serum AST, so B6 ratios would sit under a liver-test concept; 4310338 Red cell vitamin B6 level (SNOMED) for: red cell B6 status, against: a level, not an enzyme activation ratio; 3005435 Aspartate aminotransferase [Enzymatic activity/volume] in Red Blood Cells against: U/L, not a ratio. No target concept for the EAST activation coefficient; a person must choose														
 MAPPED	fe-folaa1	nmol/l	nmol/l		3019309		14731-4	Folate [Moles/volume] in Red Blood Cells	LOINC	FALSE	Folate	Substance Concentration				nmol/L	lab2clean	nmol/L	1	
 MAPPED	fe-folaa1				3019309		14731-4	Folate [Moles/volume] in Red Blood Cells	LOINC	FALSE	Folate	Substance Concentration				nmol/L	lab2clean			
 MAPPED	fe-folaat	nmol/l	nmol/l		3019309		14731-4	Folate [Moles/volume] in Red Blood Cells	LOINC	FALSE	Folate	Substance Concentration				nmol/L	lab2clean	nmol/L	1	
@@ -8938,7 +8938,7 @@ NOT-MAPPED	fp-jgluk	mmol/l	mmol/l		0
 MAPPED	fp-k	mmol/l	mmol/l		3023103		2823-3	Potassium [Moles/volume] in Serum or Plasma	LOINC	FALSE	Potassium	Substance Concentration	40653596	LG10990-6	Potassium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 MAPPED	fp-k				3023103		2823-3	Potassium [Moles/volume] in Serum or Plasma	LOINC	FALSE	Potassium	Substance Concentration	40653596	LG10990-6	Potassium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
 NOT-MAPPED	fp-k1-vit	ug/l	ug/l		0															
-NOT-MAPPED	fp-k2-vitamiini,menakinoni-7(mk7)	ug/l	ug/l		0															
+UNDECIDED	fp-k2-vitamiini,menakinoni-7(mk7)	ug/l	ug/l		0	Fasting plasma; Vitamin K2 menaquinone-7 subtest (ug/l, part of the K1 and K2 package k-vitamiinitk1jak2,pakettitutkimus). The target has no menaquinone or vitamin K2 concept (findConcepts and Hecate: menaquinone only as drug concepts). Options: 37173660 Vitamin K mass concentration in serum (SNOMED, generic vitamin K) for: in target, against: MK-4, MK-7 and K1 would share one concept with different values; 3002431 Phytonadione (K1) or 3016220 Menadione (K3): wrong analyte. A gap of the target: a person must choose or add a concept														
 MAPPED	fp-kalsium	mmol/l	mmol/l		3015377		2000-8	Calcium [Moles/volume] in Serum or Plasma	LOINC	FALSE	Calcium	Substance Concentration	40652746	LG6218-4	Calcium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 MAPPED	fp-kalsium				3015377		2000-8	Calcium [Moles/volume] in Serum or Plasma	LOINC	FALSE	Calcium	Substance Concentration	40652746	LG6218-4	Calcium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
 MAPPED	fp-kalsium(ko)	mmol/l	mmol/l		3015377		2000-8	Calcium [Moles/volume] in Serum or Plasma	LOINC	FALSE	Calcium	Substance Concentration	40652746	LG6218-4	Calcium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
@@ -10997,10 +10997,10 @@ UNDECIDED	k-vitamiinitk1jak2,pakettitutkimus				0	Suggest IGNORE (Bundled test p
 NOT-MAPPED	k-vt				0															
 MAPPED	k1-vitamiini(fyllokinoni)osatutkimus	ug/l	ug/l		3002431		9622-2	Phytonadione [Mass/volume] in Serum or Plasma	LOINC	FALSE	Phytonadione	Mass Concentration				ng/L	lab2clean	ng/L	1000	
 NOT-MAPPED	k1-vitamiini(fyllokinoni)osatutkimus				0															
-NOT-MAPPED	k2-vitamiini,menakinoni-4(mk4)osatutkimus	ug/l	ug/l		0															
-NOT-MAPPED	k2-vitamiini,menakinoni-4(mk4)osatutkimus				0															
-NOT-MAPPED	k2-vitamiini,menakinoni-7(mk7)osatutkimus	ug/l	ug/l		0															
-NOT-MAPPED	k2-vitamiini,menakinoni-7(mk7)osatutkimus				0															
+UNDECIDED	k2-vitamiini,menakinoni-4(mk4)osatutkimus	ug/l	ug/l		0	Vitamin K2 menaquinone-4 subtest (ug/l, part of the K1 and K2 package k-vitamiinitk1jak2,pakettitutkimus). The target has no menaquinone or vitamin K2 concept (findConcepts and Hecate: menaquinone only as drug concepts). Options: 37173660 Vitamin K mass concentration in serum (SNOMED, generic vitamin K) for: in target, against: MK-4, MK-7 and K1 would share one concept with different values; 3002431 Phytonadione (K1) or 3016220 Menadione (K3): wrong analyte. A gap of the target: a person must choose or add a concept														
+UNDECIDED	k2-vitamiini,menakinoni-4(mk4)osatutkimus				0	No unit; Vitamin K2 menaquinone-4 subtest (ug/l, part of the K1 and K2 package k-vitamiinitk1jak2,pakettitutkimus). The target has no menaquinone or vitamin K2 concept (findConcepts and Hecate: menaquinone only as drug concepts). Options: 37173660 Vitamin K mass concentration in serum (SNOMED, generic vitamin K) for: in target, against: MK-4, MK-7 and K1 would share one concept with different values; 3002431 Phytonadione (K1) or 3016220 Menadione (K3): wrong analyte. A gap of the target: a person must choose or add a concept														
+UNDECIDED	k2-vitamiini,menakinoni-7(mk7)osatutkimus	ug/l	ug/l		0	Vitamin K2 menaquinone-7 subtest (ug/l, part of the K1 and K2 package k-vitamiinitk1jak2,pakettitutkimus). The target has no menaquinone or vitamin K2 concept (findConcepts and Hecate: menaquinone only as drug concepts). Options: 37173660 Vitamin K mass concentration in serum (SNOMED, generic vitamin K) for: in target, against: MK-4, MK-7 and K1 would share one concept with different values; 3002431 Phytonadione (K1) or 3016220 Menadione (K3): wrong analyte. A gap of the target: a person must choose or add a concept														
+UNDECIDED	k2-vitamiini,menakinoni-7(mk7)osatutkimus				0	No unit; Vitamin K2 menaquinone-7 subtest (ug/l, part of the K1 and K2 package k-vitamiinitk1jak2,pakettitutkimus). The target has no menaquinone or vitamin K2 concept (findConcepts and Hecate: menaquinone only as drug concepts). Options: 37173660 Vitamin K mass concentration in serum (SNOMED, generic vitamin K) for: in target, against: MK-4, MK-7 and K1 would share one concept with different values; 3002431 Phytonadione (K1) or 3016220 Menadione (K3): wrong analyte. A gap of the target: a person must choose or add a concept														
 NOT-MAPPED	kaakao				0															
 NOT-MAPPED	kal				0															
 NOT-MAPPED	kala,tursk	u/ml	u/ml		0															
