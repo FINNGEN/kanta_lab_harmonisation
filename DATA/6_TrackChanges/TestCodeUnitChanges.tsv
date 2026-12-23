@@ -591,6 +591,11 @@ b-kllfish		b2a88b4	Manual mapping differences	The batch concept 3966544 Chronic 
 b-kokonaishemoglobiini,verikaasuanalysaattorista	g/l	fe497c5	Map NOT-MAPPED by records	Total Hb from the gas analyser with the b- prefix (no blood type); mapped to Hb in Blood like b-hb-vt[g/l]	medium	1
 b-kokoverinäyte,paxgeneblooddna,10ml		80e39f4	Fix errors one by one	PAXgene blood tube, not a lab result; left UNDECIDED suggesting IGNORE, as paxgene (UNDECIDED) and näyte (IGNORE)	high	1
 b-kpc,karbapenemaasigeeni		d7f6895,a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-krea		b22a8cf	Fix errors one by one	No unit given; blood creatinine deciles 57-160 and reference range AF[50,90] AM[60,100] are umol/l; unit fixed to umol/l so its values are harmonised	high	1
+b-krea-pt		b22a8cf	Fix errors one by one	No unit given; point-of-care creatinine deciles 60-155 and reference range AF[50,90] are umol/l as b-krea-pt[umol/l]; unit fixed to umol/l	high	1
+b-kreatiniini		b22a8cf	Fix errors one by one	No unit given; blood creatinine deciles 66-162 and reference range AF[50,90] AM[60,100] are umol/l; unit fixed to umol/l	high	1
+b-kreatiniini	umol/l	b22a8cf	Fix errors one by one	Same TEST_NAME as b-kreatiniini[] (blood creatinine, mapped to 40762887); its umol/l unit takes the same concept	high	1
+b-kreatiniini,hoitoyksikönvieritesti,veri		b22a8cf	Fix errors one by one	No unit given; point-of-care blood creatinine deciles 63-172 are umol/l as b-krea-vt[umol/l]; unit fixed to umol/l, now agrees	high	1
 b-kromijakoboltti		2fee920	Fix errors one by one	Blood Cr+Co panel order with no value, the same order as b-crco[] (UNDECIDED); the target has no Blood Cr+Co panel	high	1
 b-kromikobolttititaani		2fee920	Fix errors one by one	Blood Cr+Co+Ti panel order with no value; components mapped on b-cr, b-co, b-ti; the target has no such panel, as for b-crco[] (UNDECIDED)	high	1
 b-la	form	8455fb3	Fix errors one by one	form means no unit; deciles 2-16 and ranges 0-20 are mm/h, as b-la[mm/h] and b-la[mmol->mm/h]; unit fixed to mm/h	high	1
@@ -1161,6 +1166,7 @@ kortisoli,vasenlisämunuainen	nmol/l	58eafab	Fix errors one by one	Adrenal vein 
 kreatiniini		81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
 kreatiniini	mmol/l	81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
 kreatiniini	umol/l	81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
+kreatiniiniverestä,vieritutkimuksena		b22a8cf	Fix errors one by one	No unit given; point-of-care blood creatinine deciles 54-173 are umol/l as b-krea-vt[umol/l]; unit fixed to umol/l	high	1
 kroon.inf.		6a4662f	Map NOT-MAPPED by records	Chronic infection code with no value or source; not identified, left UNDECIDED with the options clinical indication (admin) or chronic infection package	medium	1
 kroonineninfektio/y		2af35e1	Fix errors one by one	Chronic infection code with no value or outcome, not identified (as kroon.inf.); options are an indication code or an order package, both to ignore	medium	1
 krooninenmunuaistenvajaatoimintariski		bcf6a10	Map NOT-MAPPED by records	Chronic kidney disease risk group; the target has no fitting CKD risk concept (QKidney is another model); left undecided, Suggest IGNORE as an option	high	1
@@ -1356,6 +1362,7 @@ oma-hba1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mm
 oma-hct(hematokriitti)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to %, checked against the deciles	high	1
 oma-i-stat		d74550a	Fix errors one by one	Names a point-of-care analyser (i-STAT), not an analyte; no value; left UNDECIDED suggesting IGNORE (Non-test metadata/admin field)	medium	1
 oma-k+(kalium)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mmol/l, checked against the deciles	high	1
+oma-kreaepoc		b22a8cf	Fix errors one by one	No unit given; point-of-care creatinine deciles 42-139 are umol/l as oma-kreaepoc[1->umol/l]; unit fixed to umol/l	high	1
 oma-kreaepoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to umol/l, checked against the deciles	high	1
 oma-lac(laktaatti)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mmol/l, checked against the deciles	high	1
 oma-na+(natrium)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mmol/l, checked against the deciles	high	1
