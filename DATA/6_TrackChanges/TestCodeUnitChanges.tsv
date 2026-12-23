@@ -349,6 +349,7 @@ ab-kokonaishemoglobiiniverikaasuanalysaattorista	g/l	fe497c5	Map NOT-MAPPED by r
 ab-lämpö	°c	d7f6895,0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to °c	high	1
 ab-lämpöti	°c	d7f6895,0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to °c	high	1
 ab-lämpötila(he-tase)	°c	d7f6895,0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to °c	high	1
+ab-methemoglobiini	%	0f36e2a	Fix errors one by one	Mapping right (values agree, KS 0.1, D5 0); its lab range [0,1] differs from the Group's [0,2] only in the lab's upper limit, warning accepted	high	1
 ab-o2-sis		05bd082	Manual mapping differences	The batch concept 3017569 Oxygen content in Arterial blood was in ERROR; took the hand mapping's 40762365 Oxygen content in Arterial blood by calculation, which has no error	medium	1
 ab-o2-sis	%	05bd082	Manual mapping differences	The batch concept 3017569 Oxygen content in Arterial blood was in ERROR; took the hand mapping's 40762365 Oxygen content in Arterial blood by calculation, which has no error	medium	1
 ab-o2-sis	ml/l	05bd082,6a3695f	Fix errors one by one	No rule from ml/l to % for Volume Fraction; added ml/l -> % x0.1 (119-202 ml/l = 12-20 vol%, as ab-o2-sis[%])	high	1
@@ -2368,6 +2369,7 @@ vb-hetapäi		fe497c5	Map NOT-MAPPED by records	Urgent venous acid-base order (he
 vb-hetasel		fe497c5	Map NOT-MAPPED by records	Urgent (heti) venous acid-base order of the heta family; mapped to the venous gas panel, suffix sel not decoded	low	1
 vb-hetoksi		fe497c5	Map NOT-MAPPED by records	Venous spot oximetry, a spelling of vb-het-oks[]; mapped to the same venous O2 saturation concept	medium	1
 vb-kokonaishemoglobiini,verikaasuanalysaattorista		fe497c5	Map NOT-MAPPED by records	Unitless row of the venous gas analyser total Hb, whose g/l row is on 3004119	high	1
+vb-methemoglobiini	%	0f36e2a	Fix errors one by one	Mapping right (values agree, KS 0.1, D5 0); its lab range [0,1] differs from the Group's [0,2] only in the lab's upper limit, warning accepted	high	1
 vb-o2-sis		6a3695f	Fix errors one by one	Empty-unit row moved with vb-o2-sis[%] to the Volume Fraction venous concept; the mol/L concept does not fit (reference range 13-18 is vol%)	medium	1
 vb-o2-sis	%	6a3695f				
 vb-o2-sis	ml/l	6a3695f	Fix errors one by one	Mixed units in one pair: D1-D3 8.1-18.5 are vol%, D4-D9 56-152 are ml/l; one conversion is 10x wrong for about a third of the records	high	1
