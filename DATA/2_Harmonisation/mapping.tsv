@@ -11798,7 +11798,7 @@ li-leukosyytit,liuskatumaiset		3042847			262	medium	Granulocytes/Leukocytes bcs 
 li-leukosyytit,yksitumaiset		3033306			262	medium	Mononuclear cells/Leukocytes bcs leukosyytit,yksitumaiset (standard Finnish CSF differential in %) ; in Cerebral spinal fluid bcs prefix li- (likvori) ; no method stated in code	3021855 Mononuclear cells [#/volume] in Cerebral spinal fluid: Mononuclear cells [#/volume] in Cerebral spinal fluid if reported as absolute concentration rather than %, since unit and values are missing.
 pt-gfreyhd	ml/min/173m2	36660257			78	high	Glomerular filtration rate bcs gfre in pt-gfreyhd ; [Volume Rate/Area] bcs UNIT ml/min/173m2 and value_deciles [22..92] ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (code has pt- prefix) ; by Creatinine and Cystatin C-based formula (CKD-EPI)/1.73 sq M bcs yhd (Finnish yhdistetty combined creatinine + cystatin C CKD-EPI	
 pt-rinoman		4089620			130	low	Nasal resistance bcs pt-rinoman (rhinomanometry, whole-patient investigation measuring nasal airway resistance); no LOINC candidate for nasal resistance in table so SNOMED concept chosen	doubt: Pt-Rinoman has 100% missing values and may represent an investigation order/panel rather than a single nasal resistance measurement
-s-homeer	u/ml	0			30		s-homeer is a serum mold/fungi IgE test (home = mold, AF[,0.35] u/ml), and the candidate list lacks both Fungi IgE Ab and multi-mold mix concepts (containing only single mold species or Mushroom IgE Ab).	
+s-homeer	u/ml	3031236			30		s-homeer is a serum mold/fungi IgE test (home = mold, AF[,0.35] u/ml), and the candidate list lacks both Fungi IgE Ab and multi-mold mix concepts (containing only single mold species or Mushroom IgE Ab).	
 u-baktvi2		3026008			182	low	Bacteria identified bcs bakt in TEST_NAME and Bakteeri in analyte_meaning ; in Urine bcs u- prefix in TEST_NAME ; by Culture bcs vi suffix in TEST_NAME	doubt: The qualifier 2 in u-baktvi2 is not in the national code table and could denote a specific subset or aerobic culture variant not available for Urine in the candidate list
 bentsodiatsepiinit,varmistus		3035732			245	medium	Benzodiazepines bcs bentsodiatsepiinit in TEST_NAME ; [Presence] bcs POS 71%, NEG 21% in pos_neg_p and value_missing_p 100 ; in Urine bcs no specimen stated in code, assumed urine as standard confirmatory specimen (no Specimen by Confirmatory method candidate exists) ; by Confirmatory method bcs varmistus in TEST_NAME	3045942 Benzodiazepines [Presence] in Specimen: Specimen-unspecified Benzodiazepines [Presence] in Specimen, though it drops the confirmatory method
 influenssabvirus,antigeeni		3003740			202	high	Influenza virus B Ag bcs influenssabvirus,antigeeni ; [Presence] bcs NEG 95% and no numeric values ; in Specimen bcs no specimen stated in TEST_NAME	
@@ -13155,7 +13155,7 @@ mes		0	UNDECIDED	Unidentified 3-letter code (mes, no prefix; 179 records on 104 
 p-troponiinit,pikatutkimus	ng/l	3019800			279	high	Troponin T.cardiac bcs troponiinit ; [Mass/volume] bcs UNIT ng/l, values [43..236] and reference_ranges [,50] (not high-sensitivity) ; in Serum or Plasma bcs prefix p-	
 s-borreliaburgdorferi,vasta-aineet(lyme)		3004072			152	low	Borrelia burgdorferi Ab bcs TEST_NAME contains borreliaburgdorferi,vasta-aineet(lyme) ; [Presence] bcs total Borrelia antibody screening is typically qualitative and no unit or values are present ; in Serum bcs s- prefix and prefix_meaning Serum	3025090 Borrelia burgdorferi Ab [Units/volume] in Serum: No unit or pos_neg_p is available, so quantitative Units/volume cannot be excluded
 s-crmp5ab		0			139		LongName 'S -CRMP-5/CV2, vasta-aineet' identifies Collapsin response mediator protein 5 (CRMP-5/CV2) antibodies, for which no candidate was returned in the candidate table	
-s-igesiru		0			95		s-igesiru combines si (siitepoly/sisailma, inhalant) and ru (ruoka, food) allergens, and no candidate covers a combined food and inhalant allergen IgE panel	
+s-igesiru		0	UNDECIDED	HUS 20684 S-IgESiru: allergen component IgE by microarray (ISAC, over 100 components in one test); no value, only test_outcome N[26]; one TEST_NAME holds a panel of many components and the target has no single microarray panel concept; options: a component-panel concept if one is added to the target, or Suggest IGNORE as a panel header whose component results are not reported under this code	95		s-igesiru combines si (siitepoly/sisailma, inhalant) and ru (ruoka, food) allergens, and no candidate covers a combined food and inhalant allergen IgE panel	
 s-teofy		3018851			119	high	same concept as s-teofy[umol/l], the TEST_NAME with a unit	
 sipro		3023143			109	medium	Ciprofloxacin bcs sipro (siprofloksasiini) ; [Susceptibility] bcs antibiotic susceptibility code ; no specimen or method stated	
 sukupuolihormonejasitovaglobuliini	nmol/l	3004248			240	high	Sex hormone binding globulin bcs sukupuolihormonejasitovaglobuliini ; [Moles/volume] bcs UNIT nmol/l, value_deciles [16..60], and reference_ranges AM[14,71] ; in Serum or Plasma bcs standard specimen for SHBG though no prefix in code	
@@ -13196,7 +13196,7 @@ li-mikrobinho		1989339			68	medium	Meningitis+Encephalitis pathogens panel bcs m
 liuskatumaisetneutrofiilit	%	3017354			238	high	Segmented neutrophils/Leukocytes bcs liuskatumaisetneutrofiilit ; percentage property bcs UNIT % and deciles 43-73 ; in Blood bcs blood differential values 43-73% despite no specimen prefix ; no method bcs none stated	
 mononukleaarisetsolut,niveln		3012215			208	high	same concept as mononukleaarisetsolut,niveln[%], the TEST_NAME with a unit	3000541 Mononuclear cells [#/volume] in Synovial fluid: Mononuclear cells [#/volume] in Synovial fluid could be right if reported as an absolute count rather than percentage
 s-amparab		42528890			155	medium	AMPAR1+AMPAR2 IgG Ab bcs LongName specifies (GluR1, GluR2) though IgG is not stated ; [Presence] bcs pos_neg_p NEG 71% ; in Serum or Plasma bcs prefix s- ; by Immunofluorescence bcs only AMPAR1+AMPAR2 serum candidate	doubt: BELOW 22% could reflect screening titer reporting, and IgG and Immunofluorescence are not stated in the code
-s-heinäer	u/ml	0			115		's-heinäer' is a grass pollen multi-allergen IgE mix/panel ('heinä' = grass, 'er' = erittely), and the candidate list contains only individual grass species IgE tests	
+s-heinäer	u/ml	3006821			115		's-heinäer' is a grass pollen multi-allergen IgE mix/panel ('heinä' = grass, 'er' = erittely), and the candidate list contains only individual grass species IgE tests	
 s-leppäe		3028136			149	high	same concept as s-leppäe[u/ml], the TEST_NAME with a unit	
 strvi		3024740			168	high	Streptococcus.beta-hemolytic bcs str in strvi and hemolyyttiset streptokokit in analyte_meaning ; [Presence] bcs NEG 7% in pos_neg_p ; in Specimen bcs no specimen stated in TEST_NAME ; by Organism specific culture bcs vi in strvi and viljely in analyte_meaning	
 ts-pad-3co		4098214			45	medium	Histopathology test bcs pad in ts-pad-3co ; tissue specimen implied by ts- prefix ; no LOINC general surgical pathology study concept in candidates	3025891 Pathology report final diagnosis Narrative: LOINC narrative final pathology diagnosis if used strictly for a consultation report
@@ -13535,7 +13535,7 @@ projekti1		0	UNDECIDED	Suggest IGNORE (Non-test metadata/admin field): research 
 pt-sperma		3008607			80	high	Semen analysis panel bcs pt- prefix (Patient) and sperma (semen analysis), with no unit and no numeric values indicating the order panel	
 rhdnegseul		3010483			134	low	D Ag bcs rhd in rhdnegseul ; [Presence] bcs screening for RhD-negative status ; in Blood bcs no specimen stated in code	3015654 D Ab [Presence] in Serum or Plasma: rhdnegseul may refer to anti-D antibody screening in RhD-negative pregnant women rather than D antigen typing; doubt: rhdnegseul could also refer to non-invasive fetal RHD genotyping in RhD-negative mothers, which is not in the candidates
 s-gp210ab		3050945			139	low	Nuclear pore protein gp210 Ab bcs LongName 'S -gp210, vasta-aineet' ; [Presence] bcs no unit or values and plainest qualitative form for a PBC autoantibody ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'	36031587 Nuclear pore protein gp210 Ab [Units/volume] in Serum by Immunoassay: Could be [Units/volume] if reported quantitatively by immunoassay; 40759835 Nuclear pore protein gp210 Ab [Presence] in Serum by Immunoblot: Could be [Presence] by Immunoblot if performed as part of a liver blot
-s-pensppe	u/ml	0			61	medium	Penicillium mold IgE Ab bcs pen + spp (species) + e (IgE) in s-pensppe ; [Units/volume] bcs UNIT u/ml ; in Serum or Plasma bcs prefix s- ; by Immunoassay bcs only genus-level Penicillium IgE candidate (note in_target=FALSE)	3013101 Penicillium notatum IgE Ab [Units/volume] in Serum: If s-pensppe represents ImmunoCAP m1 (Penicillium notatum/chrysogenum) rather than a genus-level mix, 3013101 is in_target=TRUE; doubt: Chosen concept 645233 is out of target (in_target=FALSE) and adds by Immunoassay, Penicillium sp IgE Ab [Units/volume] in Serum is missing from candidates
+s-pensppe	u/ml	0	UNDECIDED	Penicillium spp. (genus-level mix) IgE: s-penicilliumspp.(gm27),ige-vasta-aineet[] and allergeeni,pencilliumspp.(home/mögel)rm217[u/ml] are the same test, and P. notatum has its own code s-pennote; the target has no Penicillium sp IgE Ab [Units/volume] in Serum concept (645233 not in target); options: 3013101 Penicillium notatum IgE Ab [Units/volume] in Serum (narrows the genus to one species), or a Penicillium sp IgE concept if added to the target; the IgG twin s-pensppg[mg/l] is MAPPED to the genus-level 44816697	61	medium	Penicillium mold IgE Ab bcs pen + spp (species) + e (IgE) in s-pensppe ; [Units/volume] bcs UNIT u/ml ; in Serum or Plasma bcs prefix s- ; by Immunoassay bcs only genus-level Penicillium IgE candidate (note in_target=FALSE)	3013101 Penicillium notatum IgE Ab [Units/volume] in Serum: If s-pensppe represents ImmunoCAP m1 (Penicillium notatum/chrysogenum) rather than a genus-level mix, 3013101 is in_target=TRUE; doubt: Chosen concept 645233 is out of target (in_target=FALSE) and adds by Immunoassay, Penicillium sp IgE Ab [Units/volume] in Serum is missing from candidates
 s-pmlab		3966363			139	high	PML Ab bcs LongName 'S -PML, vasta-aineet' ; [Presence] bcs pos_neg_p NEG 100% ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'	
 s-sp100ab		3050937			139	low	sp100 Ab bcs LongName 'S -Sp100, vasta-aineet' ; [Presence] bcs no unit or values and plainest qualitative form for a PBC autoantibody ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'	36031343 sp100 Ab [Units/volume] in Serum by Immunoassay: Could be [Units/volume] if reported quantitatively by immunoassay; 40759873 sp100 Ab [Presence] in Serum by Immunoblot: Could be [Presence] by Immunoblot if performed as part of a liver blot
 ts-colotk		1091136			18	low	Microscopic observation [Identifier] bcs colotk denotes colon tissue biopsy examination (no stain stated, no unstained Tissue or Colon tissue candidate exists) ; in Specimen bcs only unstained microscopic observation candidate	3011173 Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain: Preserves the Tissue specimen from ts-, assuming routine Hematoxylin and eosin stain which is not stated in ts-colotk
@@ -14380,7 +14380,7 @@ pt-ekg+ryt		3013512			70	medium	EKG study bcs pt-ekg+ryt names EKG with rhythm s
 pt-konsn-1		0			238		pt-konsn-1 (LongName Pt-Lausunto neurofysiologisesta tutkimuksesta, tavallinen) is a non-laboratory clinical neurophysiology consultation/report code, and no neurophysiology study interpretation concept is present in the candidate list.	
 pt-pol		1002224			249	low	Polysomnography panel bcs LongName Pt-Yöpolygrafia unilaboratoriossa	doubt: Yöpolygrafia may be a cardiorespiratory sleep study without EEG rather than full polysomnography, no limited sleep study panel in candidates
 pujoe		3008401			149	medium	same concept as pujoe[u/ml], the TEST_NAME with a unit	
-s-puuer	u/ml	0			16		Code s-puuer (tree pollen IgE screen/specification, u/ml, ref <0.35) has no matching Tree pollen or Tree pollen mix IgE Ab concept in the candidate list, which contains only unrelated single pollen species (pear, olive, mango, etc.)	
+s-puuer	u/ml	42870311			16		Code s-puuer (tree pollen IgE screen/specification, u/ml, ref <0.35) has no matching Tree pollen or Tree pollen mix IgE Ab concept in the candidate list, which contains only unrelated single pollen species (pear, olive, mango, etc.)	
 s-trpaab,s-tpha		3019832			46	medium	Treponema pallidum Ab bcs s-trpaab,s-tpha (Treponema pallidum antibodies / TPHA) ; [Presence] bcs no unit or values ; in Serum bcs s- prefix	3028061 Treponema pallidum Ab [Presence] in Serum by Hemagglutination: Treponema pallidum Ab [Presence] in Serum by Hemagglutination if specifically representing the TPHA method; 3010055 Treponema pallidum Ab [Titer] in Serum: Treponema pallidum Ab [Titer] in Serum if reported quantitatively as a titer
 s-trseul		3029318			134	medium	Maternal screen for fetal abnormalities bcs trseul (trisomy/trimester screening) without specifying 1st or 2nd trimester ; in Serum or Plasma bcs s- prefix (Serum)	3050129 First trimester maternal screen panel - Serum or Plasma: trseul in Finnish prenatal care is commonly 1st trimester screening (S-Tr1Seul), though the digit 1 is absent here; 3032628 Second trimester triple maternal screen panel - Serum or Plasma: Could represent 2nd trimester maternal screening if not 1st trimester
 u-bakteeri,erikoisviljely		3026008			183	high	Bacteria identified bcs bakteeri in TEST_NAME ; in Urine bcs u- prefix ; by Culture bcs erikoisviljely in TEST_NAME	
@@ -14461,7 +14461,7 @@ p-crp-päi	mg/l	3020460			21	high	C reactive protein bcs crp in p-crp-pai ; [Mas
 pt-pha-avs		0			44		pt-pha-avs is too abbreviated/local to identify the analyte or investigation, and no candidate matches	
 pt-terveystarkastus		0			216		Administrative/clinical health checkup code (pt-terveystarkastus, patient health examination) with no specific laboratory analyte or defined lab panel in the candidate list.	
 respiratoristenmikrobientutkimus		37021212			173	low	Respiratory pathogens DNA and RNA panel bcs respiratoristenmikrobientutkimus names a respiratory pathogen panel ; in Respiratory system specimen bcs respiratoristen implies respiratory tract though no specimen prefix is stated ; by NAA with probe detection bcs no method is stated in tutkimus and no methodless Respiratory pathogens panel candidate is available	40758231 Respiratory pathogens panel - Specimen by Organism specific culture: Could be culture if this local code is a culture test, though Finnish culture tests usually state viljely; doubt: No methodless Respiratory pathogens panel concept is present in the candidate list
-s-homeer		0			30		s-homeer is a serum mold/fungi IgE test (home = mold, AF[0,0.35] BELOW 32%), and the candidate list lacks both Fungi IgE Ab and multi-mold mix concepts.	
+s-homeer		3031236			30		s-homeer is a serum mold/fungi IgE test (home = mold, AF[0,0.35] BELOW 32%), and the candidate list lacks both Fungi IgE Ab and multi-mold mix concepts.	
 s-koriongonadotropiini-b-alayksikkö,vapaa,1.trimesterinseula	ug/l	3019145			195	high	Choriogonadotropin.beta subunit free bcs TEST_NAME s-koriongonadotropiini-b-alayksikkö,vapaa,1.trimesterinseula ; [Mass/volume] bcs UNIT ug/l and deciles 25.7-126.3 ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum	
 s-stpn20a	ug/mlgmc	36204022			110	medium	Streptococcus pneumoniae Danish serotype 20A IgG Ab bcs TEST_NAME stpn20a (IgG inferred from standard pneumococcal serotype assay, not explicit in code) ; [Mass/volume] bcs UNIT ug/mlgmc (ug/mL geometric mean concentration, equivalent to mg/L) ; in Serum bcs prefix s- (Serum)	doubt: UNIT ug/mlgmc is non-standard (ug/mL GMC) with no value_deciles, and IgG is not explicitly written in s-stpn20a.
 s-toxocf	titre	3032265			19	medium	Toxoplasma gondii Ab bcs toxo in s-toxocf ; [Titer] bcs UNIT titre and deciles [8..32] ; in Serum bcs prefix s- ; no complement fixation method candidate available	doubt: Exact by Complement fixation method is missing from the candidate table
@@ -15115,7 +15115,7 @@ s-hcgbsuh		0	UNDECIDED	Ratio of free beta-hCG to total hCG (suh = suhde, hCGb-V/
 s-hepatiitticvirus,vasta-aineet		3017143			135	medium	Hepatitis C virus Ab bcs hepatiitticvirus,vasta-aineet ; [Presence] bcs value_missing_p 100 and qualitative serology ; in Serum bcs s- prefix	doubt: no pos_neg_p or test_outcome to independently confirm [Presence]
 s-kalsium-ioni.aktuaali		3021347			192	high	same concept as s-kalsium-ioni.aktuaali[mmol/l], the TEST_NAME with a unit	doubt: Row has no unit or values (evidence_level 'name'), mmol/l is inferred from Finnish laboratory convention
 s-rubeabg		3016999			146	high	same concept as s-rubeabg[iu/ml], the TEST_NAME with a unit	
-s-varseer		0			54		Reserve sample banking code (s-varseer, varaseerumi), not a laboratory measurement.	
+s-varseer		0	UNDECIDED	Suggest IGNORE (Sample collection/processing code): s-varseer reads as varaseerumi, a spare serum tube kept for later extra requests, not a lab result; no value, no test_outcome; as s-vara[] and li-vara[] (UNDECIDED, Suggest IGNORE)	54		Reserve sample banking code (s-varseer, varaseerumi), not a laboratory measurement.	
 sukup2		1175825			14	low	Sexually transmitted pathogens panel bcs sukup2 (sukupuolitaudit 2, STI panel 2) with no unit and value_missing_p 100 ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs closest general STI panel in target candidates	646145 Sexually transmitted blood borne infections panel - Serum by Immunoassay: Sexually transmitted blood borne infections panel - Serum by Immunoassay (in_target FALSE) if sukup2 represents a blood-borne serology panel rather than NAA; doubt: Exact pathogens, specimen, and method (NAA vs serology) of local panel sukup2 are unstated
 ts-jääleik		3011173			126	low	Microscopic observation [Identifier] in Tissue bcs ts-jääleik (prefix ts- = Tissue, jääleik = jääleike = frozen section) ; by Hematoxylin and eosin stain bcs no Frozen section concept in candidates and H&E is standard stain	1091136 Microscopic observation [Identifier] in Specimen: Microscopic observation [Identifier] in Specimen avoids assuming H&E stain, though loses Tissue specimen
 ts-kudosnäytteenhistologinentutkimus,suppealei		4098214			272	medium	Histopathology test bcs ts-kudosnaytteenhistologinentutkimus,suppealei means tissue specimen histological examination of a limited surgical resection specimen ; no LOINC tissue candidate lacks an unstated stain	3045178 Pathology report final diagnosis: LOINC pathology report final diagnosis, if the record carries the final pathology diagnosis; 3011173 Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain: LOINC concept in Tissue if routine H&E stain were assumed
@@ -15313,7 +15313,7 @@ ps-straagpika		0
 pt-ekg-48a		0						
 ruokafx5e		0						
 s-aspergillusfumigatus,igevasta-aineet	u/ml	0						
-s-cladher		0						
+s-cladher		3005136						
 s-ej(glysiini-trna-syntetaasi),vasta-aineet(kval)		0						
 s-gastr17	pmol/l	0						
 s-gpene		0						
@@ -15691,7 +15691,7 @@ pt-mit		0
 s-allige,rarah1(f422,rekombinantti,maapähki		0						
 s-allige,rarah2(f423,rekombinantti,maapähki		0						
 s-dezagab		0						
-s-hein1er	u/ml	0						
+s-hein1er	u/ml	3006821						
 s-immunoglobuliini,kevyetketjut,vapaat,kappa-lambda-suhde		0						
 s-kolesteroli,eipaastoa	mmol/l	0						
 s-prostataspesifinenantigeeni,vapaa,osuus,osatutk.		0						
@@ -16396,7 +16396,7 @@ pt-valvottunäytteenotto		0
 s-allige,koira(hilse)/hund(mjäll)osa		0						
 s-etohgc	mmol/l	0						
 s-hcvabg		0						
-s-home1er	u/ml	0						
+s-home1er	u/ml	3031236						
 s-imm-fix		0						
 s-katkare		0						
 s-myplabm		0						
@@ -17473,7 +17473,7 @@ s-ica	jdfu	0
 s-mypnl		0						
 s-nstar		0						
 s-pm-skleroderma,vasta-aineet	u/ml	0						
-s-puu9er	u/ml	0						
+s-puu9er	u/ml	42870311						
 s-sflt-1:njas-plgf:nsuhde		0						
 s-trvirie	u/ml	0						
 s-tyreotropiini(kela65)	mu/l	0						
@@ -17640,7 +17640,7 @@ s-enkefab		0
 s-epstein-barrvirus,vasta-aineet,aviditeetti		0						
 s-hepatitisbvirus,s-antigeeni,vasta-aineet	u/l	0						
 s-hlads		0						
-s-home1ry	u/ml	0						
+s-home1ry	u/ml	3031236						
 s-hopöigg		0						
 s-ihovasta-aineet		0						
 s-immunoglobuliini,kevyetketjut,kappa-lambda-suh		0						
@@ -18081,7 +18081,7 @@ s-dermatophagoidespteronyssinusigevasta-aineet	u/ml	0
 s-dvenlaf	nmol/l	0						
 s-hav-abg		0						
 s-hi-virus,antigeenijavasta-aine,yhdistelmätutkimus		0						
-s-home1er		0						
+s-home1er		3031236						
 s-ige-sse,pölyryhmä:dpteroe,kissae,hevonene,koirae,timoteie,cladhee,koivue,pujoe	u/ml	0						
 s-neursyf		0						
 s-pölyeri		0						
@@ -18250,7 +18250,7 @@ s-liukoinenmaksa-antigeeni(sla/lp,solublelive		0
 s-maksansytosoliantigeeni-1,vasta-aineet(liver		0						
 s-parvorokkovirus,iggvasta-aineet		0						
 s-pinfabcf		0						
-s-pähk1er		0						
+s-pähk1er		3053155						
 s-sulfabm		0						
 s-sytomegalovirus,vasta-aineet		0						
 s-tria14e		0						
@@ -18435,7 +18435,7 @@ s-klotsapiini,osatutk.		0
 s-kryoglobuliini(kval)		0						
 s-metoksityramiini(3-)		0						
 s-prolaktiini,totaali	mu/l	0						
-s-pähk1er	u/ml	0						
+s-pähk1er	u/ml	3053155						
 s-rprup1e	u/ml	0						
 s-sikiönkehityshäiriöidenseulonta,ensimmäinentr		0						
 s-yersinia,igg-vasta-aineet		0						
@@ -18766,7 +18766,7 @@ s-mpn-abg	eiu	0
 s-parvorokkovirus,igmvasta-aineet		0						
 s-pitorbe		0						
 s-prlbio	miu/l	0						
-s-puuer		0						
+s-puuer		42870311						
 s-pähpene		0						
 s-rcypc1e		0						
 s-timoteinsiitepöly,igevasta-aineet,rast,timotei,allergia		0						
@@ -18853,7 +18853,7 @@ pt-pystyasennonsietokoe		0
 rp11(ib)		0						
 s-borabbl		0						
 s-ej-ab		0						
-s-hein1er		0						
+s-hein1er		3006821						
 s-igg,oligoklonaalinen	g/l	0						
 s-kaakaoe	u/ml	0						
 s-kefakle		0						
@@ -18971,7 +18971,7 @@ s-norbupr	ug/l	0
 s-parvovirus,igg:naviditeetti		0						
 s-perinukleaarinenp-anca	titre	0						
 s-pisthiv		0						
-s-päh22er	u/ml	0						
+s-päh22er	u/ml	3051304						
 s-riisie	u/ml	0						
 s-testosteroni,herkkämenetelmä	nmol/l	0						
 s-tox-abm		0						
@@ -19203,7 +19203,7 @@ s-b-hcg/d	ug/l	0
 s-desital	nmol/l	0						
 s-desvenl		0						
 s-dna,vasta-aineet(natiivi)	iu/ml	0						
-s-eläi1er		0						
+s-eläi1er		3017617						
 s-gq1babg	index	0						
 s-herpessimplex-virus,vasta-aineet		0						
 s-kalaer	u/ml	0						
@@ -19213,7 +19213,7 @@ s-kryoglobuliini		0
 s-kudosl		0						
 s-metmal	form	0						
 s-muspipe	u/ml	0						
-s-pensppe		0						
+s-pensppe		0	UNDECIDED	Penicillium spp. (genus-level mix) IgE: s-penicilliumspp.(gm27),ige-vasta-aineet[] and allergeeni,pencilliumspp.(home/mögel)rm217[u/ml] are the same test, and P. notatum has its own code s-pennote; the target has no Penicillium sp IgE Ab [Units/volume] in Serum concept (645233 not in target); options: 3013101 Penicillium notatum IgE Ab [Units/volume] in Serum (narrows the genus to one species), or a Penicillium sp IgE concept if added to the target; the IgG twin s-pensppg[mg/l] is MAPPED to the genus-level 44816697				
 s-ribonukleoproteiini,nukleaarinen,vasta-aineet(u1rnp)		0						
 s-teicopl	mg/l	0						
 s-testosteroni		0						
@@ -19495,7 +19495,7 @@ rr-mittarilainajakotiseuranta		0
 s-al	umol/l	0						
 s-aurpule		0						
 s-bor-abm	ru/ml	0						
-s-claher		0						
+s-claher		3005136						
 s-gangabm	%	0						
 s-insuliininkaltainenkasvutekijä1(entsommedc	nmol/l	0						
 s-kap-va	mg/l	0						
@@ -19658,7 +19658,7 @@ s-gdomese		0
 s-glpepab		0						
 s-hein1ry	u/ml	0						
 s-heinryh	u/ml	0						
-s-heinäer		0						
+s-heinäer		3006821						
 s-hepatiittib-virus,vasta-aineetydinantigeenille		0						
 s-histpab		0						
 s-hu-d,vasta-aineet		0						
@@ -20649,7 +20649,7 @@ s-maksatautienimmunologisettutkimukset		0
 s-metanef		0						
 s-prostataspesifinenantig.vapaa,osuus		0						
 s-prostataspesifinenantigeeni,vapaansuhde	%	0						
-s-puuryh	u/ml	0						
+s-puuryh	u/ml	42870311						
 s-rprup4e	u/ml	0						
 s-sipulie	u/ml	0						
 s-sitrulliinipeptidi,vast-aineet	u/ml	0						
@@ -20831,7 +20831,7 @@ s-cmvabg.		0
 s-hbs-ab	iu/l	0						
 s-heiner		0						
 s-herpessimplex-virus,igmvasta-aineet		0						
-s-homeryh		0						
+s-homeryh		3031236						
 s-ig-oc	g/l	0						
 s-iho,(epiteelintyvikalvo,epiteelinväliaine),vasta-aineet		0						
 s-immunoglobagm/tep		0						
@@ -21209,7 +21209,7 @@ s-koira,igevasta-aineet	u/ml	0
 s-koivunsiitepöly(t3),ige-vasta-aineet	u/ml	0						
 s-kolhdl2		0						
 s-norbupr		0						
-s-puu9er		0						
+s-puu9er		42870311						
 s-puum-abm		0						
 s-rcor14e	u/ml	0						
 s-riisie		0						
@@ -21426,7 +21426,7 @@ s-gangliosidi,vasta-aineet		0
 s-hbc-abm		0						
 s-herpessimplex-virus,igg-vasta-aineet		0						
 s-herpessimplexvirus,iggvasta-aineet		0						
-s-home1ry		0						
+s-home1ry		3031236						
 s-kostpae		0						
 s-lehmänmaito,igevasta-aineet	u/ml	0						
 s-liukoinenmaksa-antigeeni(sla/lp,solubleliverag/liver-pancreasag)		0						
@@ -23818,7 +23818,7 @@ s-p-anca-vasta-aineet,immunofluoresenssi	titre	0
 s-pakkas2		0						
 s-parpähe		0						
 s-prostataspesifinenantigeeni,suhde	%	0						
-s-puu9ry	u/ml	0						
+s-puu9ry	u/ml	42870311						
 s-rarah8eosatutkimus		0						
 s-ris+9hr	nmol/l	0						
 s-risperidoninja9-hydroksirisperidoninsumma	nmol/l	0						
@@ -24129,7 +24129,7 @@ s-gluteie	u/ml	0
 s-gm1abg		0						
 s-gm1abm		0						
 s-heiner	u/ml	0						
-s-heinäry	u/ml	0						
+s-heinäry	u/ml	3006821						
 s-hepatiitti-bpinta-antig.		0						
 s-hepatiitticvirus,nukleiinihaponosoitus		0						
 s-hmgcrab	u/ml	0						
