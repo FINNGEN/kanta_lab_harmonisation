@@ -320,6 +320,8 @@ aborhkortt		8739e0d	Map NOT-MAPPED by records	ABO and RhD blood group with a blo
 abovrab		8739e0d	Map NOT-MAPPED by records	ABO group plus blood group antibody screen, as b-vr+vrab[] and veriryh+va[]	high	2
 af-hemafc		63ae229	Fix errors one by one	Haematological flow cytometry (hemafc) on CSF / fluid; mapped like bm-, ts-, b-hemafc[] and li-lmark[] on 3966204 (generic specimen)	high	1
 af-hemafc	form	63ae229	Fix errors one by one	'form' is a report, not a unit; unit dropped as for bm-hemafc[form] and ts-hemafc[form], so the pair takes 3966204 of its unitless row	high	1
+af-mononuk		3d5617e	Fix errors one by one	Mononuclear fraction of an af- fluid was unmapped; no specific concept, mapped to Body fluid	medium	1
+af-mononuk	%	3d5617e	Fix errors one by one	Mononuclear fraction of an af- fluid was unmapped; no specific concept, mapped to Body fluid	medium	1
 afer-cd34	e6/kg	3006e50	Batch error fixing	Unit e6/kg had no rule for Number Content; rule added (e6/kg = 10*6/kg)	high	1
 afer-hkr	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 afer-leukt		2e15e30	Fix errors one by one	Unitless rows of afer-leukt (no values); follow afer-leukt[e9]	medium	1
@@ -382,6 +384,12 @@ ap-shco3		d7f6895,81a409f	Batch error fixing	Plasma prefix; no-unit row remapped
 ap-shco3	mmol/l	81a409f	Batch error fixing	Plasma prefix; no-unit row remapped to standard bicarbonate in Plasma, as the mmol/l row	high	1
 arakidonihappo	%	8455fb3	Fix errors one by one	No rule for Substance Fraction in %; added the property rule % -> % x1	high	1
 as-ld	u/l	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to U/L	high	1
+as-mononuk	osuus	3d5617e	Fix errors one by one	Fraction unit osuus of as-mononuk was unmapped; fixed to ratio as mononuk[osuus] and mapped like as-mononuk[%]	medium	1
+as-mononukleaarisetvalkosolut		3d5617e	Fix errors one by one	Mononuclear leukocytes in ascites were unmapped; mapped to the peritoneal fluid fraction, as as-mononuk	high	1
+as-mononukleaarisetvalkosolut	%	3d5617e	Fix errors one by one	Mononuclear leukocytes in ascites were unmapped; mapped to the peritoneal fluid fraction, as as-mononuk	high	1
+as-polymorfonukleaarisetvalkosolut		3d5617e	Fix errors one by one	Polymorphonuclear leukocytes in ascites were unmapped; mapped to the peritoneal granulocyte fraction, as as-polynuk	high	1
+as-polymorfonukleaarisetvalkosolut	%	3d5617e	Fix errors one by one	Polymorphonuclear leukocytes in ascites were unmapped; mapped to the peritoneal granulocyte fraction, as as-polynuk	high	1
+as-polynuk	osuus	3d5617e	Fix errors one by one	Fraction unit osuus of as-polynuk was unmapped; fixed to ratio as mononuk[osuus] and mapped like as-polynuk[]	medium	1
 asat/trombosyytit-indeksi		583b059	Fix errors one by one	AST/platelet index (APRI) with deciles 0.17-0.8, as pt-apri[] already MAPPED to the APRI concept; mapped to 36204154	high	2
 asat/trombosyytti-indeksi		583b059	Fix errors one by one	Spelling variant of asat/trombosyytit-indeksi (APRI), no values; mapped to 36204154 as its siblings	high	2
 askivuosia		0755520	Batch error fixing	Unmapped row replaced by the row of askivuosia[u/24h] moved to no unit (concept 4151768)	medium	1
@@ -710,6 +718,8 @@ botnia		24e2f6a	Map NOT-MAPPED by records	Unidentified code (N flags only, no un
 bpdna-os		1b9718f	Fix errors one by one	No-value sample/storage/handling code, not a lab result; left UNDECIDED with Suggest IGNORE (Sample collection/processing code), following the precedents of its series	high	1
 bpplasm-os		1b9718f	Fix errors one by one	No-value sample/storage/handling code, not a lab result; left UNDECIDED with Suggest IGNORE (Sample collection/processing code), following the precedents of its series	high	1
 bpserum-os		1b9718f	Fix errors one by one	No-value sample/storage/handling code, not a lab result; left UNDECIDED with Suggest IGNORE (Sample collection/processing code), following the precedents of its series	high	1
+bu-mononuk		3d5617e	Fix errors one by one	Mononuclear fraction in bursa fluid was unmapped; no bursa concept, mapped to Body fluid as bu-diffi	medium	1
+bu-mononuk	%	3d5617e	Fix errors one by one	Mononuclear fraction in bursa fluid was unmapped; no bursa concept, mapped to Body fluid as bu-diffi	medium	1
 c-reaktiivinenproteiini	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mg/l, checked against the deciles	high	1
 c-reaktiivinenproteiini,tk:ntekemä		7c46ac8	Fix errors one by one	No unit given; deciles 1.8-92 are mg/l as crp,tk[->mg/l] (2-73) and c-reaktiivinenproteiini[mg/l]; unit fixed to mg/l, concept kept	high	1
 c-solubl		24e2f6a	Map NOT-MAPPED by records	Cytology cell block (solublokki), a pathology procedure with no value or flag	medium	1
@@ -1091,9 +1101,12 @@ li-infaabg		17329d1	Fix errors one by one	CSF influenza A IgG and the target has
 li-infaabg	eiu	17329d1	Fix errors one by one	CSF influenza A IgG in EIU, as li-infaabg[]; no CSF IgG unit concept in the target	medium	1
 li-infbabg		17329d1	Fix errors one by one	CSF influenza B IgG and the target has no CSF IgG concept in units or presence for it; options drop the IgG class	medium	1
 li-infbabg	eiu	17329d1	Fix errors one by one	CSF influenza B IgG in EIU, as li-infbabg[]; no CSF IgG unit concept in the target	medium	1
+li-mononukleaarisetvalkosolut	%	3d5617e	Fix errors one by one	Unmapped % unit of li-mononukleaarisetvalkosolut; mapped like its [] unit and li-mononuk	high	1
 li-mypnabm		b53329e	Map NOT-MAPPED by records	CSF Mycoplasma IgM (NEG flags, no values); the target has no CSF Presence concept, mapped to Units/volume CSF as its IgG sibling li-mypnabg[] (3002823)	medium	1
 li-pin1abg		17329d1	Fix errors one by one	CSF parainfluenza 1 IgG and the target has no parainfluenza 1 IgG concept in CSF; only a class-less titer	high	1
 li-pin1abg	eiu	17329d1	Fix errors one by one	CSF parainfluenza 1 IgG in EIU (7 records), as li-pin1abg[]; no concept in the target	high	1
+li-polymorfonukleaarisetvalkosolut		3d5617e	Fix errors one by one	Polymorphonuclear leukocytes in CSF were unmapped; mapped to the CSF granulocyte fraction, as li-neut+eo and li-gran	high	1
+li-polymorfonukleaarisetvalkosolut	%	3d5617e	Fix errors one by one	Polymorphonuclear leukocytes in CSF were unmapped; mapped to the CSF granulocyte fraction, as li-neut+eo and li-gran	high	1
 li-säilyt		1b9718f	Fix errors one by one	No-value sample/storage/handling code, not a lab result; left UNDECIDED with Suggest IGNORE (Sample collection/processing code), following the precedents of its series	high	1
 li-talt.kn		007eddf	Map NOT-MAPPED by records	CSF sample saved for later (talteen), not a lab result; Suggest IGNORE (Sample collection/processing code) as s-talt.kn[]	high	1
 li-talteen		1b9718f	Fix errors one by one	No-value sample/storage/handling code, not a lab result; left UNDECIDED with Suggest IGNORE (Sample collection/processing code), following the precedents of its series	high	1
@@ -1145,6 +1158,7 @@ mittaustulos(mg/l)		ed1b0fb	Fix errors one by one	Generic 'measurement result' f
 mittaustulos(nmol/l)		ed1b0fb	Fix errors one by one	Generic 'measurement result' field labelled only by its unit, no analyte or specimen; left undecided with Suggest IGNORE as its sibling mittaustulos(mmol/l)[] (IGNORE)	high	1
 mittaustulos(pmol/l)		ed1b0fb	Fix errors one by one	Generic 'measurement result' field labelled only by its unit, no analyte or specimen; left undecided with Suggest IGNORE as its sibling mittaustulos(mmol/l)[] (IGNORE)	high	1
 mittaustulos(umol/l)		ed1b0fb	Fix errors one by one	Generic 'measurement result' field labelled only by its unit, no analyte or specimen; left undecided with Suggest IGNORE as its sibling mittaustulos(mmol/l)[] (IGNORE)	high	1
+mononuk		3d5617e	Fix errors one by one	Same test as mononuk[osuus] without unit; mapped to the same concept	high	1
 mononuk	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 mononukleaariset		b2596c3	Fix errors one by one	No unit given; deciles 9-97 are the mononuclear percent of a body fluid differential (complement of neutrofiilit[] 2-90); unit fixed to %, concept kept	high	1
 muuthav.		ed1b0fb	Fix errors one by one	Catch-all order line or free-text field naming no analyte; left undecided with Suggest IGNORE (Non-test metadata/admin field) as muut[]	medium	1
@@ -1329,6 +1343,8 @@ patologianlaskutus,päijät-häme		e091071	Fix errors one by one	Pathology billi
 patologianlisävastaus1		564daf9	Map NOT-MAPPED by records	First pathology addendum report; mapped as patologianlisävastaus[]	medium	1
 patologiannäytteenkäsittely		d74550a	Fix errors one by one	Pathology specimen handling, not a lab result; left UNDECIDED suggesting IGNORE (Histology/pathology procedure), as pt-konsulp (UNDECIDED)	high	1
 paxgene		5a66ade	Map NOT-MAPPED by records	PAXgene blood stabilisation tube, not a lab result; Suggest IGNORE (Sample collection/processing code) as b-edta[]	high	1
+pd-mononuk	osuus	3d5617e	Fix errors one by one	Fraction unit osuus of pd-mononuk was unmapped; fixed to ratio as mononuk[osuus] and mapped like pd-mononuk[%]	medium	1
+pd-polynuk	osuus	3d5617e	Fix errors one by one	Fraction unit osuus of pd-polynuk was unmapped; fixed to ratio as mononuk[osuus] and mapped like pd-polynuk[]	medium	1
 perus-screen		0fe57f9	Fix errors one by one	Check-up package order with no stated content and no value, like tark1/tark2 (IGNORE); left undecided, Suggest IGNORE (Bundled test package)	high	1
 perusverenkuva,trombosyytitjaneutrofiilit,verestä		8a9105a	Map NOT-MAPPED by records	Blood count + neutrophils order; no LOINC panel for CBC plus neutrophils, mapped to the CBC panel as b-pvk+ne[] (d30854f)	medium	1
 pf-ada/s-ada		583b059	Fix errors one by one	Pleural fluid/serum adenosine deaminase ratio (ADA index); the target has no ratio concept, only U/L activity; sibling pt-ada-ind[] is IGNORE	medium	2
@@ -1337,6 +1353,8 @@ pf-komplementtic3		a288265	Batch error fixing	Pleural fluid code on a Serum or P
 pf-komplementtic3	g/l	a288265	Batch error fixing	Pleural fluid code on a Serum or Plasma concept; remapped to Complement C3 in Pleural fluid	high	1
 pf-ld		05bd082	Manual mapping differences	The batch concept 3015054 Lactate dehydrogenase [Enzymatic activity/volume] in Pleural fluid was in ERROR; took the hand mapping's 40763082 Lactate dehydrogenase [Enzymatic activity/volume] in Pleural fluid by Lactate to pyruvate reaction, which has no error	medium	1
 pf-ld	u/l	05bd082	Manual mapping differences	The batch concept 3015054 Lactate dehydrogenase [Enzymatic activity/volume] in Pleural fluid was in ERROR; took the hand mapping's 40763082 Lactate dehydrogenase [Enzymatic activity/volume] in Pleural fluid by Lactate to pyruvate reaction, which has no error	medium	1
+pf-mononukleaarisetvalkosolut		3d5617e	Fix errors one by one	Unit-less row of pf-mononukleaarisetvalkosolut was unmapped; mapped like its [%] unit	high	1
+pf-polymorfonukleaarisetvalkosolut		3d5617e	Fix errors one by one	Unit-less row of pf-polymorfonukleaarisetvalkosolut was unmapped; mapped like its [%] unit	high	1
 pfosfatidyylietanoliverestä		0a2b9ae	Map NOT-MAPPED by records	Batch left PEth unmapped (umol/l, no Moles/volume concept); mapped to 44816559 as b-peth[], no unit so no values harmonised	medium	1
 pika-ghb-a,pika-hba1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 pika-ghb-a1c,pika-hba1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
@@ -1344,6 +1362,8 @@ pituus	cm	e97fdba
 pituus(cm)		e97fdba				
 plasmanph	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 polikliininennäytteenotto		007eddf	Map NOT-MAPPED by records	Outpatient sampling code, not a lab result; Suggest IGNORE (Sample collection/processing code) as nottopkl[]	high	1
+polynuk		3d5617e	Fix errors one by one	Same test as polynuk[osuus] without unit; mapped to the same concept	high	1
+polynuk	osuus	3d5617e	Fix errors one by one	Polymorphonuclear fraction without specimen was unmapped; osuus fixed to ratio (deciles 0.03-0.82) and mapped to body fluid granulocytes, as mononuk[osuus]	high	1
 polyomavirus,nukleiinihappo(kvant)		5435611	Fix errors one by one	Quantitative polyomavirus PCR with no virus named and no values; BK and JC have separate concepts	medium	1
 pot.syönyt(pvm,klo)		212bfa6	Fix errors one by one	Fasting-status field (patient has eaten, date and time) of the request, not a lab result; left UNDECIDED suggesting IGNORE	high	1
 pp-bakteeri,nukleiinihappo(kvant),ientasku		44e4186	Map NOT-MAPPED by records	Long name of pp-baktnh (periodontal pocket bacteria, quantitative); no fitting concept in the target, left undecided with the same options	medium	1
@@ -1796,6 +1816,10 @@ sae1,vasta-aine		8361b9e	Map NOT-MAPPED by records	Anti-SAE1 of the myositis lin
 saline		24e2f6a	Map NOT-MAPPED by records	Saline negative control reading (all values 0), not a patient result	medium	1
 sao2		9f07a90	Fix errors one by one	No unit given; arterial oxygen saturation deciles 94..99 are % like sao2[%] and ab-o2sat[%]; unit fixed to %, concept kept, now agrees with the Group	high	1
 satks,haj		b53329e	Map NOT-MAPPED by records	Local code that cannot be identified (no LongName, unit, values or flags)	high	1
+se-mononukleaarisetvalkosolut		3d5617e	Fix errors one by one	Mononuclear leukocytes in serous fluid were unmapped; mapped to Body fluid, as the other se- codes (se-leuk, se-diffi)	high	1
+se-mononukleaarisetvalkosolut	%	3d5617e	Fix errors one by one	Mononuclear leukocytes in serous fluid were unmapped; mapped to Body fluid, as the other se- codes (se-leuk, se-diffi)	high	1
+se-polymorfonukleaarisetvalkosolut		3d5617e	Fix errors one by one	Polymorphonuclear leukocytes in serous fluid were unmapped; mapped to body fluid granulocytes, as the other se- codes	high	1
+se-polymorfonukleaarisetvalkosolut	%	3d5617e	Fix errors one by one	Polymorphonuclear leukocytes in serous fluid were unmapped; mapped to body fluid granulocytes, as the other se- codes	high	1
 seeruminph	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 seerumisilmätippojennäytteenottoja-käsittely		f487030	Fix errors one by one	Sample collection, spare or biobank sample, or test preparation code with no value, not a lab result; left UNDECIDED, Suggest IGNORE (Sample collection/processing code), as pt-näytteenotto,normaali[] (IGNORE)	high	1
 sieni,viljelyjanatiivi		5435611	Fix errors one by one	Fungal culture with direct microscopy was unmapped; mapped to the fungal culture concept as sieni,viljely[]	medium	1
@@ -1820,7 +1844,9 @@ streptococcusa,c,g,osoitus(kval.)		5435611	Fix errors one by one	Detection of St
 sulfatidi,igmvasta-aineet	e6/l	81146ba	Fix errors one by one	'e6/l' is not the unit; deciles 0-4 are those of the same test with no unit (range [,10]); unit fixed to no unit like that pair	medium	1
 sy-diffi	%	b6b2469	Fix errors one by one	Synovial differential panel order with unit '%' and no values; unit removed, mapped with sy-diffi[]	high	1
 sy-mononuk	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
+sy-mononukleaarisetvalkosolutmikroskopoidut	%	3d5617e	Fix errors one by one	Microscopic mononuclear fraction in synovial fluid was unmapped; mapped like sy-mononukleaarisetvalkosolut[%]	high	1
 sy-polymor	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
+sy-polymorfonukleaarisetvalkosolutmikroskopoidut	%	3d5617e	Fix errors one by one	Microscopic polymorphonuclear fraction in synovial fluid was unmapped; mapped like sy-polymorfonukleaarisetvalkosolut[%]	high	1
 sydän-javerisuonitautiriski		bcf6a10	Map NOT-MAPPED by records	Cardiovascular disease risk group of the Nightingale blood-test risk report (no value, only flags); mapped to the CVD risk concept of s-sydäntautiriski[%] and s-kvriski[]	medium	1
 sydän-javerisuonitautiriski,vertailu		bcf6a10	Map NOT-MAPPED by records	Risk compared with people of the same age and sex; a relative risk group with no value and no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
 sydäninfarktiriski		bcf6a10	Map NOT-MAPPED by records	Myocardial infarction risk group; no infarction risk concept in the target, only broader ones (4201940, 1988260); left undecided for a person to choose or IGNORE	medium	1
