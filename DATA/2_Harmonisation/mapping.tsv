@@ -12700,7 +12700,7 @@ f-cereuvi		46236183			111	medium	Bacillus cereus bcs cereu in f-cereuvi ; [Prese
 f-perfrvi		46236184			91	medium	Clostridium perfringens bcs perfr in f-perfrvi ; [Presence] bcs culture suffix -vi and value_missing_p 100 ; in Specimen bcs prefix f- means Feces/Stool but only in Specimen candidate was returned ; by Organism specific culture bcs suffix vi in f-perfrvi	doubt: Clostridium perfringens [Presence] in Stool by Organism specific culture would match prefix f- more precisely if present in the candidate list.
 immunofiksaatio,seerumista		3037756			196	medium	Immunofixation bcs immunofiksaatio ; for Serum or Plasma bcs seerumista	3038222 Protein Fractions [Interpretation] in Serum or Plasma by Immunofixation: Serum immunofixation interpretation is also commonly mapped to Protein Fractions [Interpretation] in Serum or Plasma by Immunofixation
 kudostransglutaminaasi,iga-vasta-aineet,seerumista		3019050			151	medium	Tissue transglutaminase IgA Ab bcs TEST_NAME kudostransglutaminaasi,iga-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 56% shows numeric values cut at a detection limit and Finnish labs report tTG IgA in U/ml ; in Serum bcs seerumista in TEST_NAME	doubt: UNIT and numeric value_deciles are absent, though BELOW 56% confirms quantitative reporting.
-p-okorsol	nmol/l	0			36		the candidates were all the wrong specimen; p-okorsol is right adrenal vein plasma cortisol (oikea lisämunuaislaskimo, deciles 681-33440 nmol/l) and no Right adrenal vein candidate was returned	
+p-okorsol	nmol/l	3036481			36		the candidates were all the wrong specimen; p-okorsol is right adrenal vein plasma cortisol (oikea lisämunuaislaskimo, deciles 681-33440 nmol/l) and no Right adrenal vein candidate was returned	
 s-gpene	u/ml	3037297			147	high	Penicillin G IgE Ab bcs LongName S -G Penisilliini (c1), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and value_deciles [0..0.05] ; in Serum bcs S- prefix in TEST_NAME and LongName	
 s-venlaf		3045519			91	high	same concept as s-venlaf[nmol/l], the TEST_NAME with a unit	3020071 Venlafaxine [Mass/volume] in Serum or Plasma: Unit and values are missing, so mass concentration (ug/L) cannot be excluded.
 u-amfet-o	estimate	3027944			188	high	Amphetamines bcs amfet and LongName Amfetamiini ; [Presence] bcs -o suffix, LongName (kval), and UNIT estimate ; in Urine bcs u- prefix	1091049 Amphetamine [Presence] in Urine: Singular Amphetamine [Presence] in Urine matches the Finnish singular word literally, though it has 0 records vs 9M for Amphetamines
@@ -13515,7 +13515,7 @@ li-sameus		3005920			62	medium	Turbidity bcs sameus ; [Presence] Qualitative bcs
 oma-chgbepoc		3027484			49	medium	Hemoglobin bcs chgb in TEST_NAME ; [Mass/volume] bcs deciles 118-164 fit g/L ; in Blood bcs epoc point-of-care whole-blood analyzer ; by calculation bcs leading c in chgb denotes calculated hemoglobin on epoc	3000963 Hemoglobin [Mass/volume] in Blood: Hemoglobin [Mass/volume] in Blood without method if the c in chgb is not treated as an explicit method qualifier
 oma-cl-epoc		3018572			49	high	Chloride bcs cl- in TEST_NAME ; [Moles/volume] bcs deciles 96-109 fit mmol/L ; in Blood bcs epoc point-of-care whole-blood analyzer without specified arterial/venous/capillary source	
 oma-hctepoc		3009542			49	medium	Hematocrit bcs hct in TEST_NAME ; [Volume Fraction] bcs deciles 35-48 fit % ; of Blood bcs epoc point-of-care whole-blood analyzer ; by calculation bcs no methodless LOINC candidate exists and this is the standard high-frequency LOINC mapping	doubt: code does not state calculation method, epoc measures hematocrit conductometrically
-p-vkorsol	nmol/l	0			36		the candidates were all the wrong specimen; p-vkorsol is left adrenal vein plasma cortisol (vasen lisämunuaislaskimo, deciles 2880-30600 nmol/l) and no Left adrenal vein candidate was returned	
+p-vkorsol	nmol/l	3036481			36		the candidates were all the wrong specimen; p-vkorsol is left adrenal vein plasma cortisol (vasen lisämunuaislaskimo, deciles 2880-30600 nmol/l) and no Left adrenal vein candidate was returned	
 s-lamotrigiini	umol/l	3037826			90	high	lamoTRIgine bcs TEST_NAME s-lamotrigiini ; [Moles/volume] bcs UNIT umol/l and deciles 5 to 31 ; in Serum or Plasma bcs prefix s- (Serum)	
 s-maksa-jamunuaismikrosomi,vasta-aineet		3003265			155	medium	Liver kidney microsomal Ab bcs TEST_NAME s-maksa-jamunuaismikrosomi,vasta-aineet ; [Titer] bcs reference_ranges AF[,40] and value_missing_p 100 ; in Serum bcs prefix s- ; by Immunofluorescence bcs standard IIF titer cutoff 1:40	3009731 Liver kidney microsomal Ab [Presence] in Serum: pos_neg_p NEG 53% with only BELOW 6% could indicate qualitative reporting
 s-norklots		3008832			35	medium	Norclozapine bcs norklots (Finnish norklotsapiini) in TEST_NAME ; [Moles/volume] bcs value_missing_p 2.48% confirming quantitative assay and standard Finnish SI reporting in nmol/L ; in Serum or Plasma bcs s- prefix and prefix_meaning Serum	3012984 Norclozapine [Mass/volume] in Serum or Plasma: Norclozapine [Mass/volume] in Serum or Plasma if reported in mass concentration rather than SI molar units
@@ -14400,7 +14400,7 @@ hoitajienhemoglobiini-a1c	mmol/mol	3004410			88	high	Hemoglobin A1c/Hemoglobin.t
 kemiallinenseulontapika,valinnanvapauskokeilu		3037467			235	medium	Urinalysis macro (dipstick) panel bcs TEST_NAME kemiallinenseulontapika (chemical screening rapid test, standard Finnish term for dipstick urinalysis) ; in Urine bcs implied by kemiallinen seulonta pika though no specimen stated in the code	doubt: The code kemiallinenseulontapika does not explicitly state urine, and valinnanvapauskokeilu is an administrative pilot tag with no values or units.
 li-oreksa	ng/l	37021200			91	high	Orexin-A bcs LongName Li-Oreksiini A ; [Mass/volume] bcs UNIT ng/l and deciles 70-441 ; in Cerebral spinal fluid bcs prefix li- and prefix_meaning Cerebrospinal fluid	
 mb-ph		3012388			32	high	same concept as mb-ph[ph], the TEST_NAME with a unit	
-p-akorsol	nmol/l	0			36		the candidates were all the wrong specimen; p-akorsol is inferior vena cava plasma cortisol (alaonttolaskimo, paired with adrenal vein sampling p-okorsol and p-vkorsol, deciles 472-1035 nmol/l) and no Inferior vena cava candidate was returned	
+p-akorsol	nmol/l	3036481			36		the candidates were all the wrong specimen; p-akorsol is inferior vena cava plasma cortisol (alaonttolaskimo, paired with adrenal vein sampling p-okorsol and p-vkorsol, deciles 472-1035 nmol/l) and no Inferior vena cava candidate was returned	
 p-at3-spr		4268295			83	medium	same concept as p-at3-spr[%], the TEST_NAME with a unit	3018676 Antithrombin [Units/volume] in Platelet poor plasma by Chromogenic method: LOINC Chromogenic Antithrombin [Units/volume] if mapped as kIU/L equivalent
 p-tromboplastiiniaika,inr-tulostus,vieritutkimus	inr	3022217			191	high	INR bcs inr-tulostus in TEST_NAME, UNIT inr and deciles 1-2.1 ; in Platelet poor plasma bcs p- prefix and Plasma prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method for INR	
 pt-virtaustilavuus-spirometrialääk.tehonseuranta		21493451			222	medium	Spirometry panel bcs virtaustilavuus-spirometria in TEST_NAME ; laak.tehonseuranta (monitoring medication effect) is not captured in candidate panel names	738874 Bronchodilatation test: Monitoring medication effect in spirometry often involves bronchodilation testing
@@ -14457,7 +14457,7 @@ mb-ahco3		3025817			32	high	same concept as mb-ahco3[mmol/l], the TEST_NAME with
 mycoplasmahominis,nukleiinihappo(kval)		42870504			174	high	Mycoplasma hominis DNA bcs mycoplasmahominis and nukleiinihappo in TEST_NAME ; [Presence] bcs (kval) and pos_neg_p NEG 90% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo	
 p-apob/a1		3011912			130	high	Apolipoprotein B/Apolipoprotein A-I bcs apob/a1 ; [Mass Ratio] bcs deciles 0.35-0.71 ; in Serum or Plasma bcs p- prefix (Plasma)	
 p-crp-päi	mg/l	3020460			21	high	C reactive protein bcs crp in p-crp-pai ; [Mass/volume] bcs UNIT is mg/l and deciles [0..44] ; in Serum or Plasma bcs p- prefix denotes Plasma	
-pt-pha-avs		0			44		pt-pha-avs is too abbreviated/local to identify the analyte or investigation, and no candidate matches	
+pt-pha-avs		0	UNDECIDED	Suggest IGNORE (Bundled test package): pt-pha-avs is the adrenal venous sampling order of the primary hyperaldosteronism work-up (PHA, primaarinen hyperaldosteronismi; AVS, adrenal venous sampling); its results are reported under the component codes s-oaldos, s-valdos, s-aaldos (MAPPED to 3001788) and p-okorsol, p-vkorsol, p-akorsol (MAPPED to 3036481); no value (100% missing, 122 records on 111 subjects), no test_outcome; the target has no adrenal venous sampling panel concept. Option: Diagnostic procedure, not lab test, as lisämunuaislaskimokatetrisaatio[] (UNDECIDED, Suggest IGNORE)	44		pt-pha-avs is too abbreviated/local to identify the analyte or investigation, and no candidate matches	
 pt-terveystarkastus		0			216		Administrative/clinical health checkup code (pt-terveystarkastus, patient health examination) with no specific laboratory analyte or defined lab panel in the candidate list.	
 respiratoristenmikrobientutkimus		37021212			173	low	Respiratory pathogens DNA and RNA panel bcs respiratoristenmikrobientutkimus names a respiratory pathogen panel ; in Respiratory system specimen bcs respiratoristen implies respiratory tract though no specimen prefix is stated ; by NAA with probe detection bcs no method is stated in tutkimus and no methodless Respiratory pathogens panel candidate is available	40758231 Respiratory pathogens panel - Specimen by Organism specific culture: Could be culture if this local code is a culture test, though Finnish culture tests usually state viljely; doubt: No methodless Respiratory pathogens panel concept is present in the candidate list
 s-homeer		3031236			30		s-homeer is a serum mold/fungi IgE test (home = mold, AF[0,0.35] BELOW 32%), and the candidate list lacks both Fungi IgE Ab and multi-mold mix concepts.	
@@ -17615,7 +17615,7 @@ hi-virus,antigeenijavasta-aineet,seerumista(verialtistus)		0
 hoitajienelektrolyyttinämittaamaglukoosi	mmol/l	0						
 huumestix-vieri,tramadoli		0						
 immunoglobuliini,kevytketjut,kappa,vapaat		0						
-kortisoli,oikealisämunuainen	nmol/l	0						
+kortisoli,oikealisämunuainen	nmol/l	3036481						
 leukosyytit,vieritesti	ng/l	0						
 li-fosfo-tauproteiini	ng/l	0						
 nakglukrep		0	UNDECIDED	Panel order of sodium, potassium and glucose (nak + gluk, the rest of the name, rep, not decoded), no value, no test_outcome, not seen by the batch; the target has no Na+K+glucose panel; as nakglupika and natrium,kalium,glukoosijakreatiniini,pikatesti (UNDECIDED). Options: 3045783 Sodium and Potassium panel - Serum or Plasma: against, drops glucose; or Suggest IGNORE (Bundled test package) as the components are reported on their own rows				
@@ -19905,7 +19905,7 @@ kantasolupotilashepatiittic-virus,vasta-aineet,seerumista		0
 ki-munuaisenhistologinentutkimus		0						
 kivianalyysi,virtsasta		0						
 koira,hilse	u/ml	0						
-kortisoli,vasenlisämunuainen	nmol/l	0						
+kortisoli,vasenlisämunuainen	nmol/l	3036481						
 levyepiteelisolut	e6/l	0						
 li-amyloidi-peptidi42-proteiini	ng/l	0						
 li-borreliaburgdorferi,iggvasta-aineet		0						
@@ -21290,8 +21290,8 @@ xkompl		0
 60minglukoosi,gestaatiorasitus	mmol/l	0						
 8599		0						
 afer-leuk		0						
-aldosteroni,oikealisämunuain	pmol/l	0						
-aldosteroni,oikealisämunuainen	pmol/l	0						
+aldosteroni,oikealisämunuain	pmol/l	3001788						
+aldosteroni,oikealisämunuainen	pmol/l	3001788						
 alkopuhal		0						
 allergeeni,maapähkinä/jordnötf13		0						
 allergeeni,maito(lehmä)/mjölk(ko)f2		0						
@@ -22410,7 +22410,7 @@ vuototaipumuksenselvittely		0
 4055ts-pad-2		0						
 8648		0						
 ab-aktuaalibikarbonaatti-vt		3008152						
-aldosteroni,vasenlisämunuain	pmol/l	0						
+aldosteroni,vasenlisämunuain	pmol/l	3001788						
 as-ly+mono	%	0						
 b-artr		0						
 b-baktlm		0						
@@ -22961,7 +22961,7 @@ virtsanlieriöt		0
 6606kolonoskopianäyte,suolistosyöpäseulonta		0						
 afer-mns		0						
 albumiinivirtsasta		0						
-aldosteroni,vasenlisämunuainen	pmol/l	0						
+aldosteroni,vasenlisämunuainen	pmol/l	3001788						
 allergeeni,hevonen(hilse)/häst(mjäll)e3	u/ml	0						
 allergeeni,kissa(hilse)/katt(mjäll)e1	u/ml	0						
 amfetamiini(41055u-amfet-o),osatutkimus		0						
@@ -23938,7 +23938,7 @@ actinomyces,viljely		0
 af-cea	ug/l	0						
 af-muutsol		0						
 albumiini,laskennallinen		0						
-aldosteroni,alaonttolaskimo,	pmol/l	0						
+aldosteroni,alaonttolaskimo,	pmol/l	3001788						
 alfa-galaktisidaasi		0						
 allergeeni,cladosporiumherbarum(home/mögel)m2	u/ml	0						
 altistajanhi-virus,vasta-aineet,pikatesti		0						
@@ -24044,7 +24044,7 @@ levyepiteelit	u/field	0
 li-immunoglobiinig,indeksi	index	0						
 li-neurosyfilis,aivoselkäydinnestenäytepakettitutkimustavarten		0						
 likvorincxcl13-kemokiinipitoisuus		0						
-lisämunuaislaskimokatetrisaati		0						
+lisämunuaislaskimokatetrisaati		0	UNDECIDED	Suggest IGNORE (Diagnostic procedure, not lab test): lisämunuaislaskimokatetrisaati is adrenal vein catheterisation (lisämunuaislaskimokatetrisaatio), the interventional radiology procedure of adrenal venous sampling, not a lab result; no value (100% missing), no test_outcome; its lab results are reported as aldosteroni,oikealisämunuainen[pmol/l] and kortisoli,oikealisämunuainen[nmol/l] etc. (MAPPED); as pt-pha-avs[] (UNDECIDED, Suggest IGNORE)				
 ly-tsc-fc	form	0						
 maapähkinäjakomponentit(f13),igevasta-aineet		0						
 microsporumaudouinii,nukleiinihappo		0						
@@ -24394,7 +24394,7 @@ jcv-vasta-aine,veri		0
 keliakiatutkimus,seula		0						
 keramidit,sydänkohtausriskitesti		0						
 koll/adr		0						
-kortisoli,alaonttolaskimo,pe	nmol/l	0						
+kortisoli,alaonttolaskimo,pe	nmol/l	3036481						
 kreatiinikinaasi,macro-ck,aktiivisuus		0						
 kreatiinikinaasi,macro-ck,osuus		0						
 kudostransglutaminaasi,igavasta-aineet(keliakia)		0						
@@ -24411,7 +24411,7 @@ li-myd88-d		0
 li-rekoveriini,vasta-aineet		0						
 li-titiini,vasta-aineet		0						
 li-treponemapallidum,hemagglutinaatio		0						
-lisämunuaislaskimokatetrisaatio		0						
+lisämunuaislaskimokatetrisaatio		0	UNDECIDED	Suggest IGNORE (Diagnostic procedure, not lab test): lisämunuaislaskimokatetrisaatio is adrenal vein catheterisation (lisämunuaislaskimokatetrisaatio), the interventional radiology procedure of adrenal venous sampling, not a lab result; no value (100% missing), no test_outcome; its lab results are reported as aldosteroni,oikealisämunuainen[pmol/l] and kortisoli,oikealisämunuainen[nmol/l] etc. (MAPPED); as pt-pha-avs[] (UNDECIDED, Suggest IGNORE)				
 lupusantikoagulantti		0						
 ly-cd4/cd8,t-auttaja/estäjäsolujensuhde,bal-näyte		0						
 ly-lymfosyytit,nk-solujenosuus		0						
@@ -25560,7 +25560,7 @@ adrenokortikotropiini,plasmasta	ng/l	0
 af-ada	u/l	0						
 af-mononuk		0						
 af-muutsol	%	0						
-aldosteroni,alaonttolaskimo,perifeerinennäyte	pmol/l	0						
+aldosteroni,alaonttolaskimo,perifeerinennäyte	pmol/l	3001788						
 alfa-1-globuliini	g/l	0						
 alfa-1-globuliini,seerumi,elektroforeesifraktio	g/l	0						
 alfa-2-globuliini,seerumi,elektroforeesifraktio	g/l	0						
@@ -28864,7 +28864,7 @@ klamydiavasta-aineet(cf)/virus,laaj		0
 koiranhilse,igevasta-aineet	u/ml	0						
 kolesteroli,hdl-fraktio		0						
 koriongonadotropiini,virtsakval(u-hcg-o)		0						
-kortisoli,alaonttolaskimo,perifeerinennäyte	nmol/l	0						
+kortisoli,alaonttolaskimo,perifeerinennäyte	nmol/l	3036481						
 kreatiniini,dreenieritteestä	umol/l	0						
 kromi,veri		0						
 kudosnäyte,immunohistologinentutkimus		0						
