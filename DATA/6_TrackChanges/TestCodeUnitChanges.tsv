@@ -569,6 +569,12 @@ b-nipttri		d7f6895	Batch error fixing	The prefix covers the has_system of the co
 b-non-invasiivinenprenataalitutkimus,seulonta		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-nrbc	/100leuk	3006e50	Batch error fixing	MEASUREMENT_UNIT '/100leuk' unitFixed to u/100l; Unit u/100l had no rule for Ratio; rule added (u/100l = %)	high	1
 b-oxa-48,karbapenemaasigeeni		d7f6895,a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-p2y12		861980b	Fix errors one by one	Results with no unit (35-44% of records carry a value, no deciles released); no unit to read them and no VASP/VerifyNow concept in the target	medium	2
+b-p2y12	%	861980b	Fix errors one by one	P2Y12 monitoring in % (deciles 11-73), VASP PRI or VerifyNow % inhibition; neither has a concept in the target; left undecided with options	high	2
+b-p2y12	pru	861980b	Fix errors one by one	VerifyNow P2Y12 reaction units (deciles 29-205); same options as b-trveadp[pru] (UNDECIDED): no VerifyNow PRU concept in the target	high	2
+b-p2y12-reseptoriestonseuranta		861980b	Fix errors one by one	Order of a P2Y12/VASP/VerifyNow platelet function test with no values (100% missing); mapped to 4197648 Platelet function test, as b-tromto[]	medium	2
+b-p2y12-reseptoriestonseuranta	%	861980b	Fix errors one by one	VASP platelet reactivity index in % (deciles 16-75); the target has no VASP PRI or P2Y12 inhibition concept (gap of the target); left undecided with options	high	2
+b-p2y12-reseptoriestonseuranta	form	861980b	Fix errors one by one	Unit 'form' means no unit (statement); unitFix form -> '' so the pair takes the mapping of its [] row, 4197648 Platelet function test	medium	2
 b-pakk-e		1b9718f	Fix errors one by one	No-value sample/storage/handling code, not a lab result; left UNDECIDED with Suggest IGNORE (Sample collection/processing code), following the precedents of its series	medium	1
 b-panel-d		63ae229	Fix errors one by one	Blood panel order of unstated content, as b-panel-s[] (UNDECIDED with the same reason); no panel concept can be chosen	medium	1
 b-panel-l		63ae229	Fix errors one by one	Blood panel order of unstated content, as b-panel-s[] (UNDECIDED with the same reason); no panel concept can be chosen	medium	1
@@ -589,6 +595,7 @@ b-perusverenkuvajaneutrofiilit,paikallisanalytiikka		8a9105a	Map NOT-MAPPED by r
 b-peth	umol/l	0a2b9ae				
 b-peth,fosfatidyylietanoli		0a2b9ae	Map NOT-MAPPED by records	Batch left PEth unmapped (umol/l, no Moles/volume concept); mapped to 44816559 as b-peth[], no unit so no values harmonised	high	1
 b-peth,fosfatidyylietanoli	umol/l	0a2b9ae	Map NOT-MAPPED by records	Batch left PEth unmapped (umol/l, no Moles/volume concept); mapped to 44816559 as b-peth, umol/l converted to ug/L by x703 (PEth 16:0/18:1 molar mass)	high	1
+b-pfa		861980b	Fix errors one by one	PFA-100 platelet function order with no values (100% missing); mapped to the PFA panel concept 43055222, as b-trfupfa[]	high	2
 b-probnpo	ng/l	d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma concept; remapped to the blood concept of the same LOINC group	high	1
 b-proteussp.		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-pseudomonasaeruginosa		e0c7dec	Map NOT-MAPPED by records	Target of the positive blood culture PCR panel (same records as b-serratiamarcescens); mapped to P. aeruginosa DNA in Positive blood culture by non-probe NAA, as its Serratia sibling	high	1
@@ -646,12 +653,21 @@ b-tni		d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma 
 b-trap	auc	d18d8a1	Fix errors one by one	Multiplate TRAP-6 area under curve in U (deciles 29-126) had no rule from auc; concept rule auc -> 10*3.[arb'U]/L x1	high	1
 b-trom	%	983e1e9	Fix errors one by one	Unit % does not fit a platelet count and the deciles are suppressed (fewer than 60 subjects); unit fix to e9/l, a fraction concept or IGNORE	high	1
 b-tromabo		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
+b-trombosyytit,adp-reseptoriestäjävasteverifynow-laitteella	pru	861980b	Fix errors one by one	VerifyNow P2Y12 reaction units (deciles 29-205); same options as b-trveadp[pru] (UNDECIDED): no VerifyNow PRU concept in the target	high	2
+b-trombosyytit,adp-vasteverifynow-laitteella	pru	861980b	Fix errors one by one	VerifyNow P2Y12 reaction units (deciles 29-205); same options as b-trveadp[pru] (UNDECIDED): no VerifyNow PRU concept in the target	high	2
+b-trombosyytit,funktiotutkimuspfa-laitteella		861980b	Fix errors one by one	PFA-100 platelet function order with no values (100% missing); mapped to the PFA panel concept 43055222, as b-trfupfa[]	high	2
+b-trombosyyttientoimintatutkimuspfa-laitteella		861980b	Fix errors one by one	PFA-100 platelet function order with no values (100% missing); mapped to the PFA panel concept 43055222, as b-trfupfa[]	high	2
+b-tromto	form	861980b	Fix errors one by one	Unit 'form' means no unit (statement); unitFix form -> '' so the pair takes the mapping of its [] row, 4197648 Platelet function test	medium	2
+b-trveadp		861980b	Fix errors one by one	Order of a P2Y12/VASP/VerifyNow platelet function test with no values (100% missing); mapped to 4197648 Platelet function test, as b-tromto[]	medium	2
 b-trveadp	pru	d18d8a1	Fix errors one by one	VerifyNow PRU (deciles 20-216) is another instrument and scale than the Multiplate U of 3042234, and the target has no VerifyNow concept; a person must choose	medium	1
+b-trveasa		861980b	Fix errors one by one	Order of a P2Y12/VASP/VerifyNow platelet function test with no values (100% missing); mapped to 4197648 Platelet function test, as b-tromto[]	medium	2
 b-trveasa	au	d18d8a1,81146ba	Fix errors one by one	VerifyNow ARU (deciles 374-567) is another instrument and scale than the Multiplate U of 3039998, and the target has no VerifyNow concept; a person must choose	medium	1
 b-tvk+r		8a9105a	Map NOT-MAPPED by records	Full blood count (tvk) + reticulocytes order; mapped to the CBC W Differential panel as b-tvk[]	medium	1
 b-vana/b-geeni		d7f6895,a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-vara		1b9718f	Fix errors one by one	No-value sample/storage/handling code, not a lab result; left UNDECIDED with Suggest IGNORE (Sample collection/processing code), following the precedents of its series	high	1
 b-varaspr		007eddf	Map NOT-MAPPED by records	Spare blood tube (vara; spr not decoded), no value; Suggest IGNORE (Sample collection/processing code) as li-vara[]	medium	1
+b-vasp		861980b	Fix errors one by one	Results with no unit (35-44% of records carry a value, no deciles released); no unit to read them and no VASP/VerifyNow concept in the target	medium	2
+b-vasp	%	861980b	Fix errors one by one	VASP platelet reactivity index in % (deciles 16-75); the target has no VASP PRI or P2Y12 inhibition concept (gap of the target); left undecided with options	high	2
 b-vasseu2		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-verab-o		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-verensopivuuskoe		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
@@ -665,6 +681,8 @@ b-veriryhmävasta-aineet,raskaudenaikaiset,seurantatutkimus		d7f6895,0228ce2,a28
 b-veriryhmävasta-aineet,seulonta		8739e0d	Map NOT-MAPPED by records	Blood group antibody screen, as b-vrab-gr[]	high	2
 b-veriryhmävasta-aineet,tunnistus		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-vim,karbapenemaasigeeni		d7f6895,a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-vnp2y12		861980b	Fix errors one by one	Order of a P2Y12/VASP/VerifyNow platelet function test with no values (100% missing); mapped to 4197648 Platelet function test, as b-tromto[]	medium	2
+b-vnp2y12	u	861980b	Fix errors one by one	VerifyNow P2Y12 result in 'u', most likely PRU; no VerifyNow concept in the target; left undecided with options	medium	2
 b-vrab,tunnistus,spr		8739e0d	Map NOT-MAPPED by records	Blood group antibody identification by SPR, as b-vrabtu1[]	high	2
 b-vrab-gr		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-vrab-ne		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
@@ -1353,6 +1371,18 @@ p-veriryhmävasta-aineet,tunnistus		8739e0d	Map NOT-MAPPED by records	Blood grou
 p-viskos	mpas	3006e50	Batch error fixing	Unit mpas had no rule for Viscosity; rule added (mpas = cP)	high	1
 p-vkorsol	nmol/l	58eafab	Fix errors one by one	Adrenal vein sampling cortisol (right/left adrenal vein or inferior vena cava) has no own concept in the target; mapped to Serum or Plasma cortisol, as the adrenal vein aldosterone codes s-oaldos, s-valdos, s-aaldos	medium	1
 p-vrabos		8739e0d	Map NOT-MAPPED by records	Blood group antibody screen (VRAb-O seulonta), as p-vrabosp[] and p-vrab-o[]	high	2
+p2y12-inhibitioprosenttiverif	%	861980b	Fix errors one by one	VerifyNow P2Y12 % inhibition; the target has no VerifyNow concept, as b-trveadp[pru] (UNDECIDED); left undecided with options	high	2
+p2y12-inhibitioprosenttiverifynow-laitteella	%	861980b	Fix errors one by one	VerifyNow P2Y12 % inhibition; the target has no VerifyNow concept, as b-trveadp[pru] (UNDECIDED); left undecided with options	high	2
+p2y12-reseptoriestonseuranta		861980b	Fix errors one by one	Results with no unit (35-44% of records carry a value, no deciles released); no unit to read them and no VASP/VerifyNow concept in the target	medium	2
+p2y12-reseptoriestonseuranta	%	861980b	Fix errors one by one	VASP platelet reactivity index in % (deciles 16-75); the target has no VASP PRI or P2Y12 inhibition concept (gap of the target); left undecided with options	high	2
+p2y12-reseptoriestonseuranta(vasp)		861980b	Fix errors one by one	Order of a P2Y12/VASP/VerifyNow platelet function test with no values (100% missing); mapped to 4197648 Platelet function test, as b-tromto[]	medium	2
+p2y12-reseptoriestonseuranta(vasp)	%	861980b	Fix errors one by one	VASP platelet reactivity index in % (deciles 16-75); the target has no VASP PRI or P2Y12 inhibition concept (gap of the target); left undecided with options	high	2
+p2y12-reseptoriestonseuranta(vasp),veri		861980b	Fix errors one by one	Results with no unit (35-44% of records carry a value, no deciles released); no unit to read them and no VASP/VerifyNow concept in the target	medium	2
+p2y12-reseptoriestonseuranta(vasp),veri	%	861980b	Fix errors one by one	VASP platelet reactivity index in % (deciles 16-75); the target has no VASP PRI or P2Y12 inhibition concept (gap of the target); left undecided with options	high	2
+p2y12-reseptoriestonseuranta,		861980b	Fix errors one by one	Order of a P2Y12/VASP/VerifyNow platelet function test with no values (100% missing); mapped to 4197648 Platelet function test, as b-tromto[]	medium	2
+p2y12-reseptoriestonseuranta,verifynow-laitteella,veri		861980b	Fix errors one by one	Order of a P2Y12/VASP/VerifyNow platelet function test with no values (100% missing); mapped to 4197648 Platelet function test, as b-tromto[]	medium	2
+p2y12-vastetulosverifynow-lai	pru	861980b	Fix errors one by one	VerifyNow P2Y12 reaction units (deciles 29-205); same options as b-trveadp[pru] (UNDECIDED): no VerifyNow PRU concept in the target	high	2
+p2y12-vastetulosverifynow-laitteella	pru	861980b	Fix errors one by one	VerifyNow P2Y12 reaction units (deciles 29-205); same options as b-trveadp[pru] (UNDECIDED): no VerifyNow PRU concept in the target	high	2
 paino		e97fdba				
 paino	kg	e97fdba				
 painom	kg	e97fdba	Fix errors one by one	The body weight concepts had no target unit (not in lab2clean); target unit set to kg with a Mass kg -> kg rule	high	1
@@ -1929,6 +1959,7 @@ trichophytonrubrumcomplex,nho		44e4186	Map NOT-MAPPED by records	T. rubrum compl
 trichophytontonsurans,nho		44e4186	Map NOT-MAPPED by records	T. tonsurans PCR; mapped as trichophytontonsurans[] and -trichophytontonsuransnho[]	high	1
 tromboplastiiniaika,inr-tulostus	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to inr, checked against the deciles	high	1
 tromboplastiiniaika,inr-tulostus,kapillaariverestä		b081607				
+trombosyytit,funktiotutkimus,pfa		861980b	Fix errors one by one	PFA-100 platelet function order with no values (100% missing); mapped to the PFA panel concept 43055222, as b-trfupfa[]	high	2
 tropo		3e3908d	Fix errors one by one	Qualitative troponin (POS 8, NEG 225) without T/I; Finnish POC troponin is TnT (tropopika[], trop-t[] are TnT), so mapped to Troponin T [Presence] in Blood	medium	1
 troponiini		85e88f1	Map NOT-MAPPED by records	Order row of troponiini with no value; follows troponiini[ng/l] (hs-TnT, ref [0,15] ng/l) to Troponin T.cardiac in Serum or Plasma	high	2
 troponiini	ng/l	93cd6d8	Map NOT-MAPPED by records	Unspecified troponin; ref 0-15 ng/l and deciles 7-46 match the TnT siblings (p-tnt[ng/l], troponiinit[ng/l]), not TnI (ref <45); mapped to Troponin T	medium	1
