@@ -390,6 +390,7 @@ b-crppika		d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Pla
 b-crppika	mg/l	d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma concept; remapped to the blood concept of the same LOINC group	high	1
 b-cryptococcusneoformans/gattii		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-ctx-m-geeni		d7f6895,a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-diffi	%	b6b2469	Fix errors one by one	Blood differential panel code with '%': the leukocyte fraction is not named and the deciles are suppressed; as b-pvk+tmd[%] (UNDECIDED)	medium	1
 b-dnaex		5a66ade	Map NOT-MAPPED by records	DNA extraction from a blood sample, a preparation step, not a lab result; Suggest IGNORE (Sample collection/processing code) as b-biodna[]	high	1
 b-dnaex	form	5a66ade	Map NOT-MAPPED by records	DNA extraction from a blood sample (unit form), not a lab result; Suggest IGNORE (Sample collection/processing code) as b-dnaex[]	high	1
 b-dnamut	form	0755520	Batch error fixing	Report, not a unit; unitFix form to no unit	medium	1
@@ -833,6 +834,7 @@ fp-gastpan		63ae229	Fix errors one by one	GastroPanel order (pepsinogen I and II
 fp-gastropanel		63ae229	Fix errors one by one	GastroPanel order (pepsinogen I and II, gastrin-17, H. pylori IgG), no value of its own; the target has no GastroPanel concept	high	1
 fp-k2-vitamiini,menakinoni-7(mk7)	ug/l	b74dd17	Fix errors one by one	Fasting plasma MK-7; no vitamin K2 concept in the target	high	1
 fras,oksidatiivinenstressi		6a4662f	Map NOT-MAPPED by records	FRAS oxidative stress test (reactive oxygen metabolites), no concept in the target; left UNDECIDED	high	1
+fs-apot		b6b2469	Fix errors one by one	Fasting serum apolipoprotein panel order (no value); mapped as s-apot[] to the only apolipoprotein panel of the target	medium	1
 fs-bkarot	umol/l	6c08596	Fix errors one by one	The SNOMED beta-carotene concept had no target unit and no LOINC beta-carotene exists; it gets umol/L with a umol/l x1 rule	high	1
 fs-ca++/7.40		49bf5ac	Fix errors one by one	No unit given; ionized calcium pH 7.4 deciles 1.18-1.32 and range 1.16-1.3 are mmol/l as the other pairs of 3016431; unit fixed to mmol/l (x1), now AGREE (KS 0.2)	high	1
 fs-kol/hdl/mbo		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
@@ -929,12 +931,17 @@ humanpapillomavirusgenotyyppimuupatogeeninenhpv		ed604e5	Fix errors one by one	S
 huumeseulonnannäytteenottomaksu		212bfa6	Fix errors one by one	Sampling fee of a drug screen, a billing code; left UNDECIDED suggesting IGNORE	high	1
 huumn.otto		1a35f53	Map NOT-MAPPED by records	Drug screen sampling code, not a result; Suggest IGNORE (Sample collection/processing code) as näytt.otto[]	high	1
 hyperkolesterolemia,vuosikontrolli		212bfa6	Fix errors one by one	Hypercholesterolaemia yearly follow-up package with no value of its own; left UNDECIDED suggesting IGNORE	high	1
+iga+g+m		b6b2469	Fix errors one by one	IgA+IgG+IgM panel order (no value); mapped as p-iga+g+m[]	high	1
 iga/prealb		93cd6d8	Map NOT-MAPPED by records	IgA/Prealbumin ratio (deciles 5-39, ref <50); no such ratio concept in the target	high	1
 ikär.paketti(lipa,s-gt,s-alat,fs-gluk,pvk)		0fe57f9	Fix errors one by one	Named check-up package order with no value and no matching panel in the target; left undecided, Suggest IGNORE (Bundled test package)	high	1
 immi		99cc6fd	Fix errors one by one	Immunohistochemistry tier I order (immi/immii/immiii), a pathology procedure with no value; left UNDECIDED suggesting IGNORE	medium	1
 immii		99cc6fd	Fix errors one by one	Immunohistochemistry tier II order (immi/immii/immiii), a pathology procedure with no value; left UNDECIDED suggesting IGNORE	medium	1
 immiii		99cc6fd	Fix errors one by one	Immunohistochemistry tier III order (immi/immii/immiii), a pathology procedure with no value; left UNDECIDED suggesting IGNORE	medium	1
 immuno		99cc6fd	Fix errors one by one	Ambiguous code immuno (immunohistochemistry, immunophenotyping or immunoassay) with no value, unit or flags; left UNDECIDED	high	1
+immunoglobuliinia,gjam,pl		b6b2469	Fix errors one by one	Truncated immunoglobuliinia,gjam,plasma (IgA, IgG, IgM panel order); mapped as p-iga+g+m[]	high	1
+immunoglobuliinia,gjam,plasma		b6b2469	Fix errors one by one	Plasma IgA, IgG and IgM panel order (no value); mapped as p-iga+g+m[] and p-ig[]	high	1
+immunoglobuliinita,g,m		b6b2469	Fix errors one by one	IgA, IgG and IgM panel order (no value); mapped as p-iga+g+m[]	high	1
+immunolgobuliinia,gjam,plasma		b6b2469	Fix errors one by one	Misspelling of immunoglobuliinia,gjam,plasma (IgA, IgG, IgM panel order); mapped as p-iga+g+m[]	high	1
 influenssaajab,cv19jarsvantigeeni(kval)		e0c7dec	Map NOT-MAPPED by records	Influenza A/B, SARS-CoV-2 and RSV antigen test; no 4-virus Ag panel in the target; left UNDECIDED (option 36033643 omits RSV)	medium	1
 influenssavirus,nukleiinihaponosoitus		44e4186	Map NOT-MAPPED by records	Influenza virus nucleic acid with no subtype; mapped as -influenssavirus,nukleiinihaponosoitus.[]	medium	1
 infrsvnho		b53329e	Map NOT-MAPPED by records	Influenza A/B and RSV RNA panel; the Specimen panel is not in the target, mapped to the in-target panel of -infrsv[], -inabrsv[] and np-pinfrsv[]	high	1
@@ -1062,6 +1069,8 @@ myosiittitutkimus,vasta-aineet		8361b9e	Map NOT-MAPPED by records	Myositis antib
 myristiinihappo	%	1d464e1	Map NOT-MAPPED by records	Myristic acid % of total fatty acids; the target has only a Moles/volume concept, no fraction concept	high	2
 n-otto		e091071	Fix errors one by one	Sample collection (näytteenotto) code, not a lab result; left undecided suggesting IGNORE (Sample collection/processing code)	high	1
 n.otto		ed1b0fb	Fix errors one by one	Sampling (näytteenotto), not a lab result; left undecided with Suggest IGNORE (Sample collection/processing code) as näytt.otto[] and notto[]	high	1
+nakglukrep		b6b2469	Fix errors one by one	Na+K+glucose panel order not seen by the batch; no such panel in the target; as nakglupika	medium	1
+nakglupika		b6b2469	Fix errors one by one	Point-of-care Na+K+glucose panel order; no such panel in the target; as natrium,kalium,glukoosijakreatiniini,pikatesti (UNDECIDED)	medium	1
 natrium,kalium,glukoosijakreatiniini,pikatesti		0fe57f9	Fix errors one by one	Point-of-care Na, K, glucose, creatinine panel order with no value; 3041230 Basic metabolic panel is broader; left undecided with that option or Suggest IGNORE	high	1
 neulanpistopaketti(kohde)		0fe57f9	Fix errors one by one	Needlestick source-person HIV/HBV/HCV package with N flags only and no such panel in the target; left undecided, Suggest IGNORE (Bundled test package)	high	1
 neulanpistopaketti(kohde)pyydäerikseenp-alat		0fe57f9	Fix errors one by one	Needlestick source-person HIV/HBV/HCV package with N flags only and no such panel in the target; left undecided, Suggest IGNORE (Bundled test package)	high	1
@@ -1120,6 +1129,7 @@ otettujenpurkkien/putkienlkm	u	93cd6d8	Map NOT-MAPPED by records	Number of tubes
 p-aboabg		8739e0d	Map NOT-MAPPED by records	Order of the anti-A and anti-B IgG titres (siblings p-aboabag/p-aboabbg); no ABO antibody panel in the target, mapped to the A,B blood group antibody identification	medium	2
 p-aboabm		8739e0d	Map NOT-MAPPED by records	Order of the anti-A and anti-B IgM titres (siblings p-aboabam/p-aboabbm); no ABO antibody panel in the target, mapped to the A,B blood group antibody identification	medium	2
 p-apcres.	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
+p-apot		b6b2469	Fix errors one by one	Plasma apolipoprotein panel order (no value); mapped as s-apot[]	medium	1
 p-aptt.		05bd082	Manual mapping differences	The batch concept 3013466 aPTT in Blood by Coagulation assay was in ERROR; took the hand mapping's 3018677 aPTT in Platelet poor plasma by Coagulation assay, which has no error	medium	1
 p-aptt.	s	05bd082				
 p-asat	umol/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'umol/l' is not the unit of the values; unitFix to u/l, checked against the deciles	high	1
@@ -1180,6 +1190,8 @@ p-la2	s	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOve
 p-la2-mix		93cd6d8	Map NOT-MAPPED by records	dRVVT confirm 1:1 mix in seconds; the target has no dRVVT excess phospholipid with 1:1 PNP concept	high	1
 p-laboratorio		5a66ade	Map NOT-MAPPED by records	Not identified: names no analyte, no value or flag, no Finnish source; options Suggest IGNORE (Non-test metadata/admin field) or a concept if a lab names the test	medium	1
 p-lam/m		93cd6d8	Map NOT-MAPPED by records	Lupus anticoagulant mixing ratio (deciles 1.02-1.28); the target has no LA mix ratio concept	medium	1
+p-lipoproteiinit,apoa1jaapob		b6b2469	Fix errors one by one	ApoA1 and ApoB panel order (no value); mapped as s-apot[]	medium	1
+p-lipoproteiinit,apoa1jaapobjasuhde		b6b2469	Fix errors one by one	ApoA1, ApoB and ratio panel order (no value); mapped as s-apot[]	medium	1
 p-luakptt		0755520				
 p-luakptt	ratio	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to 1 and rule Relative time ratio to 1	medium	1
 p-luakrvv		0755520	Batch error fixing	Non-LOINC concept; remapped to 3033295 with target 1, like p-luakrvv[ratio]	medium	1
@@ -1456,6 +1468,7 @@ s-hsv1abg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[
 s-hsv1abg	index	4cde30d	Fix errors one by one	Index result (cutoff ratio, not U/mL) on a [Units/volume] concept; no single-specimen index concept in the target; relabel to arb'U/L, a [Presence] concept or a new concept is for a person to choose	high	1
 s-hsv2abg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-hsvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-iga+g+m		b6b2469	Fix errors one by one	IgA+IgG+IgM panel order (no value); mapped as p-iga+g+m[] and p-ig[]	high	1
 s-ige-ps		e0c7dec	Map NOT-MAPPED by records	Basic allergen IgE screening order (S -IgE perusseulonta), no value; mapped to Allergen specific IgE as s-ige-pse[] and s-ige-sse[]	medium	1
 s-ige-pse		1e21d96	Map NOT-MAPPED by records	Allergen IgE basic screening and specification order (S-IgE-Pse); no allergen panel concept fits, mapped to the allergen IgE concept of allergeeni,igevasta-aineet[]	medium	1
 s-ige-pse	u/ml	85e88f1	Map NOT-MAPPED by records	Allergen IgE screening and specification results in u/ml; mapped to the generic quantitative allergen IgE concept as s-allige[u/ml] (4018041 of s-ige-pse[] has no unit)	medium	2
@@ -1500,6 +1513,7 @@ s-leuabpr	form	8455fb3	Fix errors one by one	form is a report with no values (10
 s-leuxcdc		a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 s-leveti	umol/l	0755520	Batch error fixing	Target mol/L had no rule; harmonisedUnitOverwrite to umol/L	high	1
 s-lipalat		1e21d96	Map NOT-MAPPED by records	Lipids + ALAT order; mapped to the lipid panel it contains, as fs-lipidit[] (ALAT comes as its own row, as in cbc-panel-orders)	medium	1
+s-lipoprota1,b,b/a1		b6b2469	Fix errors one by one	ApoA-I, ApoB and B/A-I panel order (no value); mapped as s-apot[] to the only apolipoprotein panel of the target	medium	1
 s-liv2x10		1a69947	Map NOT-MAPPED by records	Likely a liver tissue autoantibody screen (N flags only), code not decoded; options the liver autoimmune Ab panel or LKM Ab	medium	1
 s-mda5		8361b9e	Map NOT-MAPPED by records	Anti-MDA5 order of the myositis panel; mapped to the concept of mda5[], -mda5[] and s-mda5-o[]	high	1
 s-mi-2a		8361b9e	Map NOT-MAPPED by records	Anti-Mi-2 alpha order of the myositis panel; mapped to the concept of mi-2a[], -mi-2a[], s-mi-2a-o[]	high	1
@@ -1671,6 +1685,7 @@ stearidonihappo	%	1d464e1	Map NOT-MAPPED by records	Stearidonic acid % of total 
 steariinihappo	%	1d464e1	Map NOT-MAPPED by records	Stearic acid % of total fatty acids; the target has only a Moles/volume concept, no fraction concept	high	2
 streptococcusa,c,g,osoitus(kval.)		5435611	Fix errors one by one	Detection of Streptococcus groups A, C, G with no method; no group A+C+G concept; culture or PCR concept depends on the method	medium	1
 sulfatidi,igmvasta-aineet	e6/l	81146ba	Fix errors one by one	'e6/l' is not the unit; deciles 0-4 are those of the same test with no unit (range [,10]); unit fixed to no unit like that pair	medium	1
+sy-diffi	%	b6b2469	Fix errors one by one	Synovial differential panel order with unit '%' and no values; unit removed, mapped with sy-diffi[]	high	1
 sy-mononuk	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 sy-polymor	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 sydän-javerisuonitautiriski		bcf6a10	Map NOT-MAPPED by records	Cardiovascular disease risk group of the Nightingale blood-test risk report (no value, only flags); mapped to the CVD risk concept of s-sydäntautiriski[%] and s-kvriski[]	medium	1
