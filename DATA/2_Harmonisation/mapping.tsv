@@ -1074,7 +1074,7 @@ pt-gfrekys	ml/min/173m2	3029859			78	high	Glomerular filtration rate bcs gfre in
 p-bil-l	umol/l	46235479						
 b-basofiilisetleukosyytit	e9/l	3006315			261	high	Basophils bcs basofiilisetleukosyytit ; [#/volume] bcs UNIT e9/l, values 0.01-0.14 and reference_ranges [0,0.1] ; in Blood bcs prefix b-	
 troponiinit,plasma	ng/l	40769783			198	high	Troponin T.cardiac bcs troponiinit in TEST_NAME ; [Mass/volume] bcs UNIT ng/l and deciles 7-107 ; in Serum or Plasma bcs plasma in TEST_NAME ; by High sensitivity method bcs ng/l unit and reference_ranges [0,14] specific to hs-cTnT	
-s-tsh-abr	iu/l	3017044						
+s-tsh-abr	iu/l	3009201						
 pt-spirom		21493451			234	high	Spirometry panel bcs pt-spirom and analyte_meaning Spirometria, tavallinen dynaaminen aikatilavuusmittaus with Pt- order prefix and 100% missing numeric values	
 p-hstni	ng/l	36306105			116	high	Troponin I.cardiac bcs tni in p-hstni ; [Mass/volume] bcs UNIT ng/l and deciles 1-62 ; in Serum or Plasma bcs p- prefix ; by High sensitivity method bcs hs in p-hstni	
 l-basofiilit	%	3022096			261	high	Basophils/Leukocytes bcs l-basofiilit ; % bcs UNIT %, values 0-1 and reference_ranges [0,1] ; in Blood bcs prefix l- (blood leukocyte differential)	
@@ -3996,7 +3996,7 @@ follikkeliastimuloivahormoni	u/l	3023323			116	medium	Follitropin bcs follikkeli
 s-rnp70ab	u/ml	40762119						
 u-bkvnh	u/ml	3003752			161	high	BK virus DNA bcs TEST_NAME u-bkvnh and LongName U -BK-virus, nukleiinihappo (kvant) ; [Units/volume] (viral load) bcs UNIT u/ml and value_deciles 5100 to 3488000 ; in Urine bcs prefix U- (Urine) ; by NAA with probe detection bcs nh and nukleiinihappo	
 s-kanalie	u/ml	3010422						
-s-tsh-abr	iu/ml	3017044						
+s-tsh-abr	iu/ml	3009201						
 s-kudostransglutaminaasi,iga-vasta-aineet	u/ml	3019050						
 p-c1qabg	u/ml	3042951						
 s-ena,seu	ratio	0						
@@ -6612,7 +6612,7 @@ s-triglyseriditosatutkimus		3025839
 s-trviabg		3033016						
 s-trypt		3019420			81	high	same concept as s-trypt[ug/l], the TEST_NAME with a unit	
 s-tsh		3009201			94	high	same concept as s-tsh[mu/l], the TEST_NAME with a unit	doubt: No unit or numeric deciles present, [Units/volume] is inferred from reference range [0.4,4]
-s-tsh-abr		3017044			37	medium	same concept as s-tsh-abr[mu/l], the TEST_NAME with a unit	3017044 Thyrotropin receptor Ab [Units/volume] in Serum: Without unit or values, -abr in s-tsh-abr could ambiguously suggest TSH receptor Ab
+s-tsh-abr		3009201			37	medium	same concept as s-tsh-abr[mu/l], the TEST_NAME with a unit	3017044 Thyrotropin receptor Ab [Units/volume] in Serum: Without unit or values, -abr in s-tsh-abr could ambiguously suggest TSH receptor Ab
 s-tsh-peg		3009201			84	medium	same concept as s-tsh-peg[mu/l], the TEST_NAME with a unit	doubt: The -peg suffix (post-PEG precipitation) is not present in any candidate concept and UNIT is missing
 s-tsh-reseptori,vasta-aineet		3017044			155	high	same concept as s-tsh-reseptori,vasta-aineet[iu/l], the TEST_NAME with a unit	
 s-tshhypo		3009201						
@@ -8379,7 +8379,7 @@ b-vrabgrs		3001079			204	medium	Blood group antibody screen bcs b-vrabgrs and Lo
 -influenssaa/b,rsvjacovid-19-koronav,poc-nukl		36031861			166	medium	Influenza virus A and B and SARS-CoV-2 and RSV RNA panel bcs influenssaa/b,rsvjacovid-19-koronav,poc-nukl ; in Respiratory system specimen bcs no specimen stated in code and no Specimen-level candidate exists ; by NAA with probe detection bcs poc-nukl	doubt: Code specifies POC nucleic acid and no specimen, whereas candidate specifies Respiratory system specimen
 b-glukoosi,hoitoyksikönvieritesti,kokoveri	mmol/l	3020491			250	high	Glucose bcs glukoosi in TEST_NAME ; [Moles/volume] bcs value_deciles 5.6-13.3 consistent with mmol/L ; in Blood bcs b- prefix and kokoveri in TEST_NAME	
 ab-vktemp		21490587			71	medium	temperature bcs vktemp (blood gas temperature) ; in Arterial blood bcs prefix ab- ; no unit or values present in this row	
-s-tsh-abr	mu/l	3017044			37	medium	Thyrotropin bcs tsh in s-tsh-abr and deciles 0.52-4.95 ; [Units/volume] bcs unit mu/l and deciles 0.52-4.95 ; in Serum or Plasma bcs s- prefix	doubt: The -abr suffix in s-tsh-abr is unexplained (likely a local analyzer/platform suffix), though mu/l and deciles 0.52-4.95 confirm TSH rather than TSH antibodies
+s-tsh-abr	mu/l	3009201			37	medium	Thyrotropin bcs tsh in s-tsh-abr and deciles 0.52-4.95 ; [Units/volume] bcs unit mu/l and deciles 0.52-4.95 ; in Serum or Plasma bcs s- prefix	doubt: The -abr suffix in s-tsh-abr is unexplained (likely a local analyzer/platform suffix), though mu/l and deciles 0.52-4.95 confirm TSH rather than TSH antibodies
 p-prokalsitoniini	ug/l	3046279			94	high	Procalcitonin bcs prokalsitoniini ; [Mass/volume] bcs UNIT ug/l and values 0.07-4.48 ; in Serum or Plasma bcs prefix p-	
 b-veriryhmäjavasta-aineseulonta		3044649			204	high	Blood type and Indirect antibody screen panel bcs veriryhmäjavasta-aineseulonta combines blood group and antibody screening with no values ; in Blood bcs b- prefix	
 li-perust		40757361			43	medium	Cell count and Diff panel with Gluc and Prot bcs -perust (basic CSF panel) ; - Cerebral spinal fluid bcs prefix li- (Cerebrospinal fluid)	3044298 Cell count and Differential panel - Cerebral spinal fluid: Cell count and Differential panel - Cerebral spinal fluid if li-perust excludes glucose and protein; 3044290 Cell count panel - Cerebral spinal fluid: Cell count panel - Cerebral spinal fluid if li-perust only includes cell count; 40758523 Protein and Glucose panel - Cerebral spinal fluid: Protein and Glucose panel - Cerebral spinal fluid if li-perust only covers CSF chemistry
