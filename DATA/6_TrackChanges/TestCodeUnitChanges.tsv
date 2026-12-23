@@ -90,6 +90,7 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -mypnhe		3fec779	Fix errors one by one	M. pneumoniae susceptibility order; no Mycoplasma susceptibility panel in the target, mapped to the generic bacterial susceptibility panel (alt: 36305951 as mpmut-d)	medium	1
 -niskaturvotus		0755520				
 -niskaturvotus	mm	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to mm	high	1
+-nivenho		336889e	Fix errors one by one	NhO code whose agent 'nive' (joint?) is not confirmed by a Finnish source; option 1092116 Bacteria DNA in Specimen	medium	1
 -nor90(ib)		8637630	Fix errors one by one	NOR-90 is the human upstream binding factor (hUBF) antigen of the systemic sclerosis line blot; mapped to the hUBF Ab Presence by Line blot concept, like its panel siblings th/to, rp11, rp155, pdgfr	high	1
 -nt		0755520				
 -nt	mm	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to mm	high	1
@@ -481,6 +482,7 @@ b-crppika	mg/l	d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or
 b-cryptococcusneoformans/gattii		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-ctx-m-geeni		d7f6895,a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-diffi	%	b6b2469	Fix errors one by one	Blood differential panel code with '%': the leukocyte fraction is not named and the deciles are suppressed; as b-pvk+tmd[%] (UNDECIDED)	medium	1
+b-dnabpg		336889e	Fix errors one by one	Blood DNA code whose part bpg is not decoded; no concept can be chosen	medium	1
 b-dnaeristys,veri		80e39f4	Fix errors one by one	DNA/RNA extraction step, not a lab result; left UNDECIDED suggesting IGNORE, as -dnaex and b-dnaex (UNDECIDED) and dna-uutos (IGNORE)	high	1
 b-dnaex		5a66ade	Map NOT-MAPPED by records	DNA extraction from a blood sample, a preparation step, not a lab result; Suggest IGNORE (Sample collection/processing code) as b-biodna[]	high	1
 b-dnaex	form	5a66ade	Map NOT-MAPPED by records	DNA extraction from a blood sample (unit form), not a lab result; Suggest IGNORE (Sample collection/processing code) as b-dnaex[]	high	1
@@ -715,6 +717,7 @@ b-varaspr		007eddf	Map NOT-MAPPED by records	Spare blood tube (vara; spr not dec
 b-vasp		861980b	Fix errors one by one	Results with no unit (35-44% of records carry a value, no deciles released); no unit to read them and no VASP/VerifyNow concept in the target	medium	2
 b-vasp	%	861980b	Fix errors one by one	VASP platelet reactivity index in % (deciles 16-75); the target has no VASP PRI or P2Y12 inhibition concept (gap of the target); left undecided with options	high	2
 b-vasseu2		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-ven.sec		336889e	Fix errors one by one	Therapeutic phlebotomy (101 records on 19 subjects); Suggest IGNORE (Procedure concept) as pt-venesek	high	1
 b-verab-o		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-verensopivuuskoe		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-verensopivuuskoenäyte		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
@@ -781,6 +784,7 @@ bm-mggfe	form	0755520	Batch error fixing	Report, not a unit; unitFix form to no 
 bm-molbiot		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 bm-myd88-d		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 bm-myelmut		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+bm-soluvi		336889e	Fix errors one by one	Bone marrow cell culture, likely the culture step of karyotyping; Suggest IGNORE (Sample processing) or 21494434 Karyotype	medium	1
 bm-vgh-ml		564daf9	Map NOT-MAPPED by records	Bone marrow twin of ts-vgh-ml, code not identified; no concept can be chosen	medium	1
 bmind	kg/m2	e97fdba	Fix errors one by one	BMI had no target unit (not in lab2clean); target unit set to kg/m2 with a Ratio kg/m2 -> kg/m2 rule	high	1
 botnia		24e2f6a	Map NOT-MAPPED by records	Unidentified code (N flags only, no unit or value); no Finnish lab test of this name found	high	1
@@ -932,6 +936,7 @@ erisopimus		ed1b0fb	Fix errors one by one	Special agreement, referral, DNA send-
 erytrosyytit		81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
 erytrosyytit	e12/l	81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
 erytrosyytit	e6/l	81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
+eturauhasenliikakasvunerotusdiagnostiikka		336889e	Fix errors one by one	Differential diagnosis package, no value; Suggest IGNORE (Bundled test package)	high	1
 ex-bakteeri,viljely(ysköksestä,sisältäävärjäyksen)		5435611	Fix errors one by one	Sputum bacterial culture (stain included) was unmapped; mapped to the sputum culture concept as ex-bakteeri,viljelyysköksestä[]	high	1
 extra		d74550a	Fix errors one by one	Extra (reserve) sample tube, not a lab result; left UNDECIDED suggesting IGNORE, as s-extra (UNDECIDED) and näyte (IGNORE)	high	1
 f-cldivit		b53329e	Map NOT-MAPPED by records	C. difficile culture and toxin detection in stool (NEG flags); mapped to the toxin A+B concept of f-cldivtx[] and f-clditox[]	medium	1
@@ -1089,6 +1094,8 @@ humanpapillomavirusgenotyyppib		ed604e5	Fix errors one by one	HPV genotype group
 humanpapillomavirusgenotyyppimuupatogeeninenhpv		ed604e5	Fix errors one by one	Spelling of the other pathogenic HPV channel; mapped as its dash-prefixed sibling	medium	1
 huumeseulonnannäytteenottomaksu		212bfa6	Fix errors one by one	Sampling fee of a drug screen, a billing code; left UNDECIDED suggesting IGNORE	high	1
 huumn.otto		1a35f53	Map NOT-MAPPED by records	Drug screen sampling code, not a result; Suggest IGNORE (Sample collection/processing code) as näytt.otto[]	high	1
+hyperkineettisethäiriöt		336889e	Fix errors one by one	Order package named by a clinical problem (ADHD), no value; Suggest IGNORE (Bundled test package) as rytmihäiriöt	high	1
+hyperkolesterolemia,erotusdiagnostiikka		336889e	Fix errors one by one	Differential diagnosis package, no value; Suggest IGNORE (Bundled test package) as verenpainetauti,erotusdiagnostiikka	high	1
 hyperkolesterolemia,vuosikontrolli		212bfa6	Fix errors one by one	Hypercholesterolaemia yearly follow-up package with no value of its own; left UNDECIDED suggesting IGNORE	high	1
 iga+g+m		b6b2469	Fix errors one by one	IgA+IgG+IgM panel order (no value); mapped as p-iga+g+m[]	high	1
 iga/prealb		93cd6d8	Map NOT-MAPPED by records	IgA/Prealbumin ratio (deciles 5-39, ref <50); no such ratio concept in the target	high	1
@@ -1111,6 +1118,7 @@ influenssaajab,cv19jarsvantigeeni(kval)		e0c7dec	Map NOT-MAPPED by records	Influ
 influenssavirus,nukleiinihaponosoitus		44e4186	Map NOT-MAPPED by records	Influenza virus nucleic acid with no subtype; mapped as -influenssavirus,nukleiinihaponosoitus.[]	medium	1
 infrsvnho		b53329e	Map NOT-MAPPED by records	Influenza A/B and RSV RNA panel; the Specimen panel is not in the target, mapped to the in-target panel of -infrsv[], -inabrsv[] and np-pinfrsv[]	high	1
 ivf		e091071	Fix errors one by one	Generic IVF treatment code that names no analyte; left undecided suggesting IGNORE (Procedure concept, not a measurement)	medium	1
+jak1		336889e	Fix errors one by one	Not identified (no prefix, value or source); no JAK1 concept in the target	medium	1
 jäku		1a35f53	Map NOT-MAPPED by records	Code not identified (no LongName, unit or value, no Finnish source); a person must identify it before mapping or IGNORE	medium	1
 k-vitamiinitk1jak2,pakettitutkimus		0fe57f9	Fix errors one by one	Vitamin K1 and K2 package order with no value; component on its own row, no vitamin K concept in the target; left undecided, Suggest IGNORE (Bundled test package)	high	1
 k2-vitamiini,menakinoni-4(mk4)osatutkimus		b74dd17	Fix errors one by one	No-unit sibling of the MK-4 subtest; no vitamin K2 concept in the target	high	1
@@ -1248,6 +1256,7 @@ lähetys		d74550a	Fix errors one by one	Dispatch/referral (lähetys) logistics f
 lääkmää	mg/24h	f487030	Fix errors one by one	Daily medication dose (150-700 mg/24h) given with a drug level request, not a lab result, as tupakka[u/24h] (IGNORE); left UNDECIDED, Suggest IGNORE; the target has no [Mass/time] dose concept	high	1
 marevan-hoidonseur.tatesti,hoitoyksikkötekeesormenpäänäyte		b081607				
 masennus,erotusdiagnostiikka		2af35e1	Fix errors one by one	Depression differential diagnosis order package with no value, as verenpainetauti,erotusdiagnostiikka; left undecided suggesting IGNORE	high	1
+mb-phhco3,dialyysi,koneveri		336889e	Fix errors one by one	Long name of mb-phhco3 (pH and HCO3 of dialysis machine blood); mapped to the concept of mb-phhco3[]	medium	1
 mbo-paketti		0fe57f9	Fix errors one by one	Metabolic syndrome test package with no stated content and no value, as mbopak-7 and fs-mbopak9; left undecided, Suggest IGNORE (Bundled test package)	high	1
 mbo-tutkimuspaketti		0fe57f9	Fix errors one by one	Metabolic syndrome test package with no stated content and no value, as mbopak-7 and fs-mbopak9; left undecided, Suggest IGNORE (Bundled test package)	high	1
 mbopak-7		141db0b	Map NOT-MAPPED by records	Metabolic syndrome package of 7 tests, content unstated; Suggest IGNORE (Bundled test package); option 3661627 Serum metabolic panel as metaboliapaketti[]	low	2
@@ -1311,6 +1320,7 @@ nu-alb-mi	ug/min	05bd082	Manual mapping differences	The batch concept 3050449 Al
 nxp2		8361b9e	Map NOT-MAPPED by records	Anti-NXP2 of the myositis panel; the only NXP2 concept (648947) is not in the target, so it cannot be mapped yet	high	1
 nxp2,vasta-aine		8361b9e	Map NOT-MAPPED by records	Anti-NXP2 of the myositis panel; the only NXP2 concept (648947) is not in the target, so it cannot be mapped yet	high	1
 näyt.ot-1		e091071	Fix errors one by one	Sample collection (näytteenotto) code, not a lab result; left undecided suggesting IGNORE (Sample collection/processing code)	high	1
+näyteenlaatu,lipehemoikte,advia		336889e	Fix errors one by one	Sample quality (lipemia, hemolysis, icterus) on Advia, no value; Suggest IGNORE (Sample quality index) as -h-ind, -l-ind, -i-ind	high	1
 näytekulje		007eddf	Map NOT-MAPPED by records	Sample transport code, not a lab result; Suggest IGNORE (Sample collection/processing code) as näyt.käsit[]	high	1
 näytteenlausunto		d74550a	Fix errors one by one	Statement on a sample (näytteen lausunto), a report field, not a lab result; left UNDECIDED suggesting IGNORE, as lisälausuntotutkimukselle (UNDECIDED)	medium	1
 näytteenot		5a66ade	Map NOT-MAPPED by records	Sampling (näytteenotto), not a lab result; Suggest IGNORE (Sample collection/processing code) as näytteenotto[]	high	1
@@ -1508,10 +1518,13 @@ pp-bakteeri,nukleiinihappo(kvant),ientasku		44e4186	Map NOT-MAPPED by records	Lo
 pp-baktnh		44e4186	Map NOT-MAPPED by records	Quantitative periodontal pocket bacteria PCR; no periodontal pathogen panel in the target; 1092116 Bacteria DNA loses panel and quantity	medium	1
 projekti1		e091071	Fix errors one by one	Research project sample code; left undecided suggesting IGNORE (Non-test metadata/admin field) as f-projekti	high	1
 provtagnin		007eddf	Map NOT-MAPPED by records	Swedish sampling code (provtagning), not a lab result; Suggest IGNORE (Sample collection/processing code) as näytteenotto[]	high	1
+pt-acth-ro		336889e	Fix errors one by one	ACTH stimulation variant 'ro' not decoded, as pt-acthrmk; the pt-acth* family should be decided together	medium	1
 pt-acthrma		a1ea974	Fix errors one by one	ACTH stimulation test variant whose suffixes are not decoded, no value; left UNDECIDED with options 2212138 ACTH stimulation panel or 4089510 Cosyntropin test	medium	1
 pt-acthrmk		a1ea974	Fix errors one by one	ACTH stimulation test variant whose suffixes are not decoded, no value; left UNDECIDED with options 2212138 ACTH stimulation panel or 4089510 Cosyntropin test	medium	1
 pt-ada-i		583b059	Fix errors one by one	ADA index (deciles 0.3-2.1, as pt-ada-ind[] 0.3-2.3), no target ratio concept; a person decides IGNORE as pt-ada-ind[]	medium	2
 pt-ada-indeksi		583b059	Fix errors one by one	ADA index spelling variant, no values, no target ratio concept; a person decides IGNORE as pt-ada-ind[]	medium	2
+pt-aiv-pet		336889e	Fix errors one by one	Brain PET imaging, no value; Suggest IGNORE (Diagnostic procedure) as pt-psmapet	high	1
+pt-amy-pet		336889e	Fix errors one by one	Amyloid PET imaging, no value; Suggest IGNORE (Diagnostic procedure) as pt-psmapet	high	1
 pt-angirtg		a1ea974	Fix errors one by one	Imaging study (PET, angiography, carotid Doppler or DaTscan), not a lab result; left UNDECIDED, Suggest IGNORE (Diagnostic procedure, not lab test) as pt-psmapet	high	1
 pt-asat/trombosyytit-indeksi		583b059	Fix errors one by one	Same APRI code with pt- prefix, deciles 0.2-1.2 as pt-apri[]; mapped to 36204154	high	2
 pt-audit		f487030	Fix errors one by one	AUDIT alcohol questionnaire score, not a lab result and no AUDIT concept in the target; left UNDECIDED, Suggest IGNORE, as audit[] (UNDECIDED) and mmse[] (IGNORE)	high	1
@@ -1550,11 +1563,13 @@ pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava	1	cd53f13	Batch error fixing	M
 pt-glomerulussuodosnopeus,estimoitu,kreatiniinista		57e085e	Fix errors one by one	No unit given; creatinine eGFR deciles 42-95 and range [59,] are in ml/min/173m2 like the Group; unit fixed to ml/min/173m2 (KS 0.2, AGREE)	high	1
 pt-hcgbmom	mom	0fdb2cc	Fix errors one by one	hCG beta MoM of the prenatal screening (unit mom); mapped like hcgbvkmom[ratio] to the free beta-hCG MoM concept	medium	1
 pt-icsi		2af35e1	Fix errors one by one	ICSI, an IVF procedure with no measured result; left undecided suggesting IGNORE	high	1
+pt-iho-r1	mm	336889e	Fix errors one by one	Skin prick wheal diameters in mm with no antigen named; target has wheal concepts only for named antigens	medium	1
 pt-imutieg		b2d58b0	Fix errors one by one	Lymphoscintigraphy, nuclear medicine imaging, not a lab test; Suggest IGNORE as pt-psmapet (IGNORE)	high	1
 pt-ivf-paketti		e091071	Fix errors one by one	IVF test package whose content is not stated; left undecided suggesting IGNORE (Bundled test package)	high	1
 pt-ivfal		e091071	Fix errors one by one	IVF treatment code with no value; left undecided suggesting IGNORE (Procedure concept, not a measurement)	medium	1
 pt-kauvduä		a1ea974	Fix errors one by one	Imaging study (PET, angiography, carotid Doppler or DaTscan), not a lab result; left UNDECIDED, Suggest IGNORE (Diagnostic procedure, not lab test) as pt-psmapet	high	1
 pt-klr-tau		6a4662f	Map NOT-MAPPED by records	Clinical exercise test (klr series) of an undecoded variant; left UNDECIDED with the options 4065416 or Diagnostic procedure, not lab test	medium	1
+pt-klr-tje	form	336889e	Fix errors one by one	'form' is a placeholder for no unit; unitFix to '' joins pt-klr-tje[] on 4094501	high	1
 pt-klr-tjm		a1ea974	Fix errors one by one	Clinical exercise test whose variant letter m is not decoded; left UNDECIDED as pt-klr-tau, options 4065416 Exercise tolerance test or Suggest IGNORE	medium	1
 pt-kons-1		a1ea974	Fix errors one by one	Consultation or statement code with flags but no value; left UNDECIDED, Suggest IGNORE (Non-test metadata/admin field) as pt-konsul and pt-lisälau	medium	1
 pt-konsn-1		d74550a	Fix errors one by one	Statement on a clinical neurophysiology study, not a lab result; left UNDECIDED suggesting IGNORE (Diagnostic procedure), as pt-ekgkons (IGNORE)	high	1
@@ -1570,6 +1585,8 @@ pt-lis		1b9718f	Fix errors one by one	No-value administrative note, not a lab re
 pt-lisäla2		1a35f53	Map NOT-MAPPED by records	Additional statement 2, not a lab result; Suggest IGNORE (Non-test metadata/admin field) as pt-lisälau[]	high	1
 pt-lisäla3		ed1b0fb	Fix errors one by one	Additional report, statement, surcharge, investigation-work or diagnosis field, not a lab result; left undecided with Suggest IGNORE (Non-test metadata/admin field)	high	1
 pt-lisälausuntoilmanlaboratoriotyötä		6a4662f	Map NOT-MAPPED by records	Additional statement without laboratory work, not a lab result; left UNDECIDED, Suggest IGNORE (Non-test metadata/admin field) as pt-lisälau	high	1
+pt-luuspeg		336889e	Fix errors one by one	Bone SPECT imaging, no value; Suggest IGNORE (Diagnostic procedure) as pt-luustog and pt-psmapet	high	1
+pt-luuspeq		336889e	Fix errors one by one	Bone SPECT imaging spelling of pt-luuspeg; Suggest IGNORE (Diagnostic procedure)	high	1
 pt-luustog		968d3a2	Map NOT-MAPPED by records	Nuclear medicine bone scintigraphy, imaging not a lab result; Suggest IGNORE (Diagnostic procedure, not lab test) as pt-psmapet[]	high	1
 pt-lähetys		f487030	Fix errors one by one	Referral, dispatch or consultation request with no value, not a lab result; left UNDECIDED, Suggest IGNORE, as lähetefysikaaliseenhoitoon[] (UNDECIDED) and pt-lisälau[] (IGNORE)	high	1
 pt-magneettistimulaatiohoito		b2d58b0	Fix errors one by one	Transcranial magnetic stimulation therapy, a treatment, not a lab test; Suggest IGNORE as pt-uvb and pt-enmgbo1	high	1
@@ -1615,6 +1632,7 @@ pt-radjodh		a1ea974	Fix errors one by one	Treatment (botulinum toxin under EMG o
 pt-sik		a1ea974	Fix errors one by one	Fetal EKG or heart monitoring recording, not a lab result; left UNDECIDED, Suggest IGNORE (Diagnostic procedure, not lab test) as the pt-ekg recordings	medium	1
 pt-skoorah		a1ea974	Fix errors one by one	Local pt- code not in the national list, no LongName and no value, meaning only guessed; left UNDECIDED with options until a person identifies it	medium	1
 pt-som-pet		a1ea974	Fix errors one by one	Imaging study (PET, angiography, carotid Doppler or DaTscan), not a lab result; left UNDECIDED, Suggest IGNORE (Diagnostic procedure, not lab test) as pt-psmapet	high	1
+pt-somvpet		336889e	Fix errors one by one	Whole-body somatostatin receptor PET, no value; Suggest IGNORE (Diagnostic procedure) as pt-som-pet	high	1
 pt-sppesu		b2d58b0	Fix errors one by one	Sperm washing, a sample preparation for insemination, not a result; Suggest IGNORE as sp-pesu (UNDECIDED)	high	1
 pt-st-temp		2af35e1	Fix errors one by one	Thermal sensory threshold test, clinical neurophysiology, not a lab test; left undecided suggesting IGNORE	high	1
 pt-syd-pet		a1ea974	Fix errors one by one	Imaging study (PET, angiography, carotid Doppler or DaTscan), not a lab result; left UNDECIDED, Suggest IGNORE (Diagnostic procedure, not lab test) as pt-psmapet	high	1
@@ -1637,6 +1655,7 @@ pt-uvb		968d3a2	Map NOT-MAPPED by records	UVB phototherapy, a treatment (about 1
 pt-v		1a35f53	Map NOT-MAPPED by records	Code not identified (pt- prefix and a single letter, no value, no Finnish source); a person must identify it	high	1
 pt-vaativainhalaatiohoito		2af35e1	Fix errors one by one	Demanding inhalation therapy, a treatment, not a lab test; left undecided suggesting IGNORE	high	1
 pt-vainaja		8d96b3e	Map NOT-MAPPED by records	Deceased patient (vainaja) handling code, not a lab result; Suggest IGNORE (Non-test metadata/admin field)	medium	1
+pt-valtim		336889e	Fix errors one by one	Reads as a clinical physiology artery study, not confirmed; Suggest IGNORE (Diagnostic procedure)	medium	1
 pt-valvot		6a4662f	Map NOT-MAPPED by records	Supervised sampling (valvottu näytteenotto), not a result; left UNDECIDED, Suggest IGNORE (Sample collection/processing code) as huumn.otto and näytteenotto	high	1
 pt-vartig		8d96b3e	Map NOT-MAPPED by records	Code not identified (no LongName, unit, value or flag, no Finnish source); a person must identify it before mapping or IGNORE	medium	1
 pt-vartspq		b2d58b0	Fix errors one by one	Reads as whole-body SPECT imaging (as pt-paraspq, pt-fdgvpet), not confirmed; Suggest IGNORE once a person confirms	low	1
@@ -2005,6 +2024,7 @@ s-vzvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[a
 s-vzvabg	index	4cde30d	Fix errors one by one	Index result (cutoff ratio, not U/mL) on a [Units/volume] concept; no single-specimen index concept in the target; relabel to arb'U/L, a [Presence] concept or a new concept is for a person to choose	high	1
 s-vzvabg	iu/l	48bd32d				
 s-vzvabg	miu/ml	48bd32d				
+s-yskät		336889e	Fix errors one by one	Reads as a serum package for cough, content not stated; Suggest IGNORE (Bundled test package), not confirmed	medium	1
 s-zic4-antigeeni,vasta-aineet		b930d17	Fix errors one by one	Long name of s-zic4ab, mapped to the same concept	high	2
 s-zuklop		2fee920	Fix errors one by one	Unit-less row of s-zuklop, no values; follows s-zuklop[nmol/l]	medium	1
 s-zuklop	nmol/l	2fee920	Fix errors one by one	Serum zuclopenthixol in nmol/l; the target has no zuclopenthixol concept and LOINC clopenthixol (nmol/L) is its closest, the cis-isomer being the measured drug	medium	1
@@ -2019,6 +2039,8 @@ sae1,vasta-aine		8361b9e	Map NOT-MAPPED by records	Anti-SAE1 of the myositis lin
 saline		24e2f6a	Map NOT-MAPPED by records	Saline negative control reading (all values 0), not a patient result	medium	1
 sao2		9f07a90	Fix errors one by one	No unit given; arterial oxygen saturation deciles 94..99 are % like sao2[%] and ab-o2sat[%]; unit fixed to %, concept kept, now agrees with the Group	high	1
 satks,haj		b53329e	Map NOT-MAPPED by records	Local code that cannot be identified (no LongName, unit, values or flags)	high	1
+se-likvo-o		336889e	Fix errors one by one	CSF detection in a secretion; the marker (beta-2-transferrin or beta-trace) is not stated; option 3009388	medium	1
+se-likvo-o	form	336889e	Fix errors one by one	'form' means no unit; unitFix to '' joins se-likvo-o[] (UNDECIDED)	high	1
 se-mononukleaarisetvalkosolut		3d5617e	Fix errors one by one	Mononuclear leukocytes in serous fluid were unmapped; mapped to Body fluid, as the other se- codes (se-leuk, se-diffi)	high	1
 se-mononukleaarisetvalkosolut	%	3d5617e	Fix errors one by one	Mononuclear leukocytes in serous fluid were unmapped; mapped to Body fluid, as the other se- codes (se-leuk, se-diffi)	high	1
 se-polymorfonukleaarisetvalkosolut		3d5617e	Fix errors one by one	Polymorphonuclear leukocytes in serous fluid were unmapped; mapped to body fluid granulocytes, as the other se- codes	high	1
@@ -2128,6 +2150,7 @@ tth-screensuppea		0fe57f9	Fix errors one by one	Occupational health screening or
 tth-scrlaa		141db0b	Map NOT-MAPPED by records	Wide occupational health screening order of unstated content, no value; Suggest IGNORE (Bundled test package) as tark1/tark2	medium	2
 tth-scrpet		6a4662f	Map NOT-MAPPED by records	Occupational health screening order with PEth, content not stated; left UNDECIDED, Suggest IGNORE (Bundled test package) as tth-screenpethnextgen	high	1
 tth-scrsup		141db0b	Map NOT-MAPPED by records	Narrow occupational health screening order of unstated content, no value; Suggest IGNORE (Bundled test package) as tark1/tark2	medium	2
+ttpaasto		336889e	Fix errors one by one	Fasting health check package, one per subject, no value; Suggest IGNORE (Bundled test package)	medium	1
 tu-fish	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
 tuberkuloosibakteeri,herkkyys		3fec779	Fix errors one by one	Long name of the TB susceptibility order; mapped to the mycobacterial susceptibility panel as -mycohe	high	1
 tuberkuloosibakteeri,herkkyysmääritys,laaja		3fec779	Fix errors one by one	Extended (laaja) TB susceptibility order; mapped to the mycobacterial susceptibility panel as -mycohe	high	1
@@ -2234,6 +2257,7 @@ u-valvott		1a35f53	Map NOT-MAPPED by records	Supervised urine collection, not a 
 ulosteenhemoglobiini		0755520				
 ulosteenveri(kvant)		0755520				
 ultramaxtutkimusvastaanotolla		1a69947	Map NOT-MAPPED by records	'Ultramax examination at the clinic visit', not identified as a lab test; no value or flag	medium	1
+unihäiriöt		336889e	Fix errors one by one	Order package named by a clinical problem (sleep disorders), no value; Suggest IGNORE (Bundled test package)	high	1
 uvb,kapeakaistainen		2af35e1	Fix errors one by one	Narrowband UVB phototherapy, a treatment, not a lab test (as pt-uvb); left undecided suggesting IGNORE	high	1
 vainaja		d74550a	Fix errors one by one	Deceased patient (vainaja) administrative code, not a lab result; left UNDECIDED suggesting IGNORE, as pt-vainaja (UNDECIDED)	high	1
 valkosolu,v-a,värjäytymiskuvioc-an		c56404f	Fix errors one by one	c-ANCA staining pattern (värjäytymiskuvio) by immunofluorescence, no titre unit; mapped to 3016193 as s-anca,sytoplasminenvärjäytymiskuvio[]	high	1
