@@ -571,7 +571,7 @@ NOT-MAPPED	-hyytlau				0
 NOT-MAPPED	-häirtek				0															
 IGNORE	-i-ind	index	index		3051651	Sample quality index, mixed scales and no unit in Kanta	46426-3	Icteric interference index of Serum or Plasma	LOINC	FALSE	Icteric interference index	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			
 IGNORE	-i-ind		index	No harmonized reference data in this OMOP ID	3051651	Sample quality index, mixed scales and no unit in Kanta	46426-3	Icteric interference index of Serum or Plasma	LOINC	FALSE	Icteric interference index	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			
-NOT-MAPPED	-icsi				0															
+UNDECIDED	-icsi				0	Suggest IGNORE (Procedure concept, not a measurement): intracytoplasmic sperm injection (ICSI), an IVF laboratory procedure with no measured result (N flags only, 48 records); same as pt-icsi[]; as dna-uutos[] and pt-obd-1[] (IGNORE with this reason)														
 NOT-MAPPED	-idh1-2mutaatiotesti				0															
 NOT-MAPPED	-if-kuvio				0															
 MAPPED	-ifkuvio				3024536		13068-2	Nuclear Ab pattern [Interpretation] in Serum by Immunofluorescence	LOINC	FALSE	Nuclear Ab pattern	Impression/interpretation of study	40653439	LG1864-0	Nuclear Ab pattern|Impression/interpretation of study|Moment in time|Blood, Serum or Plasma					
@@ -1540,7 +1540,7 @@ MAPPED	0mtsh	mu/l	mu/l		3009201		3016-3	Thyrotropin [Units/volume] in Serum or P
 MAPPED	0mtsh				3009201		3016-3	Thyrotropin [Units/volume] in Serum or Plasma	LOINC	FALSE	Thyrotropin	Arbitrary Concentration	40653836	LG11757-8	Thyrotropin|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	10*-3.[iU]/L	lab2clean			
 NOT-MAPPED	1.savuk	u	u		0															
 NOT-MAPPED	1.savuk				0															
-NOT-MAPPED	1.savuke(min)				0															
+UNDECIDED	1.savuke(min)				0	Suggest IGNORE (Patient characteristic/vital sign): minutes to the first cigarette after waking (1. savuke, a Fagerström nicotine dependence item; deciles 0-10), a smoking history answer, not a lab result; as tupakka[] and tupakka[u/24h] (IGNORE with this reason); the target has no Fagerström concept														
 UNDECIDED	10081	mmol/l	mmol/l		0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; mmol/l with no deciles (240 results of 48 subjects, too few subjects to show them) and 111 abnormal flags, so the analyte cannot be checked; mmol/l fits many analytes (electrolytes, glucose, urea, lipids). Map it once the sending lab's local code list names it														
 NOT-MAPPED	10101ts-ngscomp				0															
 NOT-MAPPED	10113rna-fuusiogeenientutkimuskudosnäytteestä				0															
@@ -7909,7 +7909,7 @@ UNDECIDED	erik.käs7				0	Suggest IGNORE (Sample collection/processing code): sp
 UNDECIDED	erik.näyte				0	Unidentified analyte: erik.näyte (erikoisnäyte, special sample) names neither the analyte nor the specimen, yet 58.66% of its 254 records have a value (deciles 0.17-9, no unit) and test_outcome H[41]; the values cannot be matched to a concept until the test is known; erikois-nä[] and erikoisnäyte[] have no value and are Suggest IGNORE														
 UNDECIDED	erikois-nä				0	Suggest IGNORE (Sample collection/processing code): special sample (erikoisnäyte) with no analyte, not a lab result; no value, no test_outcome; as näyte[] (IGNORE); erik.näyte[] has values and is a different case														
 UNDECIDED	erikoiskäsittely				0	Suggest IGNORE (Sample collection/processing code): special sample processing (erikoiskäsittely), a handling code, not a lab result; no value, test_outcome N[23] only; sibling erik.käs7[]; as näyt.käsit[] and s-prkäsit[] (IGNORE)														
-NOT-MAPPED	erikoislääkärinkonsultaatio				0															
+UNDECIDED	erikoislääkärinkonsultaatio				0	Suggest IGNORE (Non-test metadata/admin field): specialist physician consultation (erikoislääkärin konsultaatio), an encounter/billing code, not a lab result; no value, no test_outcome; as konsultaatiopyyntöerikoislääkärille[] (UNDECIDED with this reason)														
 UNDECIDED	erikoisnäyte				0	Suggest IGNORE (Sample collection/processing code): special sample (erikoisnäyte) with no analyte, not a lab result; no value, no test_outcome; as erikois-nä[] (UNDECIDED, Suggest IGNORE); näyte[] is IGNORE with this reason														
 NOT-MAPPED	erikoispyyntögeenitutkimukselle				0															
 UNDECIDED	erisopimus				0	Suggest IGNORE (Non-test metadata/admin field): special agreement (erisopimus), a billing or contract code, not a lab result; no value, no test_outcome														
@@ -9836,7 +9836,7 @@ NOT-MAPPED	gynekologinenirtosolunäyte,nestepapa				0
 MAPPED	gynekologinenirtosolututkimus				3025156		19765-7	Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain	LOINC	FALSE	Observation	Presence or Identity								
 MAPPED	gynekologinenirtosolututkimus,seulonta				3025156		19765-7	Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain	LOINC	FALSE	Observation	Presence or Identity								
 NOT-MAPPED	gynekologinenirtosotutkimus				0															
-NOT-MAPPED	gynekologisennäytteenotto				0															
+UNDECIDED	gynekologisennäytteenotto				0	Suggest IGNORE (Sample collection/processing code): gynaecological sampling (gynekologisen näytteenotto), a collection code, not a result; no value (N flags only, 23 records); as polikliininennäytteenotto[], pt-nenänielunäytteenotto[] (UNDECIDED with this reason) and näytteenotto[] (IGNORE with this reason)														
 NOT-MAPPED	haemophilusinfluenzae,nho,likvorista				0															
 NOT-MAPPED	haemophilusinfluenzae,nuklei				0															
 NOT-MAPPED	haemophilusinfluenzae,nukleiinihaponosoitus				0															
@@ -11663,7 +11663,7 @@ NOT-MAPPED	kromosomitutkimus,hematologinen,luuydin				0
 NOT-MAPPED	kromosomitutkimus,hematologinen,verestä				0															
 NOT-MAPPED	kromosomitutkimus,veri				0															
 UNDECIDED	kroon.inf.				0	kroon.inf. (chronic infection, kroon. inf.) is not identified: no prefix, no LongName, no value, no test_outcome (730 records on 629 subjects), sibling kroonineninfektio/y[] NOT-MAPPED; no Finnish source found. Options: Suggest IGNORE (Non-test metadata/admin field) if it is a clinical indication, as the batch read it; Suggest IGNORE (Bundled test package) if it is a chronic infection serology package														
-NOT-MAPPED	kroonineninfektio/y				0															
+UNDECIDED	kroonineninfektio/y				0	kroonineninfektio/y (chronic infection, /y) is not identified: no prefix, no LongName, no value, no test_outcome (146 records on 134 subjects); same as kroon.inf.[] (UNDECIDED); no Finnish source found. Options: Suggest IGNORE (Non-test metadata/admin field) if it is a clinical indication, as the batch read it; Suggest IGNORE (Bundled test package) if it is a chronic infection order package (/y as in diabetesvuosikont/y)														
 UNDECIDED	krooninenmunuaistenvajaatoimintariski				0	Chronic kidney disease disease risk of the Nightingale blood-test lifestyle disease risk report of Terveystalo health checks, reported as a risk group with no value in Kanta (only N/A flags); the target has only named calculators (44808357 QKidney) and panels, not this model; options: a CKD risk concept if one enters the target, or Suggest IGNORE (Calculated risk index, not measured)														
 UNDECIDED	krooninenmunuaistenvajaatoimintariski,vertailu				0	Suggest IGNORE (Calculated risk index, not measured): comparison (vertailu) of the krooninenmunuaistenvajaatoimintariski of the Nightingale blood-test risk report of Terveystalo health checks with people of the same age and sex; a relative risk group with no value in Kanta (only N/A flags), and no LOINC concept for a peer-relative risk														
 NOT-MAPPED	kroonisenmyeloisenleukemiankvantitatiivinenjäännöstautianalyysiverestä				0															
@@ -13286,7 +13286,7 @@ NOT-MAPPED	manteli(f20),ige-vasta-aineet				0
 NOT-MAPPED	mar				0															
 MAPPED	marevan-hoidonseur.tatesti,hoitoyksikkötekeesormenpäänäyte				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time				1	INR has no unit; lab2clean gives no unit for INR in Capillary blood, as INR in Blood and in Plasma (1)	1	1	
 NOT-MAPPED	marsu				0															
-NOT-MAPPED	masennus,erotusdiagnostiikka				0															
+UNDECIDED	masennus,erotusdiagnostiikka				0	Suggest IGNORE (Bundled test package): differential diagnosis (erotusdiagnostiikka) package of depression (masennus), an order of several tests, like verenpainetauti,erotusdiagnostiikka[] (UNDECIDED with this reason); no value, no test_outcome (130 records on 129 subjects)														
 NOT-MAPPED	mato,lajimääritys				0															
 NOT-MAPPED	mato,lajimääritys(makroskooppinenmato)				0															
 NOT-MAPPED	matolm				0															
@@ -13515,7 +13515,7 @@ MAPPED	mm-hygienianäyte,viljely(äidinmaito)				1469856		106042-5	Bacteria iden
 MAPPED	mm-hygvi				1469856		106042-5	Bacteria identified in Mother's milk by Culture	LOINC	FALSE	Bacteria	Presence or Identity								
 NOT-MAPPED	mm-potilaaninterfaasi-fish-tutkimus				0															
 IGNORE	mmse				4169175	Non-test metadata/admin field	273617000	Mini-mental state examination	SNOMED	FALSE										
-NOT-MAPPED	mna-lyhyt				0															
+UNDECIDED	mna-lyhyt				0	mna-lyhyt is the MNA short form (Mini Nutritional Assessment, lyhyt), a nutrition screening questionnaire score, not a lab result; 116 records on 82 subjects, about 25% numeric, too few values to check. Options: Suggest IGNORE (Non-test metadata/admin field) as mmse[] (IGNORE) and audit[] (UNDECIDED); 619477 MNA - Mini Nutritional Assessment (SNOMED, in target): against, it is the full MNA, not the short form, as gds-15[] was mapped to its short-form concept														
 NOT-MAPPED	mna-pitkä				0															
 MAPPED	mns	%	%		3033861		26493-7	Mononuclear cells/Leukocytes in Body fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean	%	1	
 MAPPED	mobiuncusspp.				3020889		6475-8	Mobiluncus sp rRNA [Presence] in Specimen by Probe	LOINC	FALSE	Mobiluncus sp rRNA	Presence or Threshold					isQualitative			
@@ -14236,7 +14236,7 @@ UNDECIDED	näytteenot				0	Suggest IGNORE (Sample collection/processing code): s
 IGNORE	näytteenotto				0	Sample collection/processing code														
 IGNORE	näytteenotto(nordlab)				0	Sample collection/processing code														
 UNDECIDED	näytteenottoislab				0	Suggest IGNORE (Sample collection/processing code): sampling at ISLAB (näytteenotto), not a lab result; no value, no test_outcome; näytteenotto[] and näytteenotto(nordlab)[] are IGNORE with this reason														
-NOT-MAPPED	näytteenottojakäsittel				0															
+UNDECIDED	näytteenottojakäsittel				0	Suggest IGNORE (Sample collection/processing code): sampling and handling (näytteenotto ja käsittely), a collection/billing code, not a result; no value, no test_outcome; as pt-näytteensaapuminenjakäsittely[], polikliininennäytteenotto[] (UNDECIDED with this reason) and näytteenotto[] (IGNORE with this reason)														
 UNDECIDED	näytteenottomaksu				0	Suggest IGNORE (Sample collection/processing code): sampling fee (näytteenottomaksu), a billing code, not a lab result (177 records on 140 subjects, no value or test_outcome); pt-näytteenottomaksu(oletus)[] is IGNORE with this reason														
 UNDECIDED	näytteenottomaksus.				0	Suggest IGNORE (Sample collection/processing code): sampling fee (näytteenottomaksu, abbreviated), a billing code, not a lab result (38 records on 18 subjects, no value or test_outcome); pt-näytteenottomaksu(oletus)[] is IGNORE with this reason														
 UNDECIDED	näytteenottomaksuvalinnanvapauskokeilu65v.				0	Suggest IGNORE (Sample collection/processing code): sampling fee (näytteenottomaksu) of the freedom of choice pilot for people aged 65+, a billing code, not a lab result; no value; as pt-näytteenottomaksu(oletus)[] (IGNORE)														
@@ -17812,7 +17812,7 @@ NOT-MAPPED	pt-deksametasoni-koe,lyhyt				0
 NOT-MAPPED	pt-deksametasoni-koe,lyhyt(seulonta)				0															
 MAPPED	pt-deksametasonikoe,lyhyt				4091300		252190006	Dexamethasone suppression test	SNOMED	FALSE										
 NOT-MAPPED	pt-diab.vk				0															
-NOT-MAPPED	pt-diabet				0															
+UNDECIDED	pt-diabet				0	pt-diabet is not identified: pt-diabet(es) with no LongName, no value, no test_outcome (135 records on 114 subjects). Options: 40758528 Diabetes tracking panel, as diabetes-p[], diabetespaketti[], dmpak[] and dmvuk[] (MAPPED), if it is the diabetes follow-up package; Suggest IGNORE (Bundled test package) as aikuistyypindiabetes,vuosikontrolli[] and diabetesvuosikontrolli[]; Suggest IGNORE (Non-test metadata/admin field) if it is a diabetes nurse visit code														
 NOT-MAPPED	pt-diabetespaketti				0															
 NOT-MAPPED	pt-diabrek				0															
 MAPPED	pt-diagnostinengynekologinenirtosolunäyte,josta				3043090		33717-0	Cervical AndOr vaginal cytology study	LOINC	FALSE	Cervical AndOr Vaginal cytology study	Finding								
@@ -17832,7 +17832,7 @@ MAPPED	pt-dxm-r1	nmol/l	nmol/l		3048821		47845-3	Cortisol [Moles/volume] in Seru
 MAPPED	pt-dxm-r1				4091300		252190006	Dexamethasone suppression test	SNOMED	FALSE										
 NOT-MAPPED	pt-dxm-r1:p-korsol	nmol/l	nmol/l		0															
 NOT-MAPPED	pt-echavuo				0															
-NOT-MAPPED	pt-eeg-1				0															
+UNDECIDED	pt-eeg-1				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-eeg-1 is a basic EEG recording (clinical neurophysiology), like pt-eeg-2, pt-eeg-3, pt-eeg-tav (UNDECIDED with this reason) and its group siblings pt-ekg-24h, pt-enmg-2 (IGNORE with this reason); no value, no lab specimen														
 UNDECIDED	pt-eeg-2				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-eeg-2 is a demanding EEG recording (vaativa EEG, clinical neurophysiology), like pt-eeg-3[] and pt-eeg-tav[] (UNDECIDED, Suggest IGNORE) and pt-enmg-1[], pt-enmg-2[] that a person set IGNORE; no value, no lab specimen														
 UNDECIDED	pt-eeg-3				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-eeg-3 is a very demanding EEG recording (clinical neurophysiology), like its group siblings pt-enmg-2 and pt-enmg-3 that a person set IGNORE; no value, no lab specimen														
 NOT-MAPPED	pt-eeg-ai				0															
@@ -17849,7 +17849,7 @@ UNDECIDED	pt-eeg-ud3				0	Suggest IGNORE (Diagnostic procedure, not lab test): p
 NOT-MAPPED	pt-eeg-ul				0															
 NOT-MAPPED	pt-eegamb1				0															
 NOT-MAPPED	pt-eegamb2				0															
-NOT-MAPPED	pt-eegilta				0															
+UNDECIDED	pt-eegilta				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-eegilta is an evening (ilta) EEG recording (clinical neurophysiology), like pt-eeg-2, pt-eeg-3, pt-eeg-tav (UNDECIDED with this reason) and pt-ekg-24h, pt-enmg-2 (IGNORE with this reason); no value, no lab specimen														
 NOT-MAPPED	pt-eegmon4				0															
 NOT-MAPPED	pt-eegmon8				0															
 NOT-MAPPED	pt-egfr				0															
@@ -18269,7 +18269,7 @@ NOT-MAPPED	pt-hyvokat				0
 MAPPED	pt-hyytek				4150222		3116009	Blood coagulation panel	SNOMED	FALSE										
 NOT-MAPPED	pt-hyytymistekijätutkimus				0															
 NOT-MAPPED	pt-icg-r	%	%		0															
-NOT-MAPPED	pt-icsi				0															
+UNDECIDED	pt-icsi				0	Suggest IGNORE (Procedure concept, not a measurement): intracytoplasmic sperm injection (ICSI), an IVF laboratory procedure with no measured result, no value, no flag (108 records on 72 subjects); same as -icsi[]; as dna-uutos[] and pt-obd-1[] (IGNORE with this reason)														
 NOT-MAPPED	pt-icsi-paketti				0															
 NOT-MAPPED	pt-iho				0															
 NOT-MAPPED	pt-iho-3				0															
@@ -18544,7 +18544,7 @@ NOT-MAPPED	pt-obd-m				0
 NOT-MAPPED	pt-obd-u				0															
 NOT-MAPPED	pt-obdneuk				0															
 NOT-MAPPED	pt-obduktio				0															
-NOT-MAPPED	pt-obduktio,aikuinen				0															
+UNDECIDED	pt-obduktio,aikuinen				0	Suggest IGNORE (Procedure concept, not a measurement): adult autopsy (obduktio, aikuinen), the LongName of pt-obd-1[] that a person set IGNORE with this reason; no value, no autopsy concept in the target														
 NOT-MAPPED	pt-obduktio,aikuinentailapsi(yli28vrk:niäss				0															
 NOT-MAPPED	pt-oksimetria,lyhytaikainen				0															
 MAPPED	pt-omaekg				3013512		11524-6	EKG study	LOINC	FALSE	EKG study	Finding								
@@ -18703,7 +18703,7 @@ MAPPED	pt-spr/thl				21493451		81459-0	Spirometry panel	LOINC	TRUE	Spirometry pa
 MAPPED	pt-sprneuvolanäytteet				3044649		34532-2	Blood type and Indirect antibody screen panel - Blood	LOINC	TRUE	Blood type and Indirect antibody screen panel	-					panel			
 NOT-MAPPED	pt-sprneuvolanäytteetlapinalue				0															
 NOT-MAPPED	pt-st-et				0															
-NOT-MAPPED	pt-st-temp				0															
+UNDECIDED	pt-st-temp				0	Suggest IGNORE (Diagnostic procedure, not lab test): thermal sensory threshold test (Pt-Terminen tuntokynnysmittaus, clinical neurophysiology), like pt-enmg-2 (IGNORE with this reason) and pt-eeg-tav (UNDECIDED with this reason); no value, no lab specimen														
 NOT-MAPPED	pt-st-vib				0															
 NOT-MAPPED	pt-stareie				0															
 NOT-MAPPED	pt-stareio				0															
@@ -18732,7 +18732,7 @@ UNDECIDED	pt-taksim4				0	pt-taksim4 is not identified (series pt-taksim1 to pt-
 NOT-MAPPED	pt-tavall.aika-tilav.spirometr.+bronkodil.koe				0															
 NOT-MAPPED	pt-tdcs				0															
 UNDECIDED	pt-terta				0	pt-terta is not identified (terta is a common short form of terveystarkastus, health check, not confirmed for this code): no LongName, no value, no test_outcome, 456 records on 362 subjects; not in the national code list. Options: 4077808 Screening - health check; Suggest IGNORE (Bundled test package) if it is a check-up order whose content is not stated, as laajatutkimuspaketti,nainen[] (UNDECIDED)														
-NOT-MAPPED	pt-terveystarkastus				0															
+UNDECIDED	pt-terveystarkastus				0	Suggest IGNORE (Bundled test package): health check (terveystarkastus) order whose content is not stated; no value, no test_outcome (122 records on 117 subjects); as terveystarkeipaastoa[], laajatutkimuspaketti,mies[] (UNDECIDED with this reason) and tark1(eipaasto)[] (IGNORE with this reason); or Non-test metadata/admin field if it is the visit itself														
 IGNORE	pt-tk-ekg				3013512	Diagnostic procedure, not lab test	11524-6	EKG study	LOINC	FALSE	EKG study	Finding								
 NOT-MAPPED	pt-tkfvspi				0															
 MAPPED	pt-tko-ekg				3013512		11524-6	EKG study	LOINC	FALSE	EKG study	Finding								
@@ -18781,7 +18781,7 @@ UNDECIDED	pt-uvb				0	Suggest IGNORE (Procedure concept, not a measurement): pt-
 NOT-MAPPED	pt-uäknf				0															
 UNDECIDED	pt-v				0	Code not identified: pt- (patient) prefix and a single letter v, no LongName, unit, value or test_outcome; no Finnish source; a person must identify it before mapping or IGNORE														
 NOT-MAPPED	pt-vaaoru[				0															
-NOT-MAPPED	pt-vaativainhalaatiohoito				0															
+UNDECIDED	pt-vaativainhalaatiohoito				0	Suggest IGNORE (Procedure concept, not a measurement): demanding inhalation therapy (vaativa inhalaatiohoito), a treatment, 116 records on 12 subjects (about 10 sessions each), as pt-uvb[] (UNDECIDED with this reason); no value, no flag, no specimen														
 MAPPED	pt-vai-tk				4239190		68184000	Autopsy review, consultation and report	SNOMED	FALSE										
 UNDECIDED	pt-vainaja				0	Suggest IGNORE (Non-test metadata/admin field): deceased patient (vainaja) code, not a lab result; no value; siblings vainaja[], vainajansäilytys[], pt-vainajansäilytysjakäsittely[], pt-vainajatahdistimenpoisto[] (storage and handling of the deceased)														
 NOT-MAPPED	pt-vainajansäilytysjakäsittely				0															
@@ -19295,7 +19295,7 @@ MAPPED	ruokaryhmä,igevasta-aineet,seerumista	u/ml	u/ml		3004817		30187-9	Food A
 MAPPED	ruokaryhmä,igevasta-aineet,seerumista				3004817		30187-9	Food Allergen Mix 5 (Peanut+Cow milk+Egg white+Cod+Soybean+Wheat) IgE Ab [Units/volume] in Serum by Multidisk	LOINC	FALSE	Food Allergen Mix 5 (Peanut+Cow milk+Egg white+Cod+Soybean+Wheat) IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean			
 NOT-MAPPED	ruokaseul+kompige				0															
 MAPPED	rvirag-o				40757376		54245-6	Respiratory virus Ag [Identifier] in Specimen by Immunofluorescence	LOINC	FALSE	Respiratory virus Ag	Presence or Identity								
-NOT-MAPPED	rytmihäiriöt				0															
+UNDECIDED	rytmihäiriöt				0	Suggest IGNORE (Bundled test package): arrhythmias (rytmihäiriöt), an order package named by the clinical problem, like verenpainetauti,erotusdiagnostiikka[] and masennus,erotusdiagnostiikka[]; no value, no test_outcome (139 records on 137 subjects), content not stated; or Non-test metadata/admin field if it is a clinical indication														
 NOT-MAPPED	s&ebnaab				0															
 UNDECIDED	s-10mlgeel				0	Suggest IGNORE (Sample collection/processing code): 10 ml serum gel tube, not a lab result; no value, test_outcome N only; as b-edta10ml[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 NOT-MAPPED	s-11dok	nmol/l	nmol/l		0															
@@ -26612,7 +26612,7 @@ MAPPED	thc				3028064		3426-4	Tetrahydrocannabinol [Presence] in Urine	LOINC	FAL
 MAPPED	thc50				3018646		14312-3	Tetrahydrocannabinol [Presence] in Urine by Screen method >50 ng/mL	LOINC	FALSE	Tetrahydrocannabinol	Presence or Threshold	40653815	LG2849-0	Tetrahydrocannabinol|Presence or Threshold|Moment in time|Any Urine specimen		isQualitative			
 NOT-MAPPED	thltp6huumeryhmä,bentsodiatsepiinit,buprenorfiini				0															
 NOT-MAPPED	thoraxinjaylävatsantietokonetomografiatutkimus				0															
-NOT-MAPPED	thoraxinröntgen				0															
+UNDECIDED	thoraxinröntgen				0	Suggest IGNORE (Diagnostic procedure, not lab test): chest X-ray (thoraxin röntgen), a radiology examination, not a lab test; no value, no test_outcome (118 records on 118 subjects); as pt-psmapet[] (IGNORE with this reason) and pt-fdg-pet[] (UNDECIDED with this reason)														
 NOT-MAPPED	thoraxinröntgenmakuuasennossa				0															
 NOT-MAPPED	thoraxinröntgenradiologianyksikönulkopuolella				0															
 NOT-MAPPED	thoraxintietokonetomografiatutkimus				0															
@@ -27485,11 +27485,11 @@ MAPPED	työpaikanhuumetutkimus6a(amfetamiini,bentsodiatsepiinit,buprenorfiini,ka
 NOT-MAPPED	työpaikanhuumetutkimus6a(sisalv)				0															
 NOT-MAPPED	työpaikanlaajahuume-jalääkeainetutkimus				0															
 IGNORE	työt				0	Non-test metadata/admin field														
-NOT-MAPPED	työteli1				0															
+UNDECIDED	työteli1				0	työteli1 is not identified: one of the numbered series työteli1-9 (työ reads as työ/työterveys, teli not decoded), one record per subject (126 on 126), no LongName, no value, no test_outcome; no Finnish source found. Options: Suggest IGNORE (Non-test metadata/admin field) as työt[] (IGNORE) if it is an occupational health order or visit code; 4101715 General health panel if it is a health check package; decide together with työtepe[] (UNDECIDED)														
 NOT-MAPPED	työteli2				0															
 NOT-MAPPED	työteli3				0															
 NOT-MAPPED	työteli4				0															
-NOT-MAPPED	työteli5				0															
+UNDECIDED	työteli5				0	työteli5 is not identified: one of the numbered series työteli1-9 (työ reads as työ/työterveys, teli not decoded), one record per subject (119 on 119), no LongName, no value, no test_outcome; no Finnish source found. Options: Suggest IGNORE (Non-test metadata/admin field) as työt[] (IGNORE) if it is an occupational health order or visit code; 4101715 General health panel if it is a health check package; decide together with työtepe[] (UNDECIDED)														
 NOT-MAPPED	työteli7				0															
 NOT-MAPPED	työteli8				0															
 NOT-MAPPED	työteli9				0															
@@ -29483,7 +29483,7 @@ MAPPED	uv-shco3	mmol/l	mmol/l		3007628		19232-8	Bicarbonate [Moles/volume] stand
 NOT-MAPPED	uv-standardibikarbonaatti,napalaskimo	mmol/l	mmol/l		0															
 NOT-MAPPED	uv-vekaas				0															
 NOT-MAPPED	uv-verikaasuanalyysi,napalaskimoveri				0															
-NOT-MAPPED	uvb,kapeakaistainen				0															
+UNDECIDED	uvb,kapeakaistainen				0	Suggest IGNORE (Procedure concept, not a measurement): narrowband UVB phototherapy (uvb, kapeakaistainen), a treatment, 172 records on 10 subjects (about 17 sessions each), as pt-uvb[] (UNDECIDED with this reason); no value, no flag, no specimen														
 NOT-MAPPED	uäänitutk				0															
 NOT-MAPPED	v-be				0															
 MAPPED	v-hb				3004119		30350-3	Hemoglobin [Mass/volume] in Venous blood	LOINC	FALSE	Hemoglobin	Mass Concentration				g/L	lab2clean			
