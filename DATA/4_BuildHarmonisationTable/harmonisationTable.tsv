@@ -1175,10 +1175,10 @@ NOT-MAPPED	-psa-v				0
 MAPPED	-psa-v/t	%	%		3001784		12841-3	Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma	LOINC	FALSE	Prostate specific Ag.free/Prostate specific Ag.total	Mass fraction	40653609	LG2277-4	Prostate specific Ag.free/Prostate specific Ag.total|Mass Fraction|Moment in time|Blood, Serum or Plasma	%	lab2clean	%	1	
 MAPPED	-psa-v/t				3001784		12841-3	Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma	LOINC	FALSE	Prostate specific Ag.free/Prostate specific Ag.total	Mass fraction	40653609	LG2277-4	Prostate specific Ag.free/Prostate specific Ag.total|Mass Fraction|Moment in time|Blood, Serum or Plasma	%	lab2clean			
 NOT-MAPPED	-pseumdr				0															
-NOT-MAPPED	-psvs				0															
-NOT-MAPPED	-punavs1				0															
-NOT-MAPPED	-punavs2				0															
-NOT-MAPPED	-punavs3				0															
+MAPPED	-psvs				3001079		890-4	Blood group antibody screen [Presence] in Serum or Plasma	LOINC	FALSE	Blood group antibody screen	Presence or Threshold					isQualitative			
+UNDECIDED	-punavs1				0	Red cell antibody code of the numbered series -punavs1-3 (punasoluvasta-aineet, numbered 1-3; -punavs1 55, -punavs2 348, -punavs3 17 records), with no value, unit or flags; what the number stands for (screening cell, repeat screen or identification step) is not decoded and no Finnish source names it. Options: 3001079 Blood group antibody screen [Presence] in Serum or Plasma: for, punavs reads as punasoluvasta-aineseulonta as -psvs and s-vrab-o; against, the unequal counts do not fit one screen with three cells; 3036472 Blood group antibodies identified in Serum or Plasma: if it is an identification step														
+UNDECIDED	-punavs2				0	Red cell antibody code of the numbered series -punavs1-3 (punasoluvasta-aineet, numbered 1-3; -punavs1 55, -punavs2 348, -punavs3 17 records), with no value, unit or flags; what the number stands for (screening cell, repeat screen or identification step) is not decoded and no Finnish source names it. Options: 3001079 Blood group antibody screen [Presence] in Serum or Plasma: for, punavs reads as punasoluvasta-aineseulonta as -psvs and s-vrab-o; against, the unequal counts do not fit one screen with three cells; 3036472 Blood group antibodies identified in Serum or Plasma: if it is an identification step														
+UNDECIDED	-punavs3				0	Red cell antibody code of the numbered series -punavs1-3 (punasoluvasta-aineet, numbered 1-3; -punavs1 55, -punavs2 348, -punavs3 17 records), with no value, unit or flags; what the number stands for (screening cell, repeat screen or identification step) is not decoded and no Finnish source names it. Options: 3001079 Blood group antibody screen [Presence] in Serum or Plasma: for, punavs reads as punasoluvasta-aineseulonta as -psvs and s-vrab-o; against, the unequal counts do not fit one screen with three cells; 3036472 Blood group antibodies identified in Serum or Plasma: if it is an identification step														
 NOT-MAPPED	-punktionesteenimmunofenotyypitys				0															
 NOT-MAPPED	-punktionesteenulkonäkö,natiivi(kval)				0															
 NOT-MAPPED	-puumala-virus,iggvasta-aineet				0															
@@ -1492,7 +1492,7 @@ NOT-MAPPED	-vankomysiiniresistenttienterokokki,viljely				0
 NOT-MAPPED	-varicella-zostervirus,nukleiinihappo,(kval)				0															
 NOT-MAPPED	-varicellazoster,nukleiinihaponosoitus				0															
 NOT-MAPPED	-verensiirtokomplikaatiotutkimus				0															
-NOT-MAPPED	-veritapaturmankohde-tutkimuspaketti				0															
+UNDECIDED	-veritapaturmankohde-tutkimuspaketti				0	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the exposed person (kohde), HIV/HBV/HCV serology; no value; as veritapaturmatutk,kohde[] and s-verikoh[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel														
 NOT-MAPPED	-verkoh				0															
 NOT-MAPPED	-verläh				0															
 NOT-MAPPED	-vesirokkovirus,nukleiinihappo(kval)				0															
@@ -2546,15 +2546,16 @@ MAPPED	afer-hkr	ratio	ratio		3042668		43416-7	Hematocrit [Volume Fraction] of St
 NOT-MAPPED	afer-leuk	e8/kg	e8/kg		0															
 MAPPED	afer-leuk	e9/l	e9/l		36660486		95218-4	Leukocytes [#/volume] in Stem cell product	LOINC	FALSE	Leukocytes	Number Concentration				10*9/L	lab2clean	10*9/L	1	
 NOT-MAPPED	afer-leuk				0															
-NOT-MAPPED	afer-leukt	e9/tuote	e9/tuote		0															
-NOT-MAPPED	afer-leukt				0															
+MAPPED	afer-leukt	e9	e9		36031970		95833-0	Nucleated cells [#] in Blood product unit	LOINC	FALSE	Nucleated cells	Number (count)				10*9	lab2clean	10*9	1	
+MAPPED	afer-leukt	e9/tuote	e9	MEASUREMENT_UNIT 'e9/tuote' is the count per product unit, written e9 (Number (count)); deciles 33.7-131 are in e9, as afer-mnst[e9/tuote->e9]	36031970		95833-0	Nucleated cells [#] in Blood product unit	LOINC	FALSE	Nucleated cells	Number (count)				10*9	lab2clean	10*9	1	
+MAPPED	afer-leukt				36031970		95833-0	Nucleated cells [#] in Blood product unit	LOINC	FALSE	Nucleated cells	Number (count)				10*9	lab2clean			
 NOT-MAPPED	afer-ly-ty				0															
 MAPPED	afer-mns	e8/kg	e8/kg		36031359		95837-1	Mononuclear cell dose in hematopoietic progenitor cell transfusion [#/mass]	LOINC	FALSE	Mononuclear cell dose in hematopoietic progenitor cell transfusion	Number Content				10*8/kg	not in lab2clean; the mononuclear cell dose of a stem cell graft is reported in 10^8 cells per kg of recipient weight	10*8/kg	1	
 NOT-MAPPED	afer-mns				0															
 MAPPED	afer-mnst	e9	e9		36031203		95834-8	Mononuclear cells [#] in Blood product unit	LOINC	FALSE	Mononuclear cells	Number (count)				10*9	lab2clean	10*9	1	
 MAPPED	afer-mnst	e9/tuote	e9	MEASUREMENT_UNIT 'e9/tuote' is the count per product unit, written e9 (Number (count)); deciles 18.2-55.9 are in e9	36031203		95834-8	Mononuclear cells [#] in Blood product unit	LOINC	FALSE	Mononuclear cells	Number (count)				10*9	lab2clean	10*9	1	
 NOT-MAPPED	afer-mnst				0															
-NOT-MAPPED	afer-trom	e9/l	e9/l		0															
+UNDECIDED	afer-trom	e9/l	e9/l		0	Platelet concentration of the stem cell apheresis product (afer- panel with afer-leuk[e9/l] on 36660486 and afer-mnst on 36031203; deciles 480-3140 e9/l, far above blood 150-360): the target has no platelet concept in a stem cell or blood product unit. Options: 3007461 Platelets [#/volume] in Blood: against, patient blood, not the product, and the values would be read as extreme thrombocytosis; none in the target (gap)														
 MAPPED	afos	u/l	u/l		3035995		6768-6	Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma	LOINC	FALSE	Alkaline phosphatase	Catalytic Concentration	40652549	LG5665-7	Alkaline phosphatase|Catalytic Concentration|Moment in time|Blood, Serum or Plasma	U/L	lab2clean	U/L	1	
 MAPPED	afos				3035995		6768-6	Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma	LOINC	FALSE	Alkaline phosphatase	Catalytic Concentration	40652549	LG5665-7	Alkaline phosphatase|Catalytic Concentration|Moment in time|Blood, Serum or Plasma	U/L	lab2clean			
 NOT-MAPPED	afos(isoentsyymeihinliittyvä)	u/l	u/l		0															
@@ -4293,7 +4294,7 @@ MAPPED	b-keton-sn				3041426		53061-8	Ketones [Moles/volume] in Blood	LOINC	FALS
 NOT-MAPPED	b-ketoniaineet(pikatesti)sormenpääverestä				0															
 NOT-MAPPED	b-ketostix				0															
 NOT-MAPPED	b-kiirspr				0															
-NOT-MAPPED	b-kim-d				0															
+MAPPED	b-kim-d				42742320		81267	Chimerism (engraftment) analysis, post transplantation specimen (eg, hematopoietic stem cell), includes comparison to previously performed baseline analyses; without cell selection	CPT4	FALSE										
 MAPPED	b-kim-fd				42742321		81268	Chimerism (engraftment) analysis, post transplantation specimen (eg, hematopoietic stem cell), includes comparison to previously performed baseline analyses; with cell selection (eg, CD3, CD33), each cell type	CPT4	FALSE										
 NOT-MAPPED	b-kimera				0															
 NOT-MAPPED	b-kit-d				0															
@@ -5234,12 +5235,12 @@ NOT-MAPPED	b-shba1c	mmol/mol	mmol/mol		0
 NOT-MAPPED	b-shba1c				0															
 MAPPED	b-sienvi				3009171		601-5	Fungus identified in Blood by Culture	LOINC	FALSE	Fungus	Presence or Identity								
 NOT-MAPPED	b-sikiorh				0															
-NOT-MAPPED	b-sikiönrhd-veriryhmäsuojastavarten				0															
+MAPPED	b-sikiönrhd-veriryhmäsuojastavarten				1761368		100670-9	RHD gene allele [Identifier] in Plasma cell-free DNA Nominal--fetus	LOINC	FALSE	RHD gene allele^fetus	Presence or Identity								
 MAPPED	b-sikiönrhd-veriryhmäsuojaustavarten				1761368		100670-9	RHD gene allele [Identifier] in Plasma cell-free DNA Nominal--fetus	LOINC	FALSE	RHD gene allele^fetus	Presence or Identity								
 NOT-MAPPED	b-sikiöntrisomiatutkimusäidinverinäytteestä				0															
-NOT-MAPPED	b-sikiör				0															
+MAPPED	b-sikiör				3034603		35465-4	RHD gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal	LOINC	FALSE	RHD gene allele	Genotype								
 MAPPED	b-sikiörh				3034603		35465-4	RHD gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal	LOINC	FALSE	RHD gene allele	Genotype								
-NOT-MAPPED	b-sikiörh-veriryhmäsuojaustavarten				0															
+MAPPED	b-sikiörh-veriryhmäsuojaustavarten				1761368		100670-9	RHD gene allele [Identifier] in Plasma cell-free DNA Nominal--fetus	LOINC	FALSE	RHD gene allele^fetus	Presence or Identity								
 NOT-MAPPED	b-siklosporiini,massaspektrometrinen,verestä	ug/l	ug/l		0															
 MAPPED	b-siklosporiinia,massaspektrometrinen	ug/l	ug/l		40758926		55805-6	cycloSPORINE [Mass/volume] in Blood by LC/MS/MS	LOINC	FALSE	cycloSPORINE	Mass Concentration	40652891	LG3077-7	Cyclosporine|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean	ug/L	1	
 NOT-MAPPED	b-siklosporiinia,massaspektrometrinen				0															
@@ -5998,7 +5999,7 @@ MAPPED	bm-immunofenotyypitys,veritauti(luuydin)				3966204		101119-6	Leukemia an
 NOT-MAPPED	bm-immunofenotyypitys,veritauti,luuytimestä				0															
 MAPPED	bm-jak2-d				21494671		80188-6	JAK2 gene exon 14 targeted mutation analysis in Bone marrow by Molecular genetics method	LOINC	FALSE	JAK2 gene exon 14 targeted mutation analysis	Finding								
 NOT-MAPPED	bm-keräys				0															
-NOT-MAPPED	bm-kim-d				0															
+MAPPED	bm-kim-d				42742320		81267	Chimerism (engraftment) analysis, post transplantation specimen (eg, hematopoietic stem cell), includes comparison to previously performed baseline analyses; without cell selection	CPT4	FALSE										
 NOT-MAPPED	bm-kit-d				0															
 NOT-MAPPED	bm-kit816				0															
 NOT-MAPPED	bm-kll-res				0															
@@ -12964,7 +12965,7 @@ MAPPED	lu-pad				40768790		66107-4	Lung Pathology biopsy report	LOINC	FALSE	Path
 MAPPED	lu-pad-4				4098214		252416005	Histopathology test	SNOMED	FALSE										
 NOT-MAPPED	luc	%	%		0															
 NOT-MAPPED	luc				0															
-NOT-MAPPED	luov.seul.				0															
+UNDECIDED	luov.seul.				0	Suggest IGNORE (Bundled test package): donor screening (luovuttajan seulonta), the infection screening panel of a donor (several serologies and nucleic acid tests in one order), not one result; no value, test_outcome N[62] only; the target has no donor screening panel														
 NOT-MAPPED	lupusantikoagulantti				0															
 MAPPED	lupusantikoagulantti,aptt,varmistus				3027184		3281-3	Lupus anticoagulant [Interpretation] in Platelet poor plasma	LOINC	FALSE	Lupus anticoagulant	Impression/interpretation of study								
 NOT-MAPPED	lupusantikoagulantti,aptt,varmistus,plasmasta				0															
@@ -25381,12 +25382,12 @@ UNDECIDED	s-verikoh				0	Suggest IGNORE (Bundled test package): blood exposure a
 UNDECIDED	s-veriläh				0	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the source person (lähde), HIV/HBV/HCV serology, as veritapaturma,lähde[]; no value; the target has no HBV+HCV+HIV panel (findConcepts HIV hepatitis panel: none)														
 NOT-MAPPED	s-veriryhmävasta-aineet,seulonta				0															
 MAPPED	s-veriryhmävasta-aineet,tunnistus				3036472		888-8	Blood group antibodies identified in Serum or Plasma	LOINC	FALSE	Blood group antibodies	Presence or Identity								
-NOT-MAPPED	s-veritapaturma,kohde				0															
-NOT-MAPPED	s-veritapaturma,lähde				0															
-NOT-MAPPED	s-veritapaturmankohde-tutkimuspaketti				0															
-NOT-MAPPED	s-veritapaturmanlähde-tutkimuspaketti				0															
-NOT-MAPPED	s-veritapaturmatutkimus,mahdollisentartunnankohde				0															
-NOT-MAPPED	s-veritapaturmatutkimus,mahdollisentartunnanlähde				0															
+UNDECIDED	s-veritapaturma,kohde				0	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the exposed person (kohde), HIV/HBV/HCV serology; no value; as veritapaturmatutk,kohde[] and s-verikoh[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel														
+UNDECIDED	s-veritapaturma,lähde				0	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the possible source of infection (lähde), HIV/HBV/HCV serology; no value; the source-side twin of veritapaturmatutk,kohde[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel														
+UNDECIDED	s-veritapaturmankohde-tutkimuspaketti				0	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the exposed person (kohde), HIV/HBV/HCV serology; no value; as veritapaturmatutk,kohde[] and s-verikoh[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel														
+UNDECIDED	s-veritapaturmanlähde-tutkimuspaketti				0	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the possible source of infection (lähde), HIV/HBV/HCV serology; no value; the source-side twin of veritapaturmatutk,kohde[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel														
+UNDECIDED	s-veritapaturmatutkimus,mahdollisentartunnankohde				0	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the exposed person (kohde), HIV/HBV/HCV serology; no value; as veritapaturmatutk,kohde[] and s-verikoh[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel														
+UNDECIDED	s-veritapaturmatutkimus,mahdollisentartunnanlähde				0	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the possible source of infection (lähde), HIV/HBV/HCV serology; no value; the source-side twin of veritapaturmatutk,kohde[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel														
 NOT-MAPPED	s-veritartuntaaltistus				0															
 NOT-MAPPED	s-veritartuntaaltistus,seerumista				0															
 NOT-MAPPED	s-veritartuntalähde				0															
@@ -25795,9 +25796,9 @@ NOT-MAPPED	sikiönkehityshäiriöidenseulonta,1.trimesteri,seerumista				0
 MAPPED	sikiönkehityshäiriöidenseuranta,1.trimesteri,hormonit				3050129		48798-3	First trimester maternal screen panel - Serum or Plasma	LOINC	TRUE	First trimester maternal screen panel	-					panel			
 MAPPED	sikiönkehityshäiriöidenseuranta,1.trimesteri,seerumista				3050129		48798-3	First trimester maternal screen panel - Serum or Plasma	LOINC	TRUE	First trimester maternal screen panel	-					panel			
 NOT-MAPPED	sikiönkehityshäiriöidenseurnta,1.trimesteri,hormonit				0															
-NOT-MAPPED	sikiönrhd-veriryhmäsuojaustavarten				0															
-NOT-MAPPED	sikiönrhd-veriryhmäsuojaustavarten,verestä				0															
-NOT-MAPPED	sikiönrhd-veriryhmäsuojaustavarten,veri				0															
+MAPPED	sikiönrhd-veriryhmäsuojaustavarten				1761368		100670-9	RHD gene allele [Identifier] in Plasma cell-free DNA Nominal--fetus	LOINC	FALSE	RHD gene allele^fetus	Presence or Identity								
+MAPPED	sikiönrhd-veriryhmäsuojaustavarten,verestä				1761368		100670-9	RHD gene allele [Identifier] in Plasma cell-free DNA Nominal--fetus	LOINC	FALSE	RHD gene allele^fetus	Presence or Identity								
+MAPPED	sikiönrhd-veriryhmäsuojaustavarten,veri				1761368		100670-9	RHD gene allele [Identifier] in Plasma cell-free DNA Nominal--fetus	LOINC	FALSE	RHD gene allele^fetus	Presence or Identity								
 NOT-MAPPED	sikiöntrisomiatutkimusäidinverinäytteestä				0															
 MAPPED	sikiöperäisendna:ntutkimusäidinverinäytteestä				43533989		73967-2	Noninvasive prenatal fetal aneuploidy panel - Plasma cell-free DNA	LOINC	TRUE	Noninvasive prenatal fetal aneuploidy panel	-					panel			
 MAPPED	siklosporiinia,massaspektrometrinen,verestä	ug/l	ug/l		40758926		55805-6	cycloSPORINE [Mass/volume] in Blood by LC/MS/MS	LOINC	FALSE	cycloSPORINE	Mass Concentration	40652891	LG3077-7	Cyclosporine|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean	ug/L	1	
@@ -29891,7 +29892,7 @@ MAPPED	verenvalkosolut	e9/l	e9/l		3010813		26464-8	Leukocytes [#/volume] in Bloo
 NOT-MAPPED	verenvalkosolut				0															
 MAPPED	veri				3041891		41277-5	Gross blood [Presence] of Body fluid Qualitative	LOINC	FALSE	Gross blood	Presence or Threshold					isQualitative			
 MAPPED	veri,virtsasta(osoitus),osatutk.				1092452		105906-2	Blood [Presence] in Urine	LOINC	FALSE	Blood	Presence or Threshold	1094417	LG51701-7	Blood|Presence or Threshold|Urine		isQualitative			
-NOT-MAPPED	veri-toim				0															
+UNDECIDED	veri-toim				0	Suggest IGNORE (Procedure concept, not a measurement): veri-toim reads as a blood (product) delivery (veri, toimitus), a transfusion service line, not a lab result; 198 records on 97 subjects, no value, unit or test_outcome; the batch also read it as a blood/transfusion procedure code														
 NOT-MAPPED	verialtistus,tutkimuksetaltistuneesta				0															
 NOT-MAPPED	verialtistus,tutkimuksetvere				0															
 NOT-MAPPED	verialtistus,tutkimuksetverenlähteestä				0															
@@ -29962,11 +29963,11 @@ NOT-MAPPED	veriryhmävasta-aineet,tunnist				0
 MAPPED	veriryhmävasta-aineet,tunnistus,lisänäyte				3036472		888-8	Blood group antibodies identified in Serum or Plasma	LOINC	FALSE	Blood group antibodies	Presence or Identity								
 NOT-MAPPED	veriryhmävasta-aineet,tunnistus,lisäpyyntö				0															
 MAPPED	veriryhmävasta-aineet,tunnistus,spr				3036472		888-8	Blood group antibodies identified in Serum or Plasma	LOINC	FALSE	Blood group antibodies	Presence or Identity								
-NOT-MAPPED	veritapaturma,kohde				0															
-NOT-MAPPED	veritapaturma,lähde				0															
+UNDECIDED	veritapaturma,kohde				0	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the exposed person (kohde), HIV/HBV/HCV serology; no value; as veritapaturmatutk,kohde[] and s-verikoh[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel														
+UNDECIDED	veritapaturma,lähde				0	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the possible source of infection (lähde), HIV/HBV/HCV serology; no value; the source-side twin of veritapaturmatutk,kohde[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel														
 UNDECIDED	veritapaturmatutk,kohde				0	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) investigation of the exposed person (kohde), HIV/HBV/HCV serology; no value, no test_outcome; as s-verikoh[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel														
-NOT-MAPPED	veritapaturmatutk,lähde				0															
-NOT-MAPPED	veritapaturmatutkimus,mahdollisentartunnanlähde				0															
+UNDECIDED	veritapaturmatutk,lähde				0	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the possible source of infection (lähde), HIV/HBV/HCV serology; no value; the source-side twin of veritapaturmatutk,kohde[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel														
+UNDECIDED	veritapaturmatutkimus,mahdollisentartunnanlähde				0	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the possible source of infection (lähde), HIV/HBV/HCV serology; no value; the source-side twin of veritapaturmatutk,kohde[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel														
 UNDECIDED	veritartunnankohde				0	Suggest IGNORE (Bundled test package): blood exposure (veritartunta) panel of the exposed person (kohde), HIV/HBV/HCV serology; no value, test_outcome N[31] only; as s-verikoh[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel														
 NOT-MAPPED	veritartuntaaltistus,seerumista				0															
 NOT-MAPPED	veritartuntatutk.lähde				0															

@@ -11255,7 +11255,7 @@ s-hcgb-alayksikkö,vapaa	ug/l	3019145			225	high	Choriogonadotropin.beta subunit
 s-helicobakt.vasta-ainee		3038177			139	high	Helicobacter pylori Ab bcs TEST_NAME 's-helicobakt.vasta-ainee' ; [Presence] bcs pos_neg_p NEG 80% ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'	
 ts-dnaflow		3019766			58	medium	DNA ploidy [Identifier] Nominal bcs dnaflow and value_missing_p 100 ; in Specimen bcs no Tissue-specific candidate for ts- prefix ; by Flow cytometry (FC) bcs flow in TEST_NAME	3036940 DNA ploidy [Interpretation] in Specimen by Flow cytometry (FC) Narrative: Narrative interpretation of DNA ploidy if reported as free text
 -adenovirus,nukleiinihappo(kval)		3041623			162	high	Adenovirus DNA bcs TEST_NAME '-adenovirus' ; [Presence] bcs '(kval)' and NEG 98% ; in Specimen bcs leading '-' indicates unspecified specimen ; by NAA with probe detection bcs 'nukleiinihappo'	
--punavs2		0			44		The code -punavs2 (punasoluvasta-aineet, seulonta 2) is a qualitative Blood group antibody screen [Presence] in Serum or Plasma, which is missing from the candidate list (only quantitative Erythrocyte Ab [Units/volume] in Serum 3017718 was returned)	
+-punavs2		0	UNDECIDED	Red cell antibody code of the numbered series -punavs1-3 (punasoluvasta-aineet, numbered 1-3; -punavs1 55, -punavs2 348, -punavs3 17 records), with no value, unit or flags; what the number stands for (screening cell, repeat screen or identification step) is not decoded and no Finnish source names it. Options: 3001079 Blood group antibody screen [Presence] in Serum or Plasma: for, punavs reads as punasoluvasta-aineseulonta as -psvs and s-vrab-o; against, the unequal counts do not fit one screen with three cells; 3036472 Blood group antibodies identified in Serum or Plasma: if it is an identification step	44		The code -punavs2 (punasoluvasta-aineet, seulonta 2) is a qualitative Blood group antibody screen [Presence] in Serum or Plasma, which is missing from the candidate list (only quantitative Erythrocyte Ab [Units/volume] in Serum 3017718 was returned)	
 b-heptem		3041650			71	medium	Intrinsic coagulation system with heparin inhibition thromboelastography panel bcs heptem and value_missing_p 100 ; Blood bcs prefix b-	42870551 Thromboelastography after addtion of heparinase panel - Blood: Generic heparinase TEG panel without specifying intrinsic activation
 b-vasseu2		40760904			54	medium	Newborn screening test results panel bcs vasseu2 (vastasyntyneiden seulonta) ; in DBS bcs b- prefix (blood, routinely collected on dried blood spot for newborn screening in Finland) and highest record_count among newborn panels	4324051 Newborn blood spot screening: SNOMED Newborn blood spot screening concept.; 3050944 Newborn screening panel American Health Information Community (AHIC): General newborn screening panel without DBS specification, though US AHIC-specific.
 chlamydiatrachomatis,nukleiinihappovirtsasta		3024950			170	high	Chlamydia trachomatis DNA bcs chlamydiatrachomatis,nukleiinihappo ; [Presence] bcs pos_neg_p NEG 97% ; in Urine bcs virtsasta in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo	
@@ -12216,7 +12216,7 @@ u-proteiini		3037121			87	high	same concept as u-proteiini[mg/l], the TEST_NAME 
 urea,ennendialyysiä	mmol/l	3039815			60	medium	Urea bcs urea in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs no specimen stated in code (inferred from routine pre-dialysis urea) ; --pre dialysis bcs ennendialyysiä (before dialysis)	
 11308	nmol/l	0	UNDECIDED	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; values in nmol/l (deciles 0.1-0.3, median 0.2; 246 results, 184 subjects; no flags or reference range) that fit several hormones or vitamins near a detection limit (e.g. estradiol, free T4 is pmol/l); the analyte cannot be identified. Map it once the sending lab's local code list names it	2		TEST_NAME 11308 is an opaque numeric code with no LongName or reference_ranges; nmol/l with deciles 0.1-0.3 cannot identify the analyte and no candidate in the group uses nmol/l	
 21777	mg/l	0	UNDECIDED	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; values in mg/l (deciles 16-85, median 37; 246 results, 242 subjects) with 140 abnormal flags (57%). Options: 3020460 C reactive protein (against: no value under 10 mg/l; p-crp 3-131), free kappa or lambda light chains (mg/l, similar range), urine albumin; nothing in Kanta separates them. Map it once the sending lab's local code list names it	3		TEST_NAME 21777 is an undecoded 5-digit numeric code with no LongName or analyte_meaning; UNIT mg/l and value_deciles [16..85] cannot identify the specific analyte, and no candidate in the table matches mg/l.	
-b-kim-d		0			26		b-kim-d is an unfractionated whole blood DNA chimerism test, and no matching LOINC concept was returned (candidates only offer a plasma cell-free DNA sequencing panel and a CPT4 cell-selection chimerism code).	
+b-kim-d		42742320			26		b-kim-d is an unfractionated whole blood DNA chimerism test, and no matching LOINC concept was returned (candidates only offer a plasma cell-free DNA sequencing panel and a CPT4 cell-selection chimerism code).	
 f-dienho		42868766			68	medium	Dientamoeba fragilis DNA bcs dien and ho (truncated nho) in f-dienho ; [Presence] bcs o suffix and NEG 85% in pos_neg_p ; in Stool bcs f- prefix ; by NAA with probe detection bcs ho (truncated nho) in f-dienho	doubt: ho is truncated from nho so nucleic acid method is inferred rather than fully spelled out
 hsvpvi		3045634			214	high	Herpes simplex virus identified bcs hsvpvi and analyte_meaning ; in Specimen bcs no specimen prefix ; by Shell vial culture bcs pvi and pikaviljely	
 osmolaliteetti,virtsasta	mosm/kgh2o	3026782			127	high	Osmolality bcs TEST_NAME 'osmolaliteetti,virtsasta' and UNIT 'mosm/kgh2o' and values [167..564] ; in Urine bcs 'virtsasta' in TEST_NAME	
@@ -12724,7 +12724,7 @@ veriryhmävasta-aineet		3001079			204	medium	Blood group antibody screen bcs ver
 -anaerobibakteeriviljely		3011298			183	high	Bacteria identified bcs bakteeri in TEST_NAME ; in Specimen bcs leading hyphen with no specimen prefix ; by Anaerobe culture bcs anaerobi and viljely in TEST_NAME	
 -cv19ag2		723477			240	medium	SARS-CoV-2 Ag bcs cv19ag2 and LongName mariPOC SARS-CoV-2 ; [Presence] bcs pos_neg_p NEG 78% and value_missing_p 100 ; in Respiratory system specimen bcs mariPOC SARS-CoV-2 antigen test targets respiratory specimens though no specimen stated in code ; by Rapid immunoassay bcs LongName mariPOC platform	36033641 SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Rapid immunoassay: Upper respiratory specimen is the typical swab site for mariPOC SARS-CoV-2, though the code does not state upper vs general respiratory.
 afer-diffi		42870588			115	low	Differential panel bcs diffi ; method unspecified bcs no method stated in afer-diffi ; in Blood bcs closest blood-derived specimen available for afer- (apheresis)	doubt: afer- likely indicates an apheresis sample or blood product unit rather than peripheral blood, and no apheresis or blood-product differential panel is in the candidate list
-afer-trom	e9/l	0			78		afer-trom (UNIT e9/l, values 480-3135) is Platelets [#/volume] in an apheresis / stem cell product, whereas all platelet candidates are for patient Blood, Plasma, Cord blood, or Platelet rich plasma (wrong specimen)	
+afer-trom	e9/l	0	UNDECIDED	Platelet concentration of the stem cell apheresis product (afer- panel with afer-leuk[e9/l] on 36660486 and afer-mnst on 36031203; deciles 480-3140 e9/l, far above blood 150-360): the target has no platelet concept in a stem cell or blood product unit. Options: 3007461 Platelets [#/volume] in Blood: against, patient blood, not the product, and the values would be read as extreme thrombocytosis; none in the target (gap)	78		afer-trom (UNIT e9/l, values 480-3135) is Platelets [#/volume] in an apheresis / stem cell product, whereas all platelet candidates are for patient Blood, Plasma, Cord blood, or Platelet rich plasma (wrong specimen)	
 immunoglobuliini,kevyetketjut,kappa-lambda-suhde,osatutk.		3007778			259	low	Kappa light chains/Lambda light chains bcs TEST_NAME kappa-lambda-suhde without vapaat ; [Mass Ratio] bcs suhde means ratio ; in Serum bcs no specimen stated in the code (Serum is the standard specimen for light chain ratio sub-tests and has the highest record_count among LOINC ratio candidates) ; no method stated in the code	4136733 Kappa/lambda light chain ratio: SNOMED Kappa/lambda light chain ratio has no specimen, matching the code literally, though LOINC is preferred; 3053209 Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum: Free kappa/lambda ratio in Serum if vapaat was omitted from this osatutk. sub-test name; 3047175 Kappa light chains/Lambda light chains [Mass Ratio] in Urine: Kappa/Lambda ratio in Urine if the unstated specimen was urine
 mns	%	3033861			106	low	Mononuclear cells/Leukocytes bcs mns and UNIT % with deciles 28 to 74 ; in Body fluid bcs no specimen prefix in mns and mononuclear percentage is commonly reported on body fluids without committing to a single fluid	3031004 Mononuclear cells/Leukocytes in Blood by Manual count: Mononuclear cells/Leukocytes in Blood by Manual count if mns comes from blood smears; 3020707 Mononuclear cells/Leukocytes in Body fluid by Manual count: Mononuclear cells/Leukocytes in Body fluid by Manual count if performed manually
 mycobacterium,värjäysjaviljely,punktionäytteetjakudospalat		36659777			212	medium	Mycobacterial stain and culture panel bcs TEST_NAME states mycobacterium, värjäysjaviljely ; Specimen bcs punktionäytteetjakudospalat (aspirates and tissue), generalized to Specimen	
@@ -12848,7 +12848,7 @@ s-ige3pöl		3002670			95	low	Multiple inhalant allergen IgE Ab bcs ige3pol in s-
 s-leukpra		3049683			12	medium	HLA Ab panel bcs 'leukpra' (Finnish S-LeukPRA = HLA panel reactive antibodies) and value_missing_p 100 with N[57] ; in Serum bcs 's-' prefix	3043889 HLA Ab in Serum: HLA Ab in Serum (%) if quantitative PRA% were reported, though value_missing_p is 100; 3042733 HLA Ab [Presence] in Serum: HLA Ab [Presence] in Serum if qualitative presence result
 s-puumalavirus,igmvasta-aineet		42868544			144	low	Hantavirus puumala IgM Ab bcs puumalavirus,igmvasta-aineet ; [Presence] bcs pos_neg_p POS 12% + NEG 79% (91% >= 80%) and 100% missing numeric values ; in Serum or Plasma bcs prefix s- ; by Immunofluorescence chosen because no methodless [Presence] LOINC candidate exists	3964760 Hantavirus puumala IgM Ab [Presence] in Serum or Plasma by Line blot: LOINC [Presence] by Line blot if line blot was used; 3006454 Hantavirus puumala IgM Ab [Units/volume] in Serum: Quantitative [Units/volume] in Serum if numeric values were not carried through
 ulosteenveri(kvant)		3024966			188	low	Hemoglobin.gastrointestinal bcs ulosteenveri ; [Mass/mass] bcs (kvant) and ABOVE 4%, BELOW 59% indicating quantitative reporting with detection limit ; in Stool bcs ulosteen	40761554 Hemoglobin.gastrointestinal.lower [Mass/volume] in Stool by Immunoassay: Many Finnish quantitative fecal immunochemical tests report mass concentration in ug/L rather than ug/g, though no unit is present here
-veri-toim		0			76		not a laboratory measurement bcs veri-toim denotes a blood/transfusion procedure code and no candidate fits	
+veri-toim		0	UNDECIDED	Suggest IGNORE (Procedure concept, not a measurement): veri-toim reads as a blood (product) delivery (veri, toimitus), a transfusion service line, not a lab result; 198 records on 97 subjects, no value, unit or test_outcome; the batch also read it as a blood/transfusion procedure code	76		not a laboratory measurement bcs veri-toim denotes a blood/transfusion procedure code and no candidate fits	
 -respcv19		36031861			129	medium	Influenza virus A and B, SARS-CoV-2, and RSV RNA panel bcs '-respcv19' denotes the Finnish respiratory virus + COVID-19 multiplex PCR panel ; in Respiratory system specimen bcs 'resp' denotes respiratory tract ; by NAA with probe detection bcs standard method for Finnish '-respcv19' respiratory virus panels	36661376 Influenza virus A and B and SARS-CoV-2 (COVID-19) RNA panel - Respiratory system specimen by NAA with probe detection: if the local '-respcv19' panel excludes RSV and tests only Influenza A, Influenza B, and SARS-CoV-2
 b-hladrb1g		40760417			59	medium	HLA-DRB1 bcs 'hladrb1g' names HLA-DRB1 gene ; [Type] bcs HLA typing with test_outcome N[25] ; no specimen in LOINC name though 'b-' states Blood ; no resolution method stated	40760412 HLA-DRB1 [Type] by High resolution: High resolution if 'g' (gene/DNA typing) implies high-resolution allele typing
 coc		3040639			18	medium	Cocaine bcs coc ; [Presence] bcs pos_neg_p is NEG 100% and value_missing_p 100 ; in Specimen bcs no specimen stated in code	3038412 Benzoylecgonine [Presence] in Specimen: Many cocaine screens actually target the metabolite benzoylecgonine rather than parent cocaine
@@ -12941,7 +12941,7 @@ urpanho		42868423			69	high	Ureaplasma parvum DNA bcs urpa in urpanho ; [Presenc
 -herpessimplex2,nukleiinihappo		3019978			214	high	Herpes simplex virus 2 DNA bcs herpessimplex2 and nukleiinihappo ; [Presence] bcs NEG 95% ; in Specimen bcs leading hyphen prefix ; by NAA with probe detection bcs nukleiinihappo	
 -hrnho		42528835			66	low	Human papilloma virus 16+18+31+33+35+39+45+51+52+56+58+59+66+68 DNA bcs hrnh in -hrnho represents high-risk HPV ; [Presence] bcs -o suffix and pos_neg_p NEG 77% ; in Cervix bcs no Specimen-level 14-type high-risk candidate exists though - states no specimen ; by NAA with probe detection bcs nh suffix indicates nucleic acid amplification	46236080 Human papilloma virus 31+33+35+39+45+51+52+56+58+59+66+68 DNA [Presence] in Specimen by NAA with probe detection: Pooled high-risk types 31..68 in Specimen if 16 and 18 are excluded from -hrnho.
 -lisätutkimuspyyntöaiemmintutkitullenäytteelle		0	UNDECIDED	Suggest IGNORE (Non-test metadata/admin field): additional test request on a sample already tested (lisätutkimuspyyntö aiemmin tutkitulle näytteelle), an ordering field, not a lab result; 191 records on 176 subjects, no value, test_outcome N[63]; lisäpyyntö[] is UNDECIDED and lisävast[] IGNORE with this reason	220		Administrative order code ('lisätutkimuspyyntöaiemmintutkitullenäytteelle' = additional test request on prior sample), not a laboratory test	
-afer-leukt	e9/tuote	0			78		afer-leukt with UNIT e9/tuote (values 33.71-130.7) is total Leukocytes [#] per apheresis product, but the candidate list only has Leukocytes [#/volume] or Nucleated cells [#] in Blood product unit (different analyte)	
+afer-leukt	e9	36031970			78		afer-leukt with UNIT e9/tuote (values 33.71-130.7) is total Leukocytes [#] per apheresis product, but the candidate list only has Leukocytes [#/volume] or Nucleated cells [#] in Blood product unit (different analyte)	
 cb-hemoglobiini	g/l	3006184			88	high	Hemoglobin bcs TEST_NAME has hemoglobiini ; [Mass/volume] bcs UNIT is g/l and value_deciles [117..156] ; in Capillary blood bcs prefix cb- (Capillary blood) ; no method stated	
 epiteelisolut,virtsa		3000850			190	high	same concept as epiteelisolut,virtsa[e6/l], the TEST_NAME with a unit	
 p-glukoosirasitus,0-näyte	mmol/l	3007821			208	high	Glucose bcs glukoosirasitus ; [Moles/volume] bcs UNIT mmol/l and deciles [4.7..6.8] ; in Serum or Plasma bcs p- (plasma) ; --baseline bcs 0-näyte in OGTT	
@@ -13503,7 +13503,7 @@ s-pemfigoidi,bp180-antigeeni,vasta-aineet		3045090			136	medium	Basement membran
 temp		3020891			71	medium	Body temperature bcs temp with no specimen prefix ; no unit or value deciles present in this row	21490586 Blood temperature: Could be unprefixed blood temperature from a blood gas analyzer
 u-huum-ps		42870589			13	medium	Drugs of abuse panel bcs huum (drugs of abuse) and test_outcome=N[15] with empty pos_neg_p ; in Urine bcs u- prefix and prefix_meaning=Urine ; by Screen method bcs -ps suffix and suffix_meaning=Basic screening	4192939 Drugs of abuse urine screening test: Drugs of abuse urine screening test if reported as a single qualitative screen result rather than a multi-analyte panel.
 vieritestilaite(epoc)verikaasuanalyysilaskimonäytteestä		3000991			233	medium	Gas panel bcs verikaasuanalyysi and value_missing_p 100 ; in Venous blood bcs laskimonäytteestä	3964699 Gas and electrolytes point of care panel - Venous blood: Code specifies point-of-care epoc device, whose blood gas panels often include electrolytes even though electrolytes are not stated in the name
--psvs		0			44		The code -psvs (punasoluvasta-aineseulonta = red blood cell antibody screen) is a qualitative Blood group antibody screen [Presence] in Serum or Plasma, which is missing from the candidate list because the search returned only quantitative Erythrocyte Ab [Units/volume] in Serum (3017718) and specific blood group antigen antibodies	
+-psvs		3001079			44		The code -psvs (punasoluvasta-aineseulonta = red blood cell antibody screen) is a qualitative Blood group antibody screen [Presence] in Serum or Plasma, which is missing from the candidate list because the search returned only quantitative Erythrocyte Ab [Units/volume] in Serum (3017718) and specific blood group antigen antibodies	
 12510	umol/l	0	UNDECIDED	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; values in umol/l (deciles 0.05-1.4, median 0.29; 48% abnormal flags) like 11663[umol/l] (mapped to methotrexate), but without the BELOW results that mark 11663 as a drug monitored to below the limit. Option: 3017115 Methotrexate [Moles/volume] in Serum or Plasma, once the sending lab's local code list confirms it	17		12510 is an unidentifiable numeric local code with no LongName or analyte_meaning, and no candidate in the table represents a umol/l metabolite/analyte matching values 0.05-1.4 umol/l	
 astmatesti,tk		40481511			127	high	Asthma control test bcs TEST_NAME 'astmatesti,tk' ('astmatesti' + 'tk' health center) and values [13..24] match the 5-25 ACT score scale	
 coombs,suora		3029581			23	medium	Direct antiglobulin test.unspecified reagent bcs coombs,suora (direct Coombs with no reagent stated) ; [Presence] bcs POS 8%, NEG 75% (83%) ; on Red Blood Cells bcs inherent system of direct Coombs (no prefix stated)	3022907 Direct antiglobulin test.polyspecific reagent [Presence] on Red Blood Cells: Could be right if routine direct Coombs screening is performed with polyspecific reagent.
@@ -14027,7 +14027,7 @@ ts-hrd-d		1469934			27	high	Homologous recombination deficiency status analysis 
 ts-pad2		4098214			45	medium	Histopathology test bcs pad2 in ts-pad2 ; tissue specimen implied by ts- prefix ; no LOINC general surgical pathology study concept in candidates	3025891 Pathology report final diagnosis Narrative: LOINC narrative final pathology diagnosis if used strictly for the report text
 u-chlamydiatrachomatisjaneisseriagonorrhoeanukleiinihappo		42868635			171	medium	Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlamydiatrachomatisjaneisseriagonorrhoea in TEST_NAME ; in Urine bcs u- prefix and prefix_meaning Urine ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME	doubt: nukleiinihappo does not specify DNA vs rRNA, and no CT+NG DNA panel - Urine is in the candidate list
 vartijaimusolmuketutkimus,for		40768795			227	medium	Lymph node bcs 'vartijaimusolmuketutkimus' (sentinel lymph node study) ; Pathology biopsy report bcs ',for' (formalin-fixed surgical pathology biopsy)	3028879 Pathologic findings: Generic 'Pathologic findings' if a findings concept is preferred over a report concept
-veritapaturma,kohde		0			76		search returned no combined Hepatitis B and C and HIV panel for veritapaturma,kohde (blood exposure accident target panel); candidates lack a combined HBV+HCV+HIV panel	
+veritapaturma,kohde		0	UNDECIDED	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the exposed person (kohde), HIV/HBV/HCV serology; no value; as veritapaturmatutk,kohde[] and s-verikoh[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel	76		search returned no combined Hepatitis B and C and HIV panel for veritapaturma,kohde (blood exposure accident target panel); candidates lack a combined HBV+HCV+HIV panel	
 -hcvnhty		3048542			214	high	Hepatitis C virus genotype bcs hcvnhty and LongName Hepatiitti C -virus, genotyypitys ; [Identifier] bcs genotyypitys (ty) ; in Specimen bcs leading hyphen prefix ; by NAA with probe detection bcs nh in hcvnhty	
 -respiratorysyncytialavirus,nukleiinihappo		3005156			173	high	Respiratory syncytial virus A RNA bcs respiratorysyncytialavirus and nukleiinihappo ; [Presence] bcs NEG 100% ; in Specimen bcs no specimen is stated in the code ; by NAA with probe detection bcs nukleiinihappo indicates nucleic acid detection	
 -respiratorysyncytialbvirus,nukleiinihappo		3000108			173	high	Respiratory syncytial virus B RNA bcs respiratorysyncytialbvirus and nukleiinihappo ; [Presence] bcs NEG 100% ; in Specimen bcs no specimen is stated in the code ; by NAA with probe detection bcs nukleiinihappo indicates nucleic acid detection	
@@ -14330,7 +14330,7 @@ tau-proteiini,217-fosforyloitu,plasmasta	ng/l	1092155			242	high	Tau protein.pho
 trichomonasvaginalis,nukleiinihappo(kval)		42868427			179	medium	Trichomonas vaginalis DNA bcs trichomonasvaginalis,nukleiinihappo ; [Presence] bcs (kval) and NEG 91% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappo	3045342 Trichomonas vaginalis rRNA [Presence] in Specimen by NAA with probe detection: Trichomonas vaginalis rRNA [Presence] in Specimen by NAA with probe detection has 1.47M records if assay targets rRNA
 troponiini-t-pit.hoitoyksikkötekeevieritestilaitteella		1469858			250	medium	Troponin T.cardiac bcs troponiini-t in TEST_NAME ; [Mass/volume] bcs pit. (pitoisuus, concentration) in TEST_NAME ; in Serum, Plasma or Blood bcs no specimen stated in TEST_NAME ; by Rapid immunoassay bcs vieritestilaitteella in TEST_NAME	3048529 Troponin T.cardiac [Mass/volume] in Blood: Troponin T.cardiac [Mass/volume] in Blood (11.4M records) if POCT uses whole blood; 3019800 Troponin T.cardiac [Mass/volume] in Serum or Plasma: Troponin T.cardiac [Mass/volume] in Serum or Plasma (2.5M records)
 u-eryt,tk		3045424			79	medium	Erythrocytes bcs eryt ; [Presence] bcs POS 36%/NEG 11%, ref range [,0], and ordinal dipstick grades 0-4 (not 10^6/L) ; in Urine bcs u- prefix ; test strip method indicated by tk but Erythrocytes [Presence] in Urine by Test strip is absent from candidate list	3011397 Hemoglobin [Presence] in Urine by Test strip: Dipstick erythrocyte screening is often mapped to Hemoglobin [Presence] in Urine by Test strip, though the code names Eryt rather than Hb.; 3009105 Erythrocytes [#/volume] in Urine by Test strip: Captures both Erythrocytes and by Test strip, though its [*/volume] 10*6/L target unit does not match 0-4 ordinal grades.
-veritapaturma,lähde		0			76		search returned no combined Hepatitis B and C and HIV panel for veritapaturma,lähde (blood exposure accident source panel); candidates lack a combined HBV+HCV+HIV panel	
+veritapaturma,lähde		0	UNDECIDED	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the possible source of infection (lähde), HIV/HBV/HCV serology; no value; the source-side twin of veritapaturmatutk,kohde[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel	76		search returned no combined Hepatitis B and C and HIV panel for veritapaturma,lähde (blood exposure accident source panel); candidates lack a combined HBV+HCV+HIV panel	
 -fibrillarin(ib)		42529531			99	medium	Fibrillarin Ab bcs fibrillarin in -fibrillarin(ib) ; [Presence] bcs value_missing_p 100 and N[30] abnormality flags on immunoblot ; in Serum bcs standard autoantibody specimen (no specimen stated in code) ; by Line blot bcs (ib) denotes immunoblot	3029569 Fibrillarin Ab [Presence] in Serum: Plain Fibrillarin Ab [Presence] in Serum if immunoblot should not be mapped to Line blot; 42529050 Fibrillarin IgG Ab [Presence] in Serum by Line blot: Fibrillarin IgG Ab [Presence] in Serum by Line blot if assay is IgG-specific
 -nor90(ib)		42529576			35		-nor90(ib) represents NOR-90 (UBF) autoantibody by immunoblot, but no candidate in the table has NOR-90 Ab as its component (only unrelated myositis/ANA immunoblot antibodies such as sp100, PML, PL-7, and Mi-2 were returned)	
 -pdgfr(ib)		42529590			42	medium	Platelet-derived growth factor receptor Ab bcs pdgfr ; [Presence] bcs NEG 100% in pos_neg_p ; in Serum bcs no specimen stated in code, standard for autoantibodies ; by Line blot bcs (ib) immunoblot suffix	43055280 Platelet-derived growth factor receptor IgG Ab [Presence] in Serum or Plasma by Immunoassay: Alternative if the local immunoblot is a different immunoassay and specifically measures IgG Ab.
@@ -14481,7 +14481,7 @@ huumeseulonta6pt		42870589			221	medium	Drugs of abuse panel bcs huumeseulonta6p
 jak2-geeninmutaatioanalyysi,verestä		3048870			277	high	JAK2 gene targeted mutation analysis bcs TEST_NAME states jak2-geeninmutaatioanalyysi and pos_neg_p NEG 14% ; in Blood or Tissue bcs verestä states Blood ; by Molecular genetics method bcs JAK2 mutation analysis uses molecular genetics	
 koronavirus,antigeenioc43(eicovid)		3043975			202	low	Human coronavirus OC43 Ag bcs koronavirus,antigeenioc43(eicovid) ; [Presence] bcs antigen test with no unit and no numeric values ; in Specimen bcs no specimen stated in TEST_NAME ; by Immunofluorescence bcs only OC43 Ag candidate in table (method not stated in code, adds least among available candidates since no methodless OC43 Ag exists)	doubt: Method Immunofluorescence is not stated in TEST_NAME and no pos_neg_p is available
 lepnnho		3020565			174	medium	Legionella pneumophila DNA bcs lepnnho and analyte_meaning -Legionella pneumophila, nukleiinihappo (kval) ; [Presence] bcs nho suffix and analyte_meaning (kval) ; in Specimen bcs no specimen prefix in TEST_NAME ; by NAA with probe detection bcs nho nucleic acid detection	doubt: pos_neg_p is empty and TEST_NAME omits a specimen prefix.
-luov.seul.		0			134		luov.seul. (luovuttajan seulonta = donor screening panel) cannot be mapped because the candidate list lacks a donor infectious disease screening panel (only single-pathogen donor tests or newborn/generic infection concepts were retrieved)	
+luov.seul.		0	UNDECIDED	Suggest IGNORE (Bundled test package): donor screening (luovuttajan seulonta), the infection screening panel of a donor (several serologies and nucleic acid tests in one order), not one result; no value, test_outcome N[62] only; the target has no donor screening panel	134		luov.seul. (luovuttajan seulonta = donor screening panel) cannot be mapped because the candidate list lacks a donor infectious disease screening panel (only single-pathogen donor tests or newborn/generic infection concepts were retrieved)	
 mb-phhco3,dialyysi,koneveri		0			211		code 'mb-phhco3,dialyysi,koneveri' is a pH and Bicarbonate panel in dialysis blood, and no candidate panel covers both pH and Bicarbonate	
 oma-strept		3033319			50	low	Streptococcus pyogenes Ag bcs strept (likely truncated strepta/streptococcus A) ; [Presence] bcs NEG 82% ; in Throat bcs no specimen stated in code, standard primary care Strep test is throat ; no method bcs rapid immunoassay not stated	3000924 Streptococcus pyogenes [Presence] in Throat by Organism specific culture: Because Ag and A are omitted in oma-strept, it could represent a throat culture for Streptococcus pyogenes; 3008051 Streptococcus pyogenes Ag [Presence] in Specimen: No specimen is stated in oma-strept
 p-tau-proteiini,217-fosforyloitu		1092155			242	high	same concept as p-tau-proteiini,217-fosforyloitu[ng/l], the TEST_NAME with a unit	
@@ -14816,7 +14816,7 @@ virtsatutkimus(vo:nyhteydessäotettu),tth		3037467			242	low	Urinalysis panel - 
 2hgluk		3016701			24	medium	same concept as 2hgluk[mmol/l], the TEST_NAME with a unit	3017538 Glucose [Moles/volume] in Serum or Plasma --2 hours post 75 g glucose PO: Specifies 75 g PO glucose dose, not stated in TEST_NAME
 b-heparin		4196180			30	low	Heparin bcs heparin in b-heparin ; no property or method stated in code and value_missing_p 100 ; no LOINC Heparin assay in Blood exists in candidates so SNOMED Heparin assay avoids claiming Platelet poor plasma or Thromboelastography	40769146 Heparin unfractionated [Units/volume] in Platelet poor plasma: If b-heparin is actually a misprefixed plasma anti-Xa heparin measurement.; 40769419 Heparin neutralization [Presence] in Blood by Thromboelastography: Heparin neutralization in Blood by Thromboelastography, if used as a whole-blood heparinase TEG test.
 b-jxkoe		3004592			211	low	Major crossmatch bcs xkoe (ristikoe = crossmatch, routine pre-transfusion crossmatch is major, j prefix unclear) ; [Interpretation] bcs crossmatch result	3020979 Major crossmatch.re-crossmatch [Interpretation]: The j prefix in jxkoe could indicate a repeat/follow-up crossmatch (jatko-ristikoe); 3036932 Minor crossmatch [Interpretation]: Major vs minor crossmatch is not explicitly stated in the code
-b-sikiör		0			109		b-sikiör is fetal RhD determination from maternal blood (POS 56%, NEG 37%) and the search returned no fetal RhD or RHD gene in maternal blood concept (only fetal blood Rh [Type] and fetomaternal hemorrhage rosette screen)	
+b-sikiör		3034603			109		b-sikiör is fetal RhD determination from maternal blood (POS 56%, NEG 37%) and the search returned no fetal RhD or RHD gene in maternal blood concept (only fetal blood Rh [Type] and fetomaternal hemorrhage rosette screen)	
 bakteeri,jatkoviljely,veriviljelynäytteestä		3023368			184	high	Bacteria identified bcs TEST_NAME contains bakteeri ; in Blood bcs veriviljelynäytteestä in TEST_NAME ; by Culture bcs jatkoviljely in TEST_NAME	
 f-parasiitit(madot,madonmunat,toukat)		3003327			225	medium	Ova and parasites identified bcs TEST_NAME parasiitit(madot,madonmunat,toukat) and NEG 74% ; in Stool bcs prefix f- ; by Light microscopy bcs no methodless Stool O&P candidate exists and microscopy adds least	3020389 Ova and parasites identified in Stool by Concentration: by Concentration has higher record_count (1.96M) and is standard in stool O&P preparation, though not stated in TEST_NAME
 fp-lipaasi	u/l	3004905			101	medium	Lipase bcs lipaasi ; [Enzymatic activity/volume] bcs UNIT u/l ; in Serum or Plasma bcs prefix fp- (fasting plasma), no fasting Lipase candidate exists	
@@ -15202,7 +15202,7 @@ s-sakspäe		0
 s-statrae		0						
 s-t4ab		0						
 s-varicellazostervirus,igmvasta-aineet		0						
-s-veritapaturmatutkimus,mahdollisentartunnankohde		0						
+s-veritapaturmatutkimus,mahdollisentartunnankohde		0	UNDECIDED	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the exposed person (kohde), HIV/HBV/HCV serology; no value; as veritapaturmatutk,kohde[] and s-verikoh[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel				
 s-veritartuntalähde		0						
 seulonta-papa		0						
 sprv-lausunto		0						
@@ -15602,7 +15602,7 @@ s-micfaeg		0
 s-pr3ab	kiu/l	0						
 s-tbetot	titre	0						
 s-vrabtu1		3036472						
-sikiönrhd-veriryhmäsuojaustavarten,veri		0						
+sikiönrhd-veriryhmäsuojaustavarten,veri		1761368						
 solut,1.putki,likvorista		0						
 solut,3.putki,likvorista		0						
 t-auttajasolujenosuus(määritettynäcd3+cd4+soluista)	%	0						
@@ -16575,7 +16575,7 @@ s-kkab	pmol/l	0
 s-ribonukleoproteiini,nukleaarinen,v-a		0						
 s-van0/1		0						
 s-vorikon		0						
-sikiönrhd-veriryhmäsuojaustavarten,verestä		0						
+sikiönrhd-veriryhmäsuojaustavarten,verestä		1761368						
 u-kemseul-hoi		0						
 u-prega-o		0						
 u-työpaikanhuumeseul5sisalv		0						
@@ -17054,7 +17054,7 @@ s-mpn-abm		0
 s-puumalavirus,igmvasta-aineet(nefropatiaepid.)		0						
 s-trijodityroniini,vapaa	pmol/l	0						
 sa-korsol	nmol	0						
-sikiönrhd-veriryhmäsuojaustavarten		0						
+sikiönrhd-veriryhmäsuojaustavarten		1761368						
 terveystarkastuspaketti1		0						
 trichophytoninterdigitale/mentagrophytes,nukleiinihappo(kval)		0						
 troponiinit,verestävieritestinä		0						
@@ -17566,7 +17566,7 @@ vibriospp.(vulnificus/parahaemolyticus/cholerae		0
 ylävatsasuppea		0	UNDECIDED	Suggest IGNORE (Diagnostic procedure, not lab test): limited upper abdomen examination (ylävatsa suppea, an ultrasound study), an imaging study, not a lab result (56 records on 56 subjects, no value); pt-psmapet[] (PSMA PET) is IGNORE with this reason				
 -herpessimplexvirus,nukleiinihaponosoitus		0						
 -hsvznho		0						
--punavs1		0						
+-punavs1		0	UNDECIDED	Red cell antibody code of the numbered series -punavs1-3 (punasoluvasta-aineet, numbered 1-3; -punavs1 55, -punavs2 348, -punavs3 17 records), with no value, unit or flags; what the number stands for (screening cell, repeat screen or identification step) is not decoded and no Finnish source names it. Options: 3001079 Blood group antibody screen [Presence] in Serum or Plasma: for, punavs reads as punasoluvasta-aineseulonta as -psvs and s-vrab-o; against, the unequal counts do not fit one screen with three cells; 3036472 Blood group antibodies identified in Serum or Plasma: if it is an identification step				
 -str-jvi		0						
 18-trisomianriskinarvioiminen		0						
 8950ts-ertutk		0						
@@ -20117,7 +20117,7 @@ s-sileälihas,vasta-aineet	titre	0
 s-tammie	u/ml	0						
 s-testosteroni,massaspektrometrinen,seerumista		0						
 s-varicellazostervirus,iggvasta-aineet	miu/ml	0						
-s-veritapaturma,kohde		0						
+s-veritapaturma,kohde		0	UNDECIDED	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the exposed person (kohde), HIV/HBV/HCV serology; no value; as veritapaturmatutk,kohde[] and s-verikoh[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel				
 seltyö(ko)		0						
 sp-anald		0						
 streptococcuspneumoniae,igg		0						
@@ -20175,7 +20175,7 @@ bacteroidesfragilis,nukleiinihaponosoitusosatutk.		0
 bakteeri,erikoisviljely(virtsasta)		0						
 bakteeri,viljely,perityoneaalidialyysineste		0						
 bm-aspirnä		0						
-bm-kim-d		0						
+bm-kim-d		42742320						
 bor-it-abg	index	0						
 borreliaigm,varmistus,seerumista		0						
 candidaalbicans,nukleiinihaponosoitusosatutk.		0						
@@ -21874,7 +21874,7 @@ s-transglutaminaasi,iggvasta-aineet		0
 s-treponemapallidum,hemagglutinaatio	titre	0						
 s-varicella-zostervirus,iggvasta-aineet	miu/ml	0						
 s-vehnäek		0						
-s-veritapaturmatutkimus,mahdollisentartunnanlähde		0						
+s-veritapaturmatutkimus,mahdollisentartunnanlähde		0	UNDECIDED	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the possible source of infection (lähde), HIV/HBV/HCV serology; no value; the source-side twin of veritapaturmatutk,kohde[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel				
 scopulariopsisbrevicauli,nukleiinihappo(kval)		0						
 se-eryt	e6/l	0						
 sentromeeri,vasta-aineet(ena-jatko,maksuton)		0						
@@ -23585,7 +23585,7 @@ vesirokkovirus,iggvasta-aineet	eiu	0
 -monos	%	0						
 -mycobacterium,tyypitys(laaja)		0						
 -pistaasi(manteli)	u/ml	0						
--punavs3		0						
+-punavs3		0	UNDECIDED	Red cell antibody code of the numbered series -punavs1-3 (punasoluvasta-aineet, numbered 1-3; -punavs1 55, -punavs2 348, -punavs3 17 records), with no value, unit or flags; what the number stands for (screening cell, repeat screen or identification step) is not decoded and no Finnish source names it. Options: 3001079 Blood group antibody screen [Presence] in Serum or Plasma: for, punavs reads as punasoluvasta-aineseulonta as -psvs and s-vrab-o; against, the unequal counts do not fit one screen with three cells; 3036472 Blood group antibodies identified in Serum or Plasma: if it is an identification step				
 -selvittelytyö;eipyyntöä/lähetettä		0						
 -viljelyvarallejasensäilytys		0						
 0115pt-mediscreenseulontatutkimus,paketti		0						
@@ -23834,7 +23834,7 @@ s-toxoplasma,igavasta-aineet		0
 s-transglutaminaasivasta-aineetiga		0						
 s-treponemapallidum,vasta-aineet,8602äitseulosatutkimus		0						
 s-van-1		0						
-s-veritapaturmanlähde-tutkimuspaketti		0						
+s-veritapaturmanlähde-tutkimuspaketti		0	UNDECIDED	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the possible source of infection (lähde), HIV/HBV/HCV serology; no value; the source-side twin of veritapaturmatutk,kohde[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel				
 s-viseabm,borreliaburgdorferinvisejaospcproteiinit,vasta-aineet	au/ml	0						
 s-vzv-abm		0						
 s-wnvabg		0						
@@ -25130,7 +25130,7 @@ vp-gluk40m		0
 ab-veioni8		0						
 acajoupähk		0						
 adenosiiinideaminaasi,indeksi		0						
-afer-leukt		0						
+afer-leukt		36031970						
 afoskokonaispitoisuus	u/l	0						
 albumiini,seerumi,elektoforeesifraktio(g/l)	g/l	0						
 antistreptolysiini,seerumi	u/ml	0						
@@ -25520,7 +25520,7 @@ vb-kalsium,ionisoitunut,ph7.4-korjattu		0
 vehnäjauho,igevasta-aineet		0						
 venlafaksiini	nmol/l	0						
 verimaligniteetinimmunofenotyypitys,verestä		0						
-veritapaturmatutk,lähde		0						
+veritapaturmatutk,lähde		0	UNDECIDED	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the possible source of infection (lähde), HIV/HBV/HCV serology; no value; the source-side twin of veritapaturmatutk,kohde[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel				
 virtaustilavuus-spirometriailmanlausuntoa		0						
 viskositeetti,siemennestetutkimuksenosatutkimus		0						
 vt-hcvnhpcr-tutkimus		0						
@@ -25960,7 +25960,7 @@ s-tuma,liukag.va,laaja		0
 s-tuma,liukag.va,laaja	ratio	0						
 s-tyroksiini,vapaatth	pmol/l	0						
 s-vadelme	u/ml	0						
-s-veritapaturmankohde-tutkimuspaketti		0						
+s-veritapaturmankohde-tutkimuspaketti		0	UNDECIDED	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the exposed person (kohde), HIV/HBV/HCV serology; no value; as veritapaturmatutk,kohde[] and s-verikoh[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel				
 s-veritartuntaaltistus,seerumista		0						
 s-waseabe		0						
 s-äitiysneuvoloideninfektioseulontapaketti,otsikko		0						
@@ -26135,7 +26135,7 @@ b-pikaghb,b-hba1c	mmol/mol	0
 b-pnhlaajatutkimus(punasolut,granulosyytiti,monosyytit)		0						
 b-rmrpl-d		0						
 b-seleenikokoveren	umol/l	0						
-b-sikiörh-veriryhmäsuojaustavarten		0						
+b-sikiörh-veriryhmäsuojaustavarten		1761368						
 b-tnt(oma)		0						
 b-tropt		0						
 b-tvk	form	0						
@@ -27203,7 +27203,7 @@ vb-ra3		0
 vehnä,rekombinantti(rtria14,f433),igevasta-aineet,seerumista	u/ml	0						
 vehnäjauhojakomponentit(f4),vasta-aineet		0						
 veriryhmäjavasta-aineseulontasprv		0						
-veritapaturmatutkimus,mahdollisentartunnanlähde		0						
+veritapaturmatutkimus,mahdollisentartunnanlähde		0	UNDECIDED	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the possible source of infection (lähde), HIV/HBV/HCV serology; no value; the source-side twin of veritapaturmatutk,kohde[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel				
 vesirokkovirus,nukleiinihappo(kval)		0						
 vesirokkovurus,nukleiinihappo,kval.		0						
 virtsanstixerytrosyytit		0						
@@ -27303,7 +27303,7 @@ b-pahanlaatuisenveritaudinimmunofenotyyppinenjäännöstautianalyysi		0
 b-plasmodiumfalciparum		0						
 b-plasmodiumvivax		0						
 b-retikulosyytit,indeksi		0						
-b-sikiönrhd-veriryhmäsuojastavarten		0						
+b-sikiönrhd-veriryhmäsuojastavarten		1761368						
 b-t-auttajasolut	e9/l	0						
 b-tp53-geenimutaatioidenanalyysi,dna-tutkimus		0						
 b-tryp-o		0						
@@ -29405,7 +29405,7 @@ yksittäisengeeninläpisekvens		0
 -tervtut		0						
 -tsh:nmäärityksenhäiriötekijöidentoteaminenlaimennuskokeella		0						
 -urea		0						
--veritapaturmankohde-tutkimuspaketti		0						
+-veritapaturmankohde-tutkimuspaketti		0	UNDECIDED	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the exposed person (kohde), HIV/HBV/HCV serology; no value; as veritapaturmatutk,kohde[] and s-verikoh[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel				
 10231	au/ml	0						
 10336		0						
 10337		0						
@@ -29953,7 +29953,7 @@ s-ustekinumpitoisuus	mg/l	0
 s-valkosoluvasta-aineet,värjäytymiskuvioc-anca		0						
 s-vegfd	ng/l	0						
 s-vehnä(ravintoaine),igevasta-aineet	u/ml	0						
-s-veritapaturma,lähde		0						
+s-veritapaturma,lähde		0	UNDECIDED	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the possible source of infection (lähde), HIV/HBV/HCV serology; no value; the source-side twin of veritapaturmatutk,kohde[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel				
 s-vesimee	u/ml	0						
 s-vihpape	u/ml	0						
 s-vzv-abg	eiu	0						
