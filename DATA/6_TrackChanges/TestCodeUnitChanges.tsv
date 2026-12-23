@@ -35,6 +35,7 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -humanpapillomavirusgenotyyppia		ed604e5	Fix errors one by one	HPV genotype group A (reported beside 16, 18, 45 and B); mapped as -hranho[]	medium	1
 -humanpapillomavirusgenotyyppib		ed604e5	Fix errors one by one	HPV genotype group B (reported beside 16, 18, 45 and A); mapped as -hrbnho[]	medium	1
 -humanpapillomavirusgenotyyppimuupatogeeninenhpv		ed604e5	Fix errors one by one	Other pathogenic HPV besides genotypes 16/18; mapped to the pooled other high-risk types concept as muuhpvtyyppikuin16/18[]	medium	1
+-imm-ong		eacfbec	Fix errors one by one	Immunoassay interference investigation, a normal/abnormal statement on an unnamed analyte; the target has no generic interference concept, only analyte-specific ones	medium	1
 -inabrsnho		44e4186	Map NOT-MAPPED by records	Influenza A, B and RSV nucleic acid; the batch chose an out-of-target Specimen panel; mapped to the in-target panel of -inabrsv[] and infrsvnho[]	high	1
 -influenssaa,bjarsv-virus,nukleiinihappo		44e4186	Map NOT-MAPPED by records	Long name of the influenza A, B and RSV nucleic acid test; mapped to the in-target panel of -inabrsv[]	high	1
 -influenssavirus,nukleiinihaponosoitus		44e4186	Map NOT-MAPPED by records	Influenza virus nucleic acid with no subtype; mapped as its twin -influenssavirus,nukleiinihaponosoitus.[] and -inabnho[]	medium	1
@@ -113,6 +114,7 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -trichophytonschoenleinii/quinckeanum,nukleiinihappo		44e4186	Map NOT-MAPPED by records	Long name of the same T. schoenleinii/quinckeanum PCR target; mapped to T. schoenleinii DNA	medium	1
 -trichophytonschoenleinii/quinckeanumnho		44e4186	Map NOT-MAPPED by records	One PCR target for T. schoenleinii/quinckeanum; no combined concept; mapped to the first-named species, T. schoenleinii DNA	medium	1
 -tschnho		44e4186	Map NOT-MAPPED by records	Short code of -trichophytonschoenleinii/quinckeanumnho (Kanta also has -tschnho(-trichophytonschoenleinii/quinckeanumnho)); mapped to T. schoenleinii DNA	medium	1
+-tsh:nmäärityksenhäiriötekijöidentoteaminenlaimennuskokeella		eacfbec	Fix errors one by one	TSH interference check by dilution test with no value and no test_outcome; mapping to plain TSH lacks values, and the target has no TSH interference concept	medium	1
 -vainajansäilytys		f487030	Fix errors one by one	Storage of a deceased person, a mortuary service, not a lab result; left UNDECIDED, Suggest IGNORE, as pt-vainaja[] (UNDECIDED)	high	1
 -veritapaturmankohde-tutkimuspaketti		2e15e30	Fix errors one by one	Blood exposure accident panel (HIV/HBV/HCV) of the exposed person; as veritapaturmatutk,kohde[]; no such panel in the target	high	1
 -zoonnho		b53329e	Map NOT-MAPPED by records	Zoonosis virus nucleic acid order (HUS 20857), the agent named on the request (avian influenza, MERS); no single concept fits	high	1
@@ -1014,6 +1016,7 @@ immunoglobuliinia,gjam,pl		b6b2469	Fix errors one by one	Truncated immunoglobuli
 immunoglobuliinia,gjam,plasma		b6b2469	Fix errors one by one	Plasma IgA, IgG and IgM panel order (no value); mapped as p-iga+g+m[] and p-ig[]	high	1
 immunoglobuliinita,g,m		b6b2469	Fix errors one by one	IgA, IgG and IgM panel order (no value); mapped as p-iga+g+m[]	high	1
 immunolgobuliinia,gjam,plasma		b6b2469	Fix errors one by one	Misspelling of immunoglobuliinia,gjam,plasma (IgA, IgG, IgM panel order); mapped as p-iga+g+m[]	high	1
+immunologisenmäärityksenhäiriötekijänselvitys		eacfbec	Fix errors one by one	Long name of -imm-ong (immunologisen määrityksen häiriötekijän selvitys), no value; no generic interference concept in the target	medium	1
 influenssaajab,cv19jarsvantigeeni(kval)		e0c7dec	Map NOT-MAPPED by records	Influenza A/B, SARS-CoV-2 and RSV antigen test; no 4-virus Ag panel in the target; left UNDECIDED (option 36033643 omits RSV)	medium	1
 influenssavirus,nukleiinihaponosoitus		44e4186	Map NOT-MAPPED by records	Influenza virus nucleic acid with no subtype; mapped as -influenssavirus,nukleiinihaponosoitus.[]	medium	1
 infrsvnho		b53329e	Map NOT-MAPPED by records	Influenza A/B and RSV RNA panel; the Specimen panel is not in the target, mapped to the in-target panel of -infrsv[], -inabrsv[] and np-pinfrsv[]	high	1
@@ -1608,6 +1611,7 @@ s-ige2ruo		e0c7dec	Map NOT-MAPPED by records	Unitless rows of the food allergen 
 s-ige2ruo	u/ml	e0c7dec	Map NOT-MAPPED by records	Food allergen IgE results in u/ml (deciles 0.01-0.4, as s-ruokaer[u/ml]); mapped to Miscellaneous allergen IgE Ab [Units/volume] as s-ruokaer and s-ige-sse	medium	1
 s-igesiru		7d03e2c	Fix errors one by one	HUS S-IgESiru: IgE microarray of over 100 allergen components under one code, no value; no single concept fits	medium	1
 s-igf1sds	nmol/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'nmol/l' is not the unit of the values; unitFix to ratio, checked against the deciles	high	1
+s-imm-ong		eacfbec	Fix errors one by one	Same interference investigation with s- prefix (test_outcome N 6, A 15, no value); no generic interference concept in the target	medium	1
 s-immfix	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
 s-immunoglobuliini,kevyetketjut,vapaat,kappa-lambda-suhde	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 s-infaabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
