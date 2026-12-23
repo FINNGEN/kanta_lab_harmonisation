@@ -12241,9 +12241,9 @@ li-perust2		40757361			43	low	Cell count and Diff panel with Gluc and Prot bcs -
 pt-abiras		46237026			237	medium	Ankle-brachial index bcs pt-abiras in TEST_NAME and Alaraajavaltimoiden verenkierron mittaus in analyte_meaning ; post-exercise qualifier bcs rasituksen yhteydessa in analyte_meaning is absent from candidates	40489833 Ankle brachial pressure index: SNOMED Ankle brachial pressure index, also missing the post-exercise qualifier.; doubt: Code specifies exercise (rasituksen yhteydessa), which is absent from the candidate concept.
 s-ribosomip-proteiini,vasta-aineet,immunoblott		40759851			153	high	Ribosomal P Ab bcs TEST_NAME ribosomip-proteiini,vasta-aineet ; [Presence] bcs pos_neg_p NEG 100% and immunoblott ; in Serum bcs prefix s- (Serum) ; by Immunoblot bcs TEST_NAME immunoblott	
 u-hemsi-o		3036265			188	high	Hemosiderin bcs hemsi and LongName Hemosideriini ; [Presence] bcs -o suffix, LongName (kval), and POS 5%, NEG 59% ; in Urine bcs u- prefix	
--extem/a10	mm	0			71		Search returned no clot firmness at 10 minutes (A10) concept for EXTEM Rotational TEG; only maximum clot firmness (3039607) is in the candidate list, which has a higher reference range than A10.	
--extem/a15	mm	0			71		Search returned no clot firmness at 15 minutes (A15) concept for EXTEM Rotational TEG; only maximum clot firmness (3039607) is in the candidate list, which has a higher reference range than A15.	
--extem/a5	mm	0			71		Search returned no clot firmness at 5 minutes (A5) concept for EXTEM Rotational TEG; only maximum clot firmness (3039607) is in the candidate list, which has a higher reference range than A5.	
+-extem/a10	mm	0	UNDECIDED	Clot firmness (amplitude) 10 min after clotting time in the EXTEM ROTEM assay (-extem/a10, mm), deciles 41-65, reference [40,62], below -extem/mcf[mm] deciles 52-72. The target has no timed clot firmness concept (A5, A10, A15): findConcepts 'clot firmness' and Hecate give only CT, CFT, MCF and ML of ROTEM. Options: 3039607 Maximum clot firmness.extrinsic coagulation system activated (EXTEM MCF) for: same assay and unit; against: MCF is another parameter with higher values and would share the concept with -extem/mcf[mm]. A gap of the target: a person must choose or add a concept	71		Search returned no clot firmness at 10 minutes (A10) concept for EXTEM Rotational TEG; only maximum clot firmness (3039607) is in the candidate list, which has a higher reference range than A10.	
+-extem/a15	mm	0	UNDECIDED	Clot firmness (amplitude) 15 min after clotting time in the EXTEM ROTEM assay (-extem/a15, mm), deciles 47-69, reference [44,66], below -extem/mcf[mm] deciles 52-72. The target has no timed clot firmness concept (A5, A10, A15): findConcepts 'clot firmness' and Hecate give only CT, CFT, MCF and ML of ROTEM. Options: 3039607 Maximum clot firmness.extrinsic coagulation system activated (EXTEM MCF) for: same assay and unit; against: MCF is another parameter with higher values and would share the concept with -extem/mcf[mm]. A gap of the target: a person must choose or add a concept	71		Search returned no clot firmness at 15 minutes (A15) concept for EXTEM Rotational TEG; only maximum clot firmness (3039607) is in the candidate list, which has a higher reference range than A15.	
+-extem/a5	mm	0	UNDECIDED	Clot firmness (amplitude) 5 min after clotting time in the EXTEM ROTEM assay (-extem/a5, mm), deciles 30-54, reference [31,53], below -extem/mcf[mm] deciles 52-72. The target has no timed clot firmness concept (A5, A10, A15): findConcepts 'clot firmness' and Hecate give only CT, CFT, MCF and ML of ROTEM. Options: 3039607 Maximum clot firmness.extrinsic coagulation system activated (EXTEM MCF) for: same assay and unit; against: MCF is another parameter with higher values and would share the concept with -extem/mcf[mm]. A gap of the target: a person must choose or add a concept	71		Search returned no clot firmness at 5 minutes (A5) concept for EXTEM Rotational TEG; only maximum clot firmness (3039607) is in the candidate list, which has a higher reference range than A5.	
 -extem/cft	s	3040555			71	high	Clot formation.extrinsic coagulation system activated bcs extem/cft ; [Time] bcs UNIT s and ref range [34,159] ; in Blood bcs ROTEM whole-blood assay ; by Rotational TEG bcs extem	
 -extem/ct	s	3041111			71	high	Clotting time.extrinsic coagulation system activated bcs extem/ct ; [Time] bcs UNIT s and ref range [38,79] ; of Blood bcs ROTEM whole-blood assay ; by Rotational TEG bcs extem	
 -extem/mcf	mm	3039607			71	high	Maximum clot firmness.extrinsic coagulation system activated bcs extem/mcf ; [Length] bcs UNIT mm and ref range [50,72] ; in Blood bcs ROTEM whole-blood assay ; by Rotational TEG bcs extem	
@@ -12283,9 +12283,9 @@ tif1y,vasta-aine		42528593			137	low	TIF1-gamma Ab bcs tif1y,vasta-aine ; [Prese
 u-huum6a		4192939			13	medium	Drugs of abuse screening test bcs huum6a is reported as a single qualitative result (pos_neg_p=NEG 97%) and LOINC has no single Drugs of abuse [Presence] in Urine concept ; in urine bcs u- prefix and prefix_meaning=Urine	42870589 Drugs of abuse panel - Urine by Screen method: Drugs of abuse panel - Urine by Screen method if u-huum6a represents a 6-drug screening panel.
 -chlamydiatrachomatis,nukleiinihaponosoittaminen		3006093			170	medium	Chlamydia trachomatis DNA bcs chlamydiatrachomatis,nukleiinihaponosoittaminen ; [Presence] bcs osoittaminen (detection) ; in Specimen bcs leading - with no specimen stated ; by NAA with probe detection bcs nukleiinihaponosoittaminen	doubt: No pos_neg_p or numeric values in this extract to confirm qualitative reporting, and Finnish nukleiinihappo does not distinguish DNA from rRNA.
 10081	mmol/l	0	UNDECIDED	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; mmol/l with no deciles (240 results of 48 subjects, too few subjects to show them) and 111 abnormal flags, so the analyte cannot be checked; mmol/l fits many analytes (electrolytes, glucose, urea, lipids). Map it once the sending lab's local code list names it	2		TEST_NAME 10081 is an opaque numeric code with no LongName, no value_deciles, and no reference_ranges; mmol/l alone cannot identify the analyte and no candidate matches	
-fibtem/a10	mm	0			71		Search returned no clot firmness at 10 minutes (A10) concept for FIBTEM Rotational TEG; only maximum clot firmness (3040782) is in the candidate list.	
-fibtem/a15	mm	0			71		Search returned no clot firmness at 15 minutes (A15) concept for FIBTEM Rotational TEG; only maximum clot firmness (3040782) is in the candidate list.	
-fibtem/a5	mm	0			71		Search returned no clot firmness at 5 minutes (A5) concept for FIBTEM Rotational TEG; only maximum clot firmness (3040782) is in the candidate list.	
+fibtem/a10	mm	0	UNDECIDED	Clot firmness (amplitude) 10 min after clotting time in the FIBTEM ROTEM assay (fibtem/a10, mm), deciles 8-21, reference [6,22], below fibtem/mcf[mm] deciles 9-23. The target has no timed clot firmness concept (A5, A10, A15): findConcepts 'clot firmness' and Hecate give only CT, CFT, MCF and ML of ROTEM. Options: 3040782 Maximum clot firmness.extrinsic coagulation system activated.platelets inhibited (FIBTEM MCF) for: same assay and unit; against: MCF is another parameter with higher values and would share the concept with fibtem/mcf[mm]. A gap of the target: a person must choose or add a concept	71		Search returned no clot firmness at 10 minutes (A10) concept for FIBTEM Rotational TEG; only maximum clot firmness (3040782) is in the candidate list.	
+fibtem/a15	mm	0	UNDECIDED	Clot firmness (amplitude) 15 min after clotting time in the FIBTEM ROTEM assay (fibtem/a15, mm), deciles 9-22, reference [6,22], below fibtem/mcf[mm] deciles 9-23. The target has no timed clot firmness concept (A5, A10, A15): findConcepts 'clot firmness' and Hecate give only CT, CFT, MCF and ML of ROTEM. Options: 3040782 Maximum clot firmness.extrinsic coagulation system activated.platelets inhibited (FIBTEM MCF) for: same assay and unit; against: MCF is another parameter with higher values and would share the concept with fibtem/mcf[mm]. A gap of the target: a person must choose or add a concept	71		Search returned no clot firmness at 15 minutes (A15) concept for FIBTEM Rotational TEG; only maximum clot firmness (3040782) is in the candidate list.	
+fibtem/a5	mm	0	UNDECIDED	Clot firmness (amplitude) 5 min after clotting time in the FIBTEM ROTEM assay (fibtem/a5, mm), deciles 7-18, reference [5,21], below fibtem/mcf[mm] deciles 9-23. The target has no timed clot firmness concept (A5, A10, A15): findConcepts 'clot firmness' and Hecate give only CT, CFT, MCF and ML of ROTEM. Options: 3040782 Maximum clot firmness.extrinsic coagulation system activated.platelets inhibited (FIBTEM MCF) for: same assay and unit; against: MCF is another parameter with higher values and would share the concept with fibtem/mcf[mm]. A gap of the target: a person must choose or add a concept	71		Search returned no clot firmness at 5 minutes (A5) concept for FIBTEM Rotational TEG; only maximum clot firmness (3040782) is in the candidate list.	
 jo-1,vasta-aine		3013023			137	medium	Jo-1 extractable nuclear Ab bcs jo-1,vasta-aine ; [Presence] bcs pos_neg_p is NEG 97% ; in Serum bcs no specimen stated in code, Serum is standard ; no method bcs none stated in code	
 kolesteroli,lowdensitylipoproteiinit		3001308			205	high	same concept as kolesteroli,lowdensitylipoproteiinit[mmol/l], the TEST_NAME with a unit	
 li-infaabg		0	UNDECIDED	Influenza A virus IgG antibody in CSF (Li -InfAAbG, EIA; no value): the target has no CSF IgG concept for this virus with an arbitrary-unit or presence scale (only the IgG [Mass/volume] in g/L or the class-less Ab concepts); the CSF IgG concepts mapped so far keep the class (li-evirabg[] 42868499, li-vzvabg[] 3012561). Options: 3014742 Influenza virus A Ab [Units/volume] in CSF or 3042911 Ab [Presence] in CSF: drop the IgG class; 3048553 IgG Ab [Mass/volume] in CSF: against, EIA units are not g/L	146		Blocked because candidate list lacks Influenza virus A IgG Ab [Units/volume] in Cerebral spinal fluid; 3048553 has [Mass/volume] (target_unit g/L, wrong property for EIU serology with BELOW 87%) and 3014742 is total Ab without IgG.	
@@ -19105,13 +19105,13 @@ u-makrofag		0
 ua-verikaasuanalyysi,napavaltimoveri		0						
 vertcea	ug/l	0						
 -aikahypoglykemiassa	%	0						
--intem/a10	mm	0						
--intem/a15	mm	0						
--intem/a5	mm	0						
--intem/cft	s	0						
--intem/ct	s	0						
--intem/mcf	mm	0						
--intem/ml	%	0						
+-intem/a10	mm	0	UNDECIDED	As -extem/a10[mm] (UNDECIDED). Clot firmness (amplitude) 10 min after clotting time in the INTEM ROTEM assay (-intem/a10, mm), 39 records, deciles hidden. The target has no timed clot firmness concept (A5, A10, A15): findConcepts 'clot firmness' and Hecate give only CT, CFT, MCF and ML of ROTEM. Options: 3039870 Maximum clot firmness.intrinsic coagulation system activated (INTEM MCF) for: same assay and unit; against: MCF is another parameter with higher values and would share the concept with -intem/mcf[mm]. A gap of the target: a person must choose or add a concept				
+-intem/a15	mm	0	UNDECIDED	As -extem/a15[mm] (UNDECIDED). Clot firmness (amplitude) 15 min after clotting time in the INTEM ROTEM assay (-intem/a15, mm), 39 records, deciles hidden. The target has no timed clot firmness concept (A5, A10, A15): findConcepts 'clot firmness' and Hecate give only CT, CFT, MCF and ML of ROTEM. Options: 3039870 Maximum clot firmness.intrinsic coagulation system activated (INTEM MCF) for: same assay and unit; against: MCF is another parameter with higher values and would share the concept with -intem/mcf[mm]. A gap of the target: a person must choose or add a concept				
+-intem/a5	mm	0	UNDECIDED	As -extem/a5[mm] (UNDECIDED). Clot firmness (amplitude) 5 min after clotting time in the INTEM ROTEM assay (-intem/a5, mm), 39 records, deciles hidden. The target has no timed clot firmness concept (A5, A10, A15): findConcepts 'clot firmness' and Hecate give only CT, CFT, MCF and ML of ROTEM. Options: 3039870 Maximum clot firmness.intrinsic coagulation system activated (INTEM MCF) for: same assay and unit; against: MCF is another parameter with higher values and would share the concept with -intem/mcf[mm]. A gap of the target: a person must choose or add a concept				
+-intem/cft	s	3039622						
+-intem/ct	s	3041107						
+-intem/mcf	mm	3039870						
+-intem/ml	%	3041664						
 -morbnho		0						
 -neisseriagonorrhoeae,nukl.os.(kval)		0						
 -oncotypedx,kudoksesta		0						
@@ -21755,12 +21755,12 @@ glukoosi,paasto		0
 happiosapaine,kapillaariveri		0						
 hemoglobiini(kval)ulosteesta(3813f-hhb-o)		0						
 hepar.veri		0						
-heptem/a10	mm	0						
-heptem/a15	mm	0						
-heptem/a5	mm	0						
-heptem/cft	s	0						
-heptem/ct	s	0						
-heptem/mcf	mm	0						
+heptem/a10	mm	0	UNDECIDED	As -extem/a10[mm] (UNDECIDED). Clot firmness (amplitude) 10 min after clotting time in the HEPTEM ROTEM assay (heptem/a10, mm), 24 records, deciles hidden. The target has no timed clot firmness concept (A5, A10, A15): findConcepts 'clot firmness' and Hecate give only CT, CFT, MCF and ML of ROTEM. Options: 3039879 Maximum clot firmness.intrinsic coagulation system activated.heparin insensitive (HEPTEM MCF) for: same assay and unit; against: MCF is another parameter with higher values and would share the concept with heptem/mcf[mm]. A gap of the target: a person must choose or add a concept				
+heptem/a15	mm	0	UNDECIDED	As -extem/a15[mm] (UNDECIDED). Clot firmness (amplitude) 15 min after clotting time in the HEPTEM ROTEM assay (heptem/a15, mm), 24 records, deciles hidden. The target has no timed clot firmness concept (A5, A10, A15): findConcepts 'clot firmness' and Hecate give only CT, CFT, MCF and ML of ROTEM. Options: 3039879 Maximum clot firmness.intrinsic coagulation system activated.heparin insensitive (HEPTEM MCF) for: same assay and unit; against: MCF is another parameter with higher values and would share the concept with heptem/mcf[mm]. A gap of the target: a person must choose or add a concept				
+heptem/a5	mm	0	UNDECIDED	As -extem/a5[mm] (UNDECIDED). Clot firmness (amplitude) 5 min after clotting time in the HEPTEM ROTEM assay (heptem/a5, mm), 24 records, deciles hidden. The target has no timed clot firmness concept (A5, A10, A15): findConcepts 'clot firmness' and Hecate give only CT, CFT, MCF and ML of ROTEM. Options: 3039879 Maximum clot firmness.intrinsic coagulation system activated.heparin insensitive (HEPTEM MCF) for: same assay and unit; against: MCF is another parameter with higher values and would share the concept with heptem/mcf[mm]. A gap of the target: a person must choose or add a concept				
+heptem/cft	s	3041982						
+heptem/ct	s	3039608						
+heptem/mcf	mm	3039879						
 hi-virus,antigeenijavasta-aineet,seerumista(verialtistustapaturma)		0						
 hi-virus,antigeenijavasta-aineetseerumista		0						
 hiilidioksidiosapaine,kapillaariveri		0						
@@ -23259,7 +23259,7 @@ zb-biodna		0
 -baktvrp		0						
 -cv19ag4-hoi		0						
 -extam/ml	%	0						
--fibtem/mcf	mm	0						
+-fibtem/mcf	mm	3040782						
 -fuusiogeenitutkimuskiinteillekasvaimille,pcr-menetelmällä		0						
 -hbpika		0						
 -hdl/kol.		0						
@@ -26202,9 +26202,9 @@ f-yersjvi		0
 fb-ammonium-ioni	umol/l	0						
 fb-b1-vitamiini		0						
 fib-4		0						
-fibtem/a10		0						
-fibtem/a15		0						
-fibtem/a5		0						
+fibtem/a10		0	UNDECIDED	No unit, as fibtem/a10[mm] (UNDECIDED). Clot firmness (amplitude) 10 min after clotting time in the FIBTEM ROTEM assay (fibtem/a10, mm), no values. The target has no timed clot firmness concept (A5, A10, A15): findConcepts 'clot firmness' and Hecate give only CT, CFT, MCF and ML of ROTEM. Options: 3040782 Maximum clot firmness.extrinsic coagulation system activated.platelets inhibited (FIBTEM MCF) for: same assay and unit; against: MCF is another parameter with higher values and would share the concept with fibtem/mcf[mm]. A gap of the target: a person must choose or add a concept				
+fibtem/a15		0	UNDECIDED	No unit, as fibtem/a15[mm] (UNDECIDED). Clot firmness (amplitude) 15 min after clotting time in the FIBTEM ROTEM assay (fibtem/a15, mm), no values. The target has no timed clot firmness concept (A5, A10, A15): findConcepts 'clot firmness' and Hecate give only CT, CFT, MCF and ML of ROTEM. Options: 3040782 Maximum clot firmness.extrinsic coagulation system activated.platelets inhibited (FIBTEM MCF) for: same assay and unit; against: MCF is another parameter with higher values and would share the concept with fibtem/mcf[mm]. A gap of the target: a person must choose or add a concept				
+fibtem/a5		0	UNDECIDED	No unit, as fibtem/a5[mm] (UNDECIDED). Clot firmness (amplitude) 5 min after clotting time in the FIBTEM ROTEM assay (fibtem/a5, mm), no values. The target has no timed clot firmness concept (A5, A10, A15): findConcepts 'clot firmness' and Hecate give only CT, CFT, MCF and ML of ROTEM. Options: 3040782 Maximum clot firmness.extrinsic coagulation system activated.platelets inhibited (FIBTEM MCF) for: same assay and unit; against: MCF is another parameter with higher values and would share the concept with fibtem/mcf[mm]. A gap of the target: a person must choose or add a concept				
 fish,multippelimyelooma,luu		0						
 fl-strb-k		0						
 fp-fras		0						
@@ -27840,13 +27840,13 @@ ylävatsalaaja		0	UNDECIDED	Suggest IGNORE (Diagnostic procedure, not lab test):
 -.......		0						
 -abcg2-geeninnukleotidivariaatiot,dna-tutkimus		0						
 -adenovirus,osoitus		0						
--aptem/a10	mm	0						
--aptem/a15	mm	0						
--aptem/a5	mm	0						
--aptem/cft	s	0						
--aptem/ct	s	0						
--aptem/mcf	mm	0						
--aptem/ml	%	0						
+-aptem/a10	mm	0	UNDECIDED	As -extem/a10[mm] (UNDECIDED). Clot firmness (amplitude) 10 min after clotting time in the APTEM ROTEM assay (-aptem/a10, mm), 8 records, deciles hidden. The target has no timed clot firmness concept (A5, A10, A15): findConcepts 'clot firmness' and Hecate give only CT, CFT, MCF and ML of ROTEM. Options: 3040527 Maximum clot firmness.extrinsic coagulation system activated.fibrinolysis suppressed (APTEM MCF) for: same assay and unit; against: MCF is another parameter with higher values and would share the concept with -aptem/mcf[mm]. A gap of the target: a person must choose or add a concept				
+-aptem/a15	mm	0	UNDECIDED	As -extem/a15[mm] (UNDECIDED). Clot firmness (amplitude) 15 min after clotting time in the APTEM ROTEM assay (-aptem/a15, mm), 8 records, deciles hidden. The target has no timed clot firmness concept (A5, A10, A15): findConcepts 'clot firmness' and Hecate give only CT, CFT, MCF and ML of ROTEM. Options: 3040527 Maximum clot firmness.extrinsic coagulation system activated.fibrinolysis suppressed (APTEM MCF) for: same assay and unit; against: MCF is another parameter with higher values and would share the concept with -aptem/mcf[mm]. A gap of the target: a person must choose or add a concept				
+-aptem/a5	mm	0	UNDECIDED	As -extem/a5[mm] (UNDECIDED). Clot firmness (amplitude) 5 min after clotting time in the APTEM ROTEM assay (-aptem/a5, mm), 8 records, deciles hidden. The target has no timed clot firmness concept (A5, A10, A15): findConcepts 'clot firmness' and Hecate give only CT, CFT, MCF and ML of ROTEM. Options: 3040527 Maximum clot firmness.extrinsic coagulation system activated.fibrinolysis suppressed (APTEM MCF) for: same assay and unit; against: MCF is another parameter with higher values and would share the concept with -aptem/mcf[mm]. A gap of the target: a person must choose or add a concept				
+-aptem/cft	s	3041070						
+-aptem/ct	s	3039899						
+-aptem/mcf	mm	3040527						
+-aptem/ml	%	3039615						
 -baktnh		0						
 -bordetellapertussis,nukl.haponosoittaminen		0						
 -c-reaktiivinenproteiinipikatesti	mg/l	0						
