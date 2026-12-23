@@ -1257,6 +1257,7 @@ li-värisup		a288265	Batch error fixing	The prefix covers the has_system of the 
 li-yoab		b930d17	Fix errors one by one	CSF Yo and Tr antibodies; s-yoab and s-trab are on Purkinje cells Ab in serum, so the CSF Purkinje cells immunoblot concept (no methodless one)	medium	2
 li-zic4-antigeeni,vasta-aineet		b930d17	Fix errors one by one	CSF Zic4 antibody; the target has only serum Zic4 concepts (gap of the target)	high	2
 li-zic4ab		b930d17	Fix errors one by one	CSF Zic4 antibody; the target has only serum Zic4 concepts (gap of the target)	high	2
+lieriöt	e6/l	04a2a0f	Fix errors one by one	Mapping right, values agree (KS 0.1); the code gives upper limit 1 E6/l while the reference is dominated by u-lier with 10 E6/l: lab-specific range, warning accepted	high	1
 likvorivaraputki		e091071	Fix errors one by one	Spare CSF tube code, not a lab result; left undecided suggesting IGNORE (Sample collection/processing code) as li-vara	high	1
 lipemia-indeksi		6c976c0	Fix errors one by one	Lipemia index is a sample quality index with no unit and negative values, like -l-ind[index] which is IGNORE; left undecided suggesting IGNORE (Sample quality index, mixed scales and no unit in Kanta)	high	1
 lipidit	mmol/l	36c2eb0	Fix errors one by one	One mmol/l value per subject under the lipid panel code; the analyte (cholesterol, LDL or non-HDL) is not shown by the values	medium	1
@@ -2273,6 +2274,9 @@ u-kokaiinit,kvalitatiivinen		8889607	Fix errors one by one	Qualitative urine coc
 u-käsma		1a35f53	Map NOT-MAPPED by records	Urine sample handling fee, not a lab result; Suggest IGNORE (Sample collection/processing code) as s-prkäsit[]	high	1
 u-leloag		e0c7dec	Map NOT-MAPPED by records	Legionella longbeachae antigen in urine; no such concept in the target; left UNDECIDED (option: Legionella sp Ag in Urine)	medium	1
 u-leuk-o	form	47c88f3	Fix errors one by one	'form' is not a unit; the ordinal strip result is a Presence estimate as in u-leuk-o[estimate] and u-hb-o[form->estimate]; unit fixed to estimate, concept kept	high	1
+u-lier	e6/l	04a2a0f	Fix errors one by one	Mapping right, values agree with the concept (KS 0.1); this lab gives upper limit 10 E6/l while most others give 1 E6/l: lab-specific range, warning accepted	high	1
+u-lieriöt	e6/l	04a2a0f	Fix errors one by one	Mapping right, values agree (KS 0.1); the code gives upper limit 1 E6/l while the reference is dominated by u-lier with 10 E6/l: lab-specific range, warning accepted	high	1
+u-lierla	e6/l	04a2a0f	Fix errors one by one	Mapping right, values agree (KS 0.1); the code gives upper limit 10 E6/l (written as one bound) while the reference gives 1 E6/l: lab-specific range, warning accepted	high	1
 u-mdma		8889607	Fix errors one by one	MDMA of the urine rapid panel (u-amp, u-thc, u-bup, u-tml...; NEG[69]); mapped as u-mdma-o	high	1
 u-metadoni-o		8889607	Fix errors one by one	Qualitative urine methadone (-o); mapped as u-metad-o and u-metadoni(kval)	high	1
 u-metamfetamiinit(kval)		8889607	Fix errors one by one	Qualitative urine methamphetamines (NEG[73]); mapped as u-metamfetamiini(kval) and u-metam-o	high	1
