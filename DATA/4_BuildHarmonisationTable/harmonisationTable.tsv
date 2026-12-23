@@ -4898,12 +4898,12 @@ NOT-MAPPED	b-otoall				0
 NOT-MAPPED	b-ovcamut				0															
 MAPPED	b-oxa-48,karbapenemaasigeeni				36203347		85503-1	Carbapenem resistance blaOXA-48 gene [Presence] by Molecular method	LOINC	FALSE	Bacterial carbapenem resistance blaOXA-48 gene	Presence or Threshold					isQualitative			
 NOT-MAPPED	b-oxanho				0															
-NOT-MAPPED	b-p2y12	%	%		0															
-NOT-MAPPED	b-p2y12	pru	pru		0															
-NOT-MAPPED	b-p2y12				0															
-NOT-MAPPED	b-p2y12-reseptoriestonseuranta	%	%		0															
-NOT-MAPPED	b-p2y12-reseptoriestonseuranta	form	form		0															
-NOT-MAPPED	b-p2y12-reseptoriestonseuranta				0															
+UNDECIDED	b-p2y12	%	%		0	No target concept: P2Y12 inhibitor monitoring in % (deciles 11-73, as VASP PRI b-vasp[%] 16-75), either VASP platelet reactivity index or VerifyNow % inhibition (b-p2y12 also has [pru], VerifyNow); the target has no VASP PRI nor VerifyNow % inhibition concept. Options: 4197648 Platelet function test (SNOMED, no unit, values lost); 4040636 Platelet aggregation with ADP test (SNOMED); or a new concept once the method is known														
+UNDECIDED	b-p2y12	pru	pru		0	VerifyNow P2Y12 reaction units (PRU), as b-trveadp[pru] (UNDECIDED, deciles 20-216; b-trombosyytit,adp-vasteverifynow-laitteella[pru] 29-205); the target has no VerifyNow PRU concept. Options: 3042234 Platelet aggregation ADP induced [Units/volume] with a rule pru -> 10*3.[arb'U]/L x1 (mixes PRU with Multiplate U); 4040636 Platelet aggregation with ADP test (SNOMED, no target unit, needs a harmonisedUnitOverwrite); or a new VerifyNow concept														
+UNDECIDED	b-p2y12				0	P2Y12 inhibitor monitoring result with no unit (part of the records carry a value, no deciles released), VASP PRI % or VerifyNow PRU by its siblings; no unit to read the values and the target has no VASP PRI or VerifyNow concept. Options: unitFix '' -> % and then as b-vasp[%] (UNDECIDED); 4197648 Platelet function test (SNOMED, values lost, as the order codes with no values); or a new concept														
+UNDECIDED	b-p2y12-reseptoriestonseuranta	%	%		0	No target concept: VASP phosphorylation platelet reactivity index (PRI, P2Y12-reseptoriestolääkityksen seuranta, VASP) in % (b-vasp[%] deciles 16-75); the target has no VASP PRI or P2Y12 inhibition concept (LOINC and Hecate searched: only a VASP gene variant). Options: 4197648 Platelet function test (SNOMED, no unit, values lost, as the order codes); 4040636 Platelet aggregation with ADP test (SNOMED, another method); or a new VASP PRI concept in the target														
+MAPPED	b-p2y12-reseptoriestonseuranta	form		MEASUREMENT_UNIT 'form' means no unit given; a P2Y12 monitoring statement with no numeric unit, as b-p2y12-reseptoriestonseuranta[] (4197648 Platelet function test, no unit)	4197648		80329005	Platelet function test	SNOMED	FALSE										
+MAPPED	b-p2y12-reseptoriestonseuranta				4197648		80329005	Platelet function test	SNOMED	FALSE										
 NOT-MAPPED	b-paernho				0															
 MAPPED	b-pahanlaatuisenveritaudinimmunofenotyypitys				3966204		101119-6	Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)	LOINC	FALSE	Leukemia and lymphoma immunophenotyping	Finding								
 NOT-MAPPED	b-pahanlaatuisenveritaudinimmunofenotyyppinenjäännöstautianalyysi				0															
@@ -4992,7 +4992,7 @@ MAPPED	b-peth	umol/l	mg/l	#85	44816559		74661-0	Phosphatidylethanol [Mass/volume
 MAPPED	b-peth				44816559		74661-0	Phosphatidylethanol [Mass/volume] in Blood	LOINC	FALSE	Phosphatidylethanol	Mass Concentration				ug/L	lab2clean			
 MAPPED	b-peth,fosfatidyylietanoli	umol/l	umol/l		44816559		74661-0	Phosphatidylethanol [Mass/volume] in Blood	LOINC	FALSE	Phosphatidylethanol	Mass Concentration				ug/L	lab2clean	ug/L	703*X+0	
 MAPPED	b-peth,fosfatidyylietanoli				44816559		74661-0	Phosphatidylethanol [Mass/volume] in Blood	LOINC	FALSE	Phosphatidylethanol	Mass Concentration				ug/L	lab2clean			
-NOT-MAPPED	b-pfa				0															
+MAPPED	b-pfa				43055222		72257-9	Platelet function.collagen + Adenosine diphosphate induced and EPINEPHrine induced panel - Blood	LOINC	TRUE	Platelet function.collagen + Adenosine diphosphate induced and EPINEPHrine induced panel	-					panel			
 MAPPED	b-pgx-d				3039049		51962-9	Pharmacogenetic DNA analysis panel	LOINC	TRUE	Pharmacogenetic DNA analysis panel	-					panel			
 MAPPED	b-ph	ph	ph		3010421		11558-4	pH of Blood	LOINC	FALSE	pH	Log molar concentration	40653530	LG345-5	pH|Log Substance Concentration|Moment in time|Blood, Serum or Plasma	[pH]	lab2clean	[pH]	1	
 MAPPED	b-ph				3010421		11558-4	pH of Blood	LOINC	FALSE	pH	Log molar concentration	40653530	LG345-5	pH|Log Substance Concentration|Moment in time|Blood, Serum or Plasma	[pH]	lab2clean	[pH]	1	
@@ -5446,16 +5446,16 @@ MAPPED	b-trombos	e9/l	e9/l		3007461		26515-7	Platelets [#/volume] in Blood	LOINC
 MAPPED	b-trombos				3007461		26515-7	Platelets [#/volume] in Blood	LOINC	FALSE	Platelets	Number Concentration	40654106	LG32892-8	Platelets|Number Concentration (count/vol)|Moment in time|Blood	10*9/L	lab2clean			
 MAPPED	b-trombosyytit	e9/l	e9/l		3007461		26515-7	Platelets [#/volume] in Blood	LOINC	FALSE	Platelets	Number Concentration	40654106	LG32892-8	Platelets|Number Concentration (count/vol)|Moment in time|Blood	10*9/L	lab2clean	10*9/L	1	
 MAPPED	b-trombosyytit				3007461		26515-7	Platelets [#/volume] in Blood	LOINC	FALSE	Platelets	Number Concentration	40654106	LG32892-8	Platelets|Number Concentration (count/vol)|Moment in time|Blood	10*9/L	lab2clean			
-NOT-MAPPED	b-trombosyytit,adp-reseptoriestäjävasteverifynow-laitteella	pru	pru		0															
-NOT-MAPPED	b-trombosyytit,adp-vasteverifynow-laitteella	pru	pru		0															
-NOT-MAPPED	b-trombosyytit,funktiotutkimuspfa-laitteella				0															
+UNDECIDED	b-trombosyytit,adp-reseptoriestäjävasteverifynow-laitteella	pru	pru		0	VerifyNow P2Y12 reaction units (PRU), as b-trveadp[pru] (UNDECIDED, deciles 20-216; b-trombosyytit,adp-vasteverifynow-laitteella[pru] 29-205); the target has no VerifyNow PRU concept. Options: 3042234 Platelet aggregation ADP induced [Units/volume] with a rule pru -> 10*3.[arb'U]/L x1 (mixes PRU with Multiplate U); 4040636 Platelet aggregation with ADP test (SNOMED, no target unit, needs a harmonisedUnitOverwrite); or a new VerifyNow concept														
+UNDECIDED	b-trombosyytit,adp-vasteverifynow-laitteella	pru	pru		0	VerifyNow P2Y12 reaction units (PRU), as b-trveadp[pru] (UNDECIDED, deciles 20-216; b-trombosyytit,adp-vasteverifynow-laitteella[pru] 29-205); the target has no VerifyNow PRU concept. Options: 3042234 Platelet aggregation ADP induced [Units/volume] with a rule pru -> 10*3.[arb'U]/L x1 (mixes PRU with Multiplate U); 4040636 Platelet aggregation with ADP test (SNOMED, no target unit, needs a harmonisedUnitOverwrite); or a new VerifyNow concept														
+MAPPED	b-trombosyytit,funktiotutkimuspfa-laitteella				43055222		72257-9	Platelet function.collagen + Adenosine diphosphate induced and EPINEPHrine induced panel - Blood	LOINC	TRUE	Platelet function.collagen + Adenosine diphosphate induced and EPINEPHrine induced panel	-					panel			
 MAPPED	b-trombosyytit,poc-tutkimus	e9/l	e9/l		3007461		26515-7	Platelets [#/volume] in Blood	LOINC	FALSE	Platelets	Number Concentration	40654106	LG32892-8	Platelets|Number Concentration (count/vol)|Moment in time|Blood	10*9/L	lab2clean	10*9/L	1	
 MAPPED	b-trombosyytit,sitraattiveri	e9/l	e9/l		3007461		26515-7	Platelets [#/volume] in Blood	LOINC	FALSE	Platelets	Number Concentration	40654106	LG32892-8	Platelets|Number Concentration (count/vol)|Moment in time|Blood	10*9/L	lab2clean	10*9/L	1	
 NOT-MAPPED	b-trombosyytit,sitraattiveri				0															
 NOT-MAPPED	b-trombosyytit,vieritutkimus	e9/l	e9/l		0															
 MAPPED	b-trombosyytit-pvk:nosana	e9/l	e9/l		3007461		26515-7	Platelets [#/volume] in Blood	LOINC	FALSE	Platelets	Number Concentration	40654106	LG32892-8	Platelets|Number Concentration (count/vol)|Moment in time|Blood	10*9/L	lab2clean	10*9/L	1	
 MAPPED	b-trombosyytit-pvk:nosana				3007461		26515-7	Platelets [#/volume] in Blood	LOINC	FALSE	Platelets	Number Concentration	40654106	LG32892-8	Platelets|Number Concentration (count/vol)|Moment in time|Blood	10*9/L	lab2clean			
-NOT-MAPPED	b-trombosyyttientoimintatutkimuspfa-laitteella				0															
+MAPPED	b-trombosyyttientoimintatutkimuspfa-laitteella				43055222		72257-9	Platelet function.collagen + Adenosine diphosphate induced and EPINEPHrine induced panel - Blood	LOINC	TRUE	Platelet function.collagen + Adenosine diphosphate induced and EPINEPHrine induced panel	-					panel			
 MAPPED	b-trombot				4195642		314089003	Thrombophilia screening test	SNOMED	FALSE										
 NOT-MAPPED	b-trombp	e9/l	e9/l		0															
 NOT-MAPPED	b-tromfu				0															
@@ -5463,7 +5463,7 @@ MAPPED	b-tromp	e9/l	e9/l		3007461		26515-7	Platelets [#/volume] in Blood	LOINC	F
 NOT-MAPPED	b-tromp				0															
 NOT-MAPPED	b-tromsit	e9/l	e9/l		0															
 NOT-MAPPED	b-tromsit				0															
-NOT-MAPPED	b-tromto	form	form		0															
+MAPPED	b-tromto	form		MEASUREMENT_UNIT 'form' means no unit given; a platelet function test statement with no numeric unit, as b-tromto[] (MAPPED 4197648 Platelet function test, no unit)	4197648		80329005	Platelet function test	SNOMED	FALSE										
 MAPPED	b-tromto				4197648		80329005	Platelet function test	SNOMED	FALSE										
 NOT-MAPPED	b-troponiinit				0															
 NOT-MAPPED	b-troponiinit(kval)	ng/l	ng/l		0															
@@ -5472,9 +5472,9 @@ MAPPED	b-troponiinitosoitus				3048529		48425-3	Troponin T.cardiac [Mass/volume]
 NOT-MAPPED	b-troponin-t,kvantitatiivinen-oma				0															
 NOT-MAPPED	b-tropt				0															
 UNDECIDED	b-trveadp	pru	pru		3042234	VerifyNow P2Y12 reaction units (PRU, deciles 20-216) on 3042234 Platelet aggregation ADP induced [Units/volume], a Multiplate impedance concept in U (deciles 15-80): another instrument and scale, and the target has no VerifyNow PRU concept. Options: keep 3042234 with a rule pru -> 10*3.[arb'U]/L x1 (mixes PRU with Multiplate U); 4040636 Platelet aggregation with ADP test (SNOMED, no target unit, needs a harmonisedUnitOverwrite); or a new VerifyNow concept	53813-2	Platelet aggregation ADP induced [Units/volume] in Blood	LOINC	FALSE	Platelet aggregation ADP induced	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			
-NOT-MAPPED	b-trveadp				0															
+MAPPED	b-trveadp				4197648		80329005	Platelet function test	SNOMED	FALSE										
 UNDECIDED	b-trveasa	au	au		3039998	VerifyNow aspirin reaction units (ARU, deciles 374-567) on 3039998 Platelet aggregation arachidonate induced [Units/volume], a Multiplate impedance concept in U (deciles 7-105): another instrument and scale, and the target has no VerifyNow ARU concept. Options: keep 3039998 with a rule au -> 10*3.[arb'U]/L x1 (mixes ARU with Multiplate U); 4015594 Platelet aggregation with arachidonate test (SNOMED, no target unit, needs a harmonisedUnitOverwrite); or a new VerifyNow concept	53814-0	Platelet aggregation arachidonate induced [Units/volume] in Blood	LOINC	FALSE	Platelet aggregation arachidonate induced	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean	10*3.[arb'U]/L	1	
-NOT-MAPPED	b-trveasa				0															
+MAPPED	b-trveasa				4197648		80329005	Platelet function test	SNOMED	FALSE										
 NOT-MAPPED	b-tryp-o				0															
 MAPPED	b-tt-inrv				3032080		34714-6	INR in Blood by Coagulation assay	LOINC	FALSE	INR	Relative time				1	lab2clean	1	1	
 NOT-MAPPED	b-ttnfi-d				0															
@@ -5505,8 +5505,8 @@ UNDECIDED	b-varaspr				0	Suggest IGNORE (Sample collection/processing code): spa
 NOT-MAPPED	b-varasto				0															
 MAPPED	b-varfa-d				40757581		54450-2	CYP2C9 and VKORC1 panel - Blood or Tissue by Molecular genetics method	LOINC	TRUE	CYP2C9 and VKORC1 panel	-					panel			
 NOT-MAPPED	b-varfad				0															
-NOT-MAPPED	b-vasp	%	%		0															
-NOT-MAPPED	b-vasp				0															
+UNDECIDED	b-vasp	%	%		0	No target concept: VASP phosphorylation platelet reactivity index (PRI, P2Y12-reseptoriestolääkityksen seuranta, VASP) in % (b-vasp[%] deciles 16-75); the target has no VASP PRI or P2Y12 inhibition concept (LOINC and Hecate searched: only a VASP gene variant). Options: 4197648 Platelet function test (SNOMED, no unit, values lost, as the order codes); 4040636 Platelet aggregation with ADP test (SNOMED, another method); or a new VASP PRI concept in the target														
+UNDECIDED	b-vasp				0	P2Y12 inhibitor monitoring result with no unit (part of the records carry a value, no deciles released), VASP PRI % or VerifyNow PRU by its siblings; no unit to read the values and the target has no VASP PRI or VerifyNow concept. Options: unitFix '' -> % and then as b-vasp[%] (UNDECIDED); 4197648 Platelet function test (SNOMED, values lost, as the order codes with no values); or a new concept														
 NOT-MAPPED	b-vasseu1				0															
 MAPPED	b-vasseu2				40760904		57794-0	Newborn screening test results panel - DBS	LOINC	TRUE	Newborn screening test results panel	-					panel			
 NOT-MAPPED	b-ven.sec				0															
@@ -5540,8 +5540,8 @@ NOT-MAPPED	b-vimnho				0
 NOT-MAPPED	b-vkompli				0															
 NOT-MAPPED	b-vnaspi	u	u		0															
 NOT-MAPPED	b-vninhib	%	%		0															
-NOT-MAPPED	b-vnp2y12	u	u		0															
-NOT-MAPPED	b-vnp2y12				0															
+UNDECIDED	b-vnp2y12	u	u		0	VerifyNow P2Y12 result (b-vnp2y12, VN = VerifyNow) in 'u' (33 records, no deciles released), most likely P2Y12 reaction units (PRU) as b-trveadp[pru] (UNDECIDED); the target has no VerifyNow PRU concept. Options: unitFix u -> pru and then as b-trveadp[pru]; 3042234 Platelet aggregation ADP induced [Units/volume] (Multiplate U, another scale); 4040636 Platelet aggregation with ADP test (SNOMED); or a new VerifyNow concept														
+MAPPED	b-vnp2y12				4197648		80329005	Platelet function test	SNOMED	FALSE										
 NOT-MAPPED	b-vnpru	pru	pru		0															
 NOT-MAPPED	b-vp-d				0															
 NOT-MAPPED	b-vpenbat	%	%		0															
@@ -16685,18 +16685,18 @@ MAPPED	p.-trombai	s	s		3036489		3243-3	Thrombin time	LOINC	FALSE	Thrombin time	T
 MAPPED	p.-trombai				3036489		3243-3	Thrombin time	LOINC	FALSE	Thrombin time	Time (e.g. seconds)				s	lab2clean			
 NOT-MAPPED	p.-trombiiniaika	s	s		0															
 NOT-MAPPED	p.-trombiiniaika(vuotot-paketti)	s	s		0															
-NOT-MAPPED	p2y12-inhibitioprosenttiverif	%	%		0															
-NOT-MAPPED	p2y12-inhibitioprosenttiverifynow-laitteella	%	%		0															
-NOT-MAPPED	p2y12-reseptoriestonseuranta	%	%		0															
-NOT-MAPPED	p2y12-reseptoriestonseuranta				0															
-NOT-MAPPED	p2y12-reseptoriestonseuranta(vasp)	%	%		0															
-NOT-MAPPED	p2y12-reseptoriestonseuranta(vasp)				0															
-NOT-MAPPED	p2y12-reseptoriestonseuranta(vasp),veri	%	%		0															
-NOT-MAPPED	p2y12-reseptoriestonseuranta(vasp),veri				0															
-NOT-MAPPED	p2y12-reseptoriestonseuranta,				0															
-NOT-MAPPED	p2y12-reseptoriestonseuranta,verifynow-laitteella,veri				0															
-NOT-MAPPED	p2y12-vastetulosverifynow-lai	pru	pru		0															
-NOT-MAPPED	p2y12-vastetulosverifynow-laitteella	pru	pru		0															
+UNDECIDED	p2y12-inhibitioprosenttiverif	%	%		0	No target concept: VerifyNow P2Y12 % inhibition (P2Y12-inhibitioprosentti VerifyNow-laitteella); the target has no VerifyNow % inhibition concept (3042234 Platelet aggregation ADP induced is Multiplate U, another instrument and scale). Options: 4040636 Platelet aggregation with ADP test (SNOMED, no unit, values lost); 4197648 Platelet function test (SNOMED); or a new VerifyNow concept, as b-trveadp[pru] (UNDECIDED)														
+UNDECIDED	p2y12-inhibitioprosenttiverifynow-laitteella	%	%		0	No target concept: VerifyNow P2Y12 % inhibition (P2Y12-inhibitioprosentti VerifyNow-laitteella); the target has no VerifyNow % inhibition concept (3042234 Platelet aggregation ADP induced is Multiplate U, another instrument and scale). Options: 4040636 Platelet aggregation with ADP test (SNOMED, no unit, values lost); 4197648 Platelet function test (SNOMED); or a new VerifyNow concept, as b-trveadp[pru] (UNDECIDED)														
+UNDECIDED	p2y12-reseptoriestonseuranta	%	%		0	No target concept: VASP phosphorylation platelet reactivity index (PRI, P2Y12-reseptoriestolääkityksen seuranta, VASP) in % (b-vasp[%] deciles 16-75); the target has no VASP PRI or P2Y12 inhibition concept (LOINC and Hecate searched: only a VASP gene variant). Options: 4197648 Platelet function test (SNOMED, no unit, values lost, as the order codes); 4040636 Platelet aggregation with ADP test (SNOMED, another method); or a new VASP PRI concept in the target														
+UNDECIDED	p2y12-reseptoriestonseuranta				0	P2Y12 inhibitor monitoring result with no unit (part of the records carry a value, no deciles released), VASP PRI % or VerifyNow PRU by its siblings; no unit to read the values and the target has no VASP PRI or VerifyNow concept. Options: unitFix '' -> % and then as b-vasp[%] (UNDECIDED); 4197648 Platelet function test (SNOMED, values lost, as the order codes with no values); or a new concept														
+UNDECIDED	p2y12-reseptoriestonseuranta(vasp)	%	%		0	No target concept: VASP phosphorylation platelet reactivity index (PRI, P2Y12-reseptoriestolääkityksen seuranta, VASP) in % (b-vasp[%] deciles 16-75); the target has no VASP PRI or P2Y12 inhibition concept (LOINC and Hecate searched: only a VASP gene variant). Options: 4197648 Platelet function test (SNOMED, no unit, values lost, as the order codes); 4040636 Platelet aggregation with ADP test (SNOMED, another method); or a new VASP PRI concept in the target														
+MAPPED	p2y12-reseptoriestonseuranta(vasp)				4197648		80329005	Platelet function test	SNOMED	FALSE										
+UNDECIDED	p2y12-reseptoriestonseuranta(vasp),veri	%	%		0	No target concept: VASP phosphorylation platelet reactivity index (PRI, P2Y12-reseptoriestolääkityksen seuranta, VASP) in % (b-vasp[%] deciles 16-75); the target has no VASP PRI or P2Y12 inhibition concept (LOINC and Hecate searched: only a VASP gene variant). Options: 4197648 Platelet function test (SNOMED, no unit, values lost, as the order codes); 4040636 Platelet aggregation with ADP test (SNOMED, another method); or a new VASP PRI concept in the target														
+UNDECIDED	p2y12-reseptoriestonseuranta(vasp),veri				0	P2Y12 inhibitor monitoring result with no unit (part of the records carry a value, no deciles released), VASP PRI % or VerifyNow PRU by its siblings; no unit to read the values and the target has no VASP PRI or VerifyNow concept. Options: unitFix '' -> % and then as b-vasp[%] (UNDECIDED); 4197648 Platelet function test (SNOMED, values lost, as the order codes with no values); or a new concept														
+MAPPED	p2y12-reseptoriestonseuranta,				4197648		80329005	Platelet function test	SNOMED	FALSE										
+MAPPED	p2y12-reseptoriestonseuranta,verifynow-laitteella,veri				4197648		80329005	Platelet function test	SNOMED	FALSE										
+UNDECIDED	p2y12-vastetulosverifynow-lai	pru	pru		0	VerifyNow P2Y12 reaction units (PRU), as b-trveadp[pru] (UNDECIDED, deciles 20-216; b-trombosyytit,adp-vasteverifynow-laitteella[pru] 29-205); the target has no VerifyNow PRU concept. Options: 3042234 Platelet aggregation ADP induced [Units/volume] with a rule pru -> 10*3.[arb'U]/L x1 (mixes PRU with Multiplate U); 4040636 Platelet aggregation with ADP test (SNOMED, no target unit, needs a harmonisedUnitOverwrite); or a new VerifyNow concept														
+UNDECIDED	p2y12-vastetulosverifynow-laitteella	pru	pru		0	VerifyNow P2Y12 reaction units (PRU), as b-trveadp[pru] (UNDECIDED, deciles 20-216; b-trombosyytit,adp-vasteverifynow-laitteella[pru] 29-205); the target has no VerifyNow PRU concept. Options: 3042234 Platelet aggregation ADP induced [Units/volume] with a rule pru -> 10*3.[arb'U]/L x1 (mixes PRU with Multiplate U); 4040636 Platelet aggregation with ADP test (SNOMED, no target unit, needs a harmonisedUnitOverwrite); or a new VerifyNow concept														
 MAPPED	pa-amyl	u/l	u/l		3012133		1795-4	Amylase [Enzymatic activity/volume] in Body fluid	LOINC	FALSE	Amylase	Catalytic Concentration				U/L	lab2clean	U/L	1	
 MAPPED	pa-amyl				3012133		1795-4	Amylase [Enzymatic activity/volume] in Body fluid	LOINC	FALSE	Amylase	Catalytic Concentration				U/L	lab2clean			
 NOT-MAPPED	pa-ca19-9				0															
@@ -26888,7 +26888,7 @@ MAPPED	trombosyytit	e9/l	e9/l		3007461		26515-7	Platelets [#/volume] in Blood	LO
 MAPPED	trombosyytit				3007461		26515-7	Platelets [#/volume] in Blood	LOINC	FALSE	Platelets	Number Concentration	40654106	LG32892-8	Platelets|Number Concentration (count/vol)|Moment in time|Blood	10*9/L	lab2clean			
 NOT-MAPPED	trombosyytit(b-tromb)	e9/l	e9/l		0															
 NOT-MAPPED	trombosyytit,funktiotutkimus,				0															
-NOT-MAPPED	trombosyytit,funktiotutkimus,pfa				0															
+MAPPED	trombosyytit,funktiotutkimus,pfa				43055222		72257-9	Platelet function.collagen + Adenosine diphosphate induced and EPINEPHrine induced panel - Blood	LOINC	TRUE	Platelet function.collagen + Adenosine diphosphate induced and EPINEPHrine induced panel	-					panel			
 NOT-MAPPED	trombosyytit,pvkosatutkimus	e9/l	e9/l		0															
 NOT-MAPPED	trombosyytit,sitraattinäyte	e9/l	e9/l		0															
 NOT-MAPPED	trombosyytit,sitraattiverestä	e9/l	e9/l		0															

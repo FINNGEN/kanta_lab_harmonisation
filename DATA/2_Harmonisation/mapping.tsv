@@ -13257,7 +13257,7 @@ u-metfect		3034147			72	medium	Methylphenidate bcs metfe in u-metfect ; [Presenc
 -infrsvnho		3044254			66	high	Respiratory syncytial virus RNA bcs rsv and nho in -infrsvnho ; [Presence] bcs nho (-NhO qualitative) and test_outcome N[7];A[47] ; in Specimen bcs leading - prefix ; by NAA with probe detection bcs nho (-NhO nucleic acid)	
 -mrsajvi		3019902			167	high	Methicillin resistant Staphylococcus aureus bcs TEST_NAME (-mrsajvi) and LongName (metisilliiniresistentti) ; [Presence] bcs qualitative culture with no numeric values ; in Specimen bcs leading hyphen prefix indicates unspecified specimen ; by Organism specific culture bcs jvi and jatkoviljely in LongName	
 b-konediffi,5-osanen,osavastauseos	%	3010457			222	high	Eosinophils/Leukocytes bcs osavastauseos in TEST_NAME and AF[1,6] ; percentage fraction bcs UNIT % ; in Blood bcs b- prefix ; by Automated count bcs konediffi in TEST_NAME	
-b-vasp	%	0			74		b-vasp denotes the platelet reactivity index by VASP phosphorylation in % (value_deciles 16 to 75); no candidate represents VASP platelet reactivity index (candidates only include a VASP gene variant and unrelated platelet aggregation or PDW concepts)	
+b-vasp	%	0	UNDECIDED	No target concept: VASP phosphorylation platelet reactivity index (PRI, P2Y12-reseptoriestolääkityksen seuranta, VASP) in % (b-vasp[%] deciles 16-75); the target has no VASP PRI or P2Y12 inhibition concept (LOINC and Hecate searched: only a VASP gene variant). Options: 4197648 Platelet function test (SNOMED, no unit, values lost, as the order codes); 4040636 Platelet aggregation with ADP test (SNOMED, another method); or a new VASP PRI concept in the target	74		b-vasp denotes the platelet reactivity index by VASP phosphorylation in % (value_deciles 16 to 75); no candidate represents VASP platelet reactivity index (candidates only include a VASP gene variant and unrelated platelet aggregation or PDW concepts)	
 ex-bakteeri,viljely(ysköksestä,sisältäävärjäyksen)		3023419			182		The code ex-bakteeri,viljely(ysköksestä,sisältäävärjäyksen) explicitly bundles sputum bacterial culture and stain (sisältää värjäyksen) with empty test_outcome and pos_neg_p, and the candidate list lacks a sputum bacteria culture and Gram stain panel concept	
 fp-zn	umol/l	3020717			111	medium	Zinc bcs zn / fP-Sinkki ; [Moles/volume] bcs UNIT umol/l and deciles 8.7-15.9 ; in Serum or Plasma bcs fp- prefix (Fasting plasma) and no --fasting Zinc candidate exists so plain concept is taken	doubt: fp- specifies a fasting sample, whereas no --fasting Zinc concept is present in the candidate table
 glomerulussuodosnopeus,arvioitu,ckd-epi-kaava	ml/min/173m2	40764999			199	high	Glomerular filtration rate bcs glomerulussuodosnopeus,arvioitu ; [Volume Rate/Area] and /1.73 sq M bcs UNIT ml/min/173m2 and values [49..106] ; in Serum, Plasma or Blood bcs no specimen stated in code ; by Creatinine-based formula (CKD-EPI) bcs ckd-epi-kaava in TEST_NAME	
@@ -15760,7 +15760,7 @@ b-abo-spr		3002529
 b-anionivaje		0						
 b-jcv		0						
 b-lymfosyytit,erittely		0						
-b-trombosyytit,adp-vasteverifynow-laitteella	pru	0						
+b-trombosyytit,adp-vasteverifynow-laitteella	pru	0	UNDECIDED	VerifyNow P2Y12 reaction units (PRU), as b-trveadp[pru] (UNDECIDED, deciles 20-216; b-trombosyytit,adp-vasteverifynow-laitteella[pru] 29-205); the target has no VerifyNow PRU concept. Options: 3042234 Platelet aggregation ADP induced [Units/volume] with a rule pru -> 10*3.[arb'U]/L x1 (mixes PRU with Multiplate U); 4040636 Platelet aggregation with ADP test (SNOMED, no target unit, needs a harmonisedUnitOverwrite); or a new VerifyNow concept				
 bzo		0						
 covidpikatesti		0						
 ekg-o		0						
@@ -15820,7 +15820,7 @@ p-sinkki	umol/l	0
 p-tromboplastiiniaikainr-tulos,vieritutkimus		0						
 p-urea-jd		0						
 p-vzvnho		0						
-p2y12-reseptoriestonseuranta		0						
+p2y12-reseptoriestonseuranta		0	UNDECIDED	P2Y12 inhibitor monitoring result with no unit (part of the records carry a value, no deciles released), VASP PRI % or VerifyNow PRU by its siblings; no unit to read the values and the target has no VASP PRI or VerifyNow concept. Options: unitFix '' -> % and then as b-vasp[%] (UNDECIDED); 4197648 Platelet function test (SNOMED, values lost, as the order codes with no values); or a new concept				
 s-acrkile	u/ml	0						
 s-chikabg		0						
 s-gamma-fraktio		0						
@@ -16095,7 +16095,7 @@ tromboplastiiniaika,plasma		0
 verikaasuanalyysi,lämpötilakorjattu,valtimoverestä		0						
 b-fish		0						
 b-gevi		0						
-b-pfa		0						
+b-pfa		43055222						
 b-tem-he		0						
 bl-igg	mg/l	0						
 cb-hemoglobiini,pikatesti	g/l	0						
@@ -16650,7 +16650,7 @@ b-biopankki,verestä		0
 b-ghba1c-liuska		0						
 b-huumlct		0						
 b-pseudotrombosytopenianselvittely	e9/l	0						
-b-vasp		0						
+b-vasp		0	UNDECIDED	P2Y12 inhibitor monitoring result with no unit (part of the records carry a value, no deciles released), VASP PRI % or VerifyNow PRU by its siblings; no unit to read the values and the target has no VASP PRI or VerifyNow concept. Options: unitFix '' -> % and then as b-vasp[%] (UNDECIDED); 4197648 Platelet function test (SNOMED, values lost, as the order codes with no values); or a new concept				
 bakteeri,viljely,aivo-selkäydinnesteestä		0						
 bakteeri,värjäys,aivo-selkäydinnesteestä		0						
 bakteeriviljelyjanukleiinihappo(kval),uloste		0						
@@ -17094,7 +17094,7 @@ b-hladrbd	form	0
 b-immunofenotyypitys,t-auttajasolut		0						
 b-mpaspi	u	0						
 b-mutaatiotutkimus,veri		0						
-b-p2y12	%	0						
+b-p2y12	%	0	UNDECIDED	No target concept: P2Y12 inhibitor monitoring in % (deciles 11-73, as VASP PRI b-vasp[%] 16-75), either VASP platelet reactivity index or VerifyNow % inhibition (b-p2y12 also has [pru], VerifyNow); the target has no VASP PRI nor VerifyNow % inhibition concept. Options: 4197648 Platelet function test (SNOMED, no unit, values lost); 4040636 Platelet aggregation with ADP test (SNOMED); or a new concept once the method is known				
 crp-vier		0						
 f-rotavirusnukleiinihappo		0						
 fs-nightingale		0	UNDECIDED	Suggest IGNORE (Bundled test package): order of the Nightingale NMR blood test on fasting serum, whose results come under their own codes (as s-nightingale-mittaus[]); no value of its own				
@@ -17497,7 +17497,7 @@ yersiniaenterocolitica		0
 21599		0						
 afos-is,maksaperäinen2	u/l	0						
 antifactorix-aktiivisuus(hepariininestovaikutus->fxa),plasmasta	iu/ml	0						
-b-p2y12-reseptoriestonseuranta	%	0						
+b-p2y12-reseptoriestonseuranta	%	0	UNDECIDED	No target concept: VASP phosphorylation platelet reactivity index (PRI, P2Y12-reseptoriestolääkityksen seuranta, VASP) in % (b-vasp[%] deciles 16-75); the target has no VASP PRI or P2Y12 inhibition concept (LOINC and Hecate searched: only a VASP gene variant). Options: 4197648 Platelet function test (SNOMED, no unit, values lost, as the order codes); 4040636 Platelet aggregation with ADP test (SNOMED, another method); or a new VASP PRI concept in the target				
 b-pvk+tp		0						
 du-oksal		0						
 e-erytrosyytit,kokojakaumaprosentti		0						
@@ -19820,7 +19820,7 @@ syntymäpaino?(g)	g	0
 transferriinireseptori,liukoinen(4720p-tfr)	mg/l	0						
 trichophytoninterdigitale,nukleiinihappo(kval),osatutk.6371		0						
 trichophytonmentagrophytes,nukleiinihappo(kval),osatutk.6371		0						
-trombosyytit,funktiotutkimus,pfa		0						
+trombosyytit,funktiotutkimus,pfa		43055222						
 ts-dnafc	form	0						
 ts-kudosnäytteenhist.tutk.1-3näytettä		0						
 u-albu	%	0						
@@ -20036,7 +20036,7 @@ b-lqty-d		0
 b-lymfosyytticd4-alaluokka		0						
 b-retikulosyytit		0						
 b-täydellinenverenkuva(hb,mcv/hkr,erytrosyytit,leukosyytit,trombosyytit,leukosyyttieneritte	form	0						
-b-vnp2y12	u	0						
+b-vnp2y12	u	0	UNDECIDED	VerifyNow P2Y12 result (b-vnp2y12, VN = VerifyNow) in 'u' (33 records, no deciles released), most likely P2Y12 reaction units (PRU) as b-trveadp[pru] (UNDECIDED); the target has no VerifyNow PRU concept. Options: unitFix u -> pru and then as b-trveadp[pru]; 3042234 Platelet aggregation ADP induced [Units/volume] (Multiplate U, another scale); 4040636 Platelet aggregation with ADP test (SNOMED); or a new VerifyNow concept				
 beeta-2-glykoproteiini,iggvasta-aineet,plasmasta	u/ml	0						
 bm-dnamut	form	0						
 bm-molekyylibiologia,solueristys(tykslab)		0						
@@ -20076,7 +20076,7 @@ p-fiddosoitus		0
 p-glukgr3	mmol/l	0						
 p-kreatiini,vieritutkimus	umol/l	0						
 p-lihep5		0						
-p2y12-reseptoriestonseuranta,		0						
+p2y12-reseptoriestonseuranta,		4197648						
 parainfluenssa1-virus,nukleiinihappo(kval)		0						
 parainfluenssa2-virus,nukleiinihappo(kval)		0						
 parechovirus,nukleiinihappo(		0						
@@ -20607,7 +20607,7 @@ p-trkoll	%	0
 p-trlta		0						
 p-trristo	%	0						
 p-trtrap	%	0						
-p2y12-reseptoriestonseuranta(vasp),veri		0						
+p2y12-reseptoriestonseuranta(vasp),veri		0	UNDECIDED	P2Y12 inhibitor monitoring result with no unit (part of the records carry a value, no deciles released), VASP PRI % or VerifyNow PRU by its siblings; no unit to read the values and the target has no VASP PRI or VerifyNow concept. Options: unitFix '' -> % and then as b-vasp[%] (UNDECIDED); 4197648 Platelet function test (SNOMED, values lost, as the order codes with no values); or a new concept				
 pf-leukosyytit,liuskatumaiset		0						
 pika-strep-o		0						
 pikanielustrep-a		0						
@@ -20792,8 +20792,8 @@ p-propanoli		0
 p-propyleeniglykoli		0						
 p-tc2	nmol/l	0						
 p-trombai.	s	0						
-p2y12-inhibitioprosenttiverif	%	0						
-p2y12-vastetulosverifynow-lai	pru	0						
+p2y12-inhibitioprosenttiverif	%	0	UNDECIDED	No target concept: VerifyNow P2Y12 % inhibition (P2Y12-inhibitioprosentti VerifyNow-laitteella); the target has no VerifyNow % inhibition concept (3042234 Platelet aggregation ADP induced is Multiplate U, another instrument and scale). Options: 4040636 Platelet aggregation with ADP test (SNOMED, no unit, values lost); 4197648 Platelet function test (SNOMED); or a new VerifyNow concept, as b-trveadp[pru] (UNDECIDED)				
+p2y12-vastetulosverifynow-lai	pru	0	UNDECIDED	VerifyNow P2Y12 reaction units (PRU), as b-trveadp[pru] (UNDECIDED, deciles 20-216; b-trombosyytit,adp-vasteverifynow-laitteella[pru] 29-205); the target has no VerifyNow PRU concept. Options: 3042234 Platelet aggregation ADP induced [Units/volume] with a rule pru -> 10*3.[arb'U]/L x1 (mixes PRU with Multiplate U); 4040636 Platelet aggregation with ADP test (SNOMED, no target unit, needs a harmonisedUnitOverwrite); or a new VerifyNow concept				
 pakettifs-kreatiniini	umol/l	0						
 pf-leukosyytit,yksitumaiset		0						
 pf-varap		0						
@@ -20916,7 +20916,7 @@ b-leukosyytiterittelylaskenta,vieritutkimus,osavastausb-monosvt		0
 b-leukosyytiterittelylaskenta,vieritutkimus,osavastausb-neut-vt		0						
 b-lymfosyytitosuus	%	0						
 b-monosyytitosuus	%	0						
-b-p2y12	pru	0						
+b-p2y12	pru	0	UNDECIDED	VerifyNow P2Y12 reaction units (PRU), as b-trveadp[pru] (UNDECIDED, deciles 20-216; b-trombosyytit,adp-vasteverifynow-laitteella[pru] 29-205); the target has no VerifyNow PRU concept. Options: 3042234 Platelet aggregation ADP induced [Units/volume] with a rule pru -> 10*3.[arb'U]/L x1 (mixes PRU with Multiplate U); 4040636 Platelet aggregation with ADP test (SNOMED, no target unit, needs a harmonisedUnitOverwrite); or a new VerifyNow concept				
 b-pvk+tkd,baso		0						
 b-xkoe1-4		0						
 bakteerit,virtsasta		0						
@@ -21165,7 +21165,7 @@ p-gluk-om		0
 p-hyytymistekijäxi		0						
 p-porfyriinit(kval)		0						
 p-ureaed		0						
-p2y12-reseptoriestonseuranta(vasp),veri	%	0						
+p2y12-reseptoriestonseuranta(vasp),veri	%	0	UNDECIDED	No target concept: VASP phosphorylation platelet reactivity index (PRI, P2Y12-reseptoriestolääkityksen seuranta, VASP) in % (b-vasp[%] deciles 16-75); the target has no VASP PRI or P2Y12 inhibition concept (LOINC and Hecate searched: only a VASP gene variant). Options: 4197648 Platelet function test (SNOMED, no unit, values lost, as the order codes); 4040636 Platelet aggregation with ADP test (SNOMED, another method); or a new VASP PRI concept in the target				
 paraneoplastistenneurologistensyndroomienimmunologisettutkimukset,aivoselkäydinnesteestä		0						
 parapähkinä(f18),ige-vasta-aineet		0						
 pf-nse	ug/l	0						
@@ -21316,7 +21316,7 @@ b-na(pika)	mmol/l	0
 b-neut,tk		0						
 b-ohbuhoi		0						
 b-ohbutp	mmol/l	0						
-b-p2y12		0						
+b-p2y12		0	UNDECIDED	P2Y12 inhibitor monitoring result with no unit (part of the records carry a value, no deciles released), VASP PRI % or VerifyNow PRU by its siblings; no unit to read the values and the target has no VASP PRI or VerifyNow concept. Options: unitFix '' -> % and then as b-vasp[%] (UNDECIDED); 4197648 Platelet function test (SNOMED, values lost, as the order codes with no values); or a new concept				
 b-plasmodium,nukleiinihappo(kval)		0						
 b-potilaanhla1tutkimuspaketti,kantasolujensiirto		0						
 b-pseutro		0						
@@ -21730,7 +21730,7 @@ b-myrkkytutkimus(veri)		0
 b-peruverenkuva,trombosyytitjaeosinofiinit		0						
 b-sca6-d		0						
 b-tnt-o-vieri		0						
-b-vnp2y12		0						
+b-vnp2y12		4197648						
 b-yksittäisentunnetunmutaationsekvensointitutkimus		0						
 bm-igshm		0						
 candidaalbicans,nukleiinihappo(kval)		0						
@@ -22675,7 +22675,7 @@ b-incl-d		0
 b-jak2-geeninmutaatioanalyydi,dna-tutkimus		0						
 b-leudiff	e9/l	0						
 b-pvk+t	tehty	0						
-b-trveadp		0						
+b-trveadp		4197648						
 b-vrabtup		0						
 basofiilitosuus		0						
 bdi-kysely		0						
@@ -22789,7 +22789,7 @@ p-tromboblastiiniaika(vuotot-paketti)	%	0
 p-tt	form	0						
 p-tyreotropiini,plasmastaerimenetelmällä		0						
 p.-trombiiniaika(vuotot-paketti)	s	0						
-p2y12-reseptoriestonseuranta,verifynow-laitteella,veri		0						
+p2y12-reseptoriestonseuranta,verifynow-laitteella,veri		4197648						
 pakettis-ferritiini	ug/l	0						
 partikkelienperuslaskenta,koneellinen,virtsasta		0						
 pcna-vasta-aineet		0						
@@ -23421,8 +23421,8 @@ p-mitotan		0
 p-sukupuolihormonejasitovaglobuliini		0						
 p-sytomegalovirus,dna-osoitus,kvantitatiivinen		0						
 p-trombiiniaika		0						
-p2y12-inhibitioprosenttiverifynow-laitteella	%	0						
-p2y12-vastetulosverifynow-laitteella	pru	0						
+p2y12-inhibitioprosenttiverifynow-laitteella	%	0	UNDECIDED	No target concept: VerifyNow P2Y12 % inhibition (P2Y12-inhibitioprosentti VerifyNow-laitteella); the target has no VerifyNow % inhibition concept (3042234 Platelet aggregation ADP induced is Multiplate U, another instrument and scale). Options: 4040636 Platelet aggregation with ADP test (SNOMED, no unit, values lost); 4197648 Platelet function test (SNOMED); or a new VerifyNow concept, as b-trveadp[pru] (UNDECIDED)				
+p2y12-vastetulosverifynow-laitteella	pru	0	UNDECIDED	VerifyNow P2Y12 reaction units (PRU), as b-trveadp[pru] (UNDECIDED, deciles 20-216; b-trombosyytit,adp-vasteverifynow-laitteella[pru] 29-205); the target has no VerifyNow PRU concept. Options: 3042234 Platelet aggregation ADP induced [Units/volume] with a rule pru -> 10*3.[arb'U]/L x1 (mixes PRU with Multiplate U); 4040636 Platelet aggregation with ADP test (SNOMED, no target unit, needs a harmonisedUnitOverwrite); or a new VerifyNow concept				
 pakettis-ca-albk	mmol/l	0						
 parainfluenssa2virus,nukleiinihaponosoittaminen(kval)		0						
 parainfluenssa3virus,nukleiinihaponosoittaminen(kval)		0						
@@ -23965,11 +23965,11 @@ b-lius	%	0
 b-lyppds		0						
 b-neutrofiilitsuhde	%	0						
 b-ngsgmt3		0						
-b-p2y12-reseptoriestonseuranta		0						
+b-p2y12-reseptoriestonseuranta		4197648						
 b-perusverenkuva,leukos.erittelylaskenta		0						
 b-perusverenkuva,minidiffi,trombosyytit		0						
 b-tacrolimus		0						
-b-trombosyyttientoimintatutkimuspfa-laitteella		0						
+b-trombosyyttientoimintatutkimuspfa-laitteella		43055222						
 bl-bronkoalveol.huuhtelunäyte,solututkimus		0						
 bl-talt.kn		0						
 bordellaparapertussis,nukleiinihappo(kval)		0						
@@ -24447,7 +24447,7 @@ p-prostataspesifinenantigeeni,plasmasta(kela65)	ug/l	0
 p-sytomegalovirus,nukleiinihaponosoittaminen,kv	iu/ml	0						
 p-trijodityroniini,vapaa(pi)	pmol/l	0						
 p.-trombiiniaika	s	0						
-p2y12-reseptoriestonseuranta	%	0						
+p2y12-reseptoriestonseuranta	%	0	UNDECIDED	No target concept: VASP phosphorylation platelet reactivity index (PRI, P2Y12-reseptoriestolääkityksen seuranta, VASP) in % (b-vasp[%] deciles 16-75); the target has no VASP PRI or P2Y12 inhibition concept (LOINC and Hecate searched: only a VASP gene variant). Options: 4197648 Platelet function test (SNOMED, no unit, values lost, as the order codes); 4040636 Platelet aggregation with ADP test (SNOMED, another method); or a new VASP PRI concept in the target				
 patol.lier		0						
 pax5		0						
 penicilliu		0						
@@ -25316,7 +25316,7 @@ p-lupusantikoagulantti,dptt	ratio	0
 p-natriureettinenpeptidi,b-tyypinterminaalinenpropeptidi		0						
 p-troponiini-t	ng/l	0						
 p-vwf-fl	%	0						
-p2y12-reseptoriestonseuranta(vasp)	%	0						
+p2y12-reseptoriestonseuranta(vasp)	%	0	UNDECIDED	No target concept: VASP phosphorylation platelet reactivity index (PRI, P2Y12-reseptoriestolääkityksen seuranta, VASP) in % (b-vasp[%] deciles 16-75); the target has no VASP PRI or P2Y12 inhibition concept (LOINC and Hecate searched: only a VASP gene variant). Options: 4197648 Platelet function test (SNOMED, no unit, values lost, as the order codes); 4040636 Platelet aggregation with ADP test (SNOMED, another method); or a new VASP PRI concept in the target				
 parapähkin		0						
 patologiankonsultaatiopyyntö,		0						
 patologianlisävastaus2		0						
@@ -26678,7 +26678,7 @@ b-t-cd4,t-auttajasolut		0
 b-tnt(sensitiivi)		0						
 b-tp53-geenindna-tutkimus		0						
 b-tp53-geenindna-tutkimusverestä		0						
-b-trombosyytit,funktiotutkimuspfa-laitteella		0						
+b-trombosyytit,funktiotutkimuspfa-laitteella		43055222						
 b-ttnfi-d		0						
 b-yksittäisengeeninsekvensointitutkimusverestä		0						
 bakteeri,viljely3(bac.cer.,cl.perfr.,st.aur.,yersinia)		0						
@@ -29471,7 +29471,6 @@ b-mxd		0
 b-neutrofiilit,hoitoyksikkö	e9/l	0						
 b-ngsshs1		0						
 b-nipt		0						
-b-p2y12-reseptoriestonseuranta	form	0						
 b-perusverenkuva,leukosyyttienerittelylaskentakoneella,solujakauma,trombosyytit-pa		0						
 b-polgvm		0						
 b-pvk	form	0						
@@ -29484,9 +29483,8 @@ b-sepne-d		0
 b-t2dne-d		0						
 b-tnt-o-vi		0						
 b-toxonho		0						
-b-trombosyytit,adp-reseptoriestäjävasteverifynow-laitteella	pru	0						
-b-tromto	form	0						
-b-trveasa		0						
+b-trombosyytit,adp-reseptoriestäjävasteverifynow-laitteella	pru	0	UNDECIDED	VerifyNow P2Y12 reaction units (PRU), as b-trveadp[pru] (UNDECIDED, deciles 20-216; b-trombosyytit,adp-vasteverifynow-laitteella[pru] 29-205); the target has no VerifyNow PRU concept. Options: 3042234 Platelet aggregation ADP induced [Units/volume] with a rule pru -> 10*3.[arb'U]/L x1 (mixes PRU with Multiplate U); 4040636 Platelet aggregation with ADP test (SNOMED, no target unit, needs a harmonisedUnitOverwrite); or a new VerifyNow concept				
+b-trveasa		4197648						
 b-tukostaipumuksenselvittely,osa		0						
 b-vp-d		0						
 b12-vitamiini,transkobalamiiniii:eensit.,seerumista	pmol/l	0						
@@ -29716,7 +29714,7 @@ p-troponiinii(kval),plasmasta	ng/l	0
 p-troponiinit,kvantitatiivinen(ko)		0						
 p-vip		0						
 p-wwf-akt		0						
-p2y12-reseptoriestonseuranta(vasp)		0						
+p2y12-reseptoriestonseuranta(vasp)		4197648						
 parainfluenssa,tyypit1-3,va:t(cf)/virus,laaja	titre	0						
 patlislau		0						
 pd-ly		0						
