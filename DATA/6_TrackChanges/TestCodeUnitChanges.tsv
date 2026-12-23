@@ -307,6 +307,25 @@ aikuistyypindiabetes,vuosikontrolli		212bfa6	Fix errors one by one	Type 2 diabet
 alfalinoleenihappo	%	1d464e1	Map NOT-MAPPED by records	Alpha-linolenic acid % of total fatty acids; the target has only a Moles/volume concept, no fraction concept	high	2
 alkoholimaksasairausriski		bcf6a10	Map NOT-MAPPED by records	Alcoholic liver disease risk group; the target has no such risk concept; left undecided, Suggest IGNORE as an option	high	1
 alkoholimaksasairausriski,vertailu		bcf6a10	Map NOT-MAPPED by records	Risk compared with people of the same age and sex; a relative risk group with no value and no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
+am-aminoh	ug/l	59d0cef	Fix errors one by one	Amniotic amino acids with unit ug/l and no values; the panel takes no unit and the total is molar, so it cannot be decided	medium	2
+am-dnamut		59d0cef	Fix errors one by one	DNA mutation study of amniotic fluid; mapped to Gene mutation analysis as b-, bm- and ts-dnamut	medium	2
+am-dnamut	form	59d0cef	Fix errors one by one	Unit 'form' is a report, not a unit; fixed to no unit as b-dnamut[form] and mapped with am-dnamut[]	medium	2
+am-epo		59d0cef	Fix errors one by one	Same amniotic fluid EPO test without unit; the target has no amniotic fluid EPO concept	high	2
+am-epo	iu/l	59d0cef	Fix errors one by one	Same amniotic fluid EPO test; the target has no amniotic fluid EPO concept	high	2
+am-epo	u/l	59d0cef	Fix errors one by one	Erythropoietin in amniotic fluid; the target has no amniotic fluid EPO concept, and the serum/plasma concept 3024172 is the wrong specimen	high	2
+am-gluk	mmol/l	59d0cef	Fix errors one by one	Amniotic fluid glucose; the only target concept is mass, so mapped with a new rule mmol/l -> mg/L x 180.16	medium	2
+am-kelk-d		59d0cef	Fix errors one by one	Unidentified amniotic fluid code with no value or outcome; no Finnish source names it	medium	2
+am-kromos	form	59d0cef	Fix errors one by one	Unit 'form' is a report; fixed to no unit and mapped with am-kromos[]	high	2
+am-l/s-suh		59d0cef	Fix errors one by one	Lecithin/sphingomyelin ratio (L/S-suhde) of amniotic fluid; mapped to the L/S ratio concept	high	2
+am-lamel		59d0cef	Fix errors one by one	Lamellar body count without unit; mapped as am-lamel[e9/l]	high	2
+am-lamellaarikappaleet	e9/l	59d0cef	Fix errors one by one	Long name of am-lamel (lamellar bodies, e9/l); mapped as am-lamel[e9/l]	high	2
+am-mut-d		59d0cef	Fix errors one by one	Gene mutation test of amniotic fluid; b-mut-d's 3035792 is Blood or Tissue only, so mapped to the system-free Gene mutation analysis	medium	2
+am-mutaatiotutkimus,lapsivesi		59d0cef	Fix errors one by one	Long name of am-dnamut (mutation study, amniotic fluid); mapped to Gene mutation analysis	medium	2
+am-pgly		59d0cef	Fix errors one by one	Phosphatidylglycerol of amniotic fluid, no unit or value; mapped to the presence concept	medium	2
+am-soluviljelylapsivedestä		59d0cef	Fix errors one by one	Amniotic fluid cell culture, a preparation step for karyotyping, not a result; suggest IGNORE (Sample collection/processing code)	high	2
+am-tag-d		59d0cef	Fix errors one by one	Unidentified amniotic fluid code with no value or outcome; no Finnish source names it	medium	2
+am-tag-ty		59d0cef	Fix errors one by one	Unidentified amniotic fluid code with no value or outcome; no Finnish source names it	medium	2
+am-trinho	form	59d0cef	Fix errors one by one	Unit 'form' is a report; fixed to no unit and mapped with am-trinho[]	high	2
 ap-cl		b2a88b4	Manual mapping differences	The batch concept 3031248 Chloride [Moles/volume] in Arterial blood was in ERROR:SpecimenMismatch; took the hand mapping's 3014576 Chloride [Moles/volume] in Serum or Plasma, which has no error	medium	1
 ap-cl	mmol/l	b2a88b4	Manual mapping differences	The batch concept 3031248 Chloride [Moles/volume] in Arterial blood was in ERROR:SpecimenMismatch; took the hand mapping's 3014576 Chloride [Moles/volume] in Serum or Plasma, which has no error	medium	1
 ap-gluk		b2a88b4	Manual mapping differences	The batch concept 3044242 Glucose [Moles/volume] in Arterial blood was in ERROR:SpecimenMismatch; took the hand mapping's 3013826 Glucose [Moles/volume] in Serum or Plasma, which has no error	medium	1
@@ -710,6 +729,9 @@ cu-alb		0755520
 cu-alb	ug/min	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to mg/(24.h)	high	1
 cu-alb-mi		0755520				
 cu-alb-mi	ug/min	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to mg/(24.h)	high	1
+cv-dnamut		59d0cef	Fix errors one by one	DNA mutation study of chorionic villus; mapped to Gene mutation analysis as the other dnamut codes	medium	2
+cv-dnamut	form	59d0cef	Fix errors one by one	Unit 'form' is a report; fixed to no unit and mapped with cv-dnamut[]	medium	2
+cv-kromos	form	59d0cef	Fix errors one by one	Unit 'form' is a report; fixed to no unit and mapped with cv-kromos[]	high	2
 cv-trinho		44e4186	Map NOT-MAPPED by records	Chorionic villus trisomy by nucleic acid (QF-PCR); no CVS molecular concept; mapped to the fetal tissue concept of ts-trinho[] (am-trinho[] is on amniotic fluid)	medium	1
 cvvuosikontrollit		212bfa6	Fix errors one by one	Cardiovascular yearly follow-up package with no value of its own; left UNDECIDED suggesting IGNORE	high	1
 cyp3a5-geeninnukleotidivariaatiot,dna-tutkimus		24e2f6a	Map NOT-MAPPED by records	Long name of -cyp3a5 of the same pharmacogenetic panel; mapped to its concept	high	1
