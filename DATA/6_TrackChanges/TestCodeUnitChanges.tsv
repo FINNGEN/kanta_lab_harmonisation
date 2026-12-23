@@ -1451,6 +1451,9 @@ p-proh		2fee920	Fix errors one by one	PrOH (propanol) of the toxic alcohol panel
 p-prop		36c2eb0	Fix errors one by one	Plasma properdin in % of normal; the target has only a SNOMED properdin mass concentration, wrong property	high	1
 p-prop	%	36c2eb0	Fix errors one by one	Plasma properdin in % of normal; the target has only a SNOMED properdin mass concentration, wrong property	high	1
 p-properdiini	%	36c2eb0	Fix errors one by one	Plasma properdin in % of normal; the target has only a SNOMED properdin mass concentration, wrong property	high	1
+p-prostataspesifinenantigeeni,vapaajakokonais		47a5f7e	Fix errors one by one	No unit given; deciles 0.3-6.4 with reference range AM[,6.5] are total PSA in ug/l as p-psa[ug/l]; unit fixed to ug/l, concept kept, now agrees	high	2
+p-prostataspesifinenantigeeni,vapaajakokonais	ug/l	47a5f7e				
+p-psa,sädehoidettupotilas		47a5f7e	Fix errors one by one	No unit given; PSA follow-up of radiotherapy-treated patients, deciles 0.016-0.47 ug/l; unit fixed to ug/l; the low shift against the Group is the treated population (PSA nadir), warning ignored	high	2
 p-psa-suh	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to %, checked against the deciles	high	1
 p-punasoluvasta-aineet,seulonta(kval)		8739e0d	Map NOT-MAPPED by records	Red cell antibody screen, as p-punasoluvasta-aineet[]	high	2
 p-sit3.1		1a35f53	Map NOT-MAPPED by records	3.1 % citrate plasma tube, not a lab result; Suggest IGNORE (Sample collection/processing code)	high	1
