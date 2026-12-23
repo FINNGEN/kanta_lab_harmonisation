@@ -13351,7 +13351,7 @@ pika-virtsaliuska,u-gluk-o		3009261			48	high	Glucose bcs gluk in TEST_NAME ; [P
 pika-virtsaliuska,u-hb-o		3011397			48	high	Hemoglobin bcs hb in TEST_NAME ; [Presence] bcs -o suffix, no unit, no deciles, POS/NEG 61% ; in Urine bcs u- prefix and virtsa in TEST_NAME ; by Test strip bcs virtsaliuska in TEST_NAME	
 pika-virtsaliuska,u-keto-o		3035350			48	high	Ketones bcs keto in TEST_NAME ; [Presence] bcs -o suffix and value_missing_p 91.12 and POS/NEG 59% ; in Urine bcs u- prefix and virtsa in TEST_NAME ; by Test strip bcs virtsaliuska in TEST_NAME	
 pika-virtsaliuska,u-suhti-o		3000330			48	high	Specific gravity bcs suhti (suhteellinen tiheys) in TEST_NAME and deciles 1.005-1.025 ; in Urine bcs u- prefix and virtsa in TEST_NAME ; by Test strip bcs virtsaliuska in TEST_NAME	
-s-verialt		0			76		search returned no combined Hepatitis B and C and HIV panel in Serum for s-verialt (blood exposure screening panel); candidates only cover single viruses or Hep A+B+C / prenatal HBV+HCV	
+s-verialt		0	UNDECIDED	Suggest IGNORE (Bundled test package): blood exposure (verialtistus) panel order, HIV/HBV/HCV serology reported under its own component codes; no value, no test_outcome; the batch found no combined HBV+HCV+HIV panel; as s-neulanpisto,altistunut[] and s-pisto2[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel (646145, the batch closest for s-pisto2, is not in the target)	76		search returned no combined Hepatitis B and C and HIV panel in Serum for s-verialt (blood exposure screening panel); candidates only cover single viruses or Hep A+B+C / prenatal HBV+HCV	
 sieni,viljelyjanatiivi		3000494			182		The code sieni,viljelyjanatiivi explicitly bundles fungus culture and direct microscopy/KOH preparation (viljely ja natiivi), and candidates only offer culture or KOH preparation separately without a combined panel	
 tromboplastiiniaika,pikamääritys,plasmasta	inr	3022217			191	high	INR bcs UNIT inr and deciles 1-1.4 ; in Platelet poor plasma bcs plasmasta in TEST_NAME ; by Coagulation assay bcs standard LOINC coagulation method for INR	
 u-huupika		42870589			34	high	Drugs of abuse panel bcs huu in u-huupika ; Urine bcs u- prefix ; by Screen method bcs pika (rapid screening test) without inventing a 5-drug count	
@@ -15280,7 +15280,7 @@ u-baktalv,amox+kla		0
 u-baktalv,nitrofur		0						
 u-cot	ug/l	0						
 u-kemsbil		0						
-verialtistus,tutkimuksetverenlähteestä		0						
+verialtistus,tutkimuksetverenlähteestä		0	UNDECIDED	Suggest IGNORE (Bundled test package): blood exposure panel, tests of the blood source person (tutkimukset verenlähteestä), HIV/HBV/HCV serology; no value, no reference range; as neulanpistopaketti(kohde)[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel (646145, the batch closest for s-pisto2, is not in the target)				
 -baktlm		0						
 -influenssavirus,nukleiinihaponosoitus		40765199						
 -parenho		0						
@@ -15375,7 +15375,7 @@ pt-vs		0
 s-chlamydiapneumoniae,iggvasta-aineet		0						
 s-gliadiinipeptidit,deamidoidut,igg-vasta-aineet	u/ml	0						
 s-infli	ug/l	0						
-s-neulanpisto,verenlähde		0						
+s-neulanpisto,verenlähde		0	UNDECIDED	Suggest IGNORE (Bundled test package): needlestick (neulanpisto) panel of the blood source person (verenlähde), HIV/HBV/HCV serology; no value, no reference range; as neulanpistopaketti(kohde)[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel (646145, the batch closest for s-pisto2, is not in the target)				
 s-pemfiab	form	0						
 s-rsvab	eiu	0						
 s-tyroksiini,vapaa(paketti)	pmol/l	0						
@@ -15694,7 +15694,7 @@ s-hein1er	u/ml	3006821
 s-immunoglobuliini,kevyetketjut,vapaat,kappa-lambda-suhde		0						
 s-kolesteroli,eipaastoa	mmol/l	0						
 s-prostataspesifinenantigeeni,vapaa,osuus,osatutk.		0						
-s-verialt,verialtistus,tutkimuksetaltistuneesta		0						
+s-verialt,verialtistus,tutkimuksetaltistuneesta		0	UNDECIDED	Suggest IGNORE (Bundled test package): blood exposure panel, tests of the exposed person (verialtistus, tutkimukset altistuneesta), HIV/HBV/HCV serology; test_outcome N only; no value, no reference range; as s-neulanpisto,altistunut[] and s-pisto2[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel (646145, the batch closest for s-pisto2, is not in the target)				
 tromboplastiiniaika,plasmasta	%	0						
 ts-yksinkertainenhistologinentutkimus(perusterveydenhuolto)		0						
 u-isuhtu-krea(osatutk)	ug/g	0						
@@ -16029,7 +16029,7 @@ bm-fuus-qr		0
 e-aborhs		3003694						
 esophpa		0						
 fl-flagnat		0						
-hepatiittib-virus,pinta-antigeeni(kval)osoitusseerumista(verialtistus)		0						
+hepatiittib-virus,pinta-antigeeni(kval)osoitusseerumista(verialtistus)		3019284						
 kudosnäytt.histol.tutk.(pad)1-3näytettä(ts-pad-1)		0						
 mittaustulos(nmol/l)		0	UNDECIDED	Suggest IGNORE (Patient characteristic/vital sign, the reason a person gave to the sibling mittaustulos(mmol/l)[]; or Non-test metadata/admin field): generic 'measurement result' (mittaustulos) field labelled only by its unit, with no analyte, no specimen and no LongName; 81 records with deciles 8.84-138 nmol/l, too few and no analyte named				
 oma-keto		0						
@@ -16893,7 +16893,7 @@ u-partik,epit(viite<10)		0
 u-tramact		3009272						
 ulosteenshigella/eiec,nukleiinihaponosuus		0						
 vb-aniongap-vt		0						
-verialtistus,tutkimuksetvere		0						
+verialtistus,tutkimuksetvere		0	UNDECIDED	Suggest IGNORE (Bundled test package): blood exposure panel, tests of the blood source person (truncated 'tutkimukset vere[nlähteestä]'), HIV/HBV/HCV serology; no value, no reference range; as neulanpistopaketti(kohde)[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel (646145, the batch closest for s-pisto2, is not in the target)				
 virtaustilavuus-spirometriajabronkodilaatiokoeilmanlausuntoa		0						
 -c6-ind		0						
 -mrsanho		0						
@@ -17363,7 +17363,7 @@ f-kporf	nmol/g	0
 f-transf2		0						
 fb-b1-vitamiini	ug/l	0						
 gi-alueennäytteenhistologinentutkimus,laajaleikkausprepar		0						
-hepatiittic-virus,vasta-aineet,osoitusseerumista(verialtistus)		0						
+hepatiittic-virus,vasta-aineet,osoitusseerumista(verialtistus)		3017143						
 jcvirus,vasta-aineet		0						
 ncovnho		0						
 p-c-reaktiivinenproteiini,vieritutkimus	mg/l	0						
@@ -17487,7 +17487,7 @@ u-kelp		0
 u-kemiallinenseulontasatadiag		0						
 u-mial-liu		0						
 ulosteenviruspatogeenit,nukleiinihaponosoitus		0						
-veritartuntaaltistus,seerumista		0						
+veritartuntaaltistus,seerumista		0	UNDECIDED	Suggest IGNORE (Bundled test package): blood-borne infection exposure (veritartunta-altistus) panel in serum, HIV/HBV/HCV serology; no value, no reference range; as s-neulanpisto,altistunut[] and s-pisto2[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel (646145, the batch closest for s-pisto2, is not in the target)				
 yersiniaenterocolitica		0						
 -kras-geeninmutaationmääritys		0						
 -mycobacteriumtuberculosis,nukl.haponosoitus		0						
@@ -17611,7 +17611,7 @@ glukoosi,pikatutkimus,verestä,osatutk.		0
 gly	umol/l	0						
 helicobacterpylori,nukleiinihappo(kval)ulosteesta		0						
 herpessimplex-virus,nukleiinihappo(kval)		0						
-hi-virus,antigeenijavasta-aineet,seerumista(verialtistus)		0						
+hi-virus,antigeenijavasta-aineet,seerumista(verialtistus)		1091714						
 hoitajienelektrolyyttinämittaamaglukoosi	mmol/l	0						
 huumestix-vieri,tramadoli		0						
 immunoglobuliini,kevytketjut,kappa,vapaat		0						
@@ -20316,7 +20316,7 @@ s-thevule	u/ml	0
 s-timotei,igevasta-aineet		0						
 s-toksoplasma,vasta-aineidenaviditeetti		0						
 s-vankomysiini		0						
-s-veritartuntaaltistus		0						
+s-veritartuntaaltistus		0	UNDECIDED	Suggest IGNORE (Bundled test package): blood-borne infection exposure (veritartunta-altistus) panel in serum, HIV/HBV/HCV serology; no value, no reference range; as s-neulanpisto,altistunut[] and s-pisto2[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel (646145, the batch closest for s-pisto2, is not in the target)				
 s-vesirokkovirus,iggvasta-aineet		0						
 s-viljaer	u/ml	0						
 s-vlseabm,borreliaburgdorferinvlsejaospcproteiinit,vasta-aineetigm	au/ml	0						
@@ -20776,7 +20776,7 @@ mononukleaarisetsolut,selkäy	%	0
 mrsa-vi		0						
 mutaatiotutkimus,luuydin		0						
 naytkashe		0						
-neulanpistotapaturmatutkimus1(verenlähde)		0						
+neulanpistotapaturmatutkimus1(verenlähde)		0	UNDECIDED	Suggest IGNORE (Bundled test package): needlestick accident panel 1 of the blood source person (verenlähde), HIV/HBV/HCV serology; no value, no reference range; as neulanpistopaketti(kohde)[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel (646145, the batch closest for s-pisto2, is not in the target)				
 neutrofiilit+eosinofiilit,s	%	0						
 nu-pbg	umol/l	0						
 obduktio		0						
@@ -20874,7 +20874,7 @@ ulosteenbakteeripatogeenitnukleiinihaponosoitus		0
 valionpaketti-9		0						
 valkosolu,vasta-aineet,värjäytymiskuviop-anca		3003284						
 verenhemoglobiini	g/l	0						
-verialtistus,tutkimuksetaltistuneesta		0						
+verialtistus,tutkimuksetaltistuneesta		0	UNDECIDED	Suggest IGNORE (Bundled test package): blood exposure panel, tests of the exposed person (tutkimukset altistuneesta), HIV/HBV/HCV serology; no value, no reference range; as s-neulanpisto,altistunut[] and s-pisto2[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel (646145, the batch closest for s-pisto2, is not in the target)				
 vt-hcvagab		0						
 yksittäisengeeninngs-tutkimus		0						
 -bokavirus,nukleiinihaponosoitus		0						
@@ -21372,7 +21372,7 @@ mxd		0
 mycobakteriumtuberculosis-herkistyn.sol		0						
 mycoplasmahominis,nukl.happo(kval)		0						
 n-terminaalinenpro-bnp(nt-probnp)		0						
-neulanpisto,altistunut		0						
+neulanpisto,altistunut		0	UNDECIDED	Suggest IGNORE (Bundled test package): needlestick (neulanpisto) panel of the exposed person (altistunut), HIV/HBV/HCV serology; no value, no reference range; as s-neulanpisto,altistunut[] and s-pisto2[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel (646145, the batch closest for s-pisto2, is not in the target)				
 neutrofiiliensytoplasma-antigeenienvasta-ainetutkimus,seerumista		3009628						
 neutrofiilit+eosinofiilit,aspiraatti	%	0						
 neutrofiilit+eosinofiilit,p		0						
@@ -21571,7 +21571,7 @@ naisenlaajaterveyspaketti		0
 naispaketti50+		0						
 natrium,vieritesti		0						
 neisseriagonorrhoeae,nuk.happo		0						
-neulanpistotapaturmatutkimus2(altistunut)		0						
+neulanpistotapaturmatutkimus2(altistunut)		0	UNDECIDED	Suggest IGNORE (Bundled test package): needlestick accident panel 2 of the exposed person (altistunut), HIV/HBV/HCV serology; no value, no reference range; as s-neulanpisto,altistunut[] and s-pisto2[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel (646145, the batch closest for s-pisto2, is not in the target)				
 nielunäytteenotto		0						
 nt		0						
 oma-u-keto-o		0						
@@ -21760,7 +21760,7 @@ heptem/a5	mm	0	UNDECIDED	As -extem/a5[mm] (UNDECIDED). Clot firmness (amplitude)
 heptem/cft	s	3041982						
 heptem/ct	s	3039608						
 heptem/mcf	mm	3039879						
-hi-virus,antigeenijavasta-aineet,seerumista(verialtistustapaturma)		0						
+hi-virus,antigeenijavasta-aineet,seerumista(verialtistustapaturma)		1091714						
 hi-virus,antigeenijavasta-aineetseerumista		0						
 hiilidioksidiosapaine,kapillaariveri		0						
 hoib-keto		0						
@@ -21992,7 +21992,7 @@ glutamaattidekarboksylaasi(gad),vasta-aineet,seerumista	iu/ml	0
 hcvab/lä		0						
 hemoglobiini(vo:nyhteydessäotettu),tth	g/l	0						
 hepatiittibvirus,pinta-antigeeni,vasta-aineet		0						
-hepatiittic-virus,vasta-aineet,osoitusseerumista(verialtistustapaturma)		0						
+hepatiittic-virus,vasta-aineet,osoitusseerumista(verialtistustapaturma)		3017143						
 herneet	u/ml	0						
 herpessimplexvasta-aineet,seerumista		0						
 hla-dqb1,g-ryhmä,dna-tutkimus,ngs		0						
@@ -25957,7 +25957,7 @@ s-tuma,liukag.va,laaja	ratio	0
 s-tyroksiini,vapaatth	pmol/l	0						
 s-vadelme	u/ml	0						
 s-veritapaturmankohde-tutkimuspaketti		0	UNDECIDED	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the exposed person (kohde), HIV/HBV/HCV serology; no value; as veritapaturmatutk,kohde[] and s-verikoh[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel				
-s-veritartuntaaltistus,seerumista		0						
+s-veritartuntaaltistus,seerumista		0	UNDECIDED	Suggest IGNORE (Bundled test package): blood-borne infection exposure (veritartunta-altistus) panel in serum, HIV/HBV/HCV serology; no value, no reference range; as s-neulanpisto,altistunut[] and s-pisto2[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel (646145, the batch closest for s-pisto2, is not in the target)				
 s-waseabe		0						
 s-äitiysneuvoloideninfektioseulontapaketti,otsikko		0						
 saag		0						

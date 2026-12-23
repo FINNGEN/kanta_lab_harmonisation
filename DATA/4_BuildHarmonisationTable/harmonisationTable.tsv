@@ -10142,7 +10142,7 @@ NOT-MAPPED	hepatiittiavirus,vasta-aineet				0
 NOT-MAPPED	hepatiittiavirus,vasta-aineet,seerumista				0															
 NOT-MAPPED	hepatiittib-antigeeni				0															
 MAPPED	hepatiittib-virus,c-antigeeni,vasta-aineet				3021879		16933-4	Hepatitis B virus core Ab [Presence] in Serum	LOINC	FALSE	Hepatitis B virus core Ab	Presence or Threshold					isQualitative			
-NOT-MAPPED	hepatiittib-virus,pinta-antigeeni(kval)osoitusseerumista(verialtistus)				0															
+MAPPED	hepatiittib-virus,pinta-antigeeni(kval)osoitusseerumista(verialtistus)				3019284		5195-3	Hepatitis B virus surface Ag [Presence] in Serum	LOINC	FALSE	Hepatitis B virus surface Ag	Presence or Threshold					isQualitative			
 MAPPED	hepatiittib-virus,s-antigeeni				3019284		5195-3	Hepatitis B virus surface Ag [Presence] in Serum	LOINC	FALSE	Hepatitis B virus surface Ag	Presence or Threshold					isQualitative			
 NOT-MAPPED	hepatiittib-virus,s-antigeeni,vasta-aineet	u/l	u/l		0															
 NOT-MAPPED	hepatiittib-virus,s-antigeeni,vasta-aineet				0															
@@ -10167,8 +10167,8 @@ MAPPED	hepatiittic-virus,nh,jatkotutkimus,plasmasta				3021125		11259-9	Hepatiti
 NOT-MAPPED	hepatiittic-virus,nukleiinihaponosoitus,seerumista				0															
 NOT-MAPPED	hepatiittic-virus,nukleiinihappo(kvant)				0															
 NOT-MAPPED	hepatiittic-virus,nukleiniihaponosoitus,plasmasta				0															
-NOT-MAPPED	hepatiittic-virus,vasta-aineet,osoitusseerumista(verialtistus)				0															
-NOT-MAPPED	hepatiittic-virus,vasta-aineet,osoitusseerumista(verialtistustapaturma)				0															
+MAPPED	hepatiittic-virus,vasta-aineet,osoitusseerumista(verialtistus)				3017143		16128-1	Hepatitis C virus Ab [Presence] in Serum	LOINC	FALSE	Hepatitis C virus Ab	Presence or Threshold					isQualitative			
+MAPPED	hepatiittic-virus,vasta-aineet,osoitusseerumista(verialtistustapaturma)				3017143		16128-1	Hepatitis C virus Ab [Presence] in Serum	LOINC	FALSE	Hepatitis C virus Ab	Presence or Threshold					isQualitative			
 NOT-MAPPED	hepatiitticviruksen(hcv)vasta-ainemääritysjahcvantigeeni				0															
 MAPPED	hepatiitticvirus,antigeenijavasta-aineet,yhdistelmätutkimus				21494565		81116-6	Hepatitis C virus core Ab+Ag [Presence] in Serum	LOINC	FALSE	Hepatitis C virus core Ab+Ag	Presence or Threshold					isQualitative			
 NOT-MAPPED	hepatiitticvirus,nukleiinihappo(kval)				0															
@@ -10253,8 +10253,8 @@ MAPPED	hhpvnho				40771527		69002-4	Human papilloma virus E6+E7 mRNA [Presence] 
 NOT-MAPPED	hhv7nho				0															
 MAPPED	hi-virus,antigeenijavasta-aineet,seerumista				1091714		105080-6	HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma	LOINC	FALSE	HIV 1+2 Ab+HIV1 p24 Ag	Presence or Threshold					isQualitative			
 MAPPED	hi-virus,antigeenijavasta-aineet,seerumista(akkred.)				1091714		105080-6	HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma	LOINC	FALSE	HIV 1+2 Ab+HIV1 p24 Ag	Presence or Threshold					isQualitative			
-NOT-MAPPED	hi-virus,antigeenijavasta-aineet,seerumista(verialtistus)				0															
-NOT-MAPPED	hi-virus,antigeenijavasta-aineet,seerumista(verialtistustapaturma)				0															
+MAPPED	hi-virus,antigeenijavasta-aineet,seerumista(verialtistus)				1091714		105080-6	HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma	LOINC	FALSE	HIV 1+2 Ab+HIV1 p24 Ag	Presence or Threshold					isQualitative			
+MAPPED	hi-virus,antigeenijavasta-aineet,seerumista(verialtistustapaturma)				1091714		105080-6	HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma	LOINC	FALSE	HIV 1+2 Ab+HIV1 p24 Ag	Presence or Threshold					isQualitative			
 MAPPED	hi-virus,antigeenijavasta-aineet,yhdistelmätutkimus				1091714		105080-6	HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma	LOINC	FALSE	HIV 1+2 Ab+HIV1 p24 Ag	Presence or Threshold					isQualitative			
 NOT-MAPPED	hi-virus,antigeenijavasta-aineetseerumista				0															
 NOT-MAPPED	hi-virus,nukleiinihappo(kvant)				0															
@@ -13926,11 +13926,11 @@ NOT-MAPPED	neisseriameningitidisnukleiinihaponosoitusosatutk.				0
 NOT-MAPPED	nenänsivuonteloidenröntgen,yksisuunta(esim.kuutamokuva)				0															
 MAPPED	nestearvot,pikatutkimus				40758360		55231-5	Electrolytes panel - Blood	LOINC	TRUE	Electrolytes panel	-					panel			
 NOT-MAPPED	neufibrop				0															
-NOT-MAPPED	neulanpisto,altistunut				0															
+UNDECIDED	neulanpisto,altistunut				0	Suggest IGNORE (Bundled test package): needlestick (neulanpisto) panel of the exposed person (altistunut), HIV/HBV/HCV serology; no value, no reference range; as s-neulanpisto,altistunut[] and s-pisto2[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel (646145, the batch closest for s-pisto2, is not in the target)														
 UNDECIDED	neulanpistopaketti(kohde)				0	Suggest IGNORE (Bundled test package): needlestick (neulanpisto) package of the source person (kohde), HIV/HBV/HCV serology; no value, only N flags; as s-neulanpisto,altistunut[] and s-pisto2[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel (46237023 Hepatitis B virus core and surface Ab and surface Ag panel covers HBV only)														
 UNDECIDED	neulanpistopaketti(kohde)pyydäerikseenp-alat				0	Suggest IGNORE (Bundled test package): needlestick (neulanpisto) package of the source person (kohde), HIV/HBV/HCV serology, with the note 'order P-ALAT separately' (pyydä erikseen p-alat); no value, only N flags; as s-neulanpisto,altistunut[] and s-pisto2[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel (46237023 Hepatitis B virus core and surface Ab and surface Ag panel covers HBV only)														
-NOT-MAPPED	neulanpistotapaturmatutkimus1(verenlähde)				0															
-NOT-MAPPED	neulanpistotapaturmatutkimus2(altistunut)				0															
+UNDECIDED	neulanpistotapaturmatutkimus1(verenlähde)				0	Suggest IGNORE (Bundled test package): needlestick accident panel 1 of the blood source person (verenlähde), HIV/HBV/HCV serology; no value, no reference range; as neulanpistopaketti(kohde)[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel (646145, the batch closest for s-pisto2, is not in the target)														
+UNDECIDED	neulanpistotapaturmatutkimus2(altistunut)				0	Suggest IGNORE (Bundled test package): needlestick accident panel 2 of the exposed person (altistunut), HIV/HBV/HCV serology; no value, no reference range; as s-neulanpisto,altistunut[] and s-pisto2[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel (646145, the batch closest for s-pisto2, is not in the target)														
 NOT-MAPPED	neurofilamentit,plasma	ng/l	ng/l		0															
 NOT-MAPPED	neurofilamentit,selkäydinneste	ng/l	ng/l		0															
 NOT-MAPPED	neurofilamentti,kevytketjut	ng/l	ng/l		0															
@@ -23298,7 +23298,7 @@ NOT-MAPPED	s-net	mg/l	mg/l		0
 NOT-MAPPED	s-net				0															
 MAPPED	s-neu				3024869		31533-3	Neuronal Ab [Presence] in Serum	LOINC	FALSE	Neuronal Ab	Presence or Threshold	40653389	LG5083-3	Neuronal Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
 UNDECIDED	s-neulanpisto,altistunut				0	Suggest IGNORE (Bundled test package): needlestick (neulanpisto) panel of the exposed person (altistunut), HIV/HBV/HCV serology; no value, only N flags; as s-pisto2[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel (646145, the batch closest, is not in the target)														
-NOT-MAPPED	s-neulanpisto,verenlähde				0															
+UNDECIDED	s-neulanpisto,verenlähde				0	Suggest IGNORE (Bundled test package): needlestick (neulanpisto) panel of the blood source person (verenlähde), HIV/HBV/HCV serology; no value, no reference range; as neulanpistopaketti(kohde)[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel (646145, the batch closest for s-pisto2, is not in the target)														
 MAPPED	s-neur1				3030628		33615-6	Neuronal nuclear type 1 Ab [Presence] in Serum	LOINC	FALSE	Neuronal nuclear type 1 Ab	Presence or Threshold	40653397	LG13666-9	Neuronal nuclear type 1 Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
 MAPPED	s-neurofiiliensytoplasma-antigeeni,vasta-ainetutkimus				3009628		17351-8	Neutrophil cytoplasmic Ab [Presence] in Serum	LOINC	FALSE	Neutrophil cytoplasmic Ab	Presence or Threshold	40653416	LG5096-5	Neutrophil cytoplasmic Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
 NOT-MAPPED	s-neurofilamentti,kevytketjus	ng/l	ng/l		0															
@@ -25381,8 +25381,8 @@ NOT-MAPPED	s-venlafk				0
 NOT-MAPPED	s-verabtu				0															
 NOT-MAPPED	s-verenpainekontrolli				0															
 MAPPED	s-verensokeri				3004501		2345-7	Glucose [Mass/volume] in Serum or Plasma	LOINC	FALSE	Glucose	Mass Concentration	40653085	LG7967-5	Glucose|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			
-NOT-MAPPED	s-verialt				0															
-NOT-MAPPED	s-verialt,verialtistus,tutkimuksetaltistuneesta				0															
+UNDECIDED	s-verialt				0	Suggest IGNORE (Bundled test package): blood exposure (verialtistus) panel order, HIV/HBV/HCV serology reported under its own component codes; no value, no test_outcome; the batch found no combined HBV+HCV+HIV panel; as s-neulanpisto,altistunut[] and s-pisto2[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel (646145, the batch closest for s-pisto2, is not in the target)														
+UNDECIDED	s-verialt,verialtistus,tutkimuksetaltistuneesta				0	Suggest IGNORE (Bundled test package): blood exposure panel, tests of the exposed person (verialtistus, tutkimukset altistuneesta), HIV/HBV/HCV serology; test_outcome N only; no value, no reference range; as s-neulanpisto,altistunut[] and s-pisto2[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel (646145, the batch closest for s-pisto2, is not in the target)														
 UNDECIDED	s-verikoh				0	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the exposed person (kohde), HIV/HBV/HCV serology, as veritapaturma,kohde[]; no value; the target has no HBV+HCV+HIV panel														
 UNDECIDED	s-veriläh				0	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the source person (lähde), HIV/HBV/HCV serology, as veritapaturma,lähde[]; no value; the target has no HBV+HCV+HIV panel (findConcepts HIV hepatitis panel: none)														
 NOT-MAPPED	s-veriryhmävasta-aineet,seulonta				0															
@@ -25393,8 +25393,8 @@ UNDECIDED	s-veritapaturmankohde-tutkimuspaketti				0	Suggest IGNORE (Bundled tes
 UNDECIDED	s-veritapaturmanlähde-tutkimuspaketti				0	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the possible source of infection (lähde), HIV/HBV/HCV serology; no value; the source-side twin of veritapaturmatutk,kohde[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel														
 UNDECIDED	s-veritapaturmatutkimus,mahdollisentartunnankohde				0	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the exposed person (kohde), HIV/HBV/HCV serology; no value; as veritapaturmatutk,kohde[] and s-verikoh[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel														
 UNDECIDED	s-veritapaturmatutkimus,mahdollisentartunnanlähde				0	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the possible source of infection (lähde), HIV/HBV/HCV serology; no value; the source-side twin of veritapaturmatutk,kohde[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel														
-NOT-MAPPED	s-veritartuntaaltistus				0															
-NOT-MAPPED	s-veritartuntaaltistus,seerumista				0															
+UNDECIDED	s-veritartuntaaltistus				0	Suggest IGNORE (Bundled test package): blood-borne infection exposure (veritartunta-altistus) panel in serum, HIV/HBV/HCV serology; no value, no reference range; as s-neulanpisto,altistunut[] and s-pisto2[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel (646145, the batch closest for s-pisto2, is not in the target)														
+UNDECIDED	s-veritartuntaaltistus,seerumista				0	Suggest IGNORE (Bundled test package): blood-borne infection exposure (veritartunta-altistus) panel in serum, HIV/HBV/HCV serology; no value, no reference range; as s-neulanpisto,altistunut[] and s-pisto2[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel (646145, the batch closest for s-pisto2, is not in the target)														
 NOT-MAPPED	s-veritartuntalähde				0															
 NOT-MAPPED	s-veritartuntalähde,seerumista				0															
 NOT-MAPPED	s-veritläh				0															
@@ -29898,9 +29898,9 @@ NOT-MAPPED	verenvalkosolut				0
 MAPPED	veri				3041891		41277-5	Gross blood [Presence] of Body fluid Qualitative	LOINC	FALSE	Gross blood	Presence or Threshold					isQualitative			
 MAPPED	veri,virtsasta(osoitus),osatutk.				1092452		105906-2	Blood [Presence] in Urine	LOINC	FALSE	Blood	Presence or Threshold	1094417	LG51701-7	Blood|Presence or Threshold|Urine		isQualitative			
 UNDECIDED	veri-toim				0	Suggest IGNORE (Procedure concept, not a measurement): veri-toim reads as a blood (product) delivery (veri, toimitus), a transfusion service line, not a lab result; 198 records on 97 subjects, no value, unit or test_outcome; the batch also read it as a blood/transfusion procedure code														
-NOT-MAPPED	verialtistus,tutkimuksetaltistuneesta				0															
-NOT-MAPPED	verialtistus,tutkimuksetvere				0															
-NOT-MAPPED	verialtistus,tutkimuksetverenlähteestä				0															
+UNDECIDED	verialtistus,tutkimuksetaltistuneesta				0	Suggest IGNORE (Bundled test package): blood exposure panel, tests of the exposed person (tutkimukset altistuneesta), HIV/HBV/HCV serology; no value, no reference range; as s-neulanpisto,altistunut[] and s-pisto2[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel (646145, the batch closest for s-pisto2, is not in the target)														
+UNDECIDED	verialtistus,tutkimuksetvere				0	Suggest IGNORE (Bundled test package): blood exposure panel, tests of the blood source person (truncated 'tutkimukset vere[nlähteestä]'), HIV/HBV/HCV serology; no value, no reference range; as neulanpistopaketti(kohde)[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel (646145, the batch closest for s-pisto2, is not in the target)														
+UNDECIDED	verialtistus,tutkimuksetverenlähteestä				0	Suggest IGNORE (Bundled test package): blood exposure panel, tests of the blood source person (tutkimukset verenlähteestä), HIV/HBV/HCV serology; no value, no reference range; as neulanpistopaketti(kohde)[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel (646145, the batch closest for s-pisto2, is not in the target)														
 NOT-MAPPED	verikaasuanalyysi+hbo2sat+hb+na+k+ca-ion+gluklaskimoveresrä,osavastausagapk	mmol/l	mmol/l		0															
 NOT-MAPPED	verikaasuanalyysi+hbo2sat+hb+na+k+ca-ion+gluklaskimoveresrä,osavastausbe(ecf)	mmol/l	mmol/l		0															
 NOT-MAPPED	verikaasuanalyysi+hbo2sat+hb+na+k+ca-ion+gluklaskimoveresrä,osavastausca++	mmol/l	mmol/l		0															
@@ -29974,7 +29974,7 @@ UNDECIDED	veritapaturmatutk,kohde				0	Suggest IGNORE (Bundled test package): bl
 UNDECIDED	veritapaturmatutk,lähde				0	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the possible source of infection (lähde), HIV/HBV/HCV serology; no value; the source-side twin of veritapaturmatutk,kohde[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel														
 UNDECIDED	veritapaturmatutkimus,mahdollisentartunnanlähde				0	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the possible source of infection (lähde), HIV/HBV/HCV serology; no value; the source-side twin of veritapaturmatutk,kohde[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel														
 UNDECIDED	veritartunnankohde				0	Suggest IGNORE (Bundled test package): blood exposure (veritartunta) panel of the exposed person (kohde), HIV/HBV/HCV serology; no value, test_outcome N[31] only; as s-verikoh[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel														
-NOT-MAPPED	veritartuntaaltistus,seerumista				0															
+UNDECIDED	veritartuntaaltistus,seerumista				0	Suggest IGNORE (Bundled test package): blood-borne infection exposure (veritartunta-altistus) panel in serum, HIV/HBV/HCV serology; no value, no reference range; as s-neulanpisto,altistunut[] and s-pisto2[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel (646145, the batch closest for s-pisto2, is not in the target)														
 NOT-MAPPED	veritartuntatutk.lähde				0															
 NOT-MAPPED	veriviljely				0															
 MAPPED	vertca12-5	u/ml	u/ml		3037551		10334-1	Cancer Ag 125 [Units/volume] in Serum or Plasma	LOINC	FALSE	Cancer Ag 125	Arbitrary Concentration	40652750	LG108-7	Cancer Ag 125|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	10*3.[arb'U]/L	lab2clean gives [arb'U] with no volume; Cancer Ag 125 is reported in U/mL	10*3.[arb'U]/L	1	
