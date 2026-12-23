@@ -2595,7 +2595,7 @@ NOT-MAPPED	aktuaalibikarbonaatti,kapillaariverestä,osatutk.	mmol/l	mmol/l		0
 MAPPED	aktuaalibikarbonaatti,venaverestä,osatutk.	mmol/l	mmol/l		3027273		14627-4	Bicarbonate [Moles/volume] in Venous blood	LOINC	FALSE	Bicarbonate	Substance Concentration	40652704	LG2807-8	Bicarbonate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 MAPPED	aktuaalibikarbonaatti,venaverestä,pikatesti	mmol/l	mmol/l		3027273		14627-4	Bicarbonate [Moles/volume] in Venous blood	LOINC	FALSE	Bicarbonate	Substance Concentration	40652704	LG2807-8	Bicarbonate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 NOT-MAPPED	aktuaalibikarbonaatti,venaverestä,pikatesti				0															
-NOT-MAPPED	akustrhino				0															
+UNDECIDED	akustrhino				0	Suggest IGNORE (Diagnostic procedure, not lab test): acoustic rhinometry (akustinen rinometria), an ENT physiological measurement of the nasal cavity, not a lab result; no value, no test_outcome (256 records on 254 subjects); as the clinical physiology recordings (ekg, pt-enmg) that a person set IGNORE with this reason														
 NOT-MAPPED	akutcov19				0															
 NOT-MAPPED	akvaporiini4,vasta-aineet,seerumista				0															
 NOT-MAPPED	alaniini	umol/l	umol/l		0															
@@ -17802,7 +17802,7 @@ NOT-MAPPED	pt-crogtt				0
 IGNORE	pt-dcosb-x				3008905	Diagnostic procedure, not lab test	19911-7	Diffusion capacity.carbon monoxide	LOINC	FALSE	Diffusion capacity.carbon monoxide	Fluid Conductance								
 IGNORE	pt-dcosb1				3008905	Diagnostic procedure, not lab test	19911-7	Diffusion capacity.carbon monoxide	LOINC	FALSE	Diffusion capacity.carbon monoxide	Fluid Conductance								
 NOT-MAPPED	pt-dcosb1l				0															
-NOT-MAPPED	pt-dehglur				0															
+UNDECIDED	pt-dehglur				0	pt-dehglur is not identified: glur may be a glucose tolerance test (glukoosirasitus) but deh is not decoded; no LongName, no value, no test_outcome (168 records on 152 subjects); not in the national code list and no Finnish source found. Options: a glucose tolerance panel if a person confirms it (the timed glucose results have their own codes, e.g. vp-gluk-0h, vp-gluk-2h); Suggest IGNORE (Bundled test package) if it is only the order														
 NOT-MAPPED	pt-deksametasoni-koe,lyhyt				0															
 NOT-MAPPED	pt-deksametasoni-koe,lyhyt(seulonta)				0															
 MAPPED	pt-deksametasonikoe,lyhyt				4091300		252190006	Dexamethasone suppression test	SNOMED	FALSE										
@@ -17828,7 +17828,7 @@ MAPPED	pt-dxm-r1				4091300		252190006	Dexamethasone suppression test	SNOMED	FAL
 NOT-MAPPED	pt-dxm-r1:p-korsol	nmol/l	nmol/l		0															
 NOT-MAPPED	pt-echavuo				0															
 NOT-MAPPED	pt-eeg-1				0															
-NOT-MAPPED	pt-eeg-2				0															
+UNDECIDED	pt-eeg-2				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-eeg-2 is a demanding EEG recording (vaativa EEG, clinical neurophysiology), like pt-eeg-3[] and pt-eeg-tav[] (UNDECIDED, Suggest IGNORE) and pt-enmg-1[], pt-enmg-2[] that a person set IGNORE; no value, no lab specimen														
 UNDECIDED	pt-eeg-3				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-eeg-3 is a very demanding EEG recording (clinical neurophysiology), like its group siblings pt-enmg-2 and pt-enmg-3 that a person set IGNORE; no value, no lab specimen														
 NOT-MAPPED	pt-eeg-ai				0															
 NOT-MAPPED	pt-eeg-häl				0															
@@ -17840,7 +17840,7 @@ NOT-MAPPED	pt-eeg-sep				0
 UNDECIDED	pt-eeg-tav				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-eeg-tav is an awake EEG recording (clinical neurophysiology), like its group siblings pt-enmg-2 and pt-enmg-3 that a person set IGNORE; no value, no lab specimen														
 UNDECIDED	pt-eeg-ud				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-eeg-ud is a sleep-deprivation or natural sleep EEG recording (clinical neurophysiology), as pt-eeg-ud2[] (UNDECIDED, Suggest IGNORE) and pt-enmg-2[], pt-enmg-3[] that a person set IGNORE; no value, no lab specimen														
 UNDECIDED	pt-eeg-ud2				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-eeg-ud2 is a demanding sleep-deprivation EEG recording (Kuntaliitto KNF list 6276 Pt-EEG-Ud2, clinical neurophysiology), like pt-eeg-tav and pt-eeg-3 and its group siblings pt-enmg-2 and pt-enmg-3 that a person set IGNORE; no value, no lab specimen														
-NOT-MAPPED	pt-eeg-ud3				0															
+UNDECIDED	pt-eeg-ud3				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-eeg-ud3 is a very demanding sleep-deprivation EEG recording (unideprivaatio, clinical neurophysiology), like pt-eeg-ud2[] (UNDECIDED, Suggest IGNORE) and pt-enmg-1[], pt-enmg-2[] that a person set IGNORE; no value, no lab specimen														
 NOT-MAPPED	pt-eeg-ul				0															
 NOT-MAPPED	pt-eegamb1				0															
 NOT-MAPPED	pt-eegamb2				0															
@@ -18020,9 +18020,9 @@ MAPPED	pt-fvspird				21493451		81459-0	Spirometry panel	LOINC	TRUE	Spirometry pa
 NOT-MAPPED	pt-fvspirl				0															
 NOT-MAPPED	pt-fvspiro	form	form		0															
 MAPPED	pt-fvspiro				21493451		81459-0	Spirometry panel	LOINC	TRUE	Spirometry panel	-					panel			
-NOT-MAPPED	pt-gal-r3	min	min		0															
-NOT-MAPPED	pt-gal-r3				0															
-NOT-MAPPED	pt-galt1/2	min	min		0															
+UNDECIDED	pt-gal-r3	min	min		0	pt-gal-r3[min] is the galactose loading test half-time in minutes (Pt-Galaktoosi-koe, puoliintumisaika), no values received (36 records); the target has no galactose half-time [Time] concept. Options: as pt-galt1/2[min] (UNDECIDED): a galactose half-life concept if one is added to the target														
+UNDECIDED	pt-gal-r3				0	pt-gal-r3 is the galactose loading test, half-time (LongName Pt-Galaktoosi-koe, puoliintumisaika), here with no unit and no value (150 records on 134 subjects); the target has no galactose half-time [Time] concept. Options: as pt-galt1/2[min] (UNDECIDED): a galactose half-life concept if one is added to the target; Suggest IGNORE (Diagnostic procedure, not lab test)														
+UNDECIDED	pt-galt1/2	min	min		0	pt-galt1/2 is the galactose elimination half-time (Pt-Galaktoosi-koe, puoliintumisaika, liver function test; deciles 9-46 min); the target has no galactose half-time [Time] concept (findConcepts galactose with property Time finds none). Options: a galactose half-life concept if one is added to the target; Suggest IGNORE (Diagnostic procedure, not lab test) if a person treats the loading test as a procedure														
 NOT-MAPPED	pt-gastpa				0															
 NOT-MAPPED	pt-gfr	ml/min	ml/min		0															
 NOT-MAPPED	pt-gfr	ml/min/173m2	ml/min/173m2		0															
@@ -18274,7 +18274,7 @@ MAPPED	pt-iho-r1				4091130		252569009	Test for allergens	SNOMED	FALSE	Immunolog
 MAPPED	pt-iho-r3				4091130		252569009	Test for allergens	SNOMED	FALSE	Immunologic substance									
 NOT-MAPPED	pt-iho-r4				0															
 NOT-MAPPED	pt-ikä(dd)	v	v		0															
-NOT-MAPPED	pt-imutieg				0															
+UNDECIDED	pt-imutieg				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-imutieg is lymphoscintigraphy (imuteiden gammakuvaus, nuclear medicine imaging), not a lab result; no value, no lab specimen; as pt-luustog[] (UNDECIDED, Suggest IGNORE) and pt-psmapet[] (IGNORE)														
 NOT-MAPPED	pt-imutinj				0															
 NOT-MAPPED	pt-inr-vieritestauslaitteentarkistussisältäenliuskat				0															
 NOT-MAPPED	pt-insu-t3				0															
@@ -18382,7 +18382,7 @@ NOT-MAPPED	pt-lamies				0
 NOT-MAPPED	pt-lanain				0															
 NOT-MAPPED	pt-lasku				0															
 UNDECIDED	pt-lausklf				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-lausklf is a statement (lausunto) of a clinical physiology (KLF) study, not a lab result; no value, no lab specimen; the clinical physiology recordings and their consultation (pt-ekg-*, pt-spiro*, pt-ekgkons[]) are IGNORE with this reason														
-NOT-MAPPED	pt-lausuntoneurofysiologisestatutkimuksesta,hälytysindikaatiot				0															
+UNDECIDED	pt-lausuntoneurofysiologisestatutkimuksesta,hälytysindikaatiot				0	Suggest IGNORE (Diagnostic procedure, not lab test): statement on a clinical neurophysiology study (lausunto neurofysiologisesta tutkimuksesta, hälytysindikaatiot), not a lab result; no value, no test_outcome (185 records on 129 subjects); as pt-enmg-1[], pt-enmg-2[] (IGNORE) and pt-eeg-3[] (UNDECIDED, Suggest IGNORE)														
 NOT-MAPPED	pt-lausuntoveeg-tutkimuksesta1vrk				0															
 NOT-MAPPED	pt-leikkauksenaikainenneurofysiologinenvalvonta,neuropsykologimukana				0															
 NOT-MAPPED	pt-lih1				0															
@@ -18436,7 +18436,7 @@ NOT-MAPPED	pt-lämpötila	%	%		0
 MAPPED	pt-lämpötila	°c	°c		3020891		8310-5	Body temperature	LOINC	FALSE	Body temperature	Temperature	40654162	LG33052-8	Body temperature|Temperature|Moment in time|Without specimen	°c	Body temperature not in lab2clean	°c	1	
 NOT-MAPPED	pt-lämpötila				0															
 NOT-MAPPED	pt-magneettistimulaatio,mri-kuvanavullanavigoidenkohdistettuaivojenstimulaatio				0															
-NOT-MAPPED	pt-magneettistimulaatiohoito				0															
+UNDECIDED	pt-magneettistimulaatiohoito				0	Suggest IGNORE (Procedure concept, not a measurement): transcranial magnetic stimulation therapy (magneettistimulaatiohoito), a treatment repeated in sessions (156 records on 61 subjects), not a lab result; no value; as pt-uvb[] and pt-enmgbo1[] (UNDECIDED, Suggest IGNORE)														
 NOT-MAPPED	pt-mahafug				0															
 NOT-MAPPED	pt-maksal				0															
 NOT-MAPPED	pt-maksapa				0															
@@ -18447,9 +18447,9 @@ NOT-MAPPED	pt-maser				0
 NOT-MAPPED	pt-mbolab				0															
 NOT-MAPPED	pt-meckelg				0															
 NOT-MAPPED	pt-mediscr				0															
-NOT-MAPPED	pt-meet2				0															
-NOT-MAPPED	pt-meetin				0															
-NOT-MAPPED	pt-meetin.				0															
+UNDECIDED	pt-meet2				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-meet2 is a second case meeting code of the pt-meeting series (clinicopathological case meeting, IGNORE with this reason); flags N[22];AA[72] as pt-meeting[], no value														
+UNDECIDED	pt-meetin				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-meetin is a shortened pt-meeting, the clinicopathological case meeting (Pt-Potilastapauksen kliinispatologinen käsittely) that a person set IGNORE with this reason; same flag pattern (N[29];A[83];AA[26] against N, A, AA of pt-meeting[]), no value														
+UNDECIDED	pt-meetin.				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-meetin. is pt-meetin with a trailing dot, the clinicopathological case meeting as pt-meeting[] (IGNORE with this reason); no value, 7 records														
 IGNORE	pt-meeting				0	Diagnostic procedure, not lab test														
 NOT-MAPPED	pt-meg-2				0															
 NOT-MAPPED	pt-meg-3				0															
@@ -18485,14 +18485,14 @@ NOT-MAPPED	pt-nhaku				0
 NOT-MAPPED	pt-nilkkuä	%	%		0															
 NOT-MAPPED	pt-nkäs3				0															
 MAPPED	pt-nkäsp				4034850		15220000	Laboratory test	SNOMED	FALSE										
-NOT-MAPPED	pt-nmus-1				0															
-NOT-MAPPED	pt-nmus-2				0															
+UNDECIDED	pt-nmus-1				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-nmus-1 is an ordinary neuromuscular ultrasound study (Pt-Neuromuskulaarinen ultraäänitutkimus, tavallinen), imaging, not a lab result; no value; as ylävatsanultraäänitutkimus[] (UNDECIDED, Suggest IGNORE) and pt-enmg-1[] (IGNORE)														
+UNDECIDED	pt-nmus-2				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-nmus-2 is the demanding variant of the neuromuscular ultrasound study pt-nmus-1[] (UNDECIDED, Suggest IGNORE), imaging, not a lab result; no value, 13 records; as pt-enmg-2[] (IGNORE)														
 NOT-MAPPED	pt-no-ex	ppb	ppb		0															
 NOT-MAPPED	pt-no-ex				0															
 MAPPED	pt-nohuume				4232336		89732002	Drug of abuse screen	SNOMED	FALSE	Drug or medicament									
 NOT-MAPPED	pt-nokäs				0															
-NOT-MAPPED	pt-notsd				0															
-NOT-MAPPED	pt-notsd2				0															
+UNDECIDED	pt-notsd				0	Suggest IGNORE (Sample collection/processing code): pt-notsd reads as patient specimen collection (notto, näytteenotto) of a variant sd that is not decoded, not a lab result; no LongName, no value, no test_outcome (226 records on 211 subjects); as pt-notto-h[] and pt-notto2[] (UNDECIDED, Suggest IGNORE) and pt-notto3[], pt-notto4[] (IGNORE); other option 4034850 Laboratory test, as pt-notto[] and pt-notto1[]														
+UNDECIDED	pt-notsd2				0	Suggest IGNORE (Sample collection/processing code): pt-notsd2 is variant 2 of pt-notsd, patient specimen collection (näytteenotto), not a lab result; no value, no test_outcome (40 records on 40 subjects); as pt-notsd[] (UNDECIDED) and pt-notto3[], pt-notto4[] (IGNORE)														
 MAPPED	pt-notto				4034850		15220000	Laboratory test	SNOMED	FALSE										
 UNDECIDED	pt-notto-h				0	Suggest IGNORE (Sample collection/processing code): patient specimen collection (näytteenotto) of variant h, not a lab result; no value, no test_outcome; as pt-nottopä[] (UNDECIDED, Suggest IGNORE) and pt-notto3[], pt-notto4[], pt-nottono[] (IGNORE)														
 MAPPED	pt-notto1				4034850		15220000	Laboratory test	SNOMED	FALSE										
@@ -18563,8 +18563,8 @@ MAPPED	pt-papalbc				3018006		18500-9	Microscopic observation [Identifier] in Ce
 MAPPED	pt-papanes				3051971		47527-7	Cytology report of Cervical or vaginal smear or scraping Cyto stain.thin prep	LOINC	FALSE	Cytology report	Finding								
 UNDECIDED	pt-papepyy				0	pt-papepyy is not identified (pape may be the Papa gynaecological cytology and pyy a request, pyyntö, not confirmed): no LongName, no value, no test_outcome; not in the national code list (Pt-Papa-1, Pt-Papa-2) and no Finnish source found. Options: 3050380 as pt-papa[] or 3025156 as pt-papa-1[] if it is the cytology; Suggest IGNORE (Non-test metadata/admin field) if it is an order or request														
 NOT-MAPPED	pt-paperipyyntö				0															
-NOT-MAPPED	pt-paraspq				0															
-NOT-MAPPED	pt-paratyg				0															
+UNDECIDED	pt-paraspq				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-paraspq is a parathyroid (para) SPECT imaging code, sibling of pt-paratyg[] (parathyroid scintigraphy, UNDECIDED, Suggest IGNORE); no value, 6 records; as pt-psmapet[] (IGNORE)														
+UNDECIDED	pt-paratyg				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-paratyg is parathyroid scintigraphy (paratyreoidean gammakuvaus, nuclear medicine imaging), not a lab result; no value, no lab specimen; as pt-luustog[] (UNDECIDED, Suggest IGNORE) and pt-psmapet[] (IGNORE); no scintigraphy concept in the target														
 NOT-MAPPED	pt-passier				0															
 NOT-MAPPED	pt-pateluä				0															
 NOT-MAPPED	pt-patologinkonsultaatio				0															
@@ -18617,7 +18617,7 @@ IGNORE	pt-psmapet				0	Diagnostic procedure, not lab test
 NOT-MAPPED	pt-puhkoe				0															
 MAPPED	pt-pulssi	times/min	times/min		3027018		8867-4	Heart rate	LOINC	FALSE	Heart rate	Number Rate	40654164	LG33055-1	Heart rate|Number=Count/Time|Moment in time|Without specimen	/min	not in lab2clean; heart rate is reported in beats per minute	/min	1	
 NOT-MAPPED	pt-pulssi				0															
-NOT-MAPPED	pt-punktio				0															
+UNDECIDED	pt-punktio				0	Suggest IGNORE (Procedure concept, not a measurement): pt-punktio is a puncture or aspiration procedure (punktio), not a lab result; no value, no test_outcome (213 records on 139 subjects); the analyses of puncture fluid have their own codes (pu-bakteeri, punktionesteen...); or Suggest IGNORE (Sample collection/processing code) if it is the sampling fee														
 NOT-MAPPED	pt-puoksm				0															
 NOT-MAPPED	pt-puutlä				0															
 NOT-MAPPED	pt-pystyasennonsietokoe				0															
@@ -18692,7 +18692,7 @@ NOT-MAPPED	pt-spiromdviitasaar				0
 NOT-MAPPED	pt-spirometriatutkimuksenlausunto				0															
 NOT-MAPPED	pt-spiromp				0															
 NOT-MAPPED	pt-sppak				0															
-NOT-MAPPED	pt-sppesu				0															
+UNDECIDED	pt-sppesu				0	Suggest IGNORE (Sample collection/processing code): sperm washing (siittiöiden pesu), a sample preparation for insemination, not a result; no value, no test_outcome (141 records on 68 subjects); as sp-pesu[] (UNDECIDED, Suggest IGNORE); the target has no sperm washing concept														
 MAPPED	pt-spr				21493451		81459-0	Spirometry panel	LOINC	TRUE	Spirometry panel	-					panel			
 MAPPED	pt-spr/thl				21493451		81459-0	Spirometry panel	LOINC	TRUE	Spirometry panel	-					panel			
 MAPPED	pt-sprneuvolanäytteet				3044649		34532-2	Blood type and Indirect antibody screen panel - Blood	LOINC	TRUE	Blood type and Indirect antibody screen panel	-					panel			
@@ -18720,10 +18720,10 @@ UNDECIDED	pt-syn				0	pt-syn is not identified (syn could be synnytys, synovia, 
 NOT-MAPPED	pt-sytologinenlisäkäyntiinpano				0															
 UNDECIDED	pt-säil				0	Suggest IGNORE (Sample collection/processing code): sample storage (säilytys), a handling code, not a lab result; no value, no test_outcome; as li-säilyt[] (UNDECIDED, Suggest IGNORE) and s-prkäsit[] (IGNORE)														
 MAPPED	pt-tahdist				1988411		99697-5	Permanent pacemaker panel	LOINC	TRUE	Permanent pacemaker panel	-					panel			
-NOT-MAPPED	pt-taksim1				0															
-NOT-MAPPED	pt-taksim2				0															
-NOT-MAPPED	pt-taksim3				0															
-NOT-MAPPED	pt-taksim4				0															
+UNDECIDED	pt-taksim1				0	pt-taksim1 is not identified (series pt-taksim1 to pt-taksim4; taksim not decoded): no LongName, no value, test_outcome N[172] only, 257 records on 211 subjects; not in the national code list and no Finnish source found. Options: Suggest IGNORE (Diagnostic procedure, not lab test or Non-test metadata/admin field) once a person identifies it, or map it once its meaning is known; as its batch group sibling pt-vartig[] (UNDECIDED)														
+UNDECIDED	pt-taksim2				0	pt-taksim2 is not identified (series pt-taksim1 to pt-taksim4; taksim not decoded): no LongName, no value, no test_outcome, 25 records on 22 subjects; no Finnish source found. Options: Suggest IGNORE once a person identifies it as a procedure or admin code, or map it once its meaning is known; as pt-taksim1[] (UNDECIDED)														
+UNDECIDED	pt-taksim3				0	pt-taksim3 is not identified (series pt-taksim1 to pt-taksim4; taksim not decoded): no LongName, no value, test_outcome N[105] only, 112 records on 69 subjects; no Finnish source found. Options: Suggest IGNORE once a person identifies it as a procedure or admin code, or map it once its meaning is known; as pt-taksim1[] (UNDECIDED)														
+UNDECIDED	pt-taksim4				0	pt-taksim4 is not identified (series pt-taksim1 to pt-taksim4; taksim not decoded): no LongName, no value, test_outcome N[16] only, 66 records on 55 subjects; no Finnish source found. Options: Suggest IGNORE once a person identifies it as a procedure or admin code, or map it once its meaning is known; as pt-taksim1[] (UNDECIDED)														
 NOT-MAPPED	pt-tavall.aika-tilav.spirometr.+bronkodil.koe				0															
 NOT-MAPPED	pt-tdcs				0															
 UNDECIDED	pt-terta				0	pt-terta is not identified (terta is a common short form of terveystarkastus, health check, not confirmed for this code): no LongName, no value, no test_outcome, 456 records on 362 subjects; not in the national code list. Options: 4077808 Screening - health check; Suggest IGNORE (Bundled test package) if it is a check-up order whose content is not stated, as laajatutkimuspaketti,nainen[] (UNDECIDED)														
@@ -18789,11 +18789,11 @@ UNDECIDED	pt-valvot				0	Suggest IGNORE (Sample collection/processing code): sup
 NOT-MAPPED	pt-valvottunäytteenotto				0															
 NOT-MAPPED	pt-van				0															
 UNDECIDED	pt-vartig				0	Code not identified: pt- (patient) prefix, no LongName, no unit, no value, no test_outcome (2,815 records on 2,783 subjects); not found in Finnish lab sources; options: Suggest IGNORE if a person identifies it as a procedure or admin code, or map it once its meaning is known														
-NOT-MAPPED	pt-vartspq				0															
+UNDECIDED	pt-vartspq				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-vartspq reads as a whole-body (vartalo) SPECT imaging code, as pt-paraspq[] (parathyroid SPECT) and pt-fdgvpet[] (whole-body PET, UNDECIDED, Suggest IGNORE), not confirmed; no LongName, no value, no test_outcome (144 records on 141 subjects); no Finnish source found; a person should confirm before IGNORE														
 NOT-MAPPED	pt-vatsa				0															
 NOT-MAPPED	pt-vatsal				0															
-NOT-MAPPED	pt-venes				0															
-NOT-MAPPED	pt-venesek				0															
+UNDECIDED	pt-venes				0	Suggest IGNORE (Procedure concept, not a measurement): pt-venes is therapeutic phlebotomy (venesektio), as pt-venesek[] (43 records on 8 subjects, repeated treatment), not a lab result; no value														
+UNDECIDED	pt-venesek				0	Suggest IGNORE (Procedure concept, not a measurement): pt-venesek is therapeutic phlebotomy (venesektio), a treatment repeated on few patients (170 records on 13 subjects), not a lab result; no value; as pt-uvb[] and pt-enmgbo2[] (UNDECIDED, Suggest IGNORE)														
 NOT-MAPPED	pt-vep-k				0															
 MAPPED	pt-verenpaine,pitkäaikaisrekisteröinti(24h)				4065263		164783007	Ambulatory blood pressure recording	SNOMED	FALSE										
 NOT-MAPPED	pt-verenpainepaketti				0															
@@ -25977,7 +25977,7 @@ MAPPED	sp-morfo				3036551		9704-8	Spermatozoa [Morphology] in Semen	LOINC	FALSE
 MAPPED	sp-pak				1002224		90568-7	Polysomnography panel	LOINC	TRUE	Polysomnography panel	-					panel			
 NOT-MAPPED	sp-pakd				0															
 UNDECIDED	sp-pesu				0	Suggest IGNORE (Sample collection/processing code): sperm washing (spermapesu), a sample preparation for insemination, not a result; no value; the target has no sperm washing concept														
-NOT-MAPPED	sp-pesud				0															
+UNDECIDED	sp-pesud				0	Suggest IGNORE (Sample collection/processing code): sperm washing (spermapesu), variant d of sp-pesu[] (UNDECIDED, Suggest IGNORE), a sample preparation for insemination, not a result; no value, test_outcome N[76] only (150 records on 31 subjects)														
 NOT-MAPPED	sp-ph				0															
 NOT-MAPPED	sp-pr+np	%	%		0															
 NOT-MAPPED	sp-pyör.s.	e6/ml	e6/ml		0															
@@ -29860,7 +29860,7 @@ MAPPED	vekapak1				3005833		24338-6	Gas panel - Blood	LOINC	TRUE	Gas panel	-				
 NOT-MAPPED	vekapak2				0															
 NOT-MAPPED	vekapak3				0															
 MAPPED	vekapak4				3005833		24338-6	Gas panel - Blood	LOINC	TRUE	Gas panel	-					panel			
-NOT-MAPPED	venesektio				0															
+UNDECIDED	venesektio				0	Suggest IGNORE (Procedure concept, not a measurement): venesektio is therapeutic phlebotomy, as pt-venesek[] (67 records on 9 subjects, repeated treatment), not a lab result; no value														
 NOT-MAPPED	venlafaksiini	nmol/l	nmol/l		0															
 NOT-MAPPED	venlafaksiininjadesmetyylive	nmol/l	nmol/l		0															
 NOT-MAPPED	venlafaksiininjadesmetyylivenlafaksiininyht.pitoisuus	nmol/l	nmol/l		0															
