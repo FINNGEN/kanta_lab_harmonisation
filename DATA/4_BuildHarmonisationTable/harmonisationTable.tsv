@@ -1,7 +1,7 @@
 mapping_status	TEST_NAME	MEASUREMENT_UNIT	UNIT	unit_fix_reasoning	concept_id	ignore_undecided_reason	concept_code	concept_name	vocabulary_id	is_panel	has_component	has_property	group_concept_id	group_concept_code	group_concept_name	target_unit	target_unit_source	HARMONISED_UNIT	CONVERSION	mapping_warning_messages
-NOT-MAPPED	!pak.maitoigavasta-aineet	%	%		0															
-NOT-MAPPED	!pak.maitoigavasta-aineet				0															
-NOT-MAPPED	!pak.maitoiggvasta-aineet	%	%		0															
+UNDECIDED	!pak.maitoigavasta-aineet	%	%		0	Cow milk IgA antibodies reported in % (deciles 0.6-16.6 %, flags N 94 / A 37, one per subject), sibling of !pak.maitoiggvasta-aineet[%]; the target and the vocabulary (Hecate) have no cow milk antibody concept in % (relative to a reference serum); options: no cow milk IgA concept at all (only 3017242 Casein IgA Ab [Units/volume], another antigen and unit); a Cow milk IgA Ab concept if one enters the target														
+UNDECIDED	!pak.maitoigavasta-aineet				0	Cow milk IgA antibodies with no unit or value (16 records, flags N 16), sibling of !pak.maitoigavasta-aineet[%] (UNDECIDED); the target has no cow milk IgA concept; options: a Cow milk IgA Ab concept if one enters the target														
+UNDECIDED	!pak.maitoiggvasta-aineet	%	%		0	Cow milk IgG antibodies reported in % (deciles 1-27.7 %, flags N 130 / A 15, one per subject), sibling of !pak.maitoigavasta-aineet[%]; the target and the vocabulary (Hecate) have no cow milk antibody concept in % (relative to a reference serum); options: 3024423 Cow milk IgG Ab [Units/volume] in Serum or 3036743 Cow milk IgG Ab [Mass/volume] in Serum (both wrong property and unit, no conversion from %), or a Cow milk IgG Ab [Ratio] concept if one enters the target														
 MAPPED	!psavapaanjatotaalinsuhde	%	%		3001784		12841-3	Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma	LOINC	FALSE	Prostate specific Ag.free/Prostate specific Ag.total	Mass fraction	40653609	LG2277-4	Prostate specific Ag.free/Prostate specific Ag.total|Mass Fraction|Moment in time|Blood, Serum or Plasma	%	lab2clean	%	1	
 MAPPED	!psavapaanjatotaalinsuhde				3001784		12841-3	Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma	LOINC	FALSE	Prostate specific Ag.free/Prostate specific Ag.total	Mass fraction	40653609	LG2277-4	Prostate specific Ag.free/Prostate specific Ag.total|Mass Fraction|Moment in time|Blood, Serum or Plasma	%	lab2clean			
 MAPPED	(alv)huumeseulonta4a				42870589		69739-1	Drugs of abuse panel - Urine by Screen method	LOINC	TRUE	Drugs of abuse panel	-					panel			
@@ -5314,7 +5314,7 @@ NOT-MAPPED	b-t-cd4,t-auttajasolut				0
 MAPPED	b-t-cd8	e6/l	e6/l		3001405		14135-8	CD3+CD8+ (T8 suppressor) cells [#/volume] in Blood	LOINC	FALSE	CD3+CD8+ (T8 suppressor) cells	Number Concentration				10*6/L	lab2clean	10*6/L	1	
 MAPPED	b-t-cd8	e9/l	e9/l		3001405		14135-8	CD3+CD8+ (T8 suppressor) cells [#/volume] in Blood	LOINC	FALSE	CD3+CD8+ (T8 suppressor) cells	Number Concentration				10*6/L	lab2clean	10*6/L	1000	
 MAPPED	b-t-cd8				3001405		14135-8	CD3+CD8+ (T8 suppressor) cells [#/volume] in Blood	LOINC	FALSE	CD3+CD8+ (T8 suppressor) cells	Number Concentration				10*6/L	lab2clean			
-NOT-MAPPED	b-t-cd8,t-estäjäsolut	e9/l	e9/l		0															
+MAPPED	b-t-cd8,t-estäjäsolut	e9/l	e9/l		3001405		14135-8	CD3+CD8+ (T8 suppressor) cells [#/volume] in Blood	LOINC	FALSE	CD3+CD8+ (T8 suppressor) cells	Number Concentration				10*6/L	lab2clean	10*6/L	1000	
 NOT-MAPPED	b-t-dnt	%	%		0															
 NOT-MAPPED	b-t-dp	%	%		0															
 NOT-MAPPED	b-t-pheno				0															
@@ -12903,7 +12903,7 @@ MAPPED	lipemia-indeksi				3051611		46425-5	Lipemic interference index of Serum o
 NOT-MAPPED	lipidiarvox:lle				0															
 MAPPED	lipidipaketti				1761868		100898-6	Lipid panel - Serum or Plasma	LOINC	TRUE	Lipid panel	-					panel			
 NOT-MAPPED	lipidipaketti-pa				0															
-NOT-MAPPED	lipidit	mmol/l	mmol/l		0															
+UNDECIDED	lipidit	mmol/l	mmol/l		0	One mmol/l value per subject (119 records, 112 subjects, deciles 2.4-5.2, H 14, no reference range) under the lipid panel code lipidit (lipidit[] on 1761868 Lipid panel); unlike fs-lipidit[mmol/l] (UNDECIDED, ~4 components per subject) it is one analyte, but which one is not shown: the median 3.6 lies between cholesterol (3019900, kolesteroli/lipidit deciles 3.7-6.2) and LDL (3001308, deciles 2-4.3) and fits non-HDL cholesterol; the target has no total lipids [Moles/volume] concept. Options: 3019900 Cholesterol, 3001308 Cholesterol in LDL, a non-HDL cholesterol concept; needs the lab's definition														
 MAPPED	lipidit				1761868		100898-6	Lipid panel - Serum or Plasma	LOINC	TRUE	Lipid panel	-					panel			
 NOT-MAPPED	lipidit(eipaasto)				0															
 MAPPED	lipidit,paasto				1761868		100898-6	Lipid panel - Serum or Plasma	LOINC	TRUE	Lipid panel	-					panel			
@@ -15809,7 +15809,7 @@ NOT-MAPPED	p-laaptct	form	form		0
 MAPPED	p-laaptct				3027184		3281-3	Lupus anticoagulant [Interpretation] in Platelet poor plasma	LOINC	FALSE	Lupus anticoagulant	Impression/interpretation of study								
 MAPPED	p-laaptva				3027184		3281-3	Lupus anticoagulant [Interpretation] in Platelet poor plasma	LOINC	FALSE	Lupus anticoagulant	Impression/interpretation of study								
 UNDECIDED	p-laboratorio				0	Not identified: p-laboratorio (plasma + 'laboratorio') names no analyte; no value, no test_outcome, no LongName and no Finnish source found; options: Suggest IGNORE (Non-test metadata/admin field) as lisävast[] if it is a laboratory/location field, or a concept if a Finnish lab names the test														
-NOT-MAPPED	p-laite	ug/l	ug/l		0															
+UNDECIDED	p-laite	ug/l	ug/l		0	p-laite is not identified: plasma 'laite' (device) code with ug/l values (106 records, 85 subjects, deciles 2.9-8 ug/l, no flags or reference range), not in the national code list as an analyte, as pt-ttlaite[] (UNDECIDED); no Finnish source found. Options: the analyte of the device if the lab names it (the values alone fit several ug/l analytes), or Suggest IGNORE (Non-test metadata/admin field) if it is a device record														
 MAPPED	p-laktaat	mmol/l	mmol/l		3014111		2524-7	Lactate [Moles/volume] in Serum or Plasma	LOINC	FALSE	Lactate	Substance Concentration	40653238	LG6039-4	Lactate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 MAPPED	p-laktaat				3014111		2524-7	Lactate [Moles/volume] in Serum or Plasma	LOINC	FALSE	Lactate	Substance Concentration	40653238	LG6039-4	Lactate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
 MAPPED	p-laktaatti	mmol/l	mmol/l		3014111		2524-7	Lactate [Moles/volume] in Serum or Plasma	LOINC	FALSE	Lactate	Substance Concentration	40653238	LG6039-4	Lactate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
@@ -16136,10 +16136,10 @@ NOT-MAPPED	p-prokalsitoniini				0
 MAPPED	p-prokalsitoniini,kvantitatiivinen	ug/l	ug/l		3046279		33959-8	Procalcitonin [Mass/volume] in Serum or Plasma	LOINC	FALSE	Procalcitonin	Mass Concentration	40653599	LG15749-1	Procalcitonin|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean	ug/L	1	
 NOT-MAPPED	p-prokalsitoniini,kvantitatiivinen				0															
 MAPPED	p-prolaktiini	mu/l	mu/l		3021387		15081-3	Prolactin [Units/volume] in Serum or Plasma	LOINC	FALSE	Prolactin	Arbitrary Concentration	40653604	LG3282-3	Prolactin|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	10*-3.[iU]/L	lab2clean	10*-3.[iU]/L	1	
-NOT-MAPPED	p-prop	%	%		0															
-NOT-MAPPED	p-prop				0															
+UNDECIDED	p-prop	%	%		0	Plasma properdin (complement factor P) in % of normal (deciles 85-151 %, A 6); the target has no properdin actual/normal concept (findConcepts and Hecate give only 37173321 Properdin mass concentration in serum, SNOMED, Mass concentration, wrong property; the actual/normal LOINC siblings are other complement proteins); options: a Properdin actual/normal in Serum or Plasma concept if one enters the target, or 37173321 with a conversion from % that does not exist														
+UNDECIDED	p-prop				0	Plasma properdin with no unit or value (10 records), sibling of p-prop[%] (UNDECIDED); the target has no properdin actual/normal concept (findConcepts and Hecate give only 37173321 Properdin mass concentration in serum, SNOMED, Mass concentration, wrong property; the actual/normal LOINC siblings are other complement proteins); options: a Properdin actual/normal in Serum or Plasma concept if one enters the target, or 37173321 with a conversion from % that does not exist														
 NOT-MAPPED	p-propanoli				0															
-NOT-MAPPED	p-properdiini	%	%		0															
+UNDECIDED	p-properdiini	%	%		0	Plasma properdin in % (31 records, too few subjects for deciles), spelling of p-prop[%] (UNDECIDED); the target has no properdin actual/normal concept (findConcepts and Hecate give only 37173321 Properdin mass concentration in serum, SNOMED, Mass concentration, wrong property; the actual/normal LOINC siblings are other complement proteins); options: a Properdin actual/normal in Serum or Plasma concept if one enters the target, or 37173321 with a conversion from % that does not exist														
 NOT-MAPPED	p-propyleeniglygoli	mmol/l	mmol/l		0															
 NOT-MAPPED	p-propyleeniglygoli				0															
 NOT-MAPPED	p-propyleeniglykoli				0															
@@ -26436,7 +26436,7 @@ NOT-MAPPED	sähkönjohtokyky,virtsasta	mosm/kgh2o	mosm/kgh2o		0
 MAPPED	t-auttajasolujenosuus(määritettynäcd3+cd4+soluina)	%	%		3014037		8123-2	CD3+CD4+ (T4 helper) cells/cells in Blood	LOINC	FALSE	Cells.CD3+CD4+/Cells	Number Fraction				%	lab2clean	%	1	
 NOT-MAPPED	t-auttajasolujenosuus(määritettynäcd3+cd4+soluista)	%	%		0															
 MAPPED	t-estäjäsolujenosuus(määritettynäcd3+cd8+soluina)	%	%		3007449		8101-8	CD3+CD8+ (T8 suppressor) cells/cells in Blood	LOINC	FALSE	Cells.CD3+CD8+/Cells	Number Fraction				%	lab2clean	%	1	
-NOT-MAPPED	t-estäjäsolujenosuus(määritettynäcd3+cd8+soluista)	%	%		0															
+MAPPED	t-estäjäsolujenosuus(määritettynäcd3+cd8+soluista)	%	%		3007449		8101-8	CD3+CD8+ (T8 suppressor) cells/cells in Blood	LOINC	FALSE	Cells.CD3+CD8+/Cells	Number Fraction				%	lab2clean	%	1	
 NOT-MAPPED	t-lymfosyytit(auttaja,cd4)				0															
 NOT-MAPPED	t-lymfosyytit(kaikki,cd3)				0															
 NOT-MAPPED	t-lymfosyytit(tappaja,cd8)				0															
