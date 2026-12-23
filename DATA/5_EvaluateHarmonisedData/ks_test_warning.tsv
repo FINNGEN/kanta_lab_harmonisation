@@ -3,10 +3,10 @@ TEST_NAME	MEASUREMENT_UNIT	harmonisation_values_status	KS	log10_D5	reference	ign
 14346	g/l	WARNING	0.6	0.073	40652534	FALSE
 14347	g/l	WARNING	0.6	-0.217	1094403	FALSE
 ab-ca-i7.4	mmol/l	WARNING	0.5	-0.037	40652741	FALSE
-ab-ca-ion	mmol/l	WARNING	0.6	-0.037	40652743	FALSE
+ab-ca-ion	mmol/l	WARNING	0.6	-0.037	40652743	TRUE
 ab-chb	g/l	WARNING	0.5	0.077	concept_id	FALSE
 ab-hbo2	%	WARNING	0.8	0.135	40653482	TRUE
-ab-kalsium,ionisoitunut,eitilattava	mmol/l	WARNING	0.5	-0.029	40652743	FALSE
+ab-kalsium,ionisoitunut,eitilattava	mmol/l	WARNING	0.5	-0.029	40652743	TRUE
 alfa1-glob	g/l	WARNING	0.5	-0.192	1094403	FALSE
 b-ghba1cp	%	WARNING	0.6	0.093	1621295	FALSE
 b-hb-co.	%	WARNING	0.5	0.237	40652768	TRUE
@@ -34,7 +34,7 @@ cu-vm	ml	WARNING	0.8	-0.498	40656452	FALSE
 emäsylimäärä,laskimoveri		WARNING	0.5		concept_id	TRUE
 f-kalprotektiini,ulosteesta	ug/g	WARNING	0.3	0.507	concept_id	FALSE
 fb-folaat	nmol/l	DISAGREE	0.9	1.327	40652996	TRUE
-fp-ca-ion.	mmol/l	WARNING	0.5	-0.026	40652743	FALSE
+fp-ca-ion.	mmol/l	WARNING	0.5	-0.026	40652743	TRUE
 glomerulussuodosnopeus,estimoitu,kreatiniini-kystatiinic-kaava	ml/min/173m2	WARNING	0.6	-0.354	36662614	FALSE
 glomerulussuodosnopeus,estimoitu,kystatiini	ml/min/173m2	WARNING	0.5	-0.307	36662614	FALSE
 happikyllästeisyys(hemoglobiini),kapillaariverestä,pikatesti	%	WARNING	0.7	-0.038	40654168	FALSE
@@ -58,8 +58,8 @@ p-hstni	ng/l	WARNING	0.3	-0.426	concept_id	FALSE
 p-inr-vt	inr	WARNING	0.5	-0.32	concept_id	TRUE
 p-inrpika		WARNING	0.5	-0.32	concept_id	TRUE
 p-kalsium,alb.korjattu	mmol/l	WARNING	0.6	-0.031	concept_id	FALSE
-p-kalsium,ionisoitunut	mmol/l	WARNING	0.5	-0.029	40652743	FALSE
-p-kalsium-ioni,aktuaali	mmol/l	WARNING	0.5	-0.029	40652743	FALSE
+p-kalsium,ionisoitunut	mmol/l	WARNING	0.5	-0.029	40652743	TRUE
+p-kalsium-ioni,aktuaali	mmol/l	WARNING	0.5	-0.029	40652743	TRUE
 p-kolesteroli,ldl	mmol/l	WARNING	0.5	-0.211	40652806	FALSE
 p-psa,sädehoidettupotilas		WARNING	0.8	-1.125	40653611	TRUE
 p-psagen	ug/l	WARNING	0.6	-1.028	40653611	FALSE
