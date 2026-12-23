@@ -1160,6 +1160,7 @@ kroon.inf.		6a4662f	Map NOT-MAPPED by records	Chronic infection code with no val
 kroonineninfektio/y		2af35e1	Fix errors one by one	Chronic infection code with no value or outcome, not identified (as kroon.inf.); options are an indication code or an order package, both to ignore	medium	1
 krooninenmunuaistenvajaatoimintariski		bcf6a10	Map NOT-MAPPED by records	Chronic kidney disease risk group; the target has no fitting CKD risk concept (QKidney is another model); left undecided, Suggest IGNORE as an option	high	1
 krooninenmunuaistenvajaatoimintariski,vertailu		bcf6a10	Map NOT-MAPPED by records	Risk compared with people of the same age and sex; a relative risk group with no value and no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
+kt/v		189548b	Fix errors one by one	Kt/V is a calculated dialysis adequacy index, not a lab value; its siblings pt-kt/v and pt-kt/v1 on the same concept are IGNORE (Diagnostic procedure, not lab test); suggested IGNORE for a person	medium	1
 kudos,vasta-aineet,seerumista		d72e09a	Fix errors one by one	Tissue autoantibody screen order with no value, the same test as s-kudos,vasta-aineet (UNDECIDED); the target has no tissue Ab screen panel	high	2
 käsittely		e091071	Fix errors one by one	Sample processing (käsittely) code, not a lab result; left undecided suggesting IGNORE (Sample collection/processing code)	high	1
 l-erblast	u/100leuk	3006e50	Batch error fixing	MEASUREMENT_UNIT 'u/100leuk' unitFixed to u/100l; Unit u/100l had no rule for Ratio; rule added (u/100l = %)	high	1
