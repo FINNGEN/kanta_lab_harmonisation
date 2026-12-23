@@ -1025,6 +1025,7 @@ fs-lipidit	form	1d464e1	Map NOT-MAPPED by records	'form' marks the panel order (
 fs-lipidit	mmol/l	1d464e1	Map NOT-MAPPED by records	Values are the lipid panel components (chol, HDL, LDL, TG) mixed in one pair; the panel concept gives PropertyUnitMismatch with no precedent to ignore it; a person chooses panel or IGNORE	medium	2
 fs-lipidit	paketti	d53ec3c	Fix errors one by one	'paketti' marks a lipid panel order, not a unit; unit fixed to empty so the pair joins fs-lipidit[] on the Lipid panel	high	1
 fs-lipidit	tehty	1d464e1	Map NOT-MAPPED by records	'tehty' (done) marks the panel order (no values), not a unit; unit removed so the pair joins fs-lipidit[] on the lipid panel, as fs-lipidit[paketti]	high	2
+fs-lipob	g/l	3ca85bc	Fix errors one by one	Range warning only: the reference is written as one upper bound <=0.9 g/l (a target), not comparable with the two-sided [0.6,1.3/1.4]; deciles agree (KS 0.2). Warning accepted	high	1
 fs-mbopak6		0fe57f9	Fix errors one by one	Metabolic syndrome test package with no stated content and no value, as mbopak-7 and fs-mbopak9; left undecided, Suggest IGNORE (Bundled test package)	high	1
 fs-mbopak7		6a4662f	Map NOT-MAPPED by records	Metabolic syndrome fasting-serum package of 7 tests, content not stated; left UNDECIDED, Suggest IGNORE (Bundled test package) as mbopak-7 and fs-mbopak9	high	1
 fs-mbopak9		1a69947	Map NOT-MAPPED by records	Metabolic syndrome package of 9 tests, content not stated, no value; as mbopak-7[] (Suggest IGNORE, Bundled test package)	high	1
@@ -1480,6 +1481,7 @@ p-la2-mix		93cd6d8	Map NOT-MAPPED by records	dRVVT confirm 1:1 mix in seconds; t
 p-laboratorio		5a66ade	Map NOT-MAPPED by records	Not identified: names no analyte, no value or flag, no Finnish source; options Suggest IGNORE (Non-test metadata/admin field) or a concept if a lab names the test	medium	1
 p-laite	ug/l	36c2eb0	Fix errors one by one	Plasma 'laite' (device) code with ug/l values; the analyte is not named and the values alone do not identify it	medium	1
 p-lam/m		93cd6d8	Map NOT-MAPPED by records	Lupus anticoagulant mixing ratio (deciles 1.02-1.28); the target has no LA mix ratio concept	medium	1
+p-lipob	g/l	3ca85bc	Fix errors one by one	Range warning only: the reference is written as one upper bound <=0.9 g/l (a target), not comparable with the two-sided [0.6,1.3/1.4]; deciles agree (KS 0.1). Warning accepted	high	1
 p-lipoproteiinit,apoa1jaapob		b6b2469	Fix errors one by one	ApoA1 and ApoB panel order (no value); mapped as s-apot[]	medium	1
 p-lipoproteiinit,apoa1jaapobjasuhde		b6b2469	Fix errors one by one	ApoA1, ApoB and ratio panel order (no value); mapped as s-apot[]	medium	1
 p-luakptt		0755520				
@@ -1926,6 +1928,7 @@ s-leuabpr	form	8455fb3	Fix errors one by one	form is a report with no values (10
 s-leuxcdc		a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 s-leveti	umol/l	0755520	Batch error fixing	Target mol/L had no rule; harmonisedUnitOverwrite to umol/L	high	1
 s-lipalat		1e21d96	Map NOT-MAPPED by records	Lipids + ALAT order; mapped to the lipid panel it contains, as fs-lipidit[] (ALAT comes as its own row, as in cbc-panel-orders)	medium	1
+s-lipob	g/l	3ca85bc	Fix errors one by one	Range warning only: this code carries a two-sided population range [0.6,1.3/1.4] g/l while the group reference is the one-bound target <=0.9 g/l; deciles agree (KS 0.2). Warning accepted	high	1
 s-lipoprota1,b,b/a1		b6b2469	Fix errors one by one	ApoA-I, ApoB and B/A-I panel order (no value); mapped as s-apot[] to the only apolipoprotein panel of the target	medium	1
 s-liv2x10		1a69947	Map NOT-MAPPED by records	Likely a liver tissue autoantibody screen (N flags only), code not decoded; options the liver autoimmune Ab panel or LKM Ab	medium	1
 s-ma2(ta),vasta-aineet		b930d17	Fix errors one by one	Long names of s-ma2ab ('S -Ma2 (Ta), vasta-aineet'), mapped to the same concept	high	2
