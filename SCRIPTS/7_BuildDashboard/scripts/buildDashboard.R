@@ -556,7 +556,7 @@ ParallelLogger::logInfo(paste0(valueRows$valueClass, " ", valueRows$pairs, colla
 # 2b. Status per volume: for each stratum of records (n) a horizontal bar of its pairs by status: dark green
 #     MAPPED and AGREE, light green MAPPED but no values to compare (no reference, qualitative or
 #     panel, too few values), yellow MAPPED and WARNING, red an ERROR mapping, DISAGREE or values with
-#     missing units, grey NOT-MAPPED, MISSING or UNDECIDED, and dark grey IGNORE, at the end of the bar. The last stratum, the
+#     missing units, grey NOT-MAPPED or MISSING, purple UNDECIDED, and dark grey IGNORE, at the end of the bar. The last stratum, the
 #     pairs with 25 records or fewer, shows only its total, with no bar, and is left out of the scale. The bars share one scale, the largest stratum.
 volumeStrata <- tibble::tribble(
   ~label, ~from, ~to, ~bar,
@@ -575,7 +575,8 @@ volumeClasses <- tibble::tribble(
   "untested", "Mapped, no values", "var(--agree-bg)", "inherit",
   "warn", "Mapped, WARNING", "var(--warn-bg)", "inherit",
   "dis", "ERROR, DISAGREE or values with missing units", "var(--dis-bg)", "inherit",
-  "none", "Not mapped, missing or undecided", "var(--none-bg)", "inherit",
+  "none", "Not mapped or missing", "var(--none-bg)", "inherit",
+  "undecided", "Undecided", "var(--undecided)", "#ffffff",
   "ignore", "Ignored", "var(--ignore-bg)", "var(--ignore-fg)"
 )
 pairVolumeClass <- dplyr::case_when(
@@ -585,6 +586,7 @@ pairVolumeClass <- dplyr::case_when(
   evaluated$mapping_status == "MAPPED" & evaluated$harmonisation_values_status == "WARNING" ~ "warn",
   evaluated$mapping_status == "MAPPED" ~ "untested",
   evaluated$mapping_status == "IGNORE" ~ "ignore",
+  evaluated$mapping_status == "UNDECIDED" ~ "undecided",
   TRUE ~ "none"
 )
 volumeCounts <- lapply(seq_len(nrow(volumeStrata)), function(s) {
@@ -644,7 +646,7 @@ volumePlot <- paste0(
 ParallelLogger::logInfo(
   "Status per volume: ",
   paste0(gsub("&gt;", ">", volumeStrata$label), " ", vapply(volumeCounts, function(x) paste(x, collapse = "/"), character(1)), collapse = ", "),
-  " (agree/untested/warn/dis/none/ignore pairs)"
+  " (agree/untested/warn/dis/none/undecided/ignore pairs)"
 )
 
 # 3. The table of the second tab, one row per pair, as columns of values (compact). Missing

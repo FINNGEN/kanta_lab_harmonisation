@@ -70,8 +70,8 @@ In `DATA/7_BuildDashboard/`:
       shows only its total, with no bar, and is left out of the shared scale), with the number of pairs of
       each status on one shared scale: dark green `MAPPED` and AGREE, light green `MAPPED` with
       no values to compare (no reference, qualitative or panel, or too few values), yellow `MAPPED` and
-      WARNING, red an `ERROR:<reason>` mapping, DISAGREE or values with missing units, grey `NOT-MAPPED`,
-      `MISSING` or `UNDECIDED`, and dark grey `IGNORE`, at the end of the bar. A second plot below, under the same
+      WARNING, red an `ERROR:<reason>` mapping, DISAGREE or values with missing units, grey `NOT-MAPPED`
+      or `MISSING`, purple `UNDECIDED`, and dark grey `IGNORE`, at the end of the bar. A second plot below, under the same
       legend, shows each stratum's records (events) by status as a percentage of all records, on one shared scale.
   - **Mapping Table**: one row per pair, in this order. Columns in a grey background are grouped:
     - `Status`: `mapping_status` and, below it in the same cell, the harmonised values status of the pair
