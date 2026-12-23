@@ -2775,28 +2775,28 @@ NOT-MAPPED	alzheimerintaudindiagnostisetmerkkiainetutkimuksetselkäydinnesteest�
 NOT-MAPPED	alzheimermerkkiainetutkimukset				0															
 MAPPED	am-afp	u/ml	u/ml		3027505		19171-8	Alpha-1-Fetoprotein [Units/volume] in Amniotic fluid	LOINC	FALSE	Alpha-1-Fetoprotein	Arbitrary Concentration	40652563	LG5931-3	Alpha-1-Fetoprotein|Arbitrary Concentration|Moment in time|Amniotic fluid	10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
 MAPPED	am-afp				3027505		19171-8	Alpha-1-Fetoprotein [Units/volume] in Amniotic fluid	LOINC	FALSE	Alpha-1-Fetoprotein	Arbitrary Concentration	40652563	LG5931-3	Alpha-1-Fetoprotein|Arbitrary Concentration|Moment in time|Amniotic fluid	10*3.[iU]/L	lab2clean			
-NOT-MAPPED	am-aminoh	ug/l	ug/l		0															
-NOT-MAPPED	am-dnamut	form	form		0															
-NOT-MAPPED	am-dnamut				0															
-NOT-MAPPED	am-epo	iu/l	iu/l		0															
-NOT-MAPPED	am-epo	u/l	u/l		0															
-NOT-MAPPED	am-epo				0															
-NOT-MAPPED	am-gluk	mmol/l	mmol/l		0															
-NOT-MAPPED	am-kelk-d				0															
-NOT-MAPPED	am-kromos	form	form		0															
+UNDECIDED	am-aminoh	ug/l	ug/l		0	Amino acids (aminohapot) in amniotic fluid with unit ug/l, 8 records, no value and no test_outcome: the unit does not fit the candidates; options: 3035477 Amino acids panel [Moles/volume] - Amniotic fluid (as p-aminoh[] MAPPED to the Serum or Plasma panel 3032376): against, a panel takes no unit and ug/l gives PropertyUnitMismatch; 3030615 Amino acids [Moles/volume] in Amniotic fluid: against, ug/l is a mass unit; a single amino acid (ug/l) cannot be told without values														
+MAPPED	am-dnamut	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	4038339		118117001	Gene mutation analysis	SNOMED	FALSE										
+MAPPED	am-dnamut				4038339		118117001	Gene mutation analysis	SNOMED	FALSE										
+UNDECIDED	am-epo	iu/l	iu/l		0	Erythropoietin in amniotic fluid (am- = lapsivesi; deciles 2.6-21.1 U/l from 27 values, test_outcome mostly A/H), a fetal hypoxia marker; the target has no amniotic fluid EPO concept (findConcepts: EPO only in Serum or Plasma and Dose); options: an amniotic fluid EPO concept if one is added to the target; 3024172 Erythropoietin (EPO) [Units/volume] in Serum or Plasma: against, wrong specimen (maternal serum EPO is not amniotic EPO); am-epo[iu/l] is the same test as am-epo[u/l]														
+UNDECIDED	am-epo	u/l	u/l		0	Erythropoietin in amniotic fluid (am- = lapsivesi; deciles 2.6-21.1 U/l from 27 values, test_outcome mostly A/H), a fetal hypoxia marker; the target has no amniotic fluid EPO concept (findConcepts: EPO only in Serum or Plasma and Dose); options: an amniotic fluid EPO concept if one is added to the target; 3024172 Erythropoietin (EPO) [Units/volume] in Serum or Plasma: against, wrong specimen (maternal serum EPO is not amniotic EPO)														
+UNDECIDED	am-epo				0	Erythropoietin in amniotic fluid (am- = lapsivesi; deciles 2.6-21.1 U/l from 27 values, test_outcome mostly A/H), a fetal hypoxia marker; the target has no amniotic fluid EPO concept (findConcepts: EPO only in Serum or Plasma and Dose); options: an amniotic fluid EPO concept if one is added to the target; 3024172 Erythropoietin (EPO) [Units/volume] in Serum or Plasma: against, wrong specimen (maternal serum EPO is not amniotic EPO); am-epo[] is the same test as am-epo[u/l], without unit														
+MAPPED	am-gluk	mmol/l	mmol/l		3014014		6300-8	Glucose [Mass/volume] in Amniotic fluid	LOINC	FALSE	Glucose	Mass Concentration				mg/L	lab2clean	mg/L	180.16	
+UNDECIDED	am-kelk-d				0	Unidentified code: am-kelk-d has no unit, no value and no test_outcome (6 records); no Finnish lab test of this name was found (am- = amniotic fluid, -d a DNA suffix); it cannot be mapped until the test is known; option if it is a gene test: 4038339 Gene mutation analysis, as am-dnamut[] and am-mut-d[]														
+MAPPED	am-kromos	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	40766810		64094-6	Karyotype [Identifier] in Amniotic fluid Narrative	LOINC	FALSE	Karyotype	Presence or Identity								
 MAPPED	am-kromos				40766810		64094-6	Karyotype [Identifier] in Amniotic fluid Narrative	LOINC	FALSE	Karyotype	Presence or Identity								
-NOT-MAPPED	am-l/s-suh				0															
+MAPPED	am-l/s-suh				3035904		14976-5	Lecithin/Sphingomyelin [Ratio] in Amniotic fluid	LOINC	FALSE	Lecithin/Sphingomyelin	Ratio				1	lab2clean			
 MAPPED	am-lamel	e9/l	e9/l		3000788		19114-8	Lamellar bodies [#/volume] in Amniotic fluid	LOINC	FALSE	Lamellar bodies	Number Concentration				10*9/L	lab2clean	10*9/L	1	
-NOT-MAPPED	am-lamel				0															
-NOT-MAPPED	am-lamellaarikappaleet	e9/l	e9/l		0															
+MAPPED	am-lamel				3000788		19114-8	Lamellar bodies [#/volume] in Amniotic fluid	LOINC	FALSE	Lamellar bodies	Number Concentration				10*9/L	lab2clean			
+MAPPED	am-lamellaarikappaleet	e9/l	e9/l		3000788		19114-8	Lamellar bodies [#/volume] in Amniotic fluid	LOINC	FALSE	Lamellar bodies	Number Concentration				10*9/L	lab2clean	10*9/L	1	
 MAPPED	am-mksyn				36204323		86611-1	Chromosome analysis in Amniotic fluid or Chorionic villus sample by Microarray	LOINC	FALSE	Chromosome analysis	Finding								
-NOT-MAPPED	am-mut-d				0															
-NOT-MAPPED	am-mutaatiotutkimus,lapsivesi				0															
-NOT-MAPPED	am-pgly				0															
-NOT-MAPPED	am-soluviljelylapsivedestä				0															
-NOT-MAPPED	am-tag-d				0															
-NOT-MAPPED	am-tag-ty				0															
-NOT-MAPPED	am-trinho	form	form		0															
+MAPPED	am-mut-d				4038339		118117001	Gene mutation analysis	SNOMED	FALSE										
+MAPPED	am-mutaatiotutkimus,lapsivesi				4038339		118117001	Gene mutation analysis	SNOMED	FALSE										
+MAPPED	am-pgly				3013297		2785-4	Phosphatidylglycerol [Presence] in Amniotic fluid	LOINC	FALSE	Phosphatidylglycerol	Presence or Threshold					isQualitative			
+UNDECIDED	am-soluviljelylapsivedestä				0	Suggest IGNORE (Sample collection/processing code): cell culture of amniotic fluid (soluviljely lapsivedestä), the preparation step for chromosome analysis (am-kromos[] MAPPED 40766810), not a result; no value, no test_outcome; as b-dnaex[] (UNDECIDED, Suggest IGNORE with this reason)														
+UNDECIDED	am-tag-d				0	Unidentified code: am-tag-d has no unit, no value (49 source values, too few for deciles) and no test_outcome; no Finnish lab test of this name was found (am- = amniotic fluid; possibly a local prenatal genetic code with a -d DNA suffix); it cannot be mapped until the test is known; option if it is a gene test: 4038339 Gene mutation analysis, as am-dnamut[] and am-mut-d[]														
+UNDECIDED	am-tag-ty				0	Unidentified code: am-tag-ty has no unit, no value (49 source values, too few for deciles) and no test_outcome; no Finnish lab test of this name was found (am- = amniotic fluid; possibly a local prenatal genetic code with a -d DNA suffix); it cannot be mapped until the test is known; option if it is a gene test: 4038339 Gene mutation analysis, as am-dnamut[] and am-mut-d[]														
+MAPPED	am-trinho	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	40760156		57037-4	Chromosome 13+18+21+X+Y aneuploidy in Amniotic fluid by Molecular genetics method Nominal	LOINC	FALSE	Chromosome 13+18+21+X+Y aneuploidy	Finding								
 MAPPED	am-trinho				40760156		57037-4	Chromosome 13+18+21+X+Y aneuploidy in Amniotic fluid by Molecular genetics method Nominal	LOINC	FALSE	Chromosome 13+18+21+X+Y aneuploidy	Finding								
 MAPPED	am-unäkö				3006511		1887-9	Appearance of Amniotic fluid	LOINC	FALSE	Observation	Appearance								
 NOT-MAPPED	ama-m2				0															
@@ -6928,10 +6928,10 @@ MAPPED	cu-tilavu	ml	ml		3004775		19153-6	Volume in Urine collected for unspecifi
 MAPPED	cu-tilavu				3004775		19153-6	Volume in Urine collected for unspecified duration	LOINC	FALSE	Specimen volume	Volume	40656452	LG34516-1	Specimen volume|Volume|Urine	mL	lab2clean			
 MAPPED	cu-vm	ml	ml		3004775		19153-6	Volume in Urine collected for unspecified duration	LOINC	FALSE	Specimen volume	Volume	40656452	LG34516-1	Specimen volume|Volume|Urine	mL	lab2clean	mL	1	
 MAPPED	cu-vm				3004775		19153-6	Volume in Urine collected for unspecified duration	LOINC	FALSE	Specimen volume	Volume	40656452	LG34516-1	Specimen volume|Volume|Urine	mL	lab2clean			
-NOT-MAPPED	cv-dnamut	form	form		0															
-NOT-MAPPED	cv-dnamut				0															
+MAPPED	cv-dnamut	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	4038339		118117001	Gene mutation analysis	SNOMED	FALSE										
+MAPPED	cv-dnamut				4038339		118117001	Gene mutation analysis	SNOMED	FALSE										
 NOT-MAPPED	cv-jadm-riski				0															
-NOT-MAPPED	cv-kromos	form	form		0															
+MAPPED	cv-kromos	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	40766804		64088-8	Karyotype [Identifier] in Chorionic villus sample Narrative	LOINC	FALSE	Karyotype	Presence or Identity								
 MAPPED	cv-kromos				40766804		64088-8	Karyotype [Identifier] in Chorionic villus sample Narrative	LOINC	FALSE	Karyotype	Presence or Identity								
 NOT-MAPPED	cv-kromosomitutkimus,istukka				0															
 NOT-MAPPED	cv-mcc-d				0															

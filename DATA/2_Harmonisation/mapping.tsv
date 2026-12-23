@@ -11859,7 +11859,7 @@ sm,vasta-aineet,seerumista		3016921			203	low	Smith extractable nuclear Ab bcs s
 sy-muutsolut	%	46234831			16	medium	Other cells/Leukocytes bcs muutsolut (other cells) ; [%] bcs UNIT is % and deciles 0-1 fit percentage ; in Synovial fluid bcs prefix sy- ; by Manual count bcs only Other cells/Leukocytes synovial candidate carries Manual count	3013794 Leukocytes other/Leukocytes in Synovial fluid: Leukocytes other/Leukocytes in Synovial fluid has no unstated method and higher record_count (11,570)
 ts-pad-pol		4098214			45	medium	Histopathology test bcs pad in ts-pad-pol ; tissue specimen implied by ts- prefix ; pol (poliklinikka or polyp) does not map to a specific candidate qualifier	40768804 Tissue Pathology biopsy report: If pol indicates a polyp biopsy, Tissue Pathology biopsy report could fit
 -bokaag		3049806			35	medium	Human bocavirus Ag bcs bokaag in TEST_NAME ; [Presence] bcs antigen detection without numeric values ; in Specimen bcs no specimen stated in TEST_NAME ; by Immunofluorescence bcs only general-specimen bocavirus Ag candidate available	doubt: Immunofluorescence method is not stated in -bokaag and is inferred only because no methodless Human bocavirus Ag [Presence] in Specimen concept is in the candidates
-am-epo	u/l	0			118		No candidate has Amniotic fluid as the specimen for Erythropoietin (all EPO candidates are in Serum, Plasma, or Dose).	
+am-epo	u/l	0	UNDECIDED	Erythropoietin in amniotic fluid (am- = lapsivesi; deciles 2.6-21.1 U/l from 27 values, test_outcome mostly A/H), a fetal hypoxia marker; the target has no amniotic fluid EPO concept (findConcepts: EPO only in Serum or Plasma and Dose); options: an amniotic fluid EPO concept if one is added to the target; 3024172 Erythropoietin (EPO) [Units/volume] in Serum or Plasma: against, wrong specimen (maternal serum EPO is not amniotic EPO)	118		No candidate has Amniotic fluid as the specimen for Erythropoietin (all EPO candidates are in Serum, Plasma, or Dose).	
 s-borrelia,vasta-aineetiggvarmistustutkimus	au/ml	3016888			203	medium	Borrelia burgdorferi IgG Ab bcs borrelia,vasta-aineetiggvarmistustutkimus ; [Units/volume] bcs UNIT au/ml and deciles [9..176] and AF[,10] ; in Serum bcs s- prefix	3001463 Borrelia burgdorferi IgG Ab [Units/volume] in Serum by Immunoassay: Has target_unit 10*3.[arb'U]/L matching au/ml, though it adds unstated method by Immunoassay.
 s-kkab		3031103			141	low	Voltage-gated potassium channel Ab bcs LongName Kaliumkanava (VGKC), vasta-aineet ; [Moles/volume] bcs BELOW 36% with highest record count for quantitative VGKC Ab ; in Serum bcs prefix s-	42870506 Voltage-gated potassium channel Ab [Units/volume] in Serum: Could be [Units/volume] if reported in arbitrary units.; doubt: NEG 47% suggests qualitative [Presence] may also be used, which is absent from the candidate table.
 sy-mononuk	ratio	3012215			105	medium	Mononuclear cells bcs mononuk in sy-mononuk ; /Leukocytes (%) bcs UNIT osuus (fraction 0.06-0.86, equivalent to 6%-86%) without inventing Manual count ; in Synovial fluid bcs sy- prefix	43055312 Mononuclear cells/Leukocytes [Pure number fraction] in Synovial fluid by Manual count: Matches Pure number fraction (osuus) directly, but adds unstated Manual count and has 0 record_count
@@ -16246,7 +16246,7 @@ vb-hetasel		3000991
 -streptococcuspneumoniae,antigeeni		0						
 adalimumabi,pitoisuus-javasta-aine-paketti		0						
 af-leuk	e6/l	0						
-am-epo	iu/l	0						
+am-epo	iu/l	0	UNDECIDED	Erythropoietin in amniotic fluid (am- = lapsivesi; deciles 2.6-21.1 U/l from 27 values, test_outcome mostly A/H), a fetal hypoxia marker; the target has no amniotic fluid EPO concept (findConcepts: EPO only in Serum or Plasma and Dose); options: an amniotic fluid EPO concept if one is added to the target; 3024172 Erythropoietin (EPO) [Units/volume] in Serum or Plasma: against, wrong specimen (maternal serum EPO is not amniotic EPO); am-epo[iu/l] is the same test as am-epo[u/l]				
 audiogvanl		0						
 b-trinho		0						
 cfp-10	tpl	0						
@@ -17837,7 +17837,7 @@ vb-happikyllästeisyys(hemoglobiinin,osuustoiminnallisesta␤hb:sta)	%	0
 -probnp-vt		0						
 -staph.aureus,metisilliini(oksasill.)resist.		0						
 120mgluk/120m	mmol/l	0						
-am-dnamut		0						
+am-dnamut		4038339						
 audiogramma,tavallinen		0						
 autherm		0						
 b-bil-vt	umol/l	0						
@@ -18098,8 +18098,8 @@ vt-hepatiittic-virus,antigeenijavasta-aineet,yhdist.osatutkimus		0
 aderotaag		0						
 afer-cd8	e8/kg	0						
 albumiininjakreatiniininsuh		0						
-am-tag-d		0						
-am-tag-ty		0						
+am-tag-d		0	UNDECIDED	Unidentified code: am-tag-d has no unit, no value (49 source values, too few for deciles) and no test_outcome; no Finnish lab test of this name was found (am- = amniotic fluid; possibly a local prenatal genetic code with a -d DNA suffix); it cannot be mapped until the test is known; option if it is a gene test: 4038339 Gene mutation analysis, as am-dnamut[] and am-mut-d[]				
+am-tag-ty		0	UNDECIDED	Unidentified code: am-tag-ty has no unit, no value (49 source values, too few for deciles) and no test_outcome; no Finnish lab test of this name was found (am- = amniotic fluid; possibly a local prenatal genetic code with a -d DNA suffix); it cannot be mapped until the test is known; option if it is a gene test: 4038339 Gene mutation analysis, as am-dnamut[] and am-mut-d[]				
 b-eosinofiilit,b-diffiosatutkimus2225	e9/l	0						
 b-hb-oliu		0						
 b-kit816		0						
@@ -18805,7 +18805,7 @@ bakteeri,jatkoviljely,ulosteesta		0
 bl-cd4/cd8	form	0						
 bm-fishal		0						
 bm-syto-if		0						
-cv-dnamut		0						
+cv-dnamut		4038339						
 dientamoebafragilisnukleiini		0						
 entamoebahistolyticanukleiin		0						
 f-valtavi		0						
@@ -19860,7 +19860,7 @@ virtsanph,vieritesti		0
 8691		0						
 ab-oksihemoglobiini	%	0						
 alkalinenfosfataasi,suolistoperäinenisoentsyymi		0						
-am-epo		0						
+am-epo		0	UNDECIDED	Erythropoietin in amniotic fluid (am- = lapsivesi; deciles 2.6-21.1 U/l from 27 values, test_outcome mostly A/H), a fetal hypoxia marker; the target has no amniotic fluid EPO concept (findConcepts: EPO only in Serum or Plasma and Dose); options: an amniotic fluid EPO concept if one is added to the target; 3024172 Erythropoietin (EPO) [Units/volume] in Serum or Plasma: against, wrong specimen (maternal serum EPO is not amniotic EPO); am-epo[] is the same test as am-epo[u/l], without unit				
 ammonium-ioni		0						
 b-c/adp	s	0						
 b-dpd		0						
@@ -20369,7 +20369,6 @@ vim,karbapenemaasigeeni,nukleiinihaponosoitusosatutk.		0
 11616		3026250						
 14518		0						
 4065ki-pad-em		0						
-am-trinho	form	0						
 anti-mup44,vasta-aineet,seerumista		0						
 ascites		0						
 b-12srrna		0						
@@ -22669,7 +22668,6 @@ aktiv-cd8	%	0
 album	%	0						
 allergeeni,koira(hilse)/hund(mjäll)e5	u/ml	0						
 allergeeni,ruokaerittely/födoämn.specifik.fx5	u/ml	0						
-am-dnamut	form	0						
 aspenho		0						
 b-agu-d		0						
 b-calr-geenineksonin9mutaatioanalyysi		0						
@@ -23301,7 +23299,7 @@ aiemmintehdynngs-tutkimuksentäydentäväanalyysi		0
 akvaporiini4,vasta-aineet,seerumista		0						
 alkal.fosfataasi,isoentsyymit		0						
 alkoholit,seerumista		0						
-am-gluk	mmol/l	0						
+am-gluk	mmol/l	3014014						
 amylaasi,isoentsyymit		0						
 antifaktorix-aktiivisuus,plasmasta		0						
 as-muut		0						
@@ -26092,7 +26090,7 @@ alaniiniaminotransferaas	u/l	0
 albumiini,virtsa,elektroforeesifraktio,osatutk	mg/l	0						
 alkalinenfosfataasi,plasmasta		0						
 alkometritutkimus		0						
-am-lamel		0						
+am-lamel		3000788						
 amyotrofinenlateraaliskleroosi(als)jafrontotemporaalidementia(ftd)c9orf72-toistojaksomutaationosoitusverestä		0						
 aripipratsolinjadehydroaripipratsolinyhteenlaskettupitoisuus	ug/l	0						
 as-leukosyytit,erittelylaskenta,askitesneste		0						
@@ -26628,10 +26626,9 @@ alfa-aminovoihappo	umol/l	0
 alfalakalb	u/ml	0						
 alkalinenfosfataasi,seerumista	u/l	0						
 alloisoleusiin		0						
-am-kromos	form	0						
-am-l/s-suh		0						
-am-lamellaarikappaleet	e9/l	0						
-am-pgly		0						
+am-l/s-suh		3035904						
+am-lamellaarikappaleet	e9/l	3000788						
+am-pgly		3013297						
 amfet,bentsod,bubren,kannab,kokaiini,opiaatit		0						
 amoksisilliini(c6),ige-vasta-aineet,seerumista	u/ml	0						
 arginiini	umol/l	0						
@@ -26709,7 +26706,6 @@ coombs,suora(polyspesifinenantiseerumi),punasoluista		0
 cp-gluk-o-90min		0						
 crp-pikanäyte		0						
 cryptococcusneoformansnukleiinihaponosoitusosatutk.		0						
-cv-dnamut	form	0						
 cyp-geeninnukleotidivarioaatiot,dna-tutkimus		0						
 cyp2d6-geeninnukleotidivariaatiot,dna-tutkimus		0						
 cyp2d6-geeninvariaaiot,dna-tutkimus		0						
@@ -27261,8 +27257,8 @@ af-liuskat	%	0
 aktuaalibikarbonaatti,venaverestä,pikatesti		0						
 allergeeni,puuerittely/trädspecificeringtx9	u/ml	0						
 alue		0						
-am-mutaatiotutkimus,lapsivesi		0						
-am-soluviljelylapsivedestä		0						
+am-mutaatiotutkimus,lapsivesi		4038339						
+am-soluviljelylapsivedestä		0	UNDECIDED	Suggest IGNORE (Sample collection/processing code): cell culture of amniotic fluid (soluviljely lapsivedestä), the preparation step for chromosome analysis (am-kromos[] MAPPED 40766810), not a result; no value, no test_outcome; as b-dnaex[] (UNDECIDED, Suggest IGNORE with this reason)				
 amylaasi,kokonaisaktiivisuus	u/l	0						
 ananas	u/ml	0						
 as-bilirubiini	umol/l	0						
@@ -27965,7 +27961,7 @@ allergeeniigev-a,cladosporiumcladosp.		0
 allergeeniigev-a,penicillliumspp		0						
 allergeeniigev-a,staphylobotrysatra		0						
 allergeeniigev-a,trichodermaviride		0						
-am-aminoh	ug/l	0						
+am-aminoh	ug/l	0	UNDECIDED	Amino acids (aminohapot) in amniotic fluid with unit ug/l, 8 records, no value and no test_outcome: the unit does not fit the candidates; options: 3035477 Amino acids panel [Moles/volume] - Amniotic fluid (as p-aminoh[] MAPPED to the Serum or Plasma panel 3032376): against, a panel takes no unit and ug/l gives PropertyUnitMismatch; 3030615 Amino acids [Moles/volume] in Amniotic fluid: against, ug/l is a mass unit; a single amino acid (ug/l) cannot be told without values				
 as-leukosyyttienerittelylaskenta,askitesnesteestä		0						
 as-proteiini		0						
 as-sameus,askitesnesteestä		0						
@@ -28669,7 +28665,7 @@ allergeeni,ruoka-aineryhmä,erittelyjakomponentit,igevasta-aineet		0
 allergeeni,stachybotrysatra(home/mögel)rm214	u/ml	0						
 allergeeni,trichodermaviride(home/mögel)m15	u/ml	0						
 alzheimerintaudindiagnostisetmerkkiainetutkimuksetlikvor		0						
-am-mut-d		0						
+am-mut-d		4038339						
 amylaasi,haimaperäinen	u/l	0						
 amyloidi-suhdeluku,likvorista		0						
 anem-mikro		0						
@@ -28764,7 +28760,6 @@ cp-c-reaktiivinenproteiini,ihopistosn,vierit.lab	mg/l	0
 cp-gluk-oliuska-120min		0						
 cp-gluk-po		0						
 crppika	mg/ml	0						
-cv-kromos	form	0						
 cv-kromosomitutkimus,istukka		0						
 cyp4f2-geeninnukleotidivariaa		0						
 cytomegalovirus,dna-osoitus,	iu/ml	0						
@@ -29430,7 +29425,7 @@ alaniiniaminotransferaasi-pa	u/l	0
 albumiini()	%	0						
 alfa-2-globuliini,	g/l	0						
 allergeeni,heinäerittely/grässpecificeringgx1	u/ml	0						
-am-kelk-d		0						
+am-kelk-d		0	UNDECIDED	Unidentified code: am-kelk-d has no unit, no value and no test_outcome (6 records); no Finnish lab test of this name was found (am- = amniotic fluid, -d a DNA suffix); it cannot be mapped until the test is known; option if it is a gene test: 4038339 Gene mutation analysis, as am-dnamut[] and am-mut-d[]				
 amoxycilli	u/ml	0						
 amylaasi,haimaperäinen		0						
 as-mononukleaarisetvalkosolut		0						
