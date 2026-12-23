@@ -1,4 +1,7 @@
 TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correction_reason_confidence	number_of_iterations
+!pak.maitoigavasta-aineet		36c2eb0	Fix errors one by one	Cow milk IgG and IgA antibodies in %; the target has cow milk IgG only in Units/volume or Mass/volume and no cow milk IgA concept	high	1
+!pak.maitoigavasta-aineet	%	36c2eb0	Fix errors one by one	Cow milk IgG and IgA antibodies in %; the target has cow milk IgG only in Units/volume or Mass/volume and no cow milk IgA concept	high	1
+!pak.maitoiggvasta-aineet	%	36c2eb0	Fix errors one by one	Cow milk IgG and IgA antibodies in %; the target has cow milk IgG only in Units/volume or Mass/volume and no cow milk IgA concept	high	1
 -agglut		b53329e	Map NOT-MAPPED by records	Unspecified agglutination order with N flags only; the analyte is unknown	medium	1
 -aldrc		aeba5e9	Fix errors one by one	Code form of a Nightingale disease risk (ALD, CKD, COPD or lung cancer), as its UNDECIDED long-name sibling; no fitting concept in the target	high	2
 -aptem/a10	mm	3a98a49	Fix errors one by one	ROTEM APTEM clot firmness at 10 min (A10); the target has no timed clot firmness concept, only MCF (3040527), a different parameter	high	1
@@ -685,6 +688,7 @@ b-staphylococcussp.		d7f6895	Batch error fixing	The prefix covers the has_system
 b-stenotrophomonasmaltophilia		e0c7dec	Map NOT-MAPPED by records	Target of the positive blood culture PCR panel (same records as b-serratiamarcescens); mapped to S. maltophilia DNA in Positive blood culture by non-probe NAA, as its Serratia sibling	high	1
 b-streptococcusagalactiae		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-streptococcuspyogenes		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-t-cd8,t-estäjäsolut	e9/l	36c2eb0	Fix errors one by one	Blood CD8 T-suppressor cell count (deciles 0.19-1.17 e9/l), a spelling of b-t-cd8[e9/l]; mapped to the same concept	high	1
 b-talt.kn		1a35f53	Map NOT-MAPPED by records	Blood sample saved for later (talteen), not a lab result; Suggest IGNORE (Sample collection/processing code) as s-talt.kn[]	high	1
 b-talt.kt		1a35f53	Map NOT-MAPPED by records	Blood sample saved for later (talteen), not a lab result; Suggest IGNORE (Sample collection/processing code) as s-talt.kn[]	high	1
 b-talteen.kttutkimusnäytteille		f487030	Fix errors one by one	Sample saved for research samples, no value, not a lab result; left UNDECIDED, Suggest IGNORE (Sample collection/processing code), as s-talteen[] (UNDECIDED) and näyte[] (IGNORE)	high	1
@@ -1215,6 +1219,7 @@ li-yoab		b930d17	Fix errors one by one	CSF Yo and Tr antibodies; s-yoab and s-tr
 li-zic4-antigeeni,vasta-aineet		b930d17	Fix errors one by one	CSF Zic4 antibody; the target has only serum Zic4 concepts (gap of the target)	high	2
 li-zic4ab		b930d17	Fix errors one by one	CSF Zic4 antibody; the target has only serum Zic4 concepts (gap of the target)	high	2
 likvorivaraputki		e091071	Fix errors one by one	Spare CSF tube code, not a lab result; left undecided suggesting IGNORE (Sample collection/processing code) as li-vara	high	1
+lipidit	mmol/l	36c2eb0	Fix errors one by one	One mmol/l value per subject under the lipid panel code; the analyte (cholesterol, LDL or non-HDL) is not shown by the values	medium	1
 lisälaus		ed1b0fb	Fix errors one by one	Additional report, statement, surcharge, investigation-work or diagnosis field, not a lab result; left undecided with Suggest IGNORE (Non-test metadata/admin field)	high	1
 lisälausuntotutkimukselle		6a4662f	Map NOT-MAPPED by records	Additional statement for a study, not a lab result; left UNDECIDED, Suggest IGNORE (Non-test metadata/admin field) as pt-lisälau	high	1
 lisämunuaislaskimokatetrisaati		58eafab	Fix errors one by one	Adrenal vein catheterisation, an interventional procedure with no value, not a lab result; left UNDECIDED suggesting IGNORE (Diagnostic procedure, not lab test)	high	1
@@ -1410,6 +1415,7 @@ p-la2		0755520
 p-la2	s	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to s	high	1
 p-la2-mix		93cd6d8	Map NOT-MAPPED by records	dRVVT confirm 1:1 mix in seconds; the target has no dRVVT excess phospholipid with 1:1 PNP concept	high	1
 p-laboratorio		5a66ade	Map NOT-MAPPED by records	Not identified: names no analyte, no value or flag, no Finnish source; options Suggest IGNORE (Non-test metadata/admin field) or a concept if a lab names the test	medium	1
+p-laite	ug/l	36c2eb0	Fix errors one by one	Plasma 'laite' (device) code with ug/l values; the analyte is not named and the values alone do not identify it	medium	1
 p-lam/m		93cd6d8	Map NOT-MAPPED by records	Lupus anticoagulant mixing ratio (deciles 1.02-1.28); the target has no LA mix ratio concept	medium	1
 p-lipoproteiinit,apoa1jaapob		b6b2469	Fix errors one by one	ApoA1 and ApoB panel order (no value); mapped as s-apot[]	medium	1
 p-lipoproteiinit,apoa1jaapobjasuhde		b6b2469	Fix errors one by one	ApoA1, ApoB and ratio panel order (no value); mapped as s-apot[]	medium	1
@@ -1425,6 +1431,9 @@ p-pakk-si		1b9718f	Fix errors one by one	No-value sample/storage/handling code, 
 p-pbmcbio		007eddf	Map NOT-MAPPED by records	Biobank plasma and PBMC sample, not a lab result; Suggest IGNORE (Sample collection/processing code) as b-bio[]	medium	1
 p-proaika	s	85e88f1	Map NOT-MAPPED by records	Plasma prothrombin time in seconds (proaika); mapped to Prothrombin time (PT) as p-pt[s]	medium	2
 p-proh		2fee920	Fix errors one by one	PrOH (propanol) of the toxic alcohol panel, isopropanol being p-ipro; mapped to the SNOMED n-propanol measurement (no values)	medium	1
+p-prop		36c2eb0	Fix errors one by one	Plasma properdin in % of normal; the target has only a SNOMED properdin mass concentration, wrong property	high	1
+p-prop	%	36c2eb0	Fix errors one by one	Plasma properdin in % of normal; the target has only a SNOMED properdin mass concentration, wrong property	high	1
+p-properdiini	%	36c2eb0	Fix errors one by one	Plasma properdin in % of normal; the target has only a SNOMED properdin mass concentration, wrong property	high	1
 p-psa-suh	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to %, checked against the deciles	high	1
 p-punasoluvasta-aineet,seulonta(kval)		8739e0d	Map NOT-MAPPED by records	Red cell antibody screen, as p-punasoluvasta-aineet[]	high	2
 p-sit3.1		1a35f53	Map NOT-MAPPED by records	3.1 % citrate plasma tube, not a lab result; Suggest IGNORE (Sample collection/processing code)	high	1
@@ -2049,6 +2058,7 @@ sydän-javerisuonitautiriski		bcf6a10	Map NOT-MAPPED by records	Cardiovascular d
 sydän-javerisuonitautiriski,vertailu		bcf6a10	Map NOT-MAPPED by records	Risk compared with people of the same age and sex; a relative risk group with no value and no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
 sydäninfarktiriski		bcf6a10	Map NOT-MAPPED by records	Myocardial infarction risk group; no infarction risk concept in the target, only broader ones (4201940, 1988260); left undecided for a person to choose or IGNORE	medium	1
 sydäninfarktiriski,vertailu		bcf6a10	Map NOT-MAPPED by records	Risk compared with people of the same age and sex; a relative risk group with no value and no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
+t-estäjäsolujenosuus(määritettynäcd3+cd8+soluista)	%	36c2eb0	Fix errors one by one	Spelling (soluista/soluina) of t-estäjäsolujenosuus(määritettynäcd3+cd8+soluina)[%] on 3007449; mapped to the same concept	high	1
 talteen(plasma,kts.näytteenotto-ohje)		80e39f4	Fix errors one by one	Sample saved for later (talteen), not a lab result; left UNDECIDED suggesting IGNORE, as s-talteen (UNDECIDED) and näyte (IGNORE)	high	1
 talteen(seerumi,kts.näytteenotto-ohje)		80e39f4	Fix errors one by one	Sample saved for later (talteen), not a lab result; left UNDECIDED suggesting IGNORE, as s-talteen (UNDECIDED) and näyte (IGNORE)	high	1
 tark4		0fe57f9	Fix errors one by one	Check-up package order with no stated content and no value, like tark1/tark2 (IGNORE); left undecided, Suggest IGNORE (Bundled test package)	high	1
