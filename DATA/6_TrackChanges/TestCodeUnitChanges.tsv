@@ -797,6 +797,7 @@ bu-mononuk	%	3d5617e	Fix errors one by one	Mononuclear fraction in bursa fluid w
 c-reaktiivinenproteiini	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mg/l, checked against the deciles	high	1
 c-reaktiivinenproteiini,tk:ntekemä		7c46ac8	Fix errors one by one	No unit given; deciles 1.8-92 are mg/l as crp,tk[->mg/l] (2-73) and c-reaktiivinenproteiini[mg/l]; unit fixed to mg/l, concept kept	high	1
 c-solubl		24e2f6a	Map NOT-MAPPED by records	Cytology cell block (solublokki), a pathology procedure with no value or flag	medium	1
+c6-indeksi		c4b1745	Fix errors one by one	C6 EIA result is a unitless cutoff index (cutoff 1.09) on a [Units/volume] concept; no rule converts an index, as for the other index pairs (s-mypnabm, s-vzvabg); a person must choose	medium	1
 cb-bepika		50134d4	Fix errors one by one	No unit given; point-of-care capillary base excess, integer deciles -4..12 with reference range [-2.5,2.5] are mmol/L; unit fixed to mmol/l, concept kept, now agrees with cb-be	high	2
 cb-hba1cnla		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 cb-hba1cnla	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
