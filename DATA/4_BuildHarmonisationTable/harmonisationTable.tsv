@@ -363,8 +363,8 @@ UNDECIDED	-dnaex				0	Suggest IGNORE (Procedure concept, not a measurement): DNA
 NOT-MAPPED	-down-riskisuhde				0															
 MAPPED	-dpyd				1001873		93199-8	DPYD gene targeted mutation analysis in Blood or Tissue by Molecular genetics method	LOINC	FALSE	DPYD gene targeted mutation analysis	Finding								
 NOT-MAPPED	-dpyd-geeninnukleotidivariaatiot,dna-tutkimus				0															
-NOT-MAPPED	-ebvnh	iu/ml	iu/ml		0															
-NOT-MAPPED	-ebvnh	u/ml	u/ml		0															
+UNDECIDED	-ebvnh	iu/ml	iu/ml		0	Quantitative EBV DNA in an unspecified specimen (-Epstein-Barrin virus, nukleiinihappo (kvant)), reported in U/ml (-ebvnh[u/ml], -ebvnh[iu/ml]); no values here (flags only). Options: 648911 EBV DNA [Units/volume] in Specimen, right but not in the target (gap); 3000453 EBV DNA [#/volume] in Specimen, in the target but copies not units (and set before, dc7bc2e)														
+UNDECIDED	-ebvnh	u/ml	u/ml		0	Quantitative EBV DNA in an unspecified specimen (-Epstein-Barrin virus, nukleiinihappo (kvant)), reported in U/ml (-ebvnh[u/ml], -ebvnh[iu/ml]); no values here (flags only). Options: 648911 EBV DNA [Units/volume] in Specimen, right but not in the target (gap); 3000453 EBV DNA [#/volume] in Specimen, in the target but copies not units (and set before, dc7bc2e); u/ml deciles 50-120000														
 UNDECIDED	-ebvnh				0	Quantitative EBV DNA in an unspecified specimen (-Epstein-Barrin virus, nukleiinihappo (kvant)), reported in U/ml (-ebvnh[u/ml], -ebvnh[iu/ml]); no values here (flags only). Options: 648911 EBV DNA [Units/volume] in Specimen, right but not in the target (gap); 3000453 EBV DNA [#/volume] in Specimen, in the target but copies not units (and set before, dc7bc2e)														
 NOT-MAPPED	-ebvnho				0															
 NOT-MAPPED	-echi-o				0															
@@ -8437,7 +8437,7 @@ MAPPED	f-vparnho				1617136		97315-6	Vibrio parahaemolyticus DNA [Presence] in S
 NOT-MAPPED	f-vre-vi				0															
 MAPPED	f-vvulho				1617314		97316-4	Vibrio vulnificus DNA [Presence] in Stool by NAA with probe detection	LOINC	FALSE	Vibrio vulnificus DNA	Presence or Threshold					isQualitative			
 MAPPED	f-vvulnho				1617314		97316-4	Vibrio vulnificus DNA [Presence] in Stool by NAA with probe detection	LOINC	FALSE	Vibrio vulnificus DNA	Presence or Threshold					isQualitative			
-NOT-MAPPED	f-yersinia,nukleiinihappo(kval)				0															
+MAPPED	f-yersinia,nukleiinihappo(kval)				3050126		48646-4	Yersinia sp DNA [Identifier] in Specimen by NAA with probe detection	LOINC	FALSE	Yersinia sp DNA	Presence or Identity								
 NOT-MAPPED	f-yersinia,nukleiinihappo(kval),osatutk.				0															
 MAPPED	f-yersinia,viljely				3014765		28549-4	Yersinia sp identified in Stool by Organism specific culture	LOINC	FALSE	Yersinia sp	Presence or Identity								
 NOT-MAPPED	f-yersiniaenterocolitica,,nukl.haponos				0															
@@ -14149,7 +14149,7 @@ NOT-MAPPED	ns-eosinofiilitnenänlimakalvolta				0
 NOT-MAPPED	ns-eosoik				0															
 NOT-MAPPED	ns-eosvas				0															
 MAPPED	ns-infab/r				36203320		85476-0	Influenza virus A and B and Respiratory syncytial virus RNA panel - Upper respiratory specimen by NAA with probe detection	LOINC	TRUE	Influenza virus A and B and Respiratory syncytial virus RNA panel	-					panel			
-NOT-MAPPED	ns-infab/rsv/maripoc				0															
+UNDECIDED	ns-infab/rsv/maripoc				0	mariPOC rapid antigen test of influenza A, B and RSV in nasal secretion (no value, no test_outcome); the target has no influenza A+B+RSV antigen panel. Options: 36203320 Influenza A and B and RSV RNA panel (used for -inabrsv[], np-pinfrsv[] with no method stated): right viruses, wrong method (RNA by NAA, not antigen); 21492987 Influenza A and B Ag panel by Rapid immunoassay or 3024891 Influenza A+B Ag (as -infabag[]): right method, drops RSV														
 MAPPED	ns-mrsavi				3039355		52969-3	Methicillin resistant Staphylococcus aureus [Presence] in Nose by Organism specific culture	LOINC	FALSE	Methicillin resistant Staphylococcus aureus	Presence or Threshold					isQualitative			
 MAPPED	ns-neut				3050081		48048-3	Neutrophils [Presence] in Nose by Wright stain	LOINC	FALSE	Neutrophils	Presence or Threshold					isQualitative			
 NOT-MAPPED	ns-neutoik				0															
@@ -14414,7 +14414,7 @@ IGNORE	oma-strag				3033319	Patient home/self-test	18481-2	Streptococcus pyogene
 MAPPED	oma-strepa				3033319		18481-2	Streptococcus pyogenes Ag [Presence] in Throat	LOINC	FALSE	Streptococcus pyogenes Ag	Presence or Threshold					isQualitative			
 MAPPED	oma-strept				3033319		18481-2	Streptococcus pyogenes Ag [Presence] in Throat	LOINC	FALSE	Streptococcus pyogenes Ag	Presence or Threshold					isQualitative			
 MAPPED	oma-strepta				3033319		18481-2	Streptococcus pyogenes Ag [Presence] in Throat	LOINC	FALSE	Streptococcus pyogenes Ag	Presence or Threshold					isQualitative			
-NOT-MAPPED	oma-streptococcus,antigeeni				0															
+UNDECIDED	oma-streptococcus,antigeeni				0	Suggest IGNORE (Patient home/self-test): oma-streptococcus,antigeeni is the long name (-Streptococcus, antigeeni) of oma-strag[] (IGNORE with this reason, mapped 3033319 Streptococcus pyogenes Ag in Throat); no value, no test_outcome (103 records on 98 subjects); option if kept: 3033319, as oma-strag[]														
 NOT-MAPPED	oma-tni				0															
 IGNORE	oma-tnt				3019800	Patient home/self-test	6598-7	Troponin T.cardiac [Mass/volume] in Serum or Plasma	LOINC	FALSE	Troponin T.cardiac	Mass Concentration	40653874	LG19584-8	Troponin T.cardiac|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean			
 NOT-MAPPED	oma-trop-2	ng/l	ng/l		0															
@@ -18917,7 +18917,7 @@ MAPPED	pu-sieni,viljely				1469485		106034-2	Fungus identified in Pus by Culture
 NOT-MAPPED	pu-sieni,viljely(kudospalat,syvämärkä,limakalvot)				0															
 NOT-MAPPED	pu-sieni,viljely(limakalvoym)				0															
 NOT-MAPPED	pu-sieni,viljely(syvänäyte)				0															
-NOT-MAPPED	pu-sieni,viljely(syväsieniviljely,sisältäävärjäyksen)				0															
+MAPPED	pu-sieni,viljely(syväsieniviljely,sisältäävärjäyksen)				1469485		106034-2	Fungus identified in Pus by Culture	LOINC	FALSE	Fungus	Presence or Identity								
 NOT-MAPPED	pu-sieni,viljely1(syväkudos-taieritenäyteestä				0															
 NOT-MAPPED	pu-sieni,viljelysyväkudos-jaeritenäytteestä				0															
 MAPPED	pu-sienvi				1469485		106034-2	Fungus identified in Pus by Culture	LOINC	FALSE	Fungus	Presence or Identity								
@@ -20356,12 +20356,12 @@ NOT-MAPPED	s-caknab				0
 NOT-MAPPED	s-cakpqab	pmol/l	pmol/l		0															
 NOT-MAPPED	s-cakpqab				0															
 MAPPED	s-campab				1988374		100127-0	Campylobacter sp Ab panel - Serum	LOINC	TRUE	Campylobacter sp Ab panel	-					panel			
-NOT-MAPPED	s-campaba	index	index		0															
+UNDECIDED	s-campaba	index	index		0	Campylobacter IgA antibodies as an EIA index (no values, flags N[13]), while s-campaba[] and s-campaba[titre] are on 42529011 Campylobacter jejuni IgA Ab [Titer] in Serum; the target has no Campylobacter IgA Ab index or [Units/volume] concept. Options: 42529011: an index is not a titre; 3017065 or 3022073 Campylobacter jejuni Ab [Units/volume] in Serum: loses the IgA class; as s-campabg[u/ml] (UNDECIDED)														
 MAPPED	s-campaba	titre	titre		42529011		82875-6	Campylobacter jejuni IgA Ab [Titer] in Serum	LOINC	FALSE	Campylobacter jejuni IgA	Titer				1	lab2clean	1	1	
-NOT-MAPPED	s-campaba	u/ml	u/ml		0															
+UNDECIDED	s-campaba	u/ml	u/ml		0	Campylobacter IgA antibodies by EIA in U/ml (no values, flags A[7]), while s-campaba[] and s-campaba[titre] are on 42529011 Campylobacter jejuni IgA Ab [Titer] in Serum; the target has no Campylobacter IgA Ab [Units/volume] concept. Options: 42529011: U/ml are not titres; 3017065 or 3022073 Campylobacter jejuni Ab [Units/volume] in Serum: loses the IgA class and splits s-campaba over two concepts; as s-campabg[u/ml] (UNDECIDED)														
 MAPPED	s-campaba				42529011		82875-6	Campylobacter jejuni IgA Ab [Titer] in Serum	LOINC	FALSE	Campylobacter jejuni IgA	Titer				1	lab2clean			
 MAPPED	s-campabg	titre	titre		3042731		45325-8	Campylobacter jejuni IgG Ab [Titer] in Serum	LOINC	FALSE	Campylobacter jejuni IgG	Titer				1	lab2clean	1	1	
-NOT-MAPPED	s-campabg	u/ml	u/ml		0															
+UNDECIDED	s-campabg	u/ml	u/ml		0	Campylobacter IgG antibodies by EIA in U/ml (deciles 4-46, reference range <20), while s-campabg[] and s-campabg[titre] (deciles 1200-12000) are on 3042731 Campylobacter jejuni IgG Ab [Titer] in Serum; the target has no Campylobacter IgG Ab [Units/volume] concept. Options: 3042731: U/ml are not titres (property and scale differ by about 100x); 3017065 or 3022073 Campylobacter jejuni Ab [Units/volume] in Serum: right property, loses the IgG class and splits s-campabg over two concepts (SharedProperty)														
 MAPPED	s-campabg				3042731		45325-8	Campylobacter jejuni IgG Ab [Titer] in Serum	LOINC	FALSE	Campylobacter jejuni IgG	Titer				1	lab2clean			
 MAPPED	s-campabm	titre	titre		3045304		45134-4	Campylobacter jejuni IgM Ab [Titer] in Serum	LOINC	FALSE	Campylobacter jejuni IgM	Titer				1	lab2clean	1	1	
 MAPPED	s-campabm				3045304		45134-4	Campylobacter jejuni IgM Ab [Titer] in Serum	LOINC	FALSE	Campylobacter jejuni IgM	Titer				1	lab2clean			
@@ -20994,8 +20994,8 @@ NOT-MAPPED	s-epstein-barrinvirus,vasta-aineet(kudoslaitoksille)				0
 NOT-MAPPED	s-epstein-barrvirus,abgvasta-aineet	u/ml	u/ml		0															
 NOT-MAPPED	s-epstein-barrvirus,abgvasta-aineet				0															
 NOT-MAPPED	s-epstein-barrvirus,abmvasta-aineet				0															
-NOT-MAPPED	s-epstein-barrvirus,iggvasta-aineet	u/ml	u/ml		0															
-NOT-MAPPED	s-epstein-barrvirus,iggvasta-aineet				0															
+MAPPED	s-epstein-barrvirus,iggvasta-aineet	u/ml	u/ml		3015681		7885-7	Epstein Barr virus capsid IgG Ab [Units/volume] in Serum	LOINC	FALSE	Epstein Barr virus capsid IgG	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean	10*3.[arb'U]/L	1	
+MAPPED	s-epstein-barrvirus,iggvasta-aineet				3015681		7885-7	Epstein Barr virus capsid IgG Ab [Units/volume] in Serum	LOINC	FALSE	Epstein Barr virus capsid IgG	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			
 NOT-MAPPED	s-epstein-barrvirus,iggvasta-aineet,immuniteettitutkimus	u/ml	u/ml		0															
 NOT-MAPPED	s-epstein-barrvirus,iggvasta-aineet,immuniteettitutkimus				0															
 MAPPED	s-epstein-barrvirus,igmvasta-aineet				3008105		30340-4	Epstein Barr virus capsid IgM Ab [Presence] in Serum	LOINC	FALSE	Epstein Barr virus capsid IgM	Presence or Threshold					isQualitative			
@@ -23217,7 +23217,7 @@ NOT-MAPPED	s-mycoplasmapneumoniae,igmvasta-aineet	index	index		0
 NOT-MAPPED	s-mycoplasmapneumoniae,igmvasta-aineet	s/co	s/co		0															
 MAPPED	s-mycoplasmapneumoniae,igmvasta-aineet				3021082		21406-4	Mycoplasma pneumoniae IgM Ab [Presence] in Serum	LOINC	FALSE	Mycoplasma pneumoniae IgM	Presence or Threshold					isQualitative			
 MAPPED	s-mycoplasmapneumoniae,vasta-aineet				3035420		17302-1	Mycoplasma pneumoniae Ab [Presence] in Serum	LOINC	FALSE	Mycoplasma pneumoniae Ab	Presence or Threshold					isQualitative			
-NOT-MAPPED	s-mycoplasmapneumoniae,vasta-aineet,lausunto				0															
+MAPPED	s-mycoplasmapneumoniae,vasta-aineet,lausunto				3035420		17302-1	Mycoplasma pneumoniae Ab [Presence] in Serum	LOINC	FALSE	Mycoplasma pneumoniae Ab	Presence or Threshold					isQualitative			
 NOT-MAPPED	s-mycoplasmapneumoniaeigg,vasta-aineet	eiu	eiu		0															
 NOT-MAPPED	s-mycoplasmapneumoniaeigg,vasta-aineet				0															
 MAPPED	s-mycoplasmapnigm,kval				3021082		21406-4	Mycoplasma pneumoniae IgM Ab [Presence] in Serum	LOINC	FALSE	Mycoplasma pneumoniae IgM	Presence or Threshold					isQualitative			
@@ -25779,7 +25779,7 @@ NOT-MAPPED	sieni,nukleiinihaponosoitus(kval)javiljely,steriilinalueennäytteest�
 NOT-MAPPED	sieni,nukleiinihappo(kval)				0															
 MAPPED	sieni,viljely				3000494		580-1	Fungus identified in Specimen by Culture	LOINC	FALSE	Fungus	Presence or Identity								
 MAPPED	sieni,viljely(syvänäyte)				3000494		580-1	Fungus identified in Specimen by Culture	LOINC	FALSE	Fungus	Presence or Identity								
-NOT-MAPPED	sieni,viljely(syväsieniviljely,sisältääväräjyksen)				0															
+MAPPED	sieni,viljely(syväsieniviljely,sisältääväräjyksen)				3000494		580-1	Fungus identified in Specimen by Culture	LOINC	FALSE	Fungus	Presence or Identity								
 NOT-MAPPED	sieni,viljely,pinta				0															
 MAPPED	sieni,viljelyjanatiivi				3000494		580-1	Fungus identified in Specimen by Culture	LOINC	FALSE	Fungus	Presence or Identity								
 MAPPED	sieni,värjäys				3008193		21003-9	Fungus identified in Specimen by Fungus stain	LOINC	FALSE	Fungus	Presence or Identity								
