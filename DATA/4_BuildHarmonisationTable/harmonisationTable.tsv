@@ -3446,7 +3446,7 @@ MAPPED	b-dextro	mmol/l	mmol/l		3020491		15074-8	Glucose [Moles/volume] in Blood	
 MAPPED	b-diff				42870588		69738-3	Differential panel, method unspecified - Blood	LOINC	TRUE	Differential panel, method unspecified	-					panel			
 MAPPED	b-diff-mik				3025662		24318-8	Manual Differential panel - Blood	LOINC	TRUE	Manual Differential panel	-					panel			
 NOT-MAPPED	b-diff-mik,mikroskooppidiffi				0															
-NOT-MAPPED	b-diffi	%	%		0															
+UNDECIDED	b-diffi	%	%		0	b-diffi is the blood differential panel (b-diffi[] on 42870588) and '%' does not say which leukocyte fraction is reported; values exist (0.6% missing) but deciles are suppressed (39 subjects), reference range AF[18,52], N[68];H[8]; as b-pvk+tmd[%] (UNDECIDED). Options: a differential Number Fraction concept (e.g. 3002030 Lymphocytes/Leukocytes in Blood as b-diffi,lymf[%], if the 18-52 range is the lymphocyte fraction) once the component is known; or Suggest IGNORE (panel)														
 MAPPED	b-diffi	e9/l	e9/l		3010813		26464-8	Leukocytes [#/volume] in Blood	LOINC	FALSE	Leukocytes	Number Concentration	40654026	LG32857-1	Leukocytes|Number Concentration (count/vol)|Moment in time|Blood	10*9/L	lab2clean	10*9/L	1	
 NOT-MAPPED	b-diffi	form	form		0															
 MAPPED	b-diffi				42870588		69738-3	Differential panel, method unspecified - Blood	LOINC	TRUE	Differential panel, method unspecified	-					panel			
@@ -9171,7 +9171,7 @@ NOT-MAPPED	fs-angiotensiini-1-konvertaasi				0
 NOT-MAPPED	fs-apob/a1	ratio	ratio		0															
 MAPPED	fs-apob/a1				3011912		1874-7	Apolipoprotein B/Apolipoprotein A-I [Mass Ratio] in Serum or Plasma	LOINC	FALSE	Apolipoprotein B/Apolipoprotein A-I	Mass Ratio				1	lab2clean			
 NOT-MAPPED	fs-apob/a1-suhde				0															
-NOT-MAPPED	fs-apot				0															
+MAPPED	fs-apot				40758853		55724-9	Apolipoprotein A-I and A-II and B and C panel [Mass/volume] - Serum or Plasma	LOINC	TRUE	Apolipoprotein A-I and A-II and B and C panel	Mass Concentration					panel			
 NOT-MAPPED	fs-artriittitutkimuspaketti				0															
 NOT-MAPPED	fs-b1-vit	nmol/l	nmol/l		0															
 MAPPED	fs-b12-vit	pmol/l	pmol/l		3009035		14685-2	Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cobalamin	Substance Concentration				pmol/L	lab2clean	pmol/L	1	
@@ -10613,7 +10613,7 @@ NOT-MAPPED	ig-vaiht	%	%		0
 NOT-MAPPED	ig-vaiht				0															
 MAPPED	iga	g/l	g/l		3007164		2458-8	IgA [Mass/volume] in Serum or Plasma	LOINC	FALSE	IgA	Mass Concentration	40653141	LG9788-3	IgA|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1000	
 MAPPED	iga				3007164		2458-8	IgA [Mass/volume] in Serum or Plasma	LOINC	FALSE	IgA	Mass Concentration	40653141	LG9788-3	IgA|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			
-NOT-MAPPED	iga+g+m				0															
+MAPPED	iga+g+m				3044917		34550-4	Immunoglobulin panel [Mass/volume] - Serum	LOINC	TRUE	Immunoglobulin panel	Mass Concentration					panel			
 NOT-MAPPED	iga-luokantransglutaminaasivasta-aineet				0															
 NOT-MAPPED	iga/pre				0															
 UNDECIDED	iga/prealb				0	iga/prealb is an IgA/Prealbumin ratio (deciles 5-39, ref <50) and the target has no IgA/Prealbumin ratio concept (only Prealbumin [Mass/volume] 3013742, which does not fit a ratio); options: a ratio concept if one is added to the target														
@@ -10734,8 +10734,8 @@ NOT-MAPPED	immunoglobuliini,kevytketjut,vapaat				0
 NOT-MAPPED	immunoglobuliini,oligoklonaalinen,aivo-selkäydinnesteestä				0															
 MAPPED	immunoglobuliinia	g/l	g/l		3007164		2458-8	IgA [Mass/volume] in Serum or Plasma	LOINC	FALSE	IgA	Mass Concentration	40653141	LG9788-3	IgA|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1000	
 MAPPED	immunoglobuliinia				3007164		2458-8	IgA [Mass/volume] in Serum or Plasma	LOINC	FALSE	IgA	Mass Concentration	40653141	LG9788-3	IgA|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			
-NOT-MAPPED	immunoglobuliinia,gjam,pl				0															
-NOT-MAPPED	immunoglobuliinia,gjam,plasma				0															
+MAPPED	immunoglobuliinia,gjam,pl				3044917		34550-4	Immunoglobulin panel [Mass/volume] - Serum	LOINC	TRUE	Immunoglobulin panel	Mass Concentration					panel			
+MAPPED	immunoglobuliinia,gjam,plasma				3044917		34550-4	Immunoglobulin panel [Mass/volume] - Serum	LOINC	TRUE	Immunoglobulin panel	Mass Concentration					panel			
 MAPPED	immunoglobuliinia,osatutkimus	g/l	g/l		3007164		2458-8	IgA [Mass/volume] in Serum or Plasma	LOINC	FALSE	IgA	Mass Concentration	40653141	LG9788-3	IgA|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1000	
 MAPPED	immunoglobuliinia,osatutkimus				3007164		2458-8	IgA [Mass/volume] in Serum or Plasma	LOINC	FALSE	IgA	Mass Concentration	40653141	LG9788-3	IgA|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			
 MAPPED	immunoglobuliinia,plasma	g/l	g/l		3007164		2458-8	IgA [Mass/volume] in Serum or Plasma	LOINC	FALSE	IgA	Mass Concentration	40653141	LG9788-3	IgA|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1000	
@@ -10787,13 +10787,13 @@ NOT-MAPPED	immunoglobuliinigeenit,kudos,dna-tutkimus				0
 NOT-MAPPED	immunoglobuliinim	g/l	g/l		0															
 MAPPED	immunoglobuliinim,plasma	g/l	g/l		3028026		2472-9	IgM [Mass/volume] in Serum or Plasma	LOINC	FALSE	IgM	Mass Concentration	40653158	LG9802-2	IgM|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1000	
 NOT-MAPPED	immunoglobuliinim,plasma				0															
-NOT-MAPPED	immunoglobuliinita,g,m				0															
+MAPPED	immunoglobuliinita,g,m				3044917		34550-4	Immunoglobulin panel [Mass/volume] - Serum	LOINC	TRUE	Immunoglobulin panel	Mass Concentration					panel			
 MAPPED	immunohistokemiallinentutkimus				1091136		105059-0	Microscopic observation [Identifier] in Specimen	LOINC	FALSE	Observation	Presence or Identity								
 NOT-MAPPED	immunohistokemiallinentutkimus-1vasta-aine				0															
 NOT-MAPPED	immunohistokemiallinenvärjäys1-3				0															
 NOT-MAPPED	immunohistokemiallinenvärjäys4-7				0															
 NOT-MAPPED	immunohistokemiallinenvärjäys8->				0															
-NOT-MAPPED	immunolgobuliinia,gjam,plasma				0															
+MAPPED	immunolgobuliinia,gjam,plasma				3044917		34550-4	Immunoglobulin panel [Mass/volume] - Serum	LOINC	TRUE	Immunoglobulin panel	Mass Concentration					panel			
 NOT-MAPPED	immunologisenmäärityksenhäiriötekijänselvitys				0															
 NOT-MAPPED	imp,karbapenemaasigeeni,nukleiinihaponosoitusosatutk.				0															
 NOT-MAPPED	implanttimetallit2				0															
@@ -13836,8 +13836,8 @@ NOT-MAPPED	naivit-cd4	%	%		0
 NOT-MAPPED	naivit-cd4				0															
 NOT-MAPPED	naivit-cd8	%	%		0															
 NOT-MAPPED	naivit-cd8				0															
-NOT-MAPPED	nakglukrep				0															
-NOT-MAPPED	nakglupika				0															
+UNDECIDED	nakglukrep				0	Panel order of sodium, potassium and glucose (nak + gluk, the rest of the name, rep, not decoded), no value, no test_outcome, not seen by the batch; the target has no Na+K+glucose panel; as nakglupika and natrium,kalium,glukoosijakreatiniini,pikatesti (UNDECIDED). Options: 3045783 Sodium and Potassium panel - Serum or Plasma: against, drops glucose; or Suggest IGNORE (Bundled test package) as the components are reported on their own rows														
+UNDECIDED	nakglupika				0	Point-of-care (pika) panel order of sodium, potassium and glucose (natrium, kalium, glukoosi), no value, no test_outcome; the target has no Na+K+glucose panel; as natrium,kalium,glukoosijakreatiniini,pikatesti (UNDECIDED). Options: 3045783 Sodium and Potassium panel - Serum or Plasma (as p-nak, p-k+na): for, the Na+K part; against, drops glucose; or Suggest IGNORE (Bundled test package) as the components are mapped on their own rows (napika, kpika, pika-gluk)														
 NOT-MAPPED	nannizziagypsea,nukleiinihaponosoitus				0															
 NOT-MAPPED	nannizziagypsea,nukleiinihappo(kval)				0															
 NOT-MAPPED	nannizziagypseum,nukleiinihappo(kval)				0															
@@ -14626,7 +14626,7 @@ MAPPED	p-apcres.	ratio	ratio		3008561		13590-5	Activated protein C resistance [T
 NOT-MAPPED	p-apcres.				0															
 NOT-MAPPED	p-apiksabaani,estovaikutushyytymistekijäxa:han	ug/l	ug/l		0															
 MAPPED	p-apob/a1				3011912		1874-7	Apolipoprotein B/Apolipoprotein A-I [Mass Ratio] in Serum or Plasma	LOINC	FALSE	Apolipoprotein B/Apolipoprotein A-I	Mass Ratio				1	lab2clean			
-NOT-MAPPED	p-apot				0															
+MAPPED	p-apot				40758853		55724-9	Apolipoprotein A-I and A-II and B and C panel [Mass/volume] - Serum or Plasma	LOINC	TRUE	Apolipoprotein A-I and A-II and B and C panel	Mass Concentration					panel			
 MAPPED	p-aptaika	s	s		3018677		14979-9	aPTT in Platelet poor plasma by Coagulation assay	LOINC	FALSE	aPTT	Time (e.g. seconds)				s	lab2clean	s	1	
 MAPPED	p-aptaika				3018677		14979-9	aPTT in Platelet poor plasma by Coagulation assay	LOINC	FALSE	aPTT	Time (e.g. seconds)				s	lab2clean			
 MAPPED	p-aptt	s	s		3018677		14979-9	aPTT in Platelet poor plasma by Coagulation assay	LOINC	FALSE	aPTT	Time (e.g. seconds)				s	lab2clean	s	1	
@@ -15848,8 +15848,8 @@ NOT-MAPPED	p-lipoproteiini,apoa1	g/l	g/l		0
 NOT-MAPPED	p-lipoproteiini,apob	g/l	g/l		0															
 NOT-MAPPED	p-lipoproteiini,apob/apoa1-suhde				0															
 MAPPED	p-lipoproteiinienbjaa1-suhde				3011912		1874-7	Apolipoprotein B/Apolipoprotein A-I [Mass Ratio] in Serum or Plasma	LOINC	FALSE	Apolipoprotein B/Apolipoprotein A-I	Mass Ratio				1	lab2clean			
-NOT-MAPPED	p-lipoproteiinit,apoa1jaapob				0															
-NOT-MAPPED	p-lipoproteiinit,apoa1jaapobjasuhde				0															
+MAPPED	p-lipoproteiinit,apoa1jaapob				40758853		55724-9	Apolipoprotein A-I and A-II and B and C panel [Mass/volume] - Serum or Plasma	LOINC	TRUE	Apolipoprotein A-I and A-II and B and C panel	Mass Concentration					panel			
+MAPPED	p-lipoproteiinit,apoa1jaapobjasuhde				40758853		55724-9	Apolipoprotein A-I and A-II and B and C panel [Mass/volume] - Serum or Plasma	LOINC	TRUE	Apolipoprotein A-I and A-II and B and C panel	Mass Concentration					panel			
 NOT-MAPPED	p-luakptt	form	form		0															
 MAPPED	p-luakptt	ratio	ratio		3048518		48022-8	aPTT.lupus sensitive actual/normal (normalized LA screen)	LOINC	FALSE	Coagulation surface induced.lupus sensitive actual/Normal	Relative time				1	lab2clean gives no unit; a normalised ratio (actual/normal) has no unit	1	1	
 MAPPED	p-luakptt				3048518		48022-8	aPTT.lupus sensitive actual/normal (normalized LA screen)	LOINC	FALSE	Coagulation surface induced.lupus sensitive actual/Normal	Relative time				1	lab2clean gives no unit; a normalised ratio (actual/normal) has no unit	1	1	
@@ -21868,7 +21868,7 @@ MAPPED	s-iga	g/l	g/l		3007164		2458-8	IgA [Mass/volume] in Serum or Plasma	LOINC
 MAPPED	s-iga	mg/l	mg/l		3007164		2458-8	IgA [Mass/volume] in Serum or Plasma	LOINC	FALSE	IgA	Mass Concentration	40653141	LG9788-3	IgA|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1	
 MAPPED	s-iga				3007164		2458-8	IgA [Mass/volume] in Serum or Plasma	LOINC	FALSE	IgA	Mass Concentration	40653141	LG9788-3	IgA|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			
 NOT-MAPPED	s-iga(mx)	g/l	g/l		0															
-NOT-MAPPED	s-iga+g+m				0															
+MAPPED	s-iga+g+m				3044917		34550-4	Immunoglobulin panel [Mass/volume] - Serum	LOINC	TRUE	Immunoglobulin panel	Mass Concentration					panel			
 NOT-MAPPED	s-iga-ab				0															
 NOT-MAPPED	s-iga-eia	mg/l	mg/l		0															
 NOT-MAPPED	s-iga-eia				0															
@@ -22891,7 +22891,7 @@ MAPPED	s-lipoa1	g/l	g/l		3008364		1869-7	Apolipoprotein A-I [Mass/volume] in Ser
 MAPPED	s-lipoa1				3008364		1869-7	Apolipoprotein A-I [Mass/volume] in Serum or Plasma	LOINC	FALSE	Apolipoprotein A-I	Mass Concentration				mg/L	lab2clean			
 MAPPED	s-lipob	g/l	g/l		3014791		1884-6	Apolipoprotein B [Mass/volume] in Serum or Plasma	LOINC	FALSE	Apolipoprotein B	Mass Concentration	40652616	LG5705-1	Apolipoprotein B|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1000	
 MAPPED	s-lipob				3014791		1884-6	Apolipoprotein B [Mass/volume] in Serum or Plasma	LOINC	FALSE	Apolipoprotein B	Mass Concentration	40652616	LG5705-1	Apolipoprotein B|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			
-NOT-MAPPED	s-lipoprota1,b,b/a1				0															
+MAPPED	s-lipoprota1,b,b/a1				40758853		55724-9	Apolipoprotein A-I and A-II and B and C panel [Mass/volume] - Serum or Plasma	LOINC	TRUE	Apolipoprotein A-I and A-II and B and C panel	Mass Concentration					panel			
 NOT-MAPPED	s-lis1ba				0															
 NOT-MAPPED	s-lis1cf				0															
 NOT-MAPPED	s-lis4ba				0															
@@ -26240,7 +26240,7 @@ MAPPED	sy-baktvr				3031505		41600-8	Bacteria [Presence] in Synovial fluid by Li
 NOT-MAPPED	sy-borrab				0															
 NOT-MAPPED	sy-borrabg				0															
 NOT-MAPPED	sy-borrabm				0															
-NOT-MAPPED	sy-diffi	%	%		0															
+MAPPED	sy-diffi	%		MEASUREMENT_UNIT '%' on the synovial fluid differential panel order with no values (value_missing_p 100); no unit, no conversion	3021788		29582-4	Differential panel - Synovial fluid	LOINC	TRUE	Differential panel	-					panel			
 NOT-MAPPED	sy-diffi	granos	granos		0															
 MAPPED	sy-diffi				3021788		29582-4	Differential panel - Synovial fluid	LOINC	TRUE	Differential panel	-					panel			
 MAPPED	sy-diffi,monitum.	%	%		3006571		26522-3	Granulocytes/Leukocytes in Synovial fluid	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean	%	1	
