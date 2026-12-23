@@ -76,6 +76,7 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -lisätutkimuspyyntöaiemmintutkitullenäytteelle		212bfa6	Fix errors one by one	Additional test request on an already tested sample, an ordering field; left UNDECIDED suggesting IGNORE	high	1
 -lisävastaus2laskutuskuitatullenäytteelle		5a66ade	Map NOT-MAPPED by records	Billing of a second additional report on a signed-off sample, not a lab result; Suggest IGNORE (Non-test metadata/admin field) as lisävast[]	high	1
 -lisävastaus3laskutuskuitatullenäytteelle		a865707	Fix errors one by one	Billing code of a third additional report, not a lab result; left UNDECIDED suggesting IGNORE (Non-test metadata/admin field) as lisävastaus2	high	1
+-lymph	%	a3dbfca	Fix errors one by one	Values 0.167-0.424 are fractions of the leukocytes written with unit %; unit fixed to ratio (x100 to %), as its siblings -neut, -mono, -eos, -baso	high	1
 -lähete		1b9718f	Fix errors one by one	No-value administrative note, not a lab result; left UNDECIDED with Suggest IGNORE (Non-test metadata/admin field), following the precedents of its series	high	1
 -microsporumcanis/ferrugineum,nukleiinihappo		44e4186	Map NOT-MAPPED by records	One PCR target for M. canis/ferrugineum; mapped to M. canis DNA as -mcannho[]	medium	1
 -microsporumcanis/ferrugineumnho		44e4186	Map NOT-MAPPED by records	One PCR target for M. canis/ferrugineum; no combined concept; mapped to M. canis DNA as -mcannho[] and microsporumcanis,nukleiinihappo(kval)[]	medium	1
