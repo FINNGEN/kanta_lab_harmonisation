@@ -15,6 +15,8 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -diagn..		ed1b0fb	Fix errors one by one	Additional report, statement, surcharge, investigation-work or diagnosis field, not a lab result; left undecided with Suggest IGNORE (Non-test metadata/admin field)	high	1
 -dnaex		1e21d96	Map NOT-MAPPED by records	DNA isolation, a pre-analytical step; Suggest IGNORE (Procedure concept, not a measurement) as dna-uutos[]	high	1
 -ebvnh		b53329e	Map NOT-MAPPED by records	Quantitative EBV DNA in Specimen reported in U/ml; the Units/volume concept is not in the target and the #/volume one is copies	medium	1
+-ebvnh	iu/ml	71f3793	Fix errors one by one	Same test as -ebvnh[u/ml] in IU/ml; the right concept is not in the target; follows -ebvnh[] (UNDECIDED)	high	1
+-ebvnh	u/ml	71f3793	Fix errors one by one	Quantitative EBV DNA in U/ml with no specimen; the right concept (EBV DNA [Units/volume] in Specimen) is not in the target; follows -ebvnh[] (UNDECIDED)	high	1
 -eiaikaa		1b9718f	Fix errors one by one	No-value administrative note, not a lab result; left UNDECIDED with Suggest IGNORE (Non-test metadata/admin field), following the precedents of its series	medium	1
 -extem/a10	mm	3a98a49	Fix errors one by one	ROTEM EXTEM clot firmness at 10 min (A10); the target has no timed clot firmness concept, only MCF (3039607), a different parameter	high	1
 -extem/a15	mm	3a98a49	Fix errors one by one	ROTEM EXTEM clot firmness at 15 min (A15); the target has no timed clot firmness concept, only MCF (3039607), a different parameter	high	1
@@ -906,6 +908,7 @@ f-tricna		e0c7dec	Map NOT-MAPPED by records	Trichomonas wet preparation in stool
 f-uloste		e091071	Fix errors one by one	Faeces sample code that names no analyte; left undecided suggesting IGNORE (Sample collection/processing code)	high	1
 f-virag		e0c7dec	Map NOT-MAPPED by records	Stool virus antigen order whose results are the adeno, rota and norovirus antigens (f-adenag, f-rotaag, f-noroag); mapped to the Adenovirus+Norovirus+Rotavirus Ag panel in Stool	medium	1
 f-viruspatogeenit,nukleiinihappo(kval)		b53329e	Map NOT-MAPPED by records	Stool viral pathogens nucleic acid panel (POS/NEG); mapped to the concept of the ulosteenripulivirukset,nukleiinihappo(kval) orders	high	1
+f-yersinia,nukleiinihappo(kval)		71f3793	Fix errors one by one	Long name of f-yersnho (F -Yersinia, nukleiinihappo (kval)), which is MAPPED to 3050126; mapped to the same concept	high	1
 fe-b1-vitentsyymiaktiivisuus		b74dd17	Fix errors one by one	Spelling of b1-vitentsyymiaktiivisuus (MAPPED to 4196840 Red cell transketolase measurement); follows it	medium	1
 fe-b2-vit	ug/l	0755520	Batch error fixing	SNOMED concept with no unit; harmonisedUnitOverwrite to ug/L and concept rule ug/l to ug/L	medium	1
 fe-b2-vitentsyymiaktiivisuus		b74dd17	Fix errors one by one	Spelling of b2-vitentsyymiaktiivisuus; mapped to the same glutathione reductase measurement concept	medium	1
@@ -1258,6 +1261,7 @@ nor90(ib)		8637630	Fix errors one by one	NOR-90 is the human upstream binding fa
 notto,tyks		007eddf	Map NOT-MAPPED by records	Sampling at TYKS, not a lab result; Suggest IGNORE (Sample collection/processing code) as notto,neuv[]	high	1
 notto/eris		007eddf	Map NOT-MAPPED by records	Sampling code (näytteenotto erikseen/eristys), not a lab result; Suggest IGNORE (Sample collection/processing code) as notto[]	high	1
 np-rino-entero-rs-virus,nukleiinihaponosoitus(kval)		44e4186	Map NOT-MAPPED by records	Long name of EnRiRSVNhO (enrirsvnho[], UNDECIDED); no rhino+entero+RSV panel in the target, left undecided with the same options	high	1
+ns-infab/rsv/maripoc		71f3793	Fix errors one by one	mariPOC rapid antigen test of influenza A, B and RSV; the target has no 3-virus antigen panel: the RNA panel has the wrong method, the antigen panels drop RSV	medium	1
 nt-		0755520,5a0691b	Fix errors one by one	No unit given; nuchal translucency deciles 0.8-1.8 are mm, identical to -nt[mm] (0.8-1.8); unit fixed to mm, concept kept	high	1
 nu-alb		05bd082	Manual mapping differences	The batch concept 3050449 Albumin [Mass/time] in Urine collected for unspecified duration was in ERROR; took the hand mapping's 3049506 Microalbumin [Mass/time] in Urine collected for unspecified duration, which has no error	medium	1
 nu-alb	ug/min	05bd082	Manual mapping differences	The batch concept 3050449 Albumin [Mass/time] in Urine collected for unspecified duration was in ERROR; took the hand mapping's 3049506 Microalbumin [Mass/time] in Urine collected for unspecified duration, which has no error	medium	1
@@ -1295,6 +1299,7 @@ oma-na+(natrium)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no 
 oma-pco2(hiilidioksidiosapaine)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to kpa, checked against the deciles	high	1
 oma-phepoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 oma-po2(happiosapaine)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to kpa, checked against the deciles	high	1
+oma-streptococcus,antigeeni		71f3793	Fix errors one by one	Long name of oma-strag[], which is IGNORE (Patient home/self-test); suggest IGNORE with the same reason, for a person to set	high	1
 oma-tropon		3e3908d	Fix errors one by one	oma- troponin code with no value, like oma-trop-2, oma-tnt, oma-p-tnt that are IGNORE (Patient home/self-test); a person should set IGNORE	high	1
 oma-troponiini		3e3908d	Fix errors one by one	oma- troponin code with no value, like oma-trop-2, oma-tnt, oma-p-tnt that are IGNORE (Patient home/self-test); a person should set IGNORE	high	1
 omega3-rasvahappojenkokonaismäärä	%	1d464e1	Map NOT-MAPPED by records	Total omega-3 % of total fatty acids; only Moles/volume and the EPA+DHA index (narrower) in the target	high	2
@@ -1597,6 +1602,7 @@ pt-vitrif		a1ea974	Fix errors one by one	IVF vitrification or warming of oocytes
 pt-vitrifikaatio		a1ea974	Fix errors one by one	IVF vitrification or warming of oocytes or embryos, a procedure, not a measurement; left UNDECIDED, Suggest IGNORE (Procedure concept, not a measurement)	high	1
 pt-vitrifioitujenmunasolujen/alkioidenlämmitys		a1ea974	Fix errors one by one	IVF vitrification or warming of oocytes or embryos, a procedure, not a measurement; left UNDECIDED, Suggest IGNORE (Procedure concept, not a measurement)	high	1
 pt-warm		a1ea974	Fix errors one by one	Local pt- code not in the national list, no LongName and no value, meaning only guessed; left UNDECIDED with options until a person identifies it	medium	1
+pu-sieni,viljely(syväsieniviljely,sisältäävärjäyksen)		71f3793	Fix errors one by one	Deep fungal culture of pus (with stain); mapped to Fungus identified in Pus by Culture, as pu-sieni,viljely[]	high	1
 pulssi		e97fdba				
 pulssi	form	e97fdba	Fix errors one by one	form is not a unit; deciles 56-88 are beats per minute as pt-pulssi and pt-syke; unit fixed to times/min, converted to /min	high	1
 punasoluvasta-aineidentunnistus(spr3408)		8739e0d	Map NOT-MAPPED by records	Red cell antibody identification (SPR 3408), as s-vrabtu[]	high	2
@@ -1647,6 +1653,9 @@ s-ca++/7.40		49bf5ac	Fix errors one by one	No unit given; ionized calcium pH 7.4
 s-ca-ion		d74442b	Manual mapping differences	Ca-Ion is reported adjusted to pH 7.4 (HUS: S-Ca-Ion normalised to pH 7.40, S-Ca-IonA the measured value); mapped to Calcium.ionized adjusted to pH 7.4, as in the hand mapping	high	1
 s-ca-ion	mmol/l	d74442b	Manual mapping differences	Ca-Ion is reported adjusted to pH 7.4 (HUS: S-Ca-Ion normalised to pH 7.40, S-Ca-IonA the measured value); mapped to Calcium.ionized adjusted to pH 7.4, as in the hand mapping	high	1
 s-ca-ion/ph7.40		49bf5ac	Fix errors one by one	No unit given; ionized calcium pH 7.4 deciles 1.19-1.33 and range 1.16-1.3 are mmol/l as the other pairs of 3016431; unit fixed to mmol/l (x1), now AGREE (KS 0.2)	high	1
+s-campaba	index	71f3793	Fix errors one by one	Campylobacter IgA as an EIA index; no index or [Units/volume] Campylobacter IgA concept in the target	medium	1
+s-campaba	u/ml	71f3793	Fix errors one by one	Campylobacter IgA in EIA U/ml; no Campylobacter IgA [Units/volume] concept in the target, the other units are on the IgA Titer concept	medium	1
+s-campabg	u/ml	71f3793	Fix errors one by one	Campylobacter IgG in EIA U/ml; the target has no Campylobacter IgG [Units/volume] concept and the other units are on the IgG Titer concept; a person must choose	medium	1
 s-ccpab	form	81146ba	Fix errors one by one	'form' is no unit; deciles 0.6-2.2 and range [0,6.9] are those of s-ccpab[u/ml], unit fixed to u/ml	high	1
 s-cer1/3	umol/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'umol/l' is not the unit of the values; unitFix to ratio, checked against the deciles	high	1
 s-cer2/3	umol/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'umol/l' is not the unit of the values; unitFix to ratio, checked against the deciles	high	1
@@ -1682,6 +1691,8 @@ s-dokosaheksaeenihaponsuhdekokonaisrasvahappoih	%	8455fb3	Fix errors one by one	
 s-ebvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-eläi1er		7d03e2c	Fix errors one by one	No-unit row of s-eläi1er, same concept as the MAPPED s-eläi1er[u/ml]	high	1
 s-enaab	ratio	8637630	Fix errors one by one	ENA screen as a cutoff ratio (ref under 0.7), not U/mL; no rule converts ratio to kU/L and the target has no ENA ratio concept	medium	1
+s-epstein-barrvirus,iggvasta-aineet		71f3793	Fix errors one by one	Flags-only unit of the same test; follows s-epstein-barrvirus,iggvasta-aineet[u/ml] and s-ebvabg[] on 3015681	high	1
+s-epstein-barrvirus,iggvasta-aineet	u/ml	71f3793	Fix errors one by one	Long name of s-ebvabg (S -Epstein-Barr virus, IgG-vasta-aineet); deciles 53-661 U/ml match s-ebvabg[u/ml] 66-565; mapped to the same concept 3015681	high	1
 s-epstein-barrvirus,igmvasta-aineet		17329d1	Fix errors one by one	The long name of s-ebvabm (LongName 'Epstein-Barrin virus, IgM-vasta-aineet'); mapped to the concept of s-ebvabm[]	medium	1
 s-etoh	promille	2435887	Fix errors one by one	No rule from promille to mg/L; added promille -> mg/L x1000 for the plasma ethanol concept (values match s-etoh[g/l])	medium	1
 s-evirabg		17329d1	Fix errors one by one	Enterovirus IgG in serum with no value; mapped to the IgG [Presence] concept like s-enteabg[] and li-evirabg[] (CSF)	medium	1
@@ -1786,6 +1797,7 @@ s-mi-2b		8361b9e	Map NOT-MAPPED by records	Anti-Mi-2 beta order of the myositis 
 s-monityydyttymättömienrasvahappojensuhdekerta		1d464e1	Map NOT-MAPPED by records	Serum PUFA/MUFA ratio (1.42-2.1); no such ratio concept in the target	high	2
 s-monityydyttymättömienrasvahappojensuhdekokon	%	1d464e1	Map NOT-MAPPED by records	Serum polyunsaturated fatty acids % of total; the target has only a Moles/volume concept, no fraction concept	high	2
 s-mycoplasmapneumoniae,iggvasta-aineet	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-mycoplasmapneumoniae,vasta-aineet,lausunto		71f3793	Fix errors one by one	Statement on M. pneumoniae antibodies; no [Interpretation] concept in the target, so mapped to the Ab [Presence] concept of s-mycoplasmapneumoniae,vasta-aineet[], as the VZV lausunto code	medium	1
 s-myosab		1e21d96	Map NOT-MAPPED by records	Myositis antibody panel order; the target has no myositis Ab panel	high	1
 s-myosiittitutkimus,vasta-aineet		8361b9e	Map NOT-MAPPED by records	Myositis antibody panel order with no values, as s-myosab; the target has no myositis Ab panel	high	1
 s-mypnabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
@@ -1964,6 +1976,7 @@ seerumi		a865707	Fix errors one by one	Names only the specimen (serum), no analy
 seerumi10		a865707	Fix errors one by one	Names only the specimen (serum) with a number, no analyte; left UNDECIDED suggesting IGNORE (Sample collection/processing code)	high	1
 seeruminph	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 seerumisilmätippojennäytteenottoja-käsittely		f487030	Fix errors one by one	Sample collection, spare or biobank sample, or test preparation code with no value, not a lab result; left UNDECIDED, Suggest IGNORE (Sample collection/processing code), as pt-näytteenotto,normaali[] (IGNORE)	high	1
+sieni,viljely(syväsieniviljely,sisältääväräjyksen)		71f3793	Fix errors one by one	Deep fungal culture (with stain), no specimen; mapped to Fungus identified in Specimen by Culture, as sieni,viljely(syvänäyte)[] and sieni,viljely[]	high	1
 sieni,viljelyjanatiivi		5435611	Fix errors one by one	Fungal culture with direct microscopy was unmapped; mapped to the fungal culture concept as sieni,viljely[]	medium	1
 sienvi,viljely(pintasieniviljely,sisältäävärjäyksen)		e0c7dec	Map NOT-MAPPED by records	Superficial fungal culture with stain, no specimen prefix; mapped to Fungus identified in Specimen by Culture as sienvi[] and sieni,viljely[]	medium	1
 sikiönrhd-veriryhmäsuojaustavarten		2e15e30	Fix errors one by one	Spelling of the fetal RhD test for RhD prophylaxis (POS/NEG); mapped as b-sikiönrhd-veriryhmäsuojaustavarten[]	high	1
