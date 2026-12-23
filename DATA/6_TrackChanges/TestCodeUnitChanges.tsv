@@ -304,6 +304,7 @@ afer-mnst	e9/tuote	3006e50	Batch error fixing	MEASUREMENT_UNIT 'e9/tuote' unitFi
 afer-trom	e9/l	2e15e30	Fix errors one by one	Platelets in the stem cell apheresis product (480-3140 e9/l); the target has no platelet concept for a product unit	high	1
 aika/ed.virt		0755520				
 aikuistyypindiabetes,vuosikontrolli		212bfa6	Fix errors one by one	Type 2 diabetes yearly follow-up package with no value of its own; left UNDECIDED suggesting IGNORE, as verenpainetauti,vuosikontrolli	high	1
+akustrhino		b2d58b0	Fix errors one by one	Acoustic rhinometry, an ENT physiological measurement, not a lab test; Suggest IGNORE	high	1
 alfalinoleenihappo	%	1d464e1	Map NOT-MAPPED by records	Alpha-linolenic acid % of total fatty acids; the target has only a Moles/volume concept, no fraction concept	high	2
 alkoholimaksasairausriski		bcf6a10	Map NOT-MAPPED by records	Alcoholic liver disease risk group; the target has no such risk concept; left undecided, Suggest IGNORE as an option	high	1
 alkoholimaksasairausriski,vertailu		bcf6a10	Map NOT-MAPPED by records	Risk compared with people of the same age and sex; a relative risk group with no value and no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
@@ -1261,11 +1262,14 @@ pt-audit		f487030	Fix errors one by one	AUDIT alcohol questionnaire score, not a
 pt-biomam		1a35f53	Map NOT-MAPPED by records	Patient biobank sampling code (biomam series), not a lab result; Suggest IGNORE (Sample collection/processing code)	high	1
 pt-biopankkinäyte		5a66ade	Map NOT-MAPPED by records	Biobank sample, not a lab result; Suggest IGNORE (Sample collection/processing code) as biopankkinäyte,veri,helsinginbiobankki[]	high	1
 pt-bmi	kg/m2	e97fdba	Fix errors one by one	BMI had no target unit (not in lab2clean); target unit set to kg/m2 with a Ratio kg/m2 -> kg/m2 rule	high	1
+pt-dehglur		b2d58b0	Fix errors one by one	Possibly a glucose tolerance test order (glur) but deh is not decoded and there is no value; left undecided	medium	1
 pt-dopatrg		a1ea974	Fix errors one by one	Imaging study (PET, angiography, carotid Doppler or DaTscan), not a lab result; left UNDECIDED, Suggest IGNORE (Diagnostic procedure, not lab test) as pt-psmapet	high	1
+pt-eeg-2		b2d58b0	Fix errors one by one	Demanding EEG recording, clinical neurophysiology; Suggest IGNORE as pt-eeg-3 (UNDECIDED) and pt-enmg-1/2 (IGNORE)	high	1
 pt-eeg-3		2881467	Map NOT-MAPPED by records	Very demanding EEG recording, a neurophysiology procedure, not a lab result; Suggest IGNORE (Diagnostic procedure, not lab test) as pt-enmg-2[]	high	1
 pt-eeg-tav		2881467	Map NOT-MAPPED by records	Awake EEG recording, a neurophysiology procedure, not a lab result; Suggest IGNORE (Diagnostic procedure, not lab test) as pt-enmg-2[]	high	1
 pt-eeg-ud		6a4662f	Map NOT-MAPPED by records	Sleep-deprivation EEG recording, not a lab test; left UNDECIDED, Suggest IGNORE (Diagnostic procedure, not lab test) as pt-eeg-ud2	high	1
 pt-eeg-ud2		968d3a2	Map NOT-MAPPED by records	Demanding sleep-deprivation EEG (KNF 6276), a neurophysiology procedure; Suggest IGNORE (Diagnostic procedure, not lab test) as pt-eeg-tav[]	high	1
+pt-eeg-ud3		b2d58b0	Fix errors one by one	Very demanding sleep-deprivation EEG recording; Suggest IGNORE as pt-eeg-ud2 (UNDECIDED) and pt-enmg-1/2 (IGNORE)	high	1
 pt-enmgbo1		a1ea974	Fix errors one by one	Treatment (botulinum toxin under EMG or radioiodine therapy), not a measurement; left UNDECIDED, Suggest IGNORE (Procedure concept, not a measurement) as pt-enmgbo2 and pt-uvb	high	1
 pt-enmgbo2		6a4662f	Map NOT-MAPPED by records	Botulinum toxin treatment under EMG guidance, a treatment; left UNDECIDED, Suggest IGNORE (Procedure concept, not a measurement) as pt-uvb	high	1
 pt-erist		1a35f53	Map NOT-MAPPED by records	Patient isolation status, not a lab result; Suggest IGNORE (Non-test metadata/admin field)	high	1
@@ -1274,6 +1278,9 @@ pt-fdg-pet		2881467	Map NOT-MAPPED by records	18F-FDG PET imaging, not a lab res
 pt-fdgvpet		6a4662f	Map NOT-MAPPED by records	Whole-body FDG PET imaging, not a lab test; left UNDECIDED, Suggest IGNORE (Diagnostic procedure, not lab test) as pt-fdg-pet and pt-psmapet	high	1
 pt-fib-4		5196d7d	Fix errors one by one	No unit given; FIB-4 deciles 0.55-2.38 and range [,2.67] are the dimensionless index; unit fixed to ratio (-> 1, x1) like pt-fibrosis-4indeksi (KS 0.2, AGREE)	high	1
 pt-fibrosis-4indeksi	1	cd53f13,5196d7d	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
+pt-gal-r3		b2d58b0	Fix errors one by one	Galactose test half-time (LongName) with no value; no galactose half-time concept in the target	high	1
+pt-gal-r3	min	b2d58b0	Fix errors one by one	Galactose test half-time in minutes with no value; no galactose half-time concept in the target	high	1
+pt-galt1/2	min	b2d58b0	Fix errors one by one	Galactose elimination half-time (deciles 9-46 min); the target has no galactose half-time [Time] concept	high	1
 pt-gfr-arv	ml/min	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'ml/min' gives no usable unit; unitFix to ml/min/173m2, checked against the deciles	high	1
 pt-gfre	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to ml/min/173m2, checked against the deciles	high	1
 pt-gfre-cg	ml/min	85e88f1	Map NOT-MAPPED by records	Unindexed Cockcroft-Gault clearance in ml/min, not in the target; options: 40771922 GFR/1.73 sq M with a unit fix as the other units (ignores body surface area) or a Cockcroft-Gault concept if added	medium	2
@@ -1283,6 +1290,7 @@ pt-gfrekre		57e085e	Fix errors one by one	No unit given; creatinine eGFR deciles
 pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ml/min/173m2, checked against the deciles	high	1
 pt-glomerulussuodosnopeus,estimoitu,kreatiniinista		57e085e	Fix errors one by one	No unit given; creatinine eGFR deciles 42-95 and range [59,] are in ml/min/173m2 like the Group; unit fixed to ml/min/173m2 (KS 0.2, AGREE)	high	1
 pt-hcgbmom	mom	0fdb2cc	Fix errors one by one	hCG beta MoM of the prenatal screening (unit mom); mapped like hcgbvkmom[ratio] to the free beta-hCG MoM concept	medium	1
+pt-imutieg		b2d58b0	Fix errors one by one	Lymphoscintigraphy, nuclear medicine imaging, not a lab test; Suggest IGNORE as pt-psmapet (IGNORE)	high	1
 pt-ivf-paketti		e091071	Fix errors one by one	IVF test package whose content is not stated; left undecided suggesting IGNORE (Bundled test package)	high	1
 pt-ivfal		e091071	Fix errors one by one	IVF treatment code with no value; left undecided suggesting IGNORE (Procedure concept, not a measurement)	medium	1
 pt-kauvduä		a1ea974	Fix errors one by one	Imaging study (PET, angiography, carotid Doppler or DaTscan), not a lab result; left UNDECIDED, Suggest IGNORE (Diagnostic procedure, not lab test) as pt-psmapet	high	1
@@ -1295,18 +1303,27 @@ pt-krea-cl		81a409f	Batch error fixing	Clearance with no duration in the name; r
 pt-krea-cl	ml/s/173	81a409f	Batch error fixing	Clearance with no duration in the name; remapped to unspecified duration (3035532)	medium	1
 pt-krea-cl	ml/s/173m2	81a409f	Batch error fixing	Clearance with no duration in the name; remapped to unspecified duration (3035532)	medium	1
 pt-lausklf		6a4662f	Map NOT-MAPPED by records	Statement of a clinical physiology study, not a lab result; left UNDECIDED, Suggest IGNORE (Diagnostic procedure, not lab test) as pt-ekgkons	medium	1
+pt-lausuntoneurofysiologisestatutkimuksesta,hälytysindikaatiot		b2d58b0	Fix errors one by one	Statement on a clinical neurophysiology study, not a lab result; Suggest IGNORE as pt-enmg-1/2 (IGNORE)	high	1
 pt-lis		1b9718f	Fix errors one by one	No-value administrative note, not a lab result; left UNDECIDED with Suggest IGNORE (Non-test metadata/admin field), following the precedents of its series	medium	1
 pt-lisäla2		1a35f53	Map NOT-MAPPED by records	Additional statement 2, not a lab result; Suggest IGNORE (Non-test metadata/admin field) as pt-lisälau[]	high	1
 pt-lisäla3		ed1b0fb	Fix errors one by one	Additional report, statement, surcharge, investigation-work or diagnosis field, not a lab result; left undecided with Suggest IGNORE (Non-test metadata/admin field)	high	1
 pt-lisälausuntoilmanlaboratoriotyötä		6a4662f	Map NOT-MAPPED by records	Additional statement without laboratory work, not a lab result; left UNDECIDED, Suggest IGNORE (Non-test metadata/admin field) as pt-lisälau	high	1
 pt-luustog		968d3a2	Map NOT-MAPPED by records	Nuclear medicine bone scintigraphy, imaging not a lab result; Suggest IGNORE (Diagnostic procedure, not lab test) as pt-psmapet[]	high	1
 pt-lähetys		f487030	Fix errors one by one	Referral, dispatch or consultation request with no value, not a lab result; left UNDECIDED, Suggest IGNORE, as lähetefysikaaliseenhoitoon[] (UNDECIDED) and pt-lisälau[] (IGNORE)	high	1
+pt-magneettistimulaatiohoito		b2d58b0	Fix errors one by one	Transcranial magnetic stimulation therapy, a treatment, not a lab test; Suggest IGNORE as pt-uvb and pt-enmgbo1	high	1
+pt-meet2		b2d58b0	Fix errors one by one	Second code of the pt-meeting case meeting series (IGNORE), same flag pattern; Suggest IGNORE	medium	1
+pt-meetin		b2d58b0	Fix errors one by one	Shortened pt-meeting (clinicopathological case meeting, IGNORE), same N/A/AA flags; Suggest IGNORE with its reason	high	1
+pt-meetin.		b2d58b0	Fix errors one by one	pt-meetin with a trailing dot, case meeting as pt-meeting (IGNORE); Suggest IGNORE	high	1
 pt-miesl		1a35f53	Map NOT-MAPPED by records	Code not identified (no LongName, unit or value, no Finnish source); a person must identify it before mapping or IGNORE	medium	1
 pt-miesp		a1ea974	Fix errors one by one	Men's health check package (mies + p, tp, pak = paketti), the counterpart of pt-nainenp and pt-naistp on Well women screening; mapped to 4076660 Well men screening as miehenterveyspaketti	medium	1
 pt-miespak		a1ea974	Fix errors one by one	Men's health check package (mies + p, tp, pak = paketti), the counterpart of pt-nainenp and pt-naistp on Well women screening; mapped to 4076660 Well men screening as miehenterveyspaketti	medium	1
 pt-miestp		a1ea974	Fix errors one by one	Men's health check package (mies + p, tp, pak = paketti), the counterpart of pt-nainenp and pt-naistp on Well women screening; mapped to 4076660 Well men screening as miehenterveyspaketti	medium	1
 pt-nainenl		6a4662f	Map NOT-MAPPED by records	Women's code with an undecoded suffix, not identified; left UNDECIDED as pt-miesl, options 4075941 as pt-nainenp or Bundled test package	medium	1
 pt-nenänielunäytteenotto		007eddf	Map NOT-MAPPED by records	Nasopharyngeal sampling code, not a lab result; Suggest IGNORE (Sample collection/processing code) as nottocovid[]	high	1
+pt-nmus-1		b2d58b0	Fix errors one by one	Neuromuscular ultrasound study (LongName), imaging, not a lab test; Suggest IGNORE as pt-enmg-1 (IGNORE)	high	1
+pt-nmus-2		b2d58b0	Fix errors one by one	Demanding variant of the neuromuscular ultrasound pt-nmus-1, imaging; Suggest IGNORE	high	1
+pt-notsd		b2d58b0	Fix errors one by one	Patient specimen collection code (notto) of an undecoded variant, no value; Suggest IGNORE as pt-notto3/pt-notto4 (IGNORE)	medium	1
+pt-notsd2		b2d58b0	Fix errors one by one	Variant 2 of pt-notsd, specimen collection, no value; Suggest IGNORE as pt-notto3/pt-notto4 (IGNORE)	medium	1
 pt-notto-h		a1ea974	Fix errors one by one	Research sample or specimen collection code with no value; left UNDECIDED, Suggest IGNORE (Sample collection/processing code) as pt-nottopä and pt-notto3	high	1
 pt-notto2		007eddf	Map NOT-MAPPED by records	Patient sampling code 2, not a lab result; Suggest IGNORE (Sample collection/processing code) as pt-notto3[]	high	1
 pt-nottopä		1a35f53	Map NOT-MAPPED by records	On-call sampling code, not a lab result; Suggest IGNORE (Sample collection/processing code) as nottopkl[]	high	1
@@ -1320,20 +1337,28 @@ pt-obd-his		968d3a2	Map NOT-MAPPED by records	Histology of a clinical autopsy, n
 pt-paino		e97fdba				
 pt-paino	kg	e97fdba	Fix errors one by one	The body weight concepts had no target unit (not in lab2clean); target unit set to kg with a Mass kg -> kg rule	high	1
 pt-papepyy		a1ea974	Fix errors one by one	Local pt- code not in the national list, no LongName and no value, meaning only guessed; left UNDECIDED with options until a person identifies it	medium	1
+pt-paraspq		b2d58b0	Fix errors one by one	Parathyroid SPECT imaging, sibling of pt-paratyg; Suggest IGNORE as pt-psmapet (IGNORE)	medium	1
+pt-paratyg		b2d58b0	Fix errors one by one	Parathyroid scintigraphy, nuclear medicine imaging, not a lab test; Suggest IGNORE as pt-psmapet (IGNORE)	high	1
 pt-pituus	cm	e97fdba	Fix errors one by one	Body height had no target unit (not in lab2clean); target unit set to cm with a Length cm -> cm rule	high	1
 pt-pol-eil		968d3a2	Map NOT-MAPPED by records	Code not identified (not in the national KNF list); options are Polysomnography panel as pt-pol[] or Suggest IGNORE as pt-pol-as[]	medium	1
 pt-potilastap.kliinispatologinenkäsittelyeilisälaus		212bfa6	Fix errors one by one	Clinicopathological case review without extra statement, a pathology procedure; left UNDECIDED suggesting IGNORE	high	1
 pt-potilastapauksenkliinispatologinenkäsittely		212bfa6	Fix errors one by one	Clinicopathological case review, a pathology procedure, not a lab result; left UNDECIDED suggesting IGNORE	high	1
 pt-potilastapkliinispat.käsitt.kokous,eilisälau		212bfa6	Fix errors one by one	Clinicopathological case review meeting, a pathology procedure, not a lab result; left UNDECIDED suggesting IGNORE	high	1
 pt-pulssi	times/min	e97fdba	Fix errors one by one	Heart rate had no target unit (not in lab2clean); target unit set to /min with a Number Rate times/min -> /min rule	high	1
+pt-punktio		b2d58b0	Fix errors one by one	Puncture or aspiration procedure with no value, not a lab result; Suggest IGNORE	medium	1
 pt-radjodh		a1ea974	Fix errors one by one	Treatment (botulinum toxin under EMG or radioiodine therapy), not a measurement; left UNDECIDED, Suggest IGNORE (Procedure concept, not a measurement) as pt-enmgbo2 and pt-uvb	high	1
 pt-sik		a1ea974	Fix errors one by one	Fetal EKG or heart monitoring recording, not a lab result; left UNDECIDED, Suggest IGNORE (Diagnostic procedure, not lab test) as the pt-ekg recordings	medium	1
 pt-skoorah		a1ea974	Fix errors one by one	Local pt- code not in the national list, no LongName and no value, meaning only guessed; left UNDECIDED with options until a person identifies it	medium	1
 pt-som-pet		a1ea974	Fix errors one by one	Imaging study (PET, angiography, carotid Doppler or DaTscan), not a lab result; left UNDECIDED, Suggest IGNORE (Diagnostic procedure, not lab test) as pt-psmapet	high	1
+pt-sppesu		b2d58b0	Fix errors one by one	Sperm washing, a sample preparation for insemination, not a result; Suggest IGNORE as sp-pesu (UNDECIDED)	high	1
 pt-syd-pet		a1ea974	Fix errors one by one	Imaging study (PET, angiography, carotid Doppler or DaTscan), not a lab result; left UNDECIDED, Suggest IGNORE (Diagnostic procedure, not lab test) as pt-psmapet	high	1
 pt-syke	times/min	e97fdba	Fix errors one by one	Heart rate had no target unit (not in lab2clean); target unit set to /min with a Number Rate times/min -> /min rule	high	1
 pt-syn		968d3a2	Map NOT-MAPPED by records	Code not identified (no LongName, value or Finnish source); no concept can be chosen	medium	1
 pt-säil		e091071	Fix errors one by one	Sample storage (säilytys) code, not a lab result; left undecided suggesting IGNORE (Sample collection/processing code)	high	1
+pt-taksim1		b2d58b0	Fix errors one by one	Unidentified patient code (taksim series), no LongName, value or Finnish source; left undecided until a person identifies it	medium	1
+pt-taksim2		b2d58b0	Fix errors one by one	Unidentified patient code of the taksim series, as pt-taksim1; left undecided until a person identifies it	medium	1
+pt-taksim3		b2d58b0	Fix errors one by one	Unidentified patient code of the taksim series, as pt-taksim1; left undecided until a person identifies it	medium	1
+pt-taksim4		b2d58b0	Fix errors one by one	Unidentified patient code of the taksim series, as pt-taksim1; left undecided until a person identifies it	medium	1
 pt-terta		a1ea974	Fix errors one by one	Local pt- code not in the national list, no LongName and no value, meaning only guessed; left UNDECIDED with options until a person identifies it	medium	1
 pt-tthscr1		0fe57f9	Fix errors one by one	Occupational health screening order of the tth-screen series with no stated content and no value, as tth-scrsup; left undecided, Suggest IGNORE (Bundled test package)	high	1
 pt-ttlaite		6a4662f	Map NOT-MAPPED by records	INR device code with no value, not identified; left UNDECIDED with the options INR self-monitoring device or device loan, not the INR result	medium	1
@@ -1344,6 +1369,9 @@ pt-v		1a35f53	Map NOT-MAPPED by records	Code not identified (pt- prefix and a si
 pt-vainaja		8d96b3e	Map NOT-MAPPED by records	Deceased patient (vainaja) handling code, not a lab result; Suggest IGNORE (Non-test metadata/admin field)	medium	1
 pt-valvot		6a4662f	Map NOT-MAPPED by records	Supervised sampling (valvottu näytteenotto), not a result; left UNDECIDED, Suggest IGNORE (Sample collection/processing code) as huumn.otto and näytteenotto	high	1
 pt-vartig		8d96b3e	Map NOT-MAPPED by records	Code not identified (no LongName, unit, value or flag, no Finnish source); a person must identify it before mapping or IGNORE	medium	1
+pt-vartspq		b2d58b0	Fix errors one by one	Reads as whole-body SPECT imaging (as pt-paraspq, pt-fdgvpet), not confirmed; Suggest IGNORE once a person confirms	low	1
+pt-venes		b2d58b0	Fix errors one by one	Therapeutic phlebotomy as pt-venesek, a repeated treatment, not a lab test; Suggest IGNORE	high	1
+pt-venesek		b2d58b0	Fix errors one by one	Therapeutic phlebotomy, a repeated treatment (170 records on 13 subjects), not a lab test; Suggest IGNORE as pt-uvb	high	1
 pt-vitascr		6a4662f	Map NOT-MAPPED by records	Vitascreen order with no stated content or value; left UNDECIDED as vitascreen, Suggest IGNORE (Bundled test package) if it is confirmed a package	medium	1
 pt-vitrif		a1ea974	Fix errors one by one	IVF vitrification or warming of oocytes or embryos, a procedure, not a measurement; left UNDECIDED, Suggest IGNORE (Procedure concept, not a measurement)	high	1
 pt-vitrifikaatio		a1ea974	Fix errors one by one	IVF vitrification or warming of oocytes or embryos, a procedure, not a measurement; left UNDECIDED, Suggest IGNORE (Procedure concept, not a measurement)	high	1
@@ -1678,6 +1706,7 @@ sk-padnerv		564daf9	Map NOT-MAPPED by records	6413 Sk-PADnerv Sk-Ihohermotutkimu
 sms-1mak		1a35f53	Map NOT-MAPPED by records	Likely an SMS message fee, not confirmed; no value; a person must confirm before IGNORE	low	1
 snabb-crp		7c46ac8	Fix errors one by one	No unit given; rapid CRP deciles 3.7-84 and range 0-8 are mg/l as crp-pika[mg/l]; unit fixed to mg/l, concept kept	high	1
 sp-pesu		1a35f53	Map NOT-MAPPED by records	Sperm washing, a sample preparation, not a result; Suggest IGNORE (Sample collection/processing code)	high	1
+sp-pesud		b2d58b0	Fix errors one by one	Sperm washing variant of sp-pesu, a sample preparation, not a result; Suggest IGNORE as sp-pesu	high	1
 sp-suld		99cc6fd	Fix errors one by one	Unidentified semen code sp-suld (possibly thawing, like sp-pesud washing) with only N flags; left UNDECIDED	medium	1
 sprkiirlis		1a35f53	Map NOT-MAPPED by records	Urgency surcharge of the Blood Service, not a lab result; Suggest IGNORE (Non-test metadata/admin field) as kiirelisä[]	high	1
 stearidonihappo		1d464e1	Map NOT-MAPPED by records	Unitless row of stearidonihappo[%] (N flags, no values); the target has no stearidonate concept	high	2
@@ -1866,6 +1895,7 @@ vb-o2-vol	%	6a3695f
 vb-o2hb	%	f89baa8	Manual mapping differences	Oxyhemoglobin reported in %: Fractional oxyhemoglobin (Mass fraction, %) of its specimen, as in the hand mapping; the batch concept was the decimal form (0-1) with no harmonised unit	high	1
 vb-standardibikarbonaatti		fe497c5	Map NOT-MAPPED by records	Unitless row of vb-standardibikarbonaatti, whose mmol/l row is on 3007628	high	1
 vb-vekapoc		fe497c5	Map NOT-MAPPED by records	Venous POC blood gas order; mapped to the venous gas panel like vb-hetiogl[]	medium	1
+venesektio		b2d58b0	Fix errors one by one	Therapeutic phlebotomy as pt-venesek, a repeated treatment, not a lab test; Suggest IGNORE	high	1
 verenpainetauti,erotusdiagnostiikka		63ae229	Fix errors one by one	Hypertension test package order with no value of its own; suggest IGNORE (Bundled test package)	high	1
 verenpainetauti,laajakontrolli		63ae229	Fix errors one by one	Hypertension test package order with no value of its own; suggest IGNORE (Bundled test package)	high	1
 verenpainetauti,vuosikontrolli		63ae229	Fix errors one by one	Hypertension test package order with no value of its own; suggest IGNORE (Bundled test package)	high	1
