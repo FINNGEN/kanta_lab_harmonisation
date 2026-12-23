@@ -672,6 +672,7 @@ b-pvk	e9/l	81a409f	Batch error fixing	Generic name for two specimens told apart 
 b-pvk	paketti	d53ec3c	Fix errors one by one	'paketti' marks a CBC panel order, not a unit; unit fixed to empty so the pair joins b-pvk[] on the CBC panel	high	1
 b-pvk+ne		d30854f	Errors from stability check	The second batch run left this blood count + neutrophils order unmapped because no LOINC panel matches it exactly; mapped to the CBC panel, as b-pvk+t[] is	medium	1
 b-pvk+ner		8a9105a	Map NOT-MAPPED by records	Blood count + reticulocytes order; no CBC plus reticulocytes panel in the target, mapped to the CBC panel (reticulocytes come as their own rows)	medium	1
+b-pvk+t	%	4ffdf3c	Fix errors one by one	The % values of the CBC panel code mix several components (deciles 1-52, ranges of RDW and lymphocytes), not RDW alone; left undecided: panel concept or IGNORE	high	1
 b-pvk+t	%g	d53ec3c	Fix errors one by one	'%g' is the granulocyte percentage of the blood count; no rule existed, added %g -> % x1 for the granulocyte concept only	high	1
 b-pvk+t	%l	d53ec3c	Fix errors one by one	'%l' is the lymphocyte percentage of the blood count; no rule existed, added %l -> % x1 for the lymphocyte concept only	high	1
 b-pvk+t	%m	d53ec3c	Fix errors one by one	'%m' is the monocyte percentage of the blood count; no rule existed, added %m -> % x1 for the monocyte concept only	high	1
