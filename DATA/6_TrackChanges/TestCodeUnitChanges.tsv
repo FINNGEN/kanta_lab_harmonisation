@@ -380,6 +380,8 @@ ap-shco3		d7f6895,81a409f	Batch error fixing	Plasma prefix; no-unit row remapped
 ap-shco3	mmol/l	81a409f	Batch error fixing	Plasma prefix; no-unit row remapped to standard bicarbonate in Plasma, as the mmol/l row	high	1
 arakidonihappo	%	8455fb3	Fix errors one by one	No rule for Substance Fraction in %; added the property rule % -> % x1	high	1
 as-ld	u/l	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to U/L	high	1
+asat/trombosyytit-indeksi		583b059	Fix errors one by one	AST/platelet index (APRI) with deciles 0.17-0.8, as pt-apri[] already MAPPED to the APRI concept; mapped to 36204154	high	2
+asat/trombosyytti-indeksi		583b059	Fix errors one by one	Spelling variant of asat/trombosyytit-indeksi (APRI), no values; mapped to 36204154 as its siblings	high	2
 askivuosia		0755520	Batch error fixing	Unmapped row replaced by the row of askivuosia[u/24h] moved to no unit (concept 4151768)	medium	1
 askivuosia	u/24h	0755520	Batch error fixing	Pack-years count, the unit is meaningless; unitFix u/24h to no unit	medium	1
 astmatesti	u	0755520	Batch error fixing	Asthma control test score, the unit is meaningless; unitFix u to no unit	medium	1
@@ -866,6 +868,8 @@ fe-b1-vitentsyymiaktiivisuus		b74dd17	Fix errors one by one	Spelling of b1-viten
 fe-b2-vit	ug/l	0755520	Batch error fixing	SNOMED concept with no unit; harmonisedUnitOverwrite to ug/L and concept rule ug/l to ug/L	medium	1
 fe-b2-vitentsyymiaktiivisuus		b74dd17	Fix errors one by one	Spelling of b2-vitentsyymiaktiivisuus; mapped to the same glutathione reductase measurement concept	medium	1
 fe-b6-vitentsyymiaktiivisuus		b74dd17	Fix errors one by one	Spelling of b6-vitentsyymiaktiivisuus; same options, left for a person	medium	1
+fev1	%	583b059	Fix errors one by one	FEV1 % predicted with no values; unit % fixed to no unit to join fev1[] (3011708), as mapping it with % gave PropertyUnitMismatch	high	2
+fev1/brdil		583b059	Fix errors one by one	FEV1 % of predicted after bronchodilation (deciles 54-106); the target has no post-bronchodilation FEV1 measured/predicted, so mapped to 3011708 as fev1[] (fvc/brdil and fev/brdil already mapped)	medium	2
 fibrosis-4-indeksi		5196d7d	Fix errors one by one	No unit given; FIB-4 deciles 0.74-2.55 are the dimensionless index; unit fixed to ratio (-> 1, x1) like pt-fibrosis-4indeksi (KS 0.2, AGREE)	high	1
 fibtem/a10		3a98a49	Fix errors one by one	No unit; ROTEM FIBTEM clot firmness at 10 min (A10); the target has no timed clot firmness concept, only MCF (3040782), a different parameter	high	1
 fibtem/a10	mm	3a98a49	Fix errors one by one	ROTEM FIBTEM clot firmness at 10 min (A10); the target has no timed clot firmness concept, only MCF (3040782), a different parameter	high	1
@@ -1324,6 +1328,8 @@ patologiannäytteenkäsittely		d74550a	Fix errors one by one	Pathology specimen 
 paxgene		5a66ade	Map NOT-MAPPED by records	PAXgene blood stabilisation tube, not a lab result; Suggest IGNORE (Sample collection/processing code) as b-edta[]	high	1
 perus-screen		0fe57f9	Fix errors one by one	Check-up package order with no stated content and no value, like tark1/tark2 (IGNORE); left undecided, Suggest IGNORE (Bundled test package)	high	1
 perusverenkuva,trombosyytitjaneutrofiilit,verestä		8a9105a	Map NOT-MAPPED by records	Blood count + neutrophils order; no LOINC panel for CBC plus neutrophils, mapped to the CBC panel as b-pvk+ne[] (d30854f)	medium	1
+pf-ada/s-ada		583b059	Fix errors one by one	Pleural fluid/serum adenosine deaminase ratio (ADA index); the target has no ratio concept, only U/L activity; sibling pt-ada-ind[] is IGNORE	medium	2
+pf-ada/s-ada-suhde		583b059	Fix errors one by one	Same pleural fluid/serum ADA ratio, no target concept; a person decides IGNORE as pt-ada-ind[]	medium	2
 pf-komplementtic3		a288265	Batch error fixing	Pleural fluid code on a Serum or Plasma concept; remapped to Complement C3 in Pleural fluid	high	1
 pf-komplementtic3	g/l	a288265	Batch error fixing	Pleural fluid code on a Serum or Plasma concept; remapped to Complement C3 in Pleural fluid	high	1
 pf-ld		05bd082	Manual mapping differences	The batch concept 3015054 Lactate dehydrogenase [Enzymatic activity/volume] in Pleural fluid was in ERROR; took the hand mapping's 40763082 Lactate dehydrogenase [Enzymatic activity/volume] in Pleural fluid by Lactate to pyruvate reaction, which has no error	medium	1
@@ -1343,7 +1349,10 @@ projekti1		e091071	Fix errors one by one	Research project sample code; left unde
 provtagnin		007eddf	Map NOT-MAPPED by records	Swedish sampling code (provtagning), not a lab result; Suggest IGNORE (Sample collection/processing code) as näytteenotto[]	high	1
 pt-acthrma		a1ea974	Fix errors one by one	ACTH stimulation test variant whose suffixes are not decoded, no value; left UNDECIDED with options 2212138 ACTH stimulation panel or 4089510 Cosyntropin test	medium	1
 pt-acthrmk		a1ea974	Fix errors one by one	ACTH stimulation test variant whose suffixes are not decoded, no value; left UNDECIDED with options 2212138 ACTH stimulation panel or 4089510 Cosyntropin test	medium	1
+pt-ada-i		583b059	Fix errors one by one	ADA index (deciles 0.3-2.1, as pt-ada-ind[] 0.3-2.3), no target ratio concept; a person decides IGNORE as pt-ada-ind[]	medium	2
+pt-ada-indeksi		583b059	Fix errors one by one	ADA index spelling variant, no values, no target ratio concept; a person decides IGNORE as pt-ada-ind[]	medium	2
 pt-angirtg		a1ea974	Fix errors one by one	Imaging study (PET, angiography, carotid Doppler or DaTscan), not a lab result; left UNDECIDED, Suggest IGNORE (Diagnostic procedure, not lab test) as pt-psmapet	high	1
+pt-asat/trombosyytit-indeksi		583b059	Fix errors one by one	Same APRI code with pt- prefix, deciles 0.2-1.2 as pt-apri[]; mapped to 36204154	high	2
 pt-audit		f487030	Fix errors one by one	AUDIT alcohol questionnaire score, not a lab result and no AUDIT concept in the target; left UNDECIDED, Suggest IGNORE, as audit[] (UNDECIDED) and mmse[] (IGNORE)	high	1
 pt-biomam		1a35f53	Map NOT-MAPPED by records	Patient biobank sampling code (biomam series), not a lab result; Suggest IGNORE (Sample collection/processing code)	high	1
 pt-biopankkinäyte		5a66ade	Map NOT-MAPPED by records	Biobank sample, not a lab result; Suggest IGNORE (Sample collection/processing code) as biopankkinäyte,veri,helsinginbiobankki[]	high	1
@@ -1487,6 +1496,7 @@ reumanturvakokeet-tutkimuspaketti		0fe57f9	Fix errors one by one	Rheumatology pa
 reumapaketti		0fe57f9	Fix errors one by one	Rheumatology package order with no stated content and no value; left undecided, Suggest IGNORE (Bundled test package)	high	1
 s-10mlgeel		5a66ade	Map NOT-MAPPED by records	10 ml serum gel tube, not a lab result; Suggest IGNORE (Sample collection/processing code) as b-edta10ml[]	high	1
 s-aa	mg/l	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to mg/L	high	1
+s-ada-i		583b059	Fix errors one by one	ADA index (s- prefix), no values, no target ratio concept; a person decides IGNORE as pt-ada-ind[]	medium	2
 s-adenabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-afos-is	u/l	05bd082	Manual mapping differences	The batch concept 3028089 Alkaline phosphatase isoenzyme [Units/volume] in Serum or Plasma was in ERROR; took the hand mapping's 3021952 Alkaline phosphatase isoenzymes [Enzymatic activity/volume] in Serum or Plasma by Heat stability, which has no error	medium	1
 s-aripi		0755520				
