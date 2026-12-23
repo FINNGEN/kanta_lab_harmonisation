@@ -59,6 +59,8 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -papilloomavirus,muusuurenriskintyyppi,nuklei		ed604e5	Fix errors one by one	Other high-risk HPV types channel (n 259, like -papilloomavirus,tyyppi16/18,nukleiinihappo(kval)); mapped as -papilloomavirus,muukorkeanriskintyyppi[]	high	1
 -papilloomavirus,nukleiinihappo,suurenriskin(kval)		ed604e5	Fix errors one by one	Dash-prefixed spelling of the high-risk HPV nucleic acid test; same concept	medium	1
 -pes.jäl	e6/ml	3006e50	Batch error fixing	Unit e6/ml had no rule for Number Concentration; rule added (e6/ml = 10*9/L)	high	1
+-polyomavirus(jcv,bkv),nukleiinihaponos.(pcr)kvant.		5435611	Fix errors one by one	Quantitative BK+JC PCR in one code; the only BK+JC concept is qualitative	medium	1
+-polyomavirus,nukleiinihappo(kvant)		5435611	Fix errors one by one	Quantitative polyomavirus PCR with no virus named, only flags; BK and JC have separate concepts	medium	1
 -povnh		b53329e	Map NOT-MAPPED by records	Polyomavirus (BK, JC) nucleic acid with POS/NEG flags; mapped to the BK+JC concept of povnh[] and polyoomavirus,nukleiinihappo[]	high	1
 -psvs		2e15e30	Fix errors one by one	Red cell antibody screen (punasoluvasta-aineseulonta); mapped to the antibody screen concept of s-vrab-o and p-vrab-o	medium	1
 -punavs1		2e15e30	Fix errors one by one	Numbered red cell antibody code (1-3) with no value or flags; the number is not decoded, so screen or identification cannot be told apart	medium	1
@@ -71,6 +73,7 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -sae1		8361b9e	Map NOT-MAPPED by records	Anti-SAE1 of the myositis line-blot panel (NEG/POS, no unit); the batch's SAE-1 concept is not in the target, mapped to the in-target SUMO-activating enzyme subunit 1 Ab Presence by Line blot	high	1
 -selvtyö		ed1b0fb	Fix errors one by one	Additional report, statement, surcharge, investigation-work or diagnosis field, not a lab result; left undecided with Suggest IGNORE (Non-test metadata/admin field)	high	1
 -siitt.	e6/ml	3006e50	Batch error fixing	Unit e6/ml had no rule for Number Concentration; rule added (e6/ml = 10*9/L)	high	1
+-strag		5435611	Fix errors one by one	Streptococcus antigen with no group or specimen named; likely Strep A but not confirmed (positive rate about 4%)	medium	1
 -tif1y		8361b9e	Map NOT-MAPPED by records	Anti-TIF1-gamma of the myositis line-blot panel (NEG/POS, no unit); mapped to the in-target Presence by Line blot concept, as the MDA5 and Mi-2 results of the same panel	high	1
 -trichophytoninterdigitale/mentagrophytesnho		44e4186	Map NOT-MAPPED by records	One PCR target for the T. interdigitale/mentagrophytes complex; mapped to T. mentagrophytes DNA as trichophytonmentagrophytescomplex[]	medium	1
 -trichophytonschoenleinii/quinckeanum,nukleiinihappo		44e4186	Map NOT-MAPPED by records	Long name of the same T. schoenleinii/quinckeanum PCR target; mapped to T. schoenleinii DNA	medium	1
@@ -596,6 +599,7 @@ b-xkoever		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the
 b-xveri		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b2-vitentsyymiaktiivisuus		b74dd17	Fix errors one by one	Vitamin B2 enzyme activity (erythrocyte glutathione reductase activation ratio); mapped to the SNOMED glutathione reductase measurement, as b1 to red cell transketolase	medium	1
 b6-vitentsyymiaktiivisuus		b74dd17	Fix errors one by one	B6 activation ratio of erythrocyte AST has no target concept; the generic AST concept is mostly serum AST; a person must choose	medium	1
+bakteeri,viljely(ysköksestä,sisältäävärjäyksen)		5435611	Fix errors one by one	Sputum bacterial culture (stain included) was unmapped; mapped to the sputum culture concept as bakteeri,viljely,ysköksestä[]	high	1
 bi-inflamm		99cc6fd	Fix errors one by one	Unidentified code bi-inflamm (bi- is not a national prefix) with only N flags and no value; left UNDECIDED	high	1
 bio-nla-b		8d96b3e	Map NOT-MAPPED by records	Biobank blood sample of the bio-nla-b/p/s series, not a lab result; Suggest IGNORE (Sample collection/processing code)	medium	1
 bio-nla-p		8d96b3e	Map NOT-MAPPED by records	Biobank plasma sample of the bio-nla-b/p/s series, not a lab result; Suggest IGNORE (Sample collection/processing code)	medium	1
@@ -752,6 +756,7 @@ erisopimus		ed1b0fb	Fix errors one by one	Special agreement, referral, DNA send-
 erytrosyytit		81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
 erytrosyytit	e12/l	81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
 erytrosyytit	e6/l	81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
+ex-bakteeri,viljely(ysköksestä,sisältäävärjäyksen)		5435611	Fix errors one by one	Sputum bacterial culture (stain included) was unmapped; mapped to the sputum culture concept as ex-bakteeri,viljelyysköksestä[]	high	1
 f-cldivit		b53329e	Map NOT-MAPPED by records	C. difficile culture and toxin detection in stool (NEG flags); mapped to the toxin A+B concept of f-cldivtx[] and f-clditox[]	medium	1
 f-hemoglobiini,ihmisen(kvan)		0755520				
 f-hemoglobiini,ihmisen(kvant)		0755520				
@@ -769,6 +774,7 @@ fe-b2-vit	ug/l	0755520	Batch error fixing	SNOMED concept with no unit; harmonise
 fe-b2-vitentsyymiaktiivisuus		b74dd17	Fix errors one by one	Spelling of b2-vitentsyymiaktiivisuus; mapped to the same glutathione reductase measurement concept	medium	1
 fe-b6-vitentsyymiaktiivisuus		b74dd17	Fix errors one by one	Spelling of b6-vitentsyymiaktiivisuus; same options, left for a person	medium	1
 fibrosis-4-indeksi		5196d7d	Fix errors one by one	No unit given; FIB-4 deciles 0.74-2.55 are the dimensionless index; unit fixed to ratio (-> 1, x1) like pt-fibrosis-4indeksi (KS 0.2, AGREE)	high	1
+fl-trihivi		5435611	Fix errors one by one	Combined Trichomonas + yeast vaginal culture; no combined culture concept in the target, each option covers one organism	medium	1
 fosfatidyyli,verestä	umol/l	0a2b9ae	Map NOT-MAPPED by records	Batch left PEth unmapped (umol/l, no Moles/volume concept); mapped to 44816559 as b-peth, umol/l converted to ug/L by x703 (PEth 16:0/18:1 molar mass)	medium	1
 fosfatidyylietanoli		0a2b9ae	Map NOT-MAPPED by records	Batch left PEth unmapped (umol/l, no Moles/volume concept); mapped to 44816559 as b-peth[], no unit so no values harmonised	high	1
 fosfatidyylietanoli	umol/l	0a2b9ae	Map NOT-MAPPED by records	Batch left PEth unmapped (umol/l, no Moles/volume concept); mapped to 44816559 as b-peth, umol/l converted to ug/L by x703 (PEth 16:0/18:1 molar mass)	high	1
@@ -1180,6 +1186,7 @@ pituus	cm	e97fdba
 pituus(cm)		e97fdba				
 plasmanph	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 polikliininennäytteenotto		007eddf	Map NOT-MAPPED by records	Outpatient sampling code, not a lab result; Suggest IGNORE (Sample collection/processing code) as nottopkl[]	high	1
+polyomavirus,nukleiinihappo(kvant)		5435611	Fix errors one by one	Quantitative polyomavirus PCR with no virus named and no values; BK and JC have separate concepts	medium	1
 pot.syönyt(pvm,klo)		212bfa6	Fix errors one by one	Fasting-status field (patient has eaten, date and time) of the request, not a lab result; left UNDECIDED suggesting IGNORE	high	1
 pp-bakteeri,nukleiinihappo(kvant),ientasku		44e4186	Map NOT-MAPPED by records	Long name of pp-baktnh (periodontal pocket bacteria, quantitative); no fitting concept in the target, left undecided with the same options	medium	1
 pp-baktnh		44e4186	Map NOT-MAPPED by records	Quantitative periodontal pocket bacteria PCR; no periodontal pathogen panel in the target; 1092116 Bacteria DNA loses panel and quantity	medium	1
@@ -1560,6 +1567,7 @@ sao2		9f07a90	Fix errors one by one	No unit given; arterial oxygen saturation de
 satks,haj		b53329e	Map NOT-MAPPED by records	Local code that cannot be identified (no LongName, unit, values or flags)	high	1
 seeruminph	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 seerumisilmätippojennäytteenottoja-käsittely		f487030	Fix errors one by one	Sample collection, spare or biobank sample, or test preparation code with no value, not a lab result; left UNDECIDED, Suggest IGNORE (Sample collection/processing code), as pt-näytteenotto,normaali[] (IGNORE)	high	1
+sieni,viljelyjanatiivi		5435611	Fix errors one by one	Fungal culture with direct microscopy was unmapped; mapped to the fungal culture concept as sieni,viljely[]	medium	1
 sienvi,viljely(pintasieniviljely,sisältäävärjäyksen)		e0c7dec	Map NOT-MAPPED by records	Superficial fungal culture with stain, no specimen prefix; mapped to Fungus identified in Specimen by Culture as sienvi[] and sieni,viljely[]	medium	1
 sikiönrhd-veriryhmäsuojaustavarten		2e15e30	Fix errors one by one	Spelling of the fetal RhD test for RhD prophylaxis (POS/NEG); mapped as b-sikiönrhd-veriryhmäsuojaustavarten[]	high	1
 sikiönrhd-veriryhmäsuojaustavarten,verestä		2e15e30	Fix errors one by one	Spelling of the fetal RhD test for RhD prophylaxis (POS/NEG); mapped as b-sikiönrhd-veriryhmäsuojaustavarten[]	high	1
@@ -1576,6 +1584,7 @@ sprkiirlis		1a35f53	Map NOT-MAPPED by records	Urgency surcharge of the Blood Ser
 stearidonihappo		1d464e1	Map NOT-MAPPED by records	Unitless row of stearidonihappo[%] (N flags, no values); the target has no stearidonate concept	high	2
 stearidonihappo	%	1d464e1	Map NOT-MAPPED by records	Stearidonic acid % of total fatty acids; the target has no stearidonate concept at all	high	2
 steariinihappo	%	1d464e1	Map NOT-MAPPED by records	Stearic acid % of total fatty acids; the target has only a Moles/volume concept, no fraction concept	high	2
+streptococcusa,c,g,osoitus(kval.)		5435611	Fix errors one by one	Detection of Streptococcus groups A, C, G with no method; no group A+C+G concept; culture or PCR concept depends on the method	medium	1
 sulfatidi,igmvasta-aineet	e6/l	81146ba	Fix errors one by one	'e6/l' is not the unit; deciles 0-4 are those of the same test with no unit (range [,10]); unit fixed to no unit like that pair	medium	1
 sy-mononuk	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 sy-polymor	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
