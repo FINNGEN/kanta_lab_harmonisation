@@ -2,6 +2,7 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -agglut		b53329e	Map NOT-MAPPED by records	Unspecified agglutination order with N flags only; the analyte is unknown	medium	1
 -askirje		1a35f53	Map NOT-MAPPED by records	Patient letter, not a lab result; Suggest IGNORE (Non-test metadata/admin field)	medium	1
 -aspeag		1e21d96	Map NOT-MAPPED by records	Aspergillus antigen (galactomannan, POS/NEG/BELOW, index sibling) in an unstated specimen; mapped to Galactomannan Ag in Specimen	medium	1
+-bakt-he		3fec779	Fix errors one by one	Bacterial susceptibility order with no antibiotic named; mapped to the generic bacterial susceptibility panel as u-resist.	high	1
 -borrnho		1e21d96	Map NOT-MAPPED by records	Borrelia nucleic acid (POS/NEG) in an unstated specimen; Lyme Borrelia is the genus Borreliella; mapped to its DNA Presence in Specimen (b-borrnho is on the Blood concept)	medium	1
 -diagn.		1a35f53	Map NOT-MAPPED by records	Diagnosis field of the request, not a lab result; Suggest IGNORE (Non-test metadata/admin field)	high	1
 -diagn..		ed1b0fb	Fix errors one by one	Additional report, statement, surcharge, investigation-work or diagnosis field, not a lab result; left undecided with Suggest IGNORE (Non-test metadata/admin field)	high	1
@@ -46,7 +47,12 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -mikerik	form	ed1b0fb	Fix errors one by one	Catch-all order line or free-text field naming no analyte; left undecided with Suggest IGNORE (Non-test metadata/admin field) as muut[]	medium	1
 -mikrobi-x,vasta-aineet		17329d1	Fix errors one by one	Antibody order for an unnamed microbe (Mikrobi X); the analyte is not stated, as s-virab[]	high	1
 -mirc		99cc6fd	Fix errors one by one	Unidentified code -mirc, one record per subject and no value, unit or flags; left UNDECIDED	high	1
+-mycobacterium,herkkyysmäär,laaja		3fec779	Fix errors one by one	Extended mycobacterium susceptibility order; mapped to the mycobacterial susceptibility panel as -mycohe	high	1
+-mycobacterium,lääkeherkkyysmääritys		3fec779	Fix errors one by one	Long name of the mycobacterium drug susceptibility order; mapped to the mycobacterial susceptibility panel as -mycohe	high	1
+-mycoplasmapneumoniae,herkkyysmääritys		3fec779	Fix errors one by one	Long name of -mypnhe; mapped to the generic bacterial susceptibility panel as -mypnhe	medium	1
+-mygehe		3fec779	Fix errors one by one	M. genitalium susceptibility order; no Mycoplasma susceptibility panel in the target, mapped to the generic bacterial susceptibility panel (alt: 36305951 23S macrolide mutation)	medium	1
 -myhecp		e0c7dec	Map NOT-MAPPED by records	Code not identified (no prefix, LongName, unit or values; no Finnish source found); left UNDECIDED	medium	1
+-mypnhe		3fec779	Fix errors one by one	M. pneumoniae susceptibility order; no Mycoplasma susceptibility panel in the target, mapped to the generic bacterial susceptibility panel (alt: 36305951 as mpmut-d)	medium	1
 -niskaturvotus		0755520				
 -niskaturvotus	mm	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to mm	high	1
 -nor90(ib)		8637630	Fix errors one by one	NOR-90 is the human upstream binding factor (hUBF) antigen of the systemic sclerosis line blot; mapped to the hUBF Ab Presence by Line blot concept, like its panel siblings th/to, rp11, rp155, pdgfr	high	1
@@ -78,6 +84,7 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -selvtyö		ed1b0fb	Fix errors one by one	Additional report, statement, surcharge, investigation-work or diagnosis field, not a lab result; left undecided with Suggest IGNORE (Non-test metadata/admin field)	high	1
 -siitt.	e6/ml	3006e50	Batch error fixing	Unit e6/ml had no rule for Number Concentration; rule added (e6/ml = 10*9/L)	high	1
 -strag		5435611	Fix errors one by one	Streptococcus antigen with no group or specimen named; likely Strep A but not confirmed (positive rate about 4%)	medium	1
+-tb-lh		3fec779	Fix errors one by one	M. tuberculosis drug susceptibility order (lh = lääkeherkkyys) left unmapped; mapped to the mycobacterial susceptibility panel as its sibling -mycohe	high	1
 -tif1y		8361b9e	Map NOT-MAPPED by records	Anti-TIF1-gamma of the myositis line-blot panel (NEG/POS, no unit); mapped to the in-target Presence by Line blot concept, as the MDA5 and Mi-2 results of the same panel	high	1
 -trichophytoninterdigitale/mentagrophytesnho		44e4186	Map NOT-MAPPED by records	One PCR target for the T. interdigitale/mentagrophytes complex; mapped to T. mentagrophytes DNA as trichophytonmentagrophytescomplex[]	medium	1
 -trichophytonschoenleinii/quinckeanum,nukleiinihappo		44e4186	Map NOT-MAPPED by records	Long name of the same T. schoenleinii/quinckeanum PCR target; mapped to T. schoenleinii DNA	medium	1
@@ -872,6 +879,7 @@ hemoglobiini-a1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as I
 hemoglobiini-a1c,glykoitunut(6128b-hba1c)	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 hemoglobiini-a1c,glykoitunut(b-hba1c)	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 hemoglobiini-a1c,verestä	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
+hiivaviljelyjaherkkyysmäärityslimakalvonäyte		3fec779	Fix errors one by one	Yeast culture of a mucosal sample with susceptibility; mapped as its sibling hiiva,viljely,limakalvo	medium	1
 hitachi		ed1b0fb	Fix errors one by one	Special agreement, referral, DNA send-out, ordering unit or analyser name, not a lab result; left undecided with Suggest IGNORE (Non-test metadata/admin field)	high	1
 hoi-crp-pi		7c46ac8	Fix errors one by one	No unit given; nursing rapid CRP deciles 7-99 (POC floor) are mg/l as crp-pika[mg/l]; unit fixed to mg/l, concept kept	high	1
 hoi-crp-pi	mg/l	7c46ac8	Fix errors one by one	Same rapid CRP test as hoi-crp-pi[] (9 records); mapped to 1469985 like it, so the fixed unit has a mapped row	high	1
@@ -1026,6 +1034,7 @@ mononuk	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usabl
 mononukleaariset		b2596c3	Fix errors one by one	No unit given; deciles 9-97 are the mononuclear percent of a body fluid differential (complement of neutrofiilit[] 2-90); unit fixed to %, concept kept	high	1
 muuthav.		ed1b0fb	Fix errors one by one	Catch-all order line or free-text field naming no analyte; left undecided with Suggest IGNORE (Non-test metadata/admin field) as muut[]	medium	1
 muuttutk		ed1b0fb	Fix errors one by one	Catch-all order line or free-text field naming no analyte; left undecided with Suggest IGNORE (Non-test metadata/admin field) as muut[]	medium	1
+mycoplasmagenitalium,nukleiinihappo(kval),refleksinäherkkyysmääritys		3fec779	Fix errors one by one	Same test as the mapped -mycoplasmagenitalium,...refleksinäherkkyysmääritys (M. genitalium NAAT with reflex susceptibility); mapped to the same concept	high	1
 myeliiniinassosioituvaglykoproteiini,vasta-aineet	e6/l	81146ba	Fix errors one by one	'e6/l' is not the unit; deciles 0-6 are those of the same test with no unit (range [,10]); unit fixed to no unit like that pair	medium	1
 myosiittitutkimus,vasta-aineet		8361b9e	Map NOT-MAPPED by records	Myositis antibody panel order with no values, as s-myosab; the target has no myositis Ab panel	high	1
 myristiinihappo	%	1d464e1	Map NOT-MAPPED by records	Myristic acid % of total fatty acids; the target has only a Moles/volume concept, no fraction concept	high	2
@@ -1678,6 +1687,8 @@ tth-scrlaa		141db0b	Map NOT-MAPPED by records	Wide occupational health screening
 tth-scrpet		6a4662f	Map NOT-MAPPED by records	Occupational health screening order with PEth, content not stated; left UNDECIDED, Suggest IGNORE (Bundled test package) as tth-screenpethnextgen	high	1
 tth-scrsup		141db0b	Map NOT-MAPPED by records	Narrow occupational health screening order of unstated content, no value; Suggest IGNORE (Bundled test package) as tark1/tark2	medium	2
 tu-fish	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
+tuberkuloosibakteeri,herkkyys		3fec779	Fix errors one by one	Long name of the TB susceptibility order; mapped to the mycobacterial susceptibility panel as -mycohe	high	1
+tuberkuloosibakteeri,herkkyysmääritys,laaja		3fec779	Fix errors one by one	Extended (laaja) TB susceptibility order; mapped to the mycobacterial susceptibility panel as -mycohe	high	1
 tyypin2diabetesriski		bcf6a10	Map NOT-MAPPED by records	Type 2 diabetes risk group of the Nightingale blood-test risk report (no value, only flags); mapped to the diabetes risk concept of s-tyypin2diabetesriski[%]	medium	1
 tyypin2diabetesriski,vertailu		bcf6a10	Map NOT-MAPPED by records	Risk compared with people of the same age and sex; a relative risk group with no value and no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
 työkyky		f487030	Fix errors one by one	Self-rated work ability questionnaire item, not a lab result; left UNDECIDED, Suggest IGNORE, as mmse[] (IGNORE); 44802392 Work ability index is the composite index, not this item	high	1
@@ -1782,6 +1793,7 @@ veritartunnankohde		ed1b0fb	Fix errors one by one	Blood exposure panel of the ex
 vi	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
 virtaus		99cc6fd	Fix errors one by one	virtaus (flow) has no specimen, value or unit, likely uroflowmetry or spirometry rather than a lab test; left UNDECIDED	medium	1
 virtaus	l	99cc6fd	Fix errors one by one	Same flow code as virtaus[] with 7 values in l; likely not a lab test; left UNDECIDED with virtaus[]	medium	1
+virtsanbakteerinjatkoviljelyjaherkkyys(u-baktjvi)		3fec779	Fix errors one by one	Long name of u-baktjvi (urine culture with susceptibility); mapped to its concept as u-baktjvi and u-bakteeri,jatkoviljely,herkkyydet	high	1
 virtsanliuskakoe(labmuu),osavastausu-eryt-o	1	47c88f3	Fix errors one by one	'1' is not a unit of Presence or Threshold; the ordinal strip result is a Presence estimate; unit fixed to estimate, concept kept	high	1
 virtsanliuskakoe(labmuu),osavastausu-gluk-o	1	47c88f3	Fix errors one by one	'1' is not a unit of Presence or Threshold; the ordinal strip result is a Presence estimate; unit fixed to estimate, concept kept	high	1
 virtsanliuskakoe(labmuu),osavastausu-keto-o	1	47c88f3	Fix errors one by one	'1' is not a unit of Presence or Threshold; the ordinal strip result is a Presence estimate; unit fixed to estimate, concept kept	high	1
