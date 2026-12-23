@@ -577,7 +577,7 @@ NOT-MAPPED	-if-kuvio				0
 MAPPED	-ifkuvio				3024536		13068-2	Nuclear Ab pattern [Interpretation] in Serum by Immunofluorescence	LOINC	FALSE	Nuclear Ab pattern	Impression/interpretation of study	40653439	LG1864-0	Nuclear Ab pattern|Impression/interpretation of study|Moment in time|Blood, Serum or Plasma					
 MAPPED	-igg				3008143		17007-6	IgG [Presence] in Serum	LOINC	FALSE	IgG	Presence or Threshold	40653155	LG3245-0	IgG|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
 NOT-MAPPED	-il2r				0															
-NOT-MAPPED	-imm-ong				0															
+UNDECIDED	-imm-ong				0	No generic concept in the target for an immunoassay interference investigation (immunologisen määrityksen häiriötekijän selvitys): the result is a normal/abnormal statement (test_outcome only, no value) on an unnamed analyte. Options: 3033533 Heterophile Ab [Presence] in Serum: for, heterophile antibodies are the usual interferent; against, the investigation also covers rheumatoid factor, macro forms and other interferents, and the analyte is not named; 1989524/3966261 hCG or thyroglobulin heterophile Ab interference [Presence]: against, analyte-specific and the code names no analyte. A generic interference [Presence/Interpretation] concept added to the target, or the analyte from the lab, would decide; else a person may set IGNORE														
 MAPPED	-immunoglobuliini,alaluokkag1	g/l	g/l		3027135		2466-1	IgG subclass 1 [Mass/volume] in Serum	LOINC	FALSE	IgG subclass 1	Mass Concentration				mg/L	lab2clean	mg/L	1000	
 MAPPED	-immunoglobuliini,alaluokkag2	g/l	g/l		3028192		2467-9	IgG subclass 2 [Mass/volume] in Serum	LOINC	FALSE	IgG subclass 2	Mass Concentration				mg/L	lab2clean	mg/L	1000	
 MAPPED	-immunoglobuliinig				3008143		17007-6	IgG [Presence] in Serum	LOINC	FALSE	IgG	Presence or Threshold	40653155	LG3245-0	IgG|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
@@ -1453,7 +1453,7 @@ MAPPED	-trvaag				3025892		31978-0	Trichomonas vaginalis Ag [Presence] in Genita
 MAPPED	-trvanho				42868427		69937-1	Trichomonas vaginalis DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Trichomonas vaginalis DNA	Presence or Threshold					isQualitative			
 MAPPED	-tschnho				3964624		101759-9	Trichophyton schoenleinii DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Trichophyton schoenleinii DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	-tschnho(-trichophytonschoenleinii/quinckeanumnho)				0															
-NOT-MAPPED	-tsh:nmäärityksenhäiriötekijöidentoteaminenlaimennuskokeella				0															
+UNDECIDED	-tsh:nmäärityksenhäiriötekijöidentoteaminenlaimennuskokeella				0	TSH interference investigation by dilution test (TSH:n määrityksen häiriötekijöiden toteaminen laimennuskokeella), no value and no test_outcome in Kanta. Options: 3009201 Thyrotropin [Units/volume] in Serum or Plasma: for, the analyte is TSH (as p-tsh-ong[mu/l] and p-tshmääritykseenvaikuttavienhäiriötekijöidenselvitys[mu/l]); against, no numeric values, the result is a statement on interference; no TSH interference concept in the target. Same case as -imm-ong[]														
 MAPPED	-ttonnho				3965648		101754-0	Trichophyton tonsurans DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Trichophyton tonsurans DNA	Presence or Threshold					isQualitative			
 MAPPED	-tuberkuloosibakteeri,viljely(sisältääainamyös				3005702		543-9	Mycobacterium sp identified in Specimen by Organism specific culture	LOINC	FALSE	Mycobacterium sp	Presence or Identity								
 MAPPED	-tuberkuloosibakteeri,värjäysjaviljely				36659777		94540-2	Mycobacterial stain and culture panel - Specimen	LOINC	TRUE	Mycobacterial stain and culture panel	-					panel			
@@ -10794,7 +10794,7 @@ NOT-MAPPED	immunohistokemiallinenvärjäys1-3				0
 NOT-MAPPED	immunohistokemiallinenvärjäys4-7				0															
 NOT-MAPPED	immunohistokemiallinenvärjäys8->				0															
 MAPPED	immunolgobuliinia,gjam,plasma				3044917		34550-4	Immunoglobulin panel [Mass/volume] - Serum	LOINC	TRUE	Immunoglobulin panel	Mass Concentration					panel			
-NOT-MAPPED	immunologisenmäärityksenhäiriötekijänselvitys				0															
+UNDECIDED	immunologisenmäärityksenhäiriötekijänselvitys				0	No generic concept in the target for an immunoassay interference investigation (immunologisen määrityksen häiriötekijän selvitys): the result is a normal/abnormal statement (test_outcome only, no value) on an unnamed analyte. Options: 3033533 Heterophile Ab [Presence] in Serum: for, heterophile antibodies are the usual interferent; against, the investigation also covers rheumatoid factor, macro forms and other interferents, and the analyte is not named; 1989524/3966261 hCG or thyroglobulin heterophile Ab interference [Presence]: against, analyte-specific and the code names no analyte. A generic interference [Presence/Interpretation] concept added to the target, or the analyte from the lab, would decide; else a person may set IGNORE														
 NOT-MAPPED	imp,karbapenemaasigeeni,nukleiinihaponosoitusosatutk.				0															
 NOT-MAPPED	implanttimetallit2				0															
 NOT-MAPPED	implanttimetallit2,veri				0															
@@ -21995,7 +21995,7 @@ NOT-MAPPED	s-il23ab				0
 MAPPED	s-il2r	u/ml	u/ml		3007847		9654-5	Interleukin 2 Receptor Soluble [Units/volume] in Serum or Plasma	LOINC	FALSE	Interleukin 2 Receptor Soluble	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean	10*3.[arb'U]/L	1	
 NOT-MAPPED	s-il2r				0															
 NOT-MAPPED	s-imm-fix				0															
-NOT-MAPPED	s-imm-ong				0															
+UNDECIDED	s-imm-ong				0	No generic concept in the target for an immunoassay interference investigation (immunologisen määrityksen häiriötekijän selvitys): the result is a normal/abnormal statement (test_outcome only, no value) on an unnamed analyte. Options: 3033533 Heterophile Ab [Presence] in Serum: for, heterophile antibodies are the usual interferent; against, the investigation also covers rheumatoid factor, macro forms and other interferents, and the analyte is not named; 1989524/3966261 hCG or thyroglobulin heterophile Ab interference [Presence]: against, analyte-specific and the code names no analyte. A generic interference [Presence/Interpretation] concept added to the target, or the analyte from the lab, would decide; else a person may set IGNORE														
 MAPPED	s-immfix	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	3037756		25700-6	Immunofixation for Serum or Plasma	LOINC	FALSE	Interpretation	Impression/interpretation of study	40653198	LG2070-3	Interpretation|Impression/interpretation of study|Moment in time|Blood, Serum or Plasma					
 NOT-MAPPED	s-immfix	g/l	g/l		0															
 MAPPED	s-immfix				3037756		25700-6	Immunofixation for Serum or Plasma	LOINC	FALSE	Interpretation	Impression/interpretation of study	40653198	LG2070-3	Interpretation|Impression/interpretation of study|Moment in time|Blood, Serum or Plasma					
