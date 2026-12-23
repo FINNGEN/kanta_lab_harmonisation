@@ -1458,6 +1458,7 @@ p-talt.kt		1a35f53	Map NOT-MAPPED by records	Plasma sample saved for later (talt
 p-talteen.kttutkimusnäytteille		f487030	Fix errors one by one	Sample saved for research samples, no value, not a lab result; left UNDECIDED, Suggest IGNORE (Sample collection/processing code), as s-talteen[] (UNDECIDED) and näyte[] (IGNORE)	high	1
 p-tnl	ng/l	05bd082	Manual mapping differences	The batch concept 36306105 Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method was in ERROR; took the hand mapping's 3021337 Troponin I.cardiac [Mass/volume] in Serum or Plasma, which has no error	medium	1
 p-tnl	ug/l	05bd082				
+p-transferriinireseptori		241b93d	Fix errors one by one	No unit given; deciles 2.2-6.3 with reference range 1.7-4.1 match soluble transferrin receptor in mg/l like s-transferriinireseptori[mg/l]; unit fixed to mg/l, concept kept, now agrees	high	1
 p-tromboplastiiniaika,inr-tulos	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to inr, checked against the deciles	high	1
 p-tromboplastiiniaika,nycotest,pt,inr-tuloste	inr	a288265	Batch error fixing	Plasma prefix on INR in Blood; remapped to INR in Platelet poor plasma, as cp-inr	high	1
 p-ttinrspr	inr	a288265	Batch error fixing	Plasma prefix on INR in Blood; remapped to INR in Platelet poor plasma, as cp-inr	high	1
