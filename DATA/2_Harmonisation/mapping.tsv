@@ -11722,7 +11722,7 @@ v-ica		3033705			76	medium	Calcium.ionized bcs ica ; [Moles/volume] bcs deciles 
 b-hlamaks		1617627			59	low	HLA class I and II bcs hla and maks (maksa, liver transplant HLA typing) in b-hlamaks ; [Type] bcs HLA typing with N[106] ; no specimen in LOINC concept though code has b- (Blood) ; no resolution stated	46236981 HLA-A and B and DRB and DQB1 panel [Type] - Blood or Tissue by Low resolution: HLA-A and B and DRB and DQB1 panel [Type] - Blood or Tissue by Low resolution if liver transplant pre-typing uses only those four loci at low resolution.
 s-keliakiatutkimus,suppea		36660697			217	medium	Celiac disease serology panel bcs s-keliakiatutkimus,suppea (limited serum celiac study) orders a serology panel with no values ; in Serum bcs the s- prefix states Serum	3034859 Tissue transglutaminase Ab panel - Serum: Limited (suppea) serum celiac study could be a tissue transglutaminase antibody panel, though exact analytes are not stated
 (alv)huumeseulonta5b		40768439			221	medium	Drugs of abuse 5 panel bcs huumeseulonta5b is a 5-drug abuse panel ; in Urine bcs Finnish huumeseulonta5b convention (no specimen stated in code) ; by Screen method bcs seulonta	42870589 Drugs of abuse panel - Urine by Screen method: generic panel if 5b drug composition differs from LOINC 5 panel; 3021257 Drugs of abuse 5 panel - Urine: methodless 5 panel with higher record_count
--tb-lh		0			39		The code -tb-lh refers to Mycobacterium tuberculosis drug susceptibility (lh = lääkeherkkyys), but the candidate list only contains individual antimicrobial susceptibility tests and a combined microscopy/culture/sensitivities concept rather than a general M. tuberculosis susceptibility concept.	
+-tb-lh		3008566			39		The code -tb-lh refers to Mycobacterium tuberculosis drug susceptibility (lh = lääkeherkkyys), but the candidate list only contains individual antimicrobial susceptibility tests and a combined microscopy/culture/sensitivities concept rather than a general M. tuberculosis susceptibility concept.	
 b-gluk(vo.hoitaja)		3020491			40	medium	Glucose bcs gluk in b-gluk(vo.hoitaja) ; [Moles/volume] bcs Finnish routine glucose SI unit is mmol/l (no unit or values present in row) ; in Blood bcs b- prefix and prefix_meaning Blood	3040151 Glucose [Moles/volume] in Capillary blood: Outpatient nurse (vo.hoitaja) POC blood glucose is often capillary blood, though b- only states Blood; 3000483 Glucose [Mass/volume] in Blood: Mass concentration if unit were mg/l or mg/dl, though unlikely in Finland
 bpdna-os		0	UNDECIDED	Suggest IGNORE (Sample collection/processing code): biobank (bp, biopankki) DNA sample aliquot (osa), series bpdna-os, bpserum-os, bpplasm-os on the same about 280 subjects, not a lab result; no value; as biopdna[] (UNDECIDED, Suggest IGNORE) and biopankkinäyte,veri,helsinginbiobankki[] (IGNORE)	44		bpdna-os is an administrative biobank DNA sample aliquot code rather than a laboratory measurement, and no candidate matches	
 influenssaavirus,antigeeni		3002523			202	high	Influenza virus A Ag bcs influenssaavirus,antigeeni ; [Presence] bcs POS 3%, NEG 92% and no numeric values ; in Specimen bcs no specimen stated in TEST_NAME	
@@ -11820,7 +11820,7 @@ s-koiranhilse(e5),ige-vasta-aineet	u/ml	3014133			149	high	Dog dander IgE Ab bcs
 s-kors/r		3042973			36	medium	same concept as s-kors/r[nmol/l], the TEST_NAME with a unit	3036481 Cortisol [Moles/volume] in Serum or Plasma: Cortisol [Moles/volume] in Serum or Plasma if /r cannot be confirmed as dexamethasone without value distributions
 s-luteinisoivahormoni	iu/l	3009214			116	high	Lutropin bcs luteinisoivahormoni in TEST_NAME ; [Units/volume] bcs UNIT iu/l and deciles 1.8-26.9 ; in Serum or Plasma bcs s- prefix	
 -infah03		3032731			97	medium	Influenza virus A H3 RNA bcs infa+h03 in -infah03 ; [Presence] bcs subtyping assay with no numeric values ; in Specimen bcs leading dash states no specimen ; by NAA with probe detection bcs standard molecular subtyping method (no non-NAA in_target option)	
--mygehe		0			62		Analyte is Mycoplasma genitalium antimicrobial susceptibility (LongName -Mycoplasma genitalium, herkkyysmääritys), and the candidate list contains no susceptibility concepts	
+-mygehe		3020896			62		Analyte is Mycoplasma genitalium antimicrobial susceptibility (LongName -Mycoplasma genitalium, herkkyysmääritys), and the candidate list contains no susceptibility concepts	
 12510		0	UNDECIDED	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; no unit, value or flag on this row; it follows 12510[umol/l], left undecided (values 0.05-1.4 umol/l; option 3017115 Methotrexate)	17		12510 is an unidentifiable numeric local code with no LongName, analyte_meaning, unit, or values, and no matching candidate exists	
 b-laktoosimalabsorptioonliityvägeenimuutos,dna		40762031			60	medium	LCT gene mutations found bcs laktoosimalabsorptioonliityvägeenimuutos refers to lactase persistence/lactose malabsorption LCT variant ; [Type] bcs genetic mutation result without numeric values ; in Blood or Tissue bcs prefix b- (Blood) ; by Molecular genetics method bcs ,dna in TEST_NAME	doubt: The specific Finnish lactose malabsorption variant concept (LCT gene c.-13910C>T [Genotype]) is missing from the candidate list.; 40762018 LCT gene mutations tested for in Blood or Tissue by Molecular genetics method Nominal: Nominal tested-for concept if the row records which mutation was tested rather than the mutation found.
 b-ngs-d		3036449			28	low	Gene mutations tested for bcs ngs (next-generation sequencing multigene test) in b-ngs-d ; in Blood or Tissue bcs b- prefix (Blood) ; by Molecular genetics method bcs -d DNA test suffix	3049122 Sequencing methodology panel - Blood or Tissue by Molecular genetics method: Sequencing methodology panel - Blood or Tissue by Molecular genetics method if b-ngs-d represents a sequencing panel order/method.; 3035792 Gene XXX targeted mutation analysis in Blood or Tissue by Molecular genetics method: Gene XXX targeted mutation analysis in Blood or Tissue by Molecular genetics method if used for a single target gene.
@@ -12711,7 +12711,7 @@ u-opiaa-o	estimate	3027008			188	medium	Opiates bcs opiaa and LongName Opiaatit 
 u-suhtihu		3033543			14	medium	Specific gravity bcs suhtihu (suhteellinen tiheys) ; of Urine bcs prefix u- (Urine) ; no method stated in code	
 u-varabak		3026008			74	low	Bacteria identified bcs bak = bakteeri (bacteria) ; in Urine bcs u- prefix (Urine) ; by Culture bcs not explicitly stated in code, inferred from Finnish urine varabak (reserve sample for urine bacterial culture)	doubt: vara = reserve sample, so this may be an administrative specimen-reservation order rather than a performed bacterial culture result
 -kat-vi		3009986			111	medium	Bacteria bcs standard bacterial catheter culture ; identified bcs culture identification with no numeric values ; in Catheter tip bcs kat in -kat-vi ; by Culture bcs -vi suffix	3024461 Microorganism identified in Specimen by Culture: Bacteria is inferred from Finnish kat-vi convention rather than literally written in -kat-vi
--mypnhe		0			62		Analyte is Mycoplasma pneumoniae antimicrobial susceptibility (LongName -Mycoplasma pneumoniae, herkkyysmääritys), and the candidate list contains no susceptibility concepts	
+-mypnhe		3020896			62		Analyte is Mycoplasma pneumoniae antimicrobial susceptibility (LongName -Mycoplasma pneumoniae, herkkyysmääritys), and the candidate list contains no susceptibility concepts	
 hba1cvieritestipoliklinikoille	mmol/mol	3004410			126	high	Hemoglobin A1c/Hemoglobin.total bcs hba1c in TEST_NAME ; in Blood bcs standard HbA1c specimen (no specimen stated in code) ; by IFCC protocol bcs UNIT mmol/mol and value_deciles 44 to 85 match IFCC mmol/mol scale	3004410 Hemoglobin A1c/Hemoglobin.total in Blood: Method-free HbA1c/Hb.total in Blood, though mmol/mol specifically reflects IFCC calibration.
 kokaiini		3040639			92	medium	Cocaine bcs kokaiini ; [Presence] bcs pos_neg_p NEG 94% ; in Specimen bcs no specimen stated in the code	3016879 Cocaine [Presence] in Urine: Qualitative cocaine screening is most commonly performed in urine, though kokaiini states no specimen
 kolesteroli		3019900			206	high	same concept as kolesteroli[mmol/l], the TEST_NAME with a unit	
@@ -14762,7 +14762,7 @@ sy-mononukleaarisetvalkosolut		3012215			208	high	same concept as sy-mononukleaa
 ts-hnpcc		21493988			32	low	Microsatellite instability marker panel bcs hnpcc in TEST_NAME (Lynch syndrome tumor testing without -ih suffix) and value_missing_p 100 ; in Cancer specimen bcs ts- (Tissue) prefix	1617420 DNA mismatch repair in Cancer specimen by Immune stain Narrative: If ts-hnpcc denotes MMR immunohistochemistry without an -ih suffix; 45773613 Mismatch repair microsatellite instability genetic test: SNOMED genetic test for MMR/MSI if molecular testing is intended
 verenosoittaminenvirtsasta		1092452			190	medium	Blood bcs veren ; [Presence] bcs osoittaminen and POS 32% plus NEG 38% (70%) ; in Urine bcs virtsasta	3003344 Hemoglobin [Presence] in Urine: Hemoglobin [Presence] in Urine is commonly used for dipstick blood detection and has 11M records vs 0 for Blood [Presence] in Urine; 3045424 Erythrocytes [Presence] in Urine: Erythrocytes [Presence] in Urine if the test reports intact erythrocytes qualitatively
 virtsanhappamuus/emäksisyys		3015736			227	high	pH bcs 'happamuus/emäksisyys' and values 5.5-7 ; of Urine bcs 'virtsan' ; no method stated in code	
--bakt-he		0			51		The code -bakt-he (Antibiotic sensitivity for bacteria in unspecified specimen) cannot be mapped because the candidate table only contains susceptibility concepts for specific named antibiotics or Streptococcus agalactiae, with no general Bacteria [Susceptibility] concept.	
+-bakt-he		3020896			51		The code -bakt-he (Antibiotic sensitivity for bacteria in unspecified specimen) cannot be mapped because the candidate table only contains susceptibility concepts for specific named antibiotics or Streptococcus agalactiae, with no general Bacteria [Susceptibility] concept.	
 -immunoglobuliini,alaluokkag1	g/l	3027135			260	medium	IgG subclass 1 bcs TEST_NAME is -immunoglobuliini,alaluokkag1 ; [Mass/volume] bcs UNIT is g/l and value_deciles are [3.96..9.69] ; in Serum bcs no specimen is stated in the code, inferred from deciles matching serum IgG1	doubt: Specimen is not explicitly stated in TEST_NAME
 -pocabrc,-infanho		3044938			19	medium	Influenza virus A RNA bcs -infanho ; [Presence] bcs -o qualitative suffix and N[54] flags ; in Specimen bcs no specimen prefix in -pocabrc,-infanho ; by NAA with probe detection bcs nh (nucleic acid) in POC panel	36203321 Influenza virus A RNA [Presence] in Upper respiratory specimen by NAA with probe detection: In Upper respiratory specimen if upper respiratory sampling is assumed
 -straag-vt		3008051			80	medium	Streptococcus pyogenes Ag bcs straag in TEST_NAME ; [Presence] bcs POS 32%, NEG 68% in pos_neg_p ; in Specimen bcs no specimen stated in the code (leading hyphen only) ; rapid test qualifier -vt omitted as no Specimen by Rapid immunoassay candidate exists	21491660 Streptococcus pyogenes Ag [Presence] in Throat by Rapid immunoassay: Captures the -vt rapid test qualifier (Rapid immunoassay), if the missing prefix is Throat (Pharyngeal secretion); 3017906 Streptococcus pyogenes Ag [Presence] in Specimen by Immunoassay: Matches Specimen and adds Immunoassay method corresponding to -vt antigen rapid test
@@ -20865,7 +20865,7 @@ syt-muu		0
 t4vasta-aineet		0						
 tervaleppä	mm	0						
 trichomonasvaginalis,antigeeni		0						
-tuberkuloosibakteeri,herkkyys		0						
+tuberkuloosibakteeri,herkkyys		3008566						
 u-5hiaa-o		0						
 u-ds4		0						
 u-hcg-vt		0						
@@ -21060,7 +21060,7 @@ uäänitutk		0
 vainajansäilytys		0						
 vapaanjakokonais-psa:nsuhde	%	0						
 veritartuntatutk.lähde		0						
-virtsanbakteerinjatkoviljelyjaherkkyys(u-baktjvi)		0						
+virtsanbakteerinjatkoviljelyjaherkkyys(u-baktjvi)		3026008						
 virtsanliuskatesti		0						
 (alv)huumeseulonta5c		0						
 -albumiini	g/l	0						
@@ -22777,7 +22777,7 @@ manipulaatiotesti		0
 manteli(f20),ige-vasta-aineet		0						
 mi-2-vasta-aineet		0						
 monosyytitosuus		0						
-mycoplasmagenitalium,nukleiinihappo(kval),refleksinäherkkyysmääritys		0						
+mycoplasmagenitalium,nukleiinihappo(kval),refleksinäherkkyysmääritys		42868425						
 myelooistenverisyöpiengeenimutaatioidenngs-paneeli		0						
 neutrofiilit/tvk		0						
 nu-6c-porf	nmol/l	0						
@@ -25489,7 +25489,7 @@ ts-mitoent		0
 ts-ngspmt1		0						
 ts-panel-m		0	UNDECIDED	Suggest IGNORE (Histology/pathology procedure, the reason a person gave to the sibling ts-panel-l[]): generic tissue panel order (ts-panel-s/m/l) whose stains or analytes are not stated; no LongName, no value, no test_outcome				
 ttilmanp		0						
-tuberkuloosibakteeri,herkkyysmääritys,laaja		0						
+tuberkuloosibakteeri,herkkyysmääritys,laaja		3008566						
 tuhkarokkovirus,iggvasta-aineet,seerumista		0						
 u-baktjvi.(satadiag)		0						
 u-bubrenorfiini,kvalitatatiivinenseulonta		0						
@@ -25537,7 +25537,7 @@ yhdistelty		0
 -inbnhop		0						
 -legionellapneumophila,nukleiinihaponosoitus		0						
 -linssi	u/ml	0						
--mycobacterium,lääkeherkkyysmääritys		0						
+-mycobacterium,lääkeherkkyysmääritys		3008566						
 -mycobacteriumtuberculosis,nukleiinihaponosoitu		0						
 -papilloomavirus,genotyypinmääritys		0						
 -pyör.s.		0						
@@ -27226,7 +27226,7 @@ ylävatsanultraäänitutkimus		0	UNDECIDED	Suggest IGNORE (Diagnostic procedure,
 -msi-tutkimus,pcr		0						
 -mycoplasmagenitalium		0						
 -mycoplasmahominis		0						
--mycoplasmapneumoniae,herkkyysmääritys		0						
+-mycoplasmapneumoniae,herkkyysmääritys		3020896						
 -mycoplasmapneumoniae,nukleiinihaponosoitus		0						
 -nt-probnp		0						
 -pneumocystiscariniipcr		0						
@@ -27890,7 +27890,7 @@ ylävatsalaaja		0	UNDECIDED	Suggest IGNORE (Diagnostic procedure, not lab test):
 -mgmt-geeninpromoottorialueenmetylaatiotutkimus		0						
 -mikrosporumaudouiniinho		0						
 -muu		0						
--mycobacterium,herkkyysmäär,laaja		0						
+-mycobacterium,herkkyysmäär,laaja		3008566						
 -myhonho,osatutk.8578		0						
 -mypnpcr		0						
 -natiivi,ovalbumiini/ovalbumin	u/ml	0						
@@ -29583,7 +29583,7 @@ heinäryhmä		0
 helicobacterpylori,viljely		0						
 hemokromatoosimutaatioc282y,dna-tutkimusverestä		0						
 hepyabg	u/ml	0						
-hiivaviljelyjaherkkyysmäärityslimakalvonäyte		0						
+hiivaviljelyjaherkkyysmäärityslimakalvonäyte		3034171						
 hmpva		0						
 hoihb	g/l	0						
 hpvctgc		0						

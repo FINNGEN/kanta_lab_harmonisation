@@ -96,7 +96,7 @@ NOT-MAPPED	-audiogram				0
 NOT-MAPPED	-audiogrammi				0															
 NOT-MAPPED	-aureobasidiumpullulans(pullularia)				0															
 NOT-MAPPED	-bakt				0															
-NOT-MAPPED	-bakt-he				0															
+MAPPED	-bakt-he				3020896		29576-6	Bacterial susceptibility panel	LOINC	FALSE	Bacterial susceptibility panel	-								
 MAPPED	-bakt-lm				3027247		23667-9	Bacteria identified in Specimen	LOINC	FALSE	Bacteria	Presence or Identity								
 NOT-MAPPED	-bakt-vi				0															
 NOT-MAPPED	-bakteeri,laajakirjoistabetalaktamaasiatuottava				0															
@@ -928,8 +928,8 @@ NOT-MAPPED	-msi-tutkimus,pcr				0
 NOT-MAPPED	-muu				0															
 NOT-MAPPED	-muututk				0															
 MAPPED	-mycobacterium,erikoisviljelyjavärj(kudosjapunkt)				36659777		94540-2	Mycobacterial stain and culture panel - Specimen	LOINC	TRUE	Mycobacterial stain and culture panel	-					panel			
-NOT-MAPPED	-mycobacterium,herkkyysmäär,laaja				0															
-NOT-MAPPED	-mycobacterium,lääkeherkkyysmääritys				0															
+MAPPED	-mycobacterium,herkkyysmäär,laaja				3008566		29579-0	Mycobacterial susceptibility panel by Method for Slow-growing mycobacteria	LOINC	TRUE	Mycobacterial susceptibility panel	-					panel			
+MAPPED	-mycobacterium,lääkeherkkyysmääritys				3008566		29579-0	Mycobacterial susceptibility panel by Method for Slow-growing mycobacteria	LOINC	TRUE	Mycobacterial susceptibility panel	-					panel			
 NOT-MAPPED	-mycobacterium,tyypitys				0															
 NOT-MAPPED	-mycobacterium,tyypitys(laaja)				0															
 MAPPED	-mycobacterium,viljelyjavärjäys				36659777		94540-2	Mycobacterial stain and culture panel - Specimen	LOINC	TRUE	Mycobacterial stain and culture panel	-					panel			
@@ -955,19 +955,19 @@ NOT-MAPPED	-mycoplasmagenitaliumnukleiinihaponosoitus(kval)				0
 NOT-MAPPED	-mycoplasmahominis				0															
 NOT-MAPPED	-mycoplasmahominis,nukl.os				0															
 NOT-MAPPED	-mycoplasmahominisnukleiinihaponosoitus(kval)				0															
-NOT-MAPPED	-mycoplasmapneumoniae,herkkyysmääritys				0															
+MAPPED	-mycoplasmapneumoniae,herkkyysmääritys				3020896		29576-6	Bacterial susceptibility panel	LOINC	FALSE	Bacterial susceptibility panel	-								
 NOT-MAPPED	-mycoplasmapneumoniae,nukleiinihaponosoitus				0															
 MAPPED	-mycoplasmapneumoniae,nukleiinihappo(kval)				3002482		29257-3	Mycoplasma pneumoniae DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Mycoplasma pneumoniae DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	-mycoplasmapneumoniae,nukleiinihappo(kval),vieritutkimus				0															
 NOT-MAPPED	-mycoplasmapneumoniaenukleiinihaponos.				0															
 MAPPED	-mycoty				3011423		9825-1	Mycobacterium sp identified in Isolate	LOINC	FALSE	Mycobacterium sp	Presence or Identity								
-NOT-MAPPED	-mygehe				0															
+MAPPED	-mygehe				3020896		29576-6	Bacterial susceptibility panel	LOINC	FALSE	Bacterial susceptibility panel	-								
 MAPPED	-mygenho				42868425		69935-5	Mycoplasma genitalium DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Mycoplasma genitalium DNA	Presence or Threshold					isQualitative			
 UNDECIDED	-myhecp				0	-myhecp could not be identified (no prefix, LongName, unit or values; N[100] only) and no Finnish source was found. Options: 42870504 Mycoplasma hominis DNA [Presence] (if myhe = Mycoplasma hominis): against, not decoded														
 MAPPED	-myhonho				42870504		68546-1	Mycoplasma hominis DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Mycoplasma hominis DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	-myhonho,osatutk.8578				0															
 NOT-MAPPED	-mykoplasmapneumoniae,nukleiinihappo(kval)				0															
-NOT-MAPPED	-mypnhe				0															
+MAPPED	-mypnhe				3020896		29576-6	Bacterial susceptibility panel	LOINC	FALSE	Bacterial susceptibility panel	-								
 MAPPED	-mypnnho				3002482		29257-3	Mycoplasma pneumoniae DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Mycoplasma pneumoniae DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	-mypnpcr				0															
 MAPPED	-myrkyt				4195512		314076009	Toxicology screening test	SNOMED	FALSE	Substance									
@@ -1367,7 +1367,7 @@ MAPPED	-sytokiir				3025986		10525-4	Microscopic observation [Identifier] in Spe
 NOT-MAPPED	-sytol				0															
 MAPPED	-t2drc				36659912		94560-0	Diabetes risk [Score] Calculated	LOINC	FALSE	Diabetes risk	Score								
 NOT-MAPPED	-tati				0															
-NOT-MAPPED	-tb-lh				0															
+MAPPED	-tb-lh				3008566		29579-0	Mycobacterial susceptibility panel by Method for Slow-growing mycobacteria	LOINC	TRUE	Mycobacterial susceptibility panel	-					panel			
 NOT-MAPPED	-tb-sh				0															
 NOT-MAPPED	-tb-ty2				0															
 NOT-MAPPED	-tb-vi				0															
@@ -10274,7 +10274,7 @@ NOT-MAPPED	hiiva,viljely				0
 MAPPED	hiiva,viljely,limakalvo				3034171		18482-0	Yeast [Presence] in Specimen by Organism specific culture	LOINC	FALSE	Yeast	Presence or Threshold					isQualitative			
 NOT-MAPPED	hiivaviljely(candida),emätineritteestä				0															
 NOT-MAPPED	hiivaviljely(ei-gynekologisetnäytteet,pinnalliset)				0															
-NOT-MAPPED	hiivaviljelyjaherkkyysmäärityslimakalvonäyte				0															
+MAPPED	hiivaviljelyjaherkkyysmäärityslimakalvonäyte				3034171		18482-0	Yeast [Presence] in Specimen by Organism specific culture	LOINC	FALSE	Yeast	Presence or Threshold					isQualitative			
 MAPPED	hinflnho				40764127		61366-1	Haemophilus influenzae DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Haemophilus influenzae DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	hirsutismi				0															
 NOT-MAPPED	hirsutismi/y				0															
@@ -13753,7 +13753,7 @@ NOT-MAPPED	mycoplasmagenitalium,nukleii				0
 NOT-MAPPED	mycoplasmagenitalium,nukleiinihappo				0															
 MAPPED	mycoplasmagenitalium,nukleiinihappo(kval)				42868425		69935-5	Mycoplasma genitalium DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Mycoplasma genitalium DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	mycoplasmagenitalium,nukleiinihappo(kval),refl				0															
-NOT-MAPPED	mycoplasmagenitalium,nukleiinihappo(kval),refleksinäherkkyysmääritys				0															
+MAPPED	mycoplasmagenitalium,nukleiinihappo(kval),refleksinäherkkyysmääritys				42868425		69935-5	Mycoplasma genitalium DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Mycoplasma genitalium DNA	Presence or Threshold					isQualitative			
 MAPPED	mycoplasmahominis				42870504		68546-1	Mycoplasma hominis DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Mycoplasma hominis DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	mycoplasmahominis,nukl.happo(kval)				0															
 NOT-MAPPED	mycoplasmahominis,nukleiinih				0															
@@ -27340,8 +27340,8 @@ MAPPED	tu-fish	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, n
 MAPPED	tu-fish				40759151		56030-0	Karyotype [Identifier] in Urine by FISH Narrative	LOINC	FALSE	Karyotype	Presence or Identity	40656259	LG36084-8	Karyotype|Presence or Identity|Urine					
 NOT-MAPPED	tu-fish,tuumori				0															
 MAPPED	tu-kromos				40765098		62357-9	Chromosome analysis overall interpretation Qualitative	LOINC	FALSE	Chromosome analysis overall interpretation	Impression/interpretation of study								
-NOT-MAPPED	tuberkuloosibakteeri,herkkyys				0															
-NOT-MAPPED	tuberkuloosibakteeri,herkkyysmääritys,laaja				0															
+MAPPED	tuberkuloosibakteeri,herkkyys				3008566		29579-0	Mycobacterial susceptibility panel by Method for Slow-growing mycobacteria	LOINC	TRUE	Mycobacterial susceptibility panel	-					panel			
+MAPPED	tuberkuloosibakteeri,herkkyysmääritys,laaja				3008566		29579-0	Mycobacterial susceptibility panel by Method for Slow-growing mycobacteria	LOINC	TRUE	Mycobacterial susceptibility panel	-					panel			
 NOT-MAPPED	tuberkuloosibakteeri,viljely				0															
 MAPPED	tuberkuloosibakteeri,värjäysjaviljely,muunäyte				36659777		94540-2	Mycobacterial stain and culture panel - Specimen	LOINC	TRUE	Mycobacterial stain and culture panel	-					panel			
 MAPPED	tuberkuloosibakteeri,värjäysjaviljely,ysköksestä				36659777		94540-2	Mycobacterial stain and culture panel - Specimen	LOINC	TRUE	Mycobacterial stain and culture panel	-					panel			
@@ -30040,7 +30040,7 @@ NOT-MAPPED	virtsamäärä,vrk-virtsa	ml	ml		0
 MAPPED	virtsanalb/kreasuhde	mg/mmol	mg/mmol		3020682		32294-1	Albumin/Creatinine [Ratio] in Urine	LOINC	FALSE	Albumin/Creatinine	Ratio	40652526;40655886	LG11837-8;LG35830-5	Albumin/Creatinine|Ratio|Moment in time|Any Urine specimen;Albumin/Creatinine|Ratio|Urine	g/mol	lab2clean	g/mol	1	
 MAPPED	virtsanalb/kreasuhde				3020682		32294-1	Albumin/Creatinine [Ratio] in Urine	LOINC	FALSE	Albumin/Creatinine	Ratio	40652526;40655886	LG11837-8;LG35830-5	Albumin/Creatinine|Ratio|Moment in time|Any Urine specimen;Albumin/Creatinine|Ratio|Urine	g/mol	lab2clean			
 NOT-MAPPED	virtsanalbumiini				0															
-NOT-MAPPED	virtsanbakteerinjatkoviljelyjaherkkyys(u-baktjvi)				0															
+MAPPED	virtsanbakteerinjatkoviljelyjaherkkyys(u-baktjvi)				3026008		630-4	Bacteria identified in Urine by Culture	LOINC	FALSE	Bacteria	Presence or Identity	40655959;1094407	LG34664-9;LG51652-2	Bacteria|Presence or Identity|Urine;Bacteria|Presence or Identity|Any Genital specimen					
 NOT-MAPPED	virtsanbakteerit				0															
 MAPPED	virtsanbakteeriviljely				3026008		630-4	Bacteria identified in Urine by Culture	LOINC	FALSE	Bacteria	Presence or Identity	40655959;1094407	LG34664-9;LG51652-2	Bacteria|Presence or Identity|Urine;Bacteria|Presence or Identity|Any Genital specimen					
 MAPPED	virtsanbakteeriviljely,erikoisviljely				3026008		630-4	Bacteria identified in Urine by Culture	LOINC	FALSE	Bacteria	Presence or Identity	40655959;1094407	LG34664-9;LG51652-2	Bacteria|Presence or Identity|Urine;Bacteria|Presence or Identity|Any Genital specimen					
