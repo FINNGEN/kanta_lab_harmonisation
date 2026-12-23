@@ -2295,7 +2295,9 @@ u-nitr-o	form	47c88f3	Fix errors one by one	'form' is not a unit; the ordinal st
 u-näytk10		007eddf	Map NOT-MAPPED by records	Urine sample container code (k10 not decoded), no value; Suggest IGNORE (Sample collection/processing code) as näyte[]	medium	1
 u-näytkäs		1b9718f	Fix errors one by one	No-value sample/storage/handling code, not a lab result; left UNDECIDED with Suggest IGNORE (Sample collection/processing code), following the precedents of its series	high	1
 u-opiaatit,huumeseula		8889607	Fix errors one by one	Opiates component of a urine drug screen (NEG[68]); mapped as u-opiaa-o and u-opiaatit(kval)	high	1
-u-osmoest	e6/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'e6/l' is not the unit of the values; unitFix to mosm/kgh2o, checked against the deciles	high	1
+u-osmoest	e6/l	3006e50,9b5a19c	Fix errors one by one	Range warning only: the reference is written as one lower bound [500,], not comparable with the group range [50,1200]; deciles fit the group. Warning accepted	high	1
+u-osmoest	mosm/kgh2o	9b5a19c	Fix errors one by one	Range warning only: the lab writes its reference as one lower bound [500,] (concentrating ability), which cannot match the group range [50,1200]; deciles fit the group. Warning accepted	high	1
+u-osmoest	mosm/l	9b5a19c	Fix errors one by one	Range warning only: the reference is written as one lower bound [400,], not comparable with the group range [50,1200]; deciles fit the group. Warning accepted	high	1
 u-ottotap		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 u-partik		05bd082	Manual mapping differences	Same concepts as a pair decided manual in the top 100 review: 40761535 Cells panel - Urine sediment (hand mapping) rather than 3022113 Urinalysis microscopic panel - Urine sediment	medium	1
 u-ph	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
