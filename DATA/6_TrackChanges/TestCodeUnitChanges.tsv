@@ -709,6 +709,7 @@ b-xveri		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the E
 b2-vitentsyymiaktiivisuus		b74dd17	Fix errors one by one	Vitamin B2 enzyme activity (erythrocyte glutathione reductase activation ratio); mapped to the SNOMED glutathione reductase measurement, as b1 to red cell transketolase	medium	1
 b6-vitentsyymiaktiivisuus		b74dd17	Fix errors one by one	B6 activation ratio of erythrocyte AST has no target concept; the generic AST concept is mostly serum AST; a person must choose	medium	1
 bakteeri,viljely(ysköksestä,sisältäävärjäyksen)		5435611	Fix errors one by one	Sputum bacterial culture (stain included) was unmapped; mapped to the sputum culture concept as bakteeri,viljely,ysköksestä[]	high	1
+bakteeri,viljelyjanuk		d72e09a	Fix errors one by one	Truncated name of the stool bacteria culture and nucleic acid test; every variant that names a specimen names stool, mapped as f-bakteeri,viljelyjanukleiinihappoulosteesta	medium	2
 bi-inflamm		99cc6fd	Fix errors one by one	Unidentified code bi-inflamm (bi- is not a national prefix) with only N flags and no value; left UNDECIDED	high	1
 bio-nla-b		8d96b3e	Map NOT-MAPPED by records	Biobank blood sample of the bio-nla-b/p/s series, not a lab result; Suggest IGNORE (Sample collection/processing code)	medium	1
 bio-nla-p		8d96b3e	Map NOT-MAPPED by records	Biobank plasma sample of the bio-nla-b/p/s series, not a lab result; Suggest IGNORE (Sample collection/processing code)	medium	1
@@ -812,6 +813,7 @@ cp-shco3	mmol/l	81a409f	Batch error fixing	Plasma prefix; no-unit row remapped t
 cp-tromboplastiiniaika,ihopistosnäyte,vieritesti		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 cpd		99cc6fd	Fix errors one by one	Unidentified 3-letter code cpd (same counts as mes) with no value, unit or flags; left UNDECIDED	high	1
 crp-vieri		7c46ac8	Fix errors one by one	No unit given; POC CRP deciles 6-103 and range 0-10 are mg/l as crp-pika[mg/l]; unit fixed to mg/l, concept kept	high	1
+crphbpika		d72e09a	Fix errors one by one	Combined rapid CRP and hemoglobin order with no value; no CRP+Hb panel in the target; the CRP or Hb concept covers only one part, or suggest IGNORE	high	2
 cu-alb		0755520				
 cu-alb	ug/min	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to mg/(24.h)	high	1
 cu-alb-mi		0755520				
@@ -1105,6 +1107,7 @@ kroon.inf.		6a4662f	Map NOT-MAPPED by records	Chronic infection code with no val
 kroonineninfektio/y		2af35e1	Fix errors one by one	Chronic infection code with no value or outcome, not identified (as kroon.inf.); options are an indication code or an order package, both to ignore	medium	1
 krooninenmunuaistenvajaatoimintariski		bcf6a10	Map NOT-MAPPED by records	Chronic kidney disease risk group; the target has no fitting CKD risk concept (QKidney is another model); left undecided, Suggest IGNORE as an option	high	1
 krooninenmunuaistenvajaatoimintariski,vertailu		bcf6a10	Map NOT-MAPPED by records	Risk compared with people of the same age and sex; a relative risk group with no value and no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
+kudos,vasta-aineet,seerumista		d72e09a	Fix errors one by one	Tissue autoantibody screen order with no value, the same test as s-kudos,vasta-aineet (UNDECIDED); the target has no tissue Ab screen panel	high	2
 käsittely		e091071	Fix errors one by one	Sample processing (käsittely) code, not a lab result; left undecided suggesting IGNORE (Sample collection/processing code)	high	1
 l-erblast	u/100leuk	3006e50	Batch error fixing	MEASUREMENT_UNIT 'u/100leuk' unitFixed to u/100l; Unit u/100l had no rule for Ratio; rule added (u/100l = %)	high	1
 l-erytroblastit	u/100le	3006e50	Batch error fixing	MEASUREMENT_UNIT 'u/100le' unitFixed to u/100l; Unit u/100l had no rule for Ratio; rule added (u/100l = %)	high	1
@@ -1341,6 +1344,7 @@ p-hbcfdna		1b9718f	Fix errors one by one	No-value sample/storage/handling code, 
 p-hcvnh		05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
 p-hcvnh	iu/ml	05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
 p-hepatiittic,iggvasta-aineetjanukleiinihappo,(kvant)		e0c7dec	Map NOT-MAPPED by records	Combined HCV IgG Ab and quantitative HCV RNA order; no panel with both in the target; left UNDECIDED	high	1
+p-hepatiittic,iggvasta-aineetjanukleiinihappo,(kvant),osa		d72e09a	Fix errors one by one	Unnamed part of the combined HCV IgG Ab and RNA order, no value; as its parent (UNDECIDED) no target panel has both and the part is not stated	high	2
 p-hepnäyt		e091071	Fix errors one by one	Heparin plasma sample tube code that names no analyte; left undecided suggesting IGNORE (Sample collection/processing code)	high	1
 p-hok		99cc6fd	Fix errors one by one	Unidentified local code (P + hok) with only N flags and no value, unit or name; the analyte cannot be identified, left UNDECIDED	high	1
 p-hok2		99cc6fd	Fix errors one by one	Second variant of the unidentified code p-hok, only N flags and no value; left UNDECIDED with p-hok	high	1
@@ -1436,6 +1440,7 @@ pf-komplementtic3	g/l	a288265	Batch error fixing	Pleural fluid code on a Serum o
 pf-ld		05bd082	Manual mapping differences	The batch concept 3015054 Lactate dehydrogenase [Enzymatic activity/volume] in Pleural fluid was in ERROR; took the hand mapping's 40763082 Lactate dehydrogenase [Enzymatic activity/volume] in Pleural fluid by Lactate to pyruvate reaction, which has no error	medium	1
 pf-ld	u/l	05bd082	Manual mapping differences	The batch concept 3015054 Lactate dehydrogenase [Enzymatic activity/volume] in Pleural fluid was in ERROR; took the hand mapping's 40763082 Lactate dehydrogenase [Enzymatic activity/volume] in Pleural fluid by Lactate to pyruvate reaction, which has no error	medium	1
 pf-mononukleaarisetvalkosolut		3d5617e	Fix errors one by one	Unit-less row of pf-mononukleaarisetvalkosolut was unmapped; mapped like its [%] unit	high	1
+pf-phglula		d72e09a	Fix errors one by one	Pleural fluid pH, glucose and lactate panel order with no value; the target has no such panel and the components are coded separately; add a panel or suggest IGNORE	high	2
 pf-polymorfonukleaarisetvalkosolut		3d5617e	Fix errors one by one	Unit-less row of pf-polymorfonukleaarisetvalkosolut was unmapped; mapped like its [%] unit	high	1
 pfosfatidyylietanoliverestä		0a2b9ae	Map NOT-MAPPED by records	Batch left PEth unmapped (umol/l, no Moles/volume concept); mapped to 44816559 as b-peth[], no unit so no values harmonised	medium	1
 pika-ghb-a,pika-hba1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
@@ -1595,6 +1600,7 @@ pulssi		e97fdba
 pulssi	form	e97fdba	Fix errors one by one	form is not a unit; deciles 56-88 are beats per minute as pt-pulssi and pt-syke; unit fixed to times/min, converted to /min	high	1
 punasoluvasta-aineidentunnistus(spr3408)		8739e0d	Map NOT-MAPPED by records	Red cell antibody identification (SPR 3408), as s-vrabtu[]	high	2
 pvlisäm		1a35f53	Map NOT-MAPPED by records	Surcharge or add-on order code, not a lab result; Suggest IGNORE (Non-test metadata/admin field); pv not decoded	medium	1
+pölyerittely,ruokaerittelyjakomponentit,igevasta-aineet,seerumista		d72e09a	Fix errors one by one	S -AllComE package (inhalant and food screens, breakdown and components) with no value; no target concept covers it, each candidate covers only a part, or suggest IGNORE	high	2
 rakkoaika		0755520				
 rakkoaika	h	0755520				
 raskaudenaikaineninfektioseula,seerumista		6a4662f	Map NOT-MAPPED by records	Pregnancy infection screen from serum, no value; mapped to the Routine prenatal assessment panel as s-äitseul and s-äitiysneuvoloideninfektioseulontapaketti	medium	1
@@ -1856,6 +1862,8 @@ s-rekoveriini,vasta-aineet,seerumista		b930d17	Fix errors one by one	Long name o
 s-rsvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-rsvcf		0755520				
 s-rsvcf	titre	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to 1	high	1
+s-ruokaerittely		d72e09a	Fix errors one by one	Ruokaerittely is the fx5 food group screen (S -RuokaEr: milk, egg white, peanut, soy, cod, wheat), mapped to Food Allergen Mix 5 IgE as s-ruok5er	high	2
+s-ruokaerittely	u/ml	d72e09a	Fix errors one by one	Same fx5 food screen with unit u/ml (kU/l), mapped to Food Allergen Mix 5 IgE as s-ruok5er[u/ml]	high	2
 s-sae1		8361b9e	Map NOT-MAPPED by records	Anti-SAE1 of the myositis line-blot panel (NEG/POS, no unit); the batch's SAE-1 concept is not in the target, mapped to the in-target SUMO-activating enzyme subunit 1 Ab Presence by Line blot	high	1
 s-sae1-o		8361b9e	Map NOT-MAPPED by records	Anti-SAE1 of the myositis line-blot panel (NEG/POS, no unit); the batch's SAE-1 concept is not in the target, mapped to the in-target SUMO-activating enzyme subunit 1 Ab Presence by Line blot	high	1
 s-schiaab	od	4cde30d	Fix errors one by one	Raw ELISA optical density (mostly 0) is not an arbitrary concentration; relabel to arb'U/L, a [Presence] concept or Suggest IGNORE is for a person to choose	high	1
@@ -2005,6 +2013,8 @@ trichophytonrubrumcomplex,nho		44e4186	Map NOT-MAPPED by records	T. rubrum compl
 trichophytontonsurans,nho		44e4186	Map NOT-MAPPED by records	T. tonsurans PCR; mapped as trichophytontonsurans[] and -trichophytontonsuransnho[]	high	1
 tromboplastiiniaika,inr-tulostus	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to inr, checked against the deciles	high	1
 tromboplastiiniaika,inr-tulostus,kapillaariverestä		b081607				
+tromboplastiiniaika,inr-tulostus,laaduntarkkailu	inr	d72e09a	Fix errors one by one	Venous laboratory INR taken to check a patient's point-of-care INR device (laaduntarkkailu), all results flagged A as on warfarin; mapped to INR in plasma, not to a control specimen	medium	2
+tromboplastiiniaika,inr-tulostusjahoitotasapaino		d72e09a	Fix errors one by one	INR result order with an assessment of warfarin treatment balance (hoitotasapaino), no value; mapped to INR as the other tromboplastiiniaika,inr-tulostus codes	medium	2
 trombosyytit,funktiotutkimus,pfa		861980b	Fix errors one by one	PFA-100 platelet function order with no values (100% missing); mapped to the PFA panel concept 43055222, as b-trfupfa[]	high	2
 tropo		3e3908d	Fix errors one by one	Qualitative troponin (POS 8, NEG 225) without T/I; Finnish POC troponin is TnT (tropopika[], trop-t[] are TnT), so mapped to Troponin T [Presence] in Blood	medium	1
 troponiini		85e88f1	Map NOT-MAPPED by records	Order row of troponiini with no value; follows troponiini[ng/l] (hs-TnT, ref [0,15] ng/l) to Troponin T.cardiac in Serum or Plasma	high	2
