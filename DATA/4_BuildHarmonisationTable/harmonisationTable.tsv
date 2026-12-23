@@ -1151,8 +1151,8 @@ MAPPED	-pocabrc,-infanho				3044938		34487-9	Influenza virus A RNA [Presence] in
 NOT-MAPPED	-pocabrc,-infbnho				0															
 NOT-MAPPED	-pocabrc,-rsvnho				0															
 MAPPED	-poccv19				723477		94558-4	SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay	LOINC	FALSE	SARS-CoV-2 (COVID-19) Ag	Presence or Threshold					isQualitative			
-NOT-MAPPED	-polyomavirus(jcv,bkv),nukleiinihaponos.(pcr)kvant.				0															
-NOT-MAPPED	-polyomavirus,nukleiinihappo(kvant)				0															
+UNDECIDED	-polyomavirus(jcv,bkv),nukleiinihaponos.(pcr)kvant.				0	Quantitative PCR for both JCV and BKV in one code (A 28 of 163, no numeric values): the target has no quantitative BK+JC concept. Options: 1176173 BK virus + JC virus DNA [Presence] in Specimen by NAA (both viruses, but qualitative while the code is quantitative; only flags reach Kanta); 3032264 BK virus DNA viral load or 3031287 JC virus DNA viral load (one virus each)														
+UNDECIDED	-polyomavirus,nukleiinihappo(kvant)				0	Quantitative polyomavirus nucleic acid with no virus named (N 58 of 293, no numeric values): BK and JC are mapped separately (bk-virus,nukleiinihappo(kvant) to 3032264, jc-virus,nukleiinihappo(kvant) to 3031287). Options: 3032264 BK virus DNA [Units/volume] (viral load) by NAA; 3031287 JC virus DNA [#/volume] (viral load) by NAA; 1176173 BK virus + JC virus DNA [Presence] by NAA (covers both but qualitative); the virus tested decides														
 NOT-MAPPED	-potilaantunnistus				0															
 NOT-MAPPED	-povnh	u/ml	u/ml		0															
 MAPPED	-povnh				1176173		90440-9	BK virus + JC virus DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	BK virus + JC virus DNA	Presence or Threshold					isQualitative			
@@ -1344,7 +1344,7 @@ NOT-MAPPED	-str-ag				0
 NOT-MAPPED	-str-jvi				0															
 NOT-MAPPED	-straag-os				0															
 MAPPED	-straag-vt				3008051		31971-5	Streptococcus pyogenes Ag [Presence] in Specimen	LOINC	FALSE	Streptococcus pyogenes Ag	Presence or Threshold					isQualitative			
-NOT-MAPPED	-strag				0															
+UNDECIDED	-strag				0	-Streptococcus, antigeeni with no specimen and no group named (N 217, A 9 of 276; no values): likely a Strep A rapid antigen, but the low positive rate (about 4%) and the generic name leave group A not confirmed. Options: 3008051 Streptococcus pyogenes Ag [Presence] in Specimen (as straag[]); 3033319 Streptococcus pyogenes Ag [Presence] in Throat (as ps-stragho[], and oma-strag[] with the same long name); a Finnish lab catalogue entry for -StrAg naming the organism would decide														
 MAPPED	-strbnho				3048882		48683-7	Streptococcus agalactiae DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Streptococcus agalactiae DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	-strcvag				0															
 NOT-MAPPED	-strepa				0															
@@ -5636,7 +5636,7 @@ MAPPED	bakteeri,viljely(aerobiviljely,pintamärkä)				3014137		17915-0	Bacteria
 NOT-MAPPED	bakteeri,viljely(peritoneaalidialyysineste)				0															
 MAPPED	bakteeri,viljely(verestä)				3023368		600-7	Bacteria identified in Blood by Culture	LOINC	FALSE	Bacteria	Presence or Identity								
 MAPPED	bakteeri,viljely(virtsasta)				3026008		630-4	Bacteria identified in Urine by Culture	LOINC	FALSE	Bacteria	Presence or Identity	40655959;1094407	LG34664-9;LG51652-2	Bacteria|Presence or Identity|Urine;Bacteria|Presence or Identity|Any Genital specimen					
-NOT-MAPPED	bakteeri,viljely(ysköksestä,sisältäävärjäyksen)				0															
+MAPPED	bakteeri,viljely(ysköksestä,sisältäävärjäyksen)				3023419		6460-0	Bacteria identified in Sputum by Culture	LOINC	FALSE	Bacteria	Presence or Identity								
 NOT-MAPPED	bakteeri,viljely,aivo-selkäydinnesteestä				0															
 NOT-MAPPED	bakteeri,viljely,likvorista				0															
 NOT-MAPPED	bakteeri,viljely,perityoneaalidialyysineste				0															
@@ -8011,7 +8011,7 @@ MAPPED	evirnho				3016881		29591-5	Enterovirus RNA [Presence] in Specimen by NAA
 NOT-MAPPED	ex-bakt-vi				0															
 MAPPED	ex-bakteeri,viljely				3023419		6460-0	Bacteria identified in Sputum by Culture	LOINC	FALSE	Bacteria	Presence or Identity								
 NOT-MAPPED	ex-bakteeri,viljely(sisältäävärjäyksen)				0															
-NOT-MAPPED	ex-bakteeri,viljely(ysköksestä,sisältäävärjäyksen)				0															
+MAPPED	ex-bakteeri,viljely(ysköksestä,sisältäävärjäyksen)				3023419		6460-0	Bacteria identified in Sputum by Culture	LOINC	FALSE	Bacteria	Presence or Identity								
 NOT-MAPPED	ex-bakteeri,viljely,yskös				0															
 MAPPED	ex-bakteeri,viljelyysköksestä				3023419		6460-0	Bacteria identified in Sputum by Culture	LOINC	FALSE	Bacteria	Presence or Identity								
 NOT-MAPPED	ex-bakteeri,värjäys				0															
@@ -8687,7 +8687,7 @@ NOT-MAPPED	fl-triclna				0
 NOT-MAPPED	fl-tricna				0															
 NOT-MAPPED	fl-tricnat				0															
 MAPPED	fl-trihina				3050675		47531-9	Wet mount panel - Vaginal fluid	LOINC	TRUE	Wet mount panel	-					panel			
-NOT-MAPPED	fl-trihivi				0															
+UNDECIDED	fl-trihivi				0	Combined vaginal culture for Trichomonas and yeast (Fl-Trichomonas ja hiiva, viljely; N 293 of 325, no values): the target has no combined Trichomonas + yeast culture concept. Options: 1176352 Trichomonas vaginalis [Presence] in Vaginal fluid by Organism specific culture: covers the Trichomonas part only; 3034456 Yeast [Presence] in Genital specimen by Organism specific culture (as fl-hiiva,viljely): covers the yeast part only; the wet mount sibling fl-trihina maps to the panel 3050675, but no culture panel exists														
 NOT-MAPPED	fluor,nat				0															
 MAPPED	fluor,nat,fl-clue				3014792		20502-1	Clue cells [Presence] in Vaginal fluid by Wet preparation	LOINC	FALSE	Clue cells	Presence or Threshold					isQualitative			
 MAPPED	fluor,nat,fl-hiiva				3001496		14370-1	Yeast [Presence] in Vaginal fluid by Wet preparation	LOINC	FALSE	Yeast	Presence or Threshold					isQualitative			
@@ -17437,7 +17437,7 @@ NOT-MAPPED	polynuk	osuus	osuus		0
 NOT-MAPPED	polynuk				0															
 NOT-MAPPED	polyomavirus(bkv,jcv),nukleiinihappo(kvant)				0															
 NOT-MAPPED	polyomavirus(jcv,bkv),nukleiinihaponosoitus(pcr)kvant.				0															
-NOT-MAPPED	polyomavirus,nukleiinihappo(kvant)				0															
+UNDECIDED	polyomavirus,nukleiinihappo(kvant)				0	Quantitative polyomavirus nucleic acid with no virus named and no values or flags reaching Kanta: BK and JC are mapped separately (bk-virus,nukleiinihappo(kvant) to 3032264, jc-virus,nukleiinihappo(kvant) to 3031287). Options: 3032264 BK virus DNA [Units/volume] (viral load) by NAA; 3031287 JC virus DNA [#/volume] (viral load) by NAA; 1176173 BK virus + JC virus DNA [Presence] by NAA (covers both but qualitative); the virus tested decides														
 MAPPED	polyoomavirus,nukleiinihappo				1176173		90440-9	BK virus + JC virus DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	BK virus + JC virus DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	porfyriinit(kval),plasmasta				0															
 NOT-MAPPED	porkkana				0															
@@ -25776,7 +25776,7 @@ MAPPED	sieni,viljely				3000494		580-1	Fungus identified in Specimen by Culture	
 MAPPED	sieni,viljely(syvänäyte)				3000494		580-1	Fungus identified in Specimen by Culture	LOINC	FALSE	Fungus	Presence or Identity								
 NOT-MAPPED	sieni,viljely(syväsieniviljely,sisältääväräjyksen)				0															
 NOT-MAPPED	sieni,viljely,pinta				0															
-NOT-MAPPED	sieni,viljelyjanatiivi				0															
+MAPPED	sieni,viljelyjanatiivi				3000494		580-1	Fungus identified in Specimen by Culture	LOINC	FALSE	Fungus	Presence or Identity								
 MAPPED	sieni,värjäys				3008193		21003-9	Fungus identified in Specimen by Fungus stain	LOINC	FALSE	Fungus	Presence or Identity								
 NOT-MAPPED	sieni,värjäys(-sienvr)				0															
 NOT-MAPPED	sieni,värjäys(2632-sienvr)				0															
@@ -26130,7 +26130,7 @@ MAPPED	streptococcus,viljely(hemolyyt.streptokokitnielusta)				3024135		546-2	St
 MAPPED	streptococcus,viljely(hemolyytt.streptokokit)				3024740		547-0	Streptococcus.beta-hemolytic [Presence] in Specimen by Organism specific culture	LOINC	FALSE	Streptococcus.beta-hemolytic	Presence or Threshold					isQualitative			
 NOT-MAPPED	streptococcus,viljely(hemolyytt.streptokokitnielusta)				0															
 NOT-MAPPED	streptococcus,viljely,nielusta				0															
-NOT-MAPPED	streptococcusa,c,g,osoitus(kval.)				0															
+UNDECIDED	streptococcusa,c,g,osoitus(kval.)				0	Detection of Streptococcus groups A, C and G together (osoitus, kval.; no values and no flags), method and specimen not stated: the target has no group A+C+G concept. Options: 3024740 Streptococcus.beta-hemolytic [Presence] in Specimen by Organism specific culture (if culture; groups A, C, G are the beta-hemolytic throat streptococci, as -streptokokki,viljely[]); 1092209 Streptococcus sp DNA [Presence] in Specimen by NAA with probe detection (if PCR); the method decides														
 NOT-MAPPED	streptococcusacalactiaenukleiinihaponosoitusosatutk.				0															
 NOT-MAPPED	streptococcusagalactiae(b),				0															
 NOT-MAPPED	streptococcusagalactiae(b),nukleiinihaponosoitus				0															
