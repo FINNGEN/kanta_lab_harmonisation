@@ -1239,7 +1239,7 @@ NOT-MAPPED	-rino/enterovirus,osoitus,osatutk.8818				0
 MAPPED	-rinonho				3025023		7993-9	Rhinovirus RNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Rhinovirus RNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	-rinovirus,nukleiinihappo				0															
 MAPPED	-rmiknho				37021212		92143-7	Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection	LOINC	TRUE	Respiratory pathogens DNA and RNA panel	-					panel			
-NOT-MAPPED	-rnaex				0															
+UNDECIDED	-rnaex				0	Suggest IGNORE (Procedure concept, not a measurement): RNA isolation (eristys), a pre-analytical step with no value and no test_outcome, the RNA sibling of -dnaex[]; as -dnaex[] and b-dnaex[] (UNDECIDED, Suggest IGNORE); dna-uutos[] (DNA extract) is IGNORE with this reason														
 NOT-MAPPED	-rnp-70k-ab(ib)				0															
 NOT-MAPPED	-rnp-a-ab(ib)				0															
 NOT-MAPPED	-rnp-c-ab(ib)				0															
@@ -3151,7 +3151,7 @@ MAPPED	b-apoe-d				3029139		42315-2	APOE gene alleles e2 and e3 and e4 [Identifi
 NOT-MAPPED	b-apolipoproteiini,dna-tutkimus				0															
 MAPPED	b-aptem				3039594		52764-8	Extrinsic coagulation system with fibrinolysis inhibition thromboelastography panel - Blood	LOINC	TRUE	Extrinsic coagulation system with fibrinolysis inhibition thromboelastography panel	-					panel			
 NOT-MAPPED	b-artr				0															
-NOT-MAPPED	b-aso2-qd				0															
+UNDECIDED	b-aso2-qd				0	Quantitative ASO-PCR minimal residual disease assay in blood (b-aso2-qd, 12 subjects; no value, no test_outcome): the target has no MRD by allele-specific PCR concept, as bm-aso2-qd[] (UNDECIDED). Options: none in the target														
 MAPPED	b-aspi	auc	auc		3039998		53814-0	Platelet aggregation arachidonate induced [Units/volume] in Blood	LOINC	FALSE	Platelet aggregation arachidonate induced	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean	10*3.[arb'U]/L	1	
 MAPPED	b-asyykar				3051833		38474-3	Acylcarnitine [Moles/volume] in DBS	LOINC	FALSE	Acylcarnitine	Substance Concentration				umol/L	lab2clean			
 NOT-MAPPED	b-at3-d				0															
@@ -3526,7 +3526,7 @@ NOT-MAPPED	b-dna-tutkimus5				0
 NOT-MAPPED	b-dna-tutkimustays				0															
 NOT-MAPPED	b-dna-ty				0															
 NOT-MAPPED	b-dnabpg				0															
-NOT-MAPPED	b-dnaeristys,veri				0															
+UNDECIDED	b-dnaeristys,veri				0	Suggest IGNORE (Procedure concept, not a measurement): DNA isolation (DNA-eristys) from blood, a pre-analytical step with no value and no test_outcome; as -dnaex[] and b-dnaex[] (UNDECIDED, Suggest IGNORE); dna-uutos[] (DNA extract) is IGNORE with this reason														
 UNDECIDED	b-dnaex	form	form		0	Suggest IGNORE (Sample collection/processing code): DNA extraction (DNA-eristys) from a blood sample, a preparation step, not a lab result; no value, no test_outcome; unit 'form' is not a lab unit; as b-dnaex[] and b-biodna[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 UNDECIDED	b-dnaex				0	Suggest IGNORE (Sample collection/processing code): DNA extraction (DNA-eristys) from a blood sample, a preparation step, not a lab result; no value, no test_outcome; as b-biodna[] and biopdna[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 NOT-MAPPED	b-dnahus				0															
@@ -3554,14 +3554,14 @@ UNDECIDED	b-edta				0	Suggest IGNORE (Sample collection/processing code): EDTA b
 UNDECIDED	b-edta-blo				0	Suggest IGNORE (Sample collection/processing code): EDTA blood tube, not a lab result; no value, no test_outcome; as b-edta[] and b-edtanäy[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 UNDECIDED	b-edta-nä				0	Suggest IGNORE (Sample collection/processing code): EDTA blood sample tube (b-edta-näyte), not a lab result; no value, test_outcome N[38] only; as b-edtanäy[] and b-edta-näy[] (UNDECIDED, Suggest IGNORE); näyte[] is IGNORE with this reason														
 UNDECIDED	b-edta-näy				0	Suggest IGNORE (Sample collection/processing code): EDTA blood sample tube (b-edta-näyte), not a lab result; siblings b-edtanäy, b-edta10ml, b-edta, p-edta; no value, test_outcome N only; näyte[] and näytteenotto[] are IGNORE with this reason														
-NOT-MAPPED	b-edta-put				0															
-NOT-MAPPED	b-edta10				0															
+UNDECIDED	b-edta-put				0	Suggest IGNORE (Sample collection/processing code): EDTA blood tube (putki), not a lab result; no value, test_outcome N only; as b-edtaputk[] and as b-edta[] and b-edta20ml[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
+UNDECIDED	b-edta10				0	Suggest IGNORE (Sample collection/processing code): 10 ml EDTA blood tube, not a lab result; no value, no test_outcome; as b-edta10ml[] and as b-edta[] and b-edta20ml[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 UNDECIDED	b-edta10ml				0	Suggest IGNORE (Sample collection/processing code): 10 ml EDTA blood sample tube, not a lab result; siblings b-edtanäy, b-edta-näy, b-edta, p-edta; no value, test_outcome N only; näyte[] and näytteenotto[] are IGNORE with this reason														
 UNDECIDED	b-edta2				0	Suggest IGNORE (Sample collection/processing code): second EDTA blood tube (b-edta2, with p-edta2 and s-extra2 on the same 473 subjects), not a lab result; no value; as b-edta[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
-NOT-MAPPED	b-edta20				0															
+UNDECIDED	b-edta20				0	Suggest IGNORE (Sample collection/processing code): 20 ml EDTA blood tube, not a lab result; no value, no test_outcome; as b-edta[] and b-edta20ml[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 UNDECIDED	b-edta20ml				0	Suggest IGNORE (Sample collection/processing code): 20 ml EDTA blood tube, not a lab result; no value; as b-edta10ml[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
-NOT-MAPPED	b-edta20mu				0															
-NOT-MAPPED	b-edta5				0															
+UNDECIDED	b-edta20mu				0	Suggest IGNORE (Sample collection/processing code): 20 ml EDTA blood tube, not a lab result; no value, no test_outcome; as b-edta[] and b-edta20ml[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
+UNDECIDED	b-edta5				0	Suggest IGNORE (Sample collection/processing code): 5 ml EDTA blood tube, not a lab result; no value, no test_outcome; as b-edta[] and b-edta20ml[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 UNDECIDED	b-edta5/4				0	Suggest IGNORE (Sample collection/processing code): EDTA blood tube (5/4 ml), not a lab result; no value, test_outcome N only; as b-edta[] and b-edta10ml[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 UNDECIDED	b-edtanäy				0	Suggest IGNORE (Sample collection/processing code): EDTA blood sample tube (b-edta-näyte), not a lab result; siblings b-edta-näy, b-edta10ml, b-edta, p-edta; no value, test_outcome N only; näyte[] and näytteenotto[] are IGNORE with this reason														
 UNDECIDED	b-edtaproj				0	Suggest IGNORE (Sample collection/processing code): EDTA blood tube for a research project (projekti), not a lab result; no value, test_outcome N only; as b-edta[] and b-edtanäy[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
@@ -4328,7 +4328,7 @@ NOT-MAPPED	b-kokoeksomitrio(wes)tutkimus				0
 MAPPED	b-kokonaishemoglobiini,verikaasuanalysaattorista	g/l	g/l		3000963		718-7	Hemoglobin [Mass/volume] in Blood	LOINC	FALSE	Hemoglobin	Mass Concentration				g/L	lab2clean	g/L	1	
 NOT-MAPPED	b-kokoverinäyte,edta,10ml				0															
 NOT-MAPPED	b-kokoverinäyte,edta,5ml				0															
-NOT-MAPPED	b-kokoverinäyte,paxgeneblooddna,10ml				0															
+UNDECIDED	b-kokoverinäyte,paxgeneblooddna,10ml				0	Suggest IGNORE (Sample collection/processing code): 10 ml PAXgene Blood DNA whole blood tube (kokoverinäyte), not a lab result; no value, no test_outcome; as paxgene[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 NOT-MAPPED	b-kollageeni/adp1	s	s		0															
 NOT-MAPPED	b-kollageeni/adp2	s	s		0															
 NOT-MAPPED	b-kollageeni/adrenaliini1	s	s		0															
@@ -4913,7 +4913,7 @@ UNDECIDED	b-panel-s				0	b-panel-s (with b-panel-m and b-panel-l, all NOT-MAPPED
 NOT-MAPPED	b-paroksymaalinennokturnaalinenhemoglobinuria,laaja				0															
 NOT-MAPPED	b-paroksysmaalinennokturnaalinenhemoglobinuriatutkimusleukosyyteistä				0															
 UNDECIDED	b-pax-dna				0	Suggest IGNORE (Sample collection/processing code): PAXgene blood DNA tube (pax + dna), a sample for DNA extraction, not a lab result; no value, no test_outcome; as b-biodna[] and b-edta[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
-NOT-MAPPED	b-paxgenp				0															
+UNDECIDED	b-paxgenp				0	Suggest IGNORE (Sample collection/processing code): PAXgene blood tube (PAXgene-putki), not a lab result; no value, test_outcome N only; as paxgene[] and b-edta[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 NOT-MAPPED	b-pb	ug/l	ug/l		0															
 MAPPED	b-pb	umol/l	umol/l		3003577		14807-2	Lead [Moles/volume] in Blood	LOINC	FALSE	Lead	Substance Concentration	40653247	LG2615-5	Lead|Substance Concentration|Moment in time|Blood, Serum or Plasma	umol/L	lab2clean	umol/L	1	
 MAPPED	b-pb				3003577		14807-2	Lead [Moles/volume] in Blood	LOINC	FALSE	Lead	Substance Concentration	40653247	LG2615-5	Lead|Substance Concentration|Moment in time|Blood, Serum or Plasma	umol/L	lab2clean			
@@ -5913,10 +5913,10 @@ NOT-MAPPED	bm-alkucpt				0
 NOT-MAPPED	bm-alkudna				0															
 NOT-MAPPED	bm-alkurna				0															
 NOT-MAPPED	bm-amlpika				0															
-NOT-MAPPED	bm-aso-d				0															
-NOT-MAPPED	bm-aso-qd				0															
+UNDECIDED	bm-aso-d				0	ASO-PCR minimal residual disease code in bone marrow (bm-aso-d, of the bm-aso-qd / bm-aso2-qd family; no value, no test_outcome): the target has no MRD by allele-specific PCR concept, as bm-aso2-qd[] (UNDECIDED); the -d codes may be the diagnostic sample for designing the patient-specific assay. Options: none in the target														
+UNDECIDED	bm-aso-qd				0	Quantitative ASO-PCR minimal residual disease assay in bone marrow (bm-aso-qd, 37 subjects; no value, no test_outcome): the target has no MRD by allele-specific PCR concept in Bone marrow, as bm-aso2-qd[] (UNDECIDED). Options: none in the target														
 UNDECIDED	bm-aso2-qd				0	Quantitative ASO-PCR minimal residual disease assay in bone marrow (bm-aso2-qd; N flags, no values): the target has no MRD by allele-specific PCR concept in Bone marrow. Options: none in the target														
-NOT-MAPPED	bm-asoal-d				0															
+UNDECIDED	bm-asoal-d				0	ASO-PCR minimal residual disease code in bone marrow (bm-asoal-d, of the bm-aso-qd / bm-aso2-qd family; no value, test_outcome N[11] only): the target has no MRD by allele-specific PCR concept, as bm-aso2-qd[] (UNDECIDED); the -d codes may be the diagnostic sample for designing the patient-specific assay. Options: none in the target														
 NOT-MAPPED	bm-asp-e				0															
 MAPPED	bm-aspir				3042111		51628-6	Morphology [Interpretation] in Bone marrow Narrative	LOINC	FALSE	Morphology	Impression/interpretation of study								
 NOT-MAPPED	bm-aspir-h				0															
@@ -5935,9 +5935,9 @@ MAPPED	bm-cd138ex				3031244		42870-6	CD138 cells/cells in Bone marrow	LOINC	FAL
 NOT-MAPPED	bm-cd34	%	%		0															
 MAPPED	bm-cd34-ks				40760512		57400-4	CD34 cells/cells in Bone marrow	LOINC	FALSE	Cells.CD34/Cells	Number Fraction				%	lab2clean			
 NOT-MAPPED	bm-dna,eristys				0															
-NOT-MAPPED	bm-dnaeristys,luuytimestä				0															
-NOT-MAPPED	bm-dnaex	form	form		0															
-NOT-MAPPED	bm-dnaex				0															
+UNDECIDED	bm-dnaeristys,luuytimestä				0	Suggest IGNORE (Procedure concept, not a measurement): DNA isolation (DNA-eristys) from bone marrow, a pre-analytical step with no value and no test_outcome; as -dnaex[] and b-dnaex[] (UNDECIDED, Suggest IGNORE); dna-uutos[] (DNA extract) is IGNORE with this reason														
+UNDECIDED	bm-dnaex	form	form		0	Suggest IGNORE (Procedure concept, not a measurement): DNA isolation (eristys) from bone marrow, a pre-analytical step with no value; unit 'form' is not a lab unit; as -dnaex[] and b-dnaex[] (UNDECIDED, Suggest IGNORE); dna-uutos[] (DNA extract) is IGNORE with this reason														
+UNDECIDED	bm-dnaex				0	Suggest IGNORE (Procedure concept, not a measurement): DNA isolation (eristys) from bone marrow, a pre-analytical step with no value and no test_outcome; as -dnaex[] and b-dnaex[] (UNDECIDED, Suggest IGNORE); dna-uutos[] (DNA extract) is IGNORE with this reason														
 NOT-MAPPED	bm-dnamut	form	form		0															
 MAPPED	bm-dnamut				4038339		118117001	Gene mutation analysis	SNOMED	FALSE										
 NOT-MAPPED	bm-eryt	e12/l	e12/l		0															
@@ -7171,9 +7171,9 @@ UNDECIDED	dna-läh				0	Suggest IGNORE (Non-test metadata/admin field): DNA test
 IGNORE	dna-uutos				4266507	Procedure concept, not a measurement														
 NOT-MAPPED	dna-uutos,kudosnäytteestä				0															
 NOT-MAPPED	dna:neristyskudoksesta				0															
-NOT-MAPPED	dnaex	form	form		0															
-NOT-MAPPED	dnaex				0															
-NOT-MAPPED	dnauut1				0															
+UNDECIDED	dnaex	form	form		0	Suggest IGNORE (Procedure concept, not a measurement): DNA isolation (eristys), a pre-analytical step with no value; unit 'form' is not a lab unit; as -dnaex[] and b-dnaex[] (UNDECIDED, Suggest IGNORE); dna-uutos[] (DNA extract) is IGNORE with this reason														
+UNDECIDED	dnaex				0	Suggest IGNORE (Procedure concept, not a measurement): DNA isolation (eristys), a pre-analytical step with no value and no test_outcome; as -dnaex[] and b-dnaex[] (UNDECIDED, Suggest IGNORE); dna-uutos[] (DNA extract) is IGNORE with this reason														
+UNDECIDED	dnauut1				0	Suggest IGNORE (Procedure concept, not a measurement): DNA extraction (DNA-uutto), a pre-analytical step with no value and no test_outcome; as -dnaex[] and b-dnaex[] (UNDECIDED, Suggest IGNORE); dna-uutos[] (DNA extract) is IGNORE with this reason														
 NOT-MAPPED	docrateshdr1				0															
 NOT-MAPPED	docratesioperus				0															
 NOT-MAPPED	docratesmammacakontrollipaketti				0															
@@ -7661,7 +7661,7 @@ NOT-MAPPED	eddp				0
 NOT-MAPPED	edta-näyia				0															
 NOT-MAPPED	edta-plasma1x6ml,kudosluovutus				0															
 NOT-MAPPED	edta-putkidnasäilytys,direvaprojekti				0															
-NOT-MAPPED	edta-vara				0															
+UNDECIDED	edta-vara				0	Suggest IGNORE (Sample collection/processing code): spare (vara) EDTA tube, not a lab result; no value, no test_outcome; as b-edta[] and b-edta20ml[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 UNDECIDED	edta-veril				0	Suggest IGNORE (Sample collection/processing code): EDTA blood (veri) sample tube, not a lab result; no value, test_outcome N only; as b-edta[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 NOT-MAPPED	eegamb3				0															
 NOT-MAPPED	eekoonterveystarkastuspaketti				0															
@@ -14945,7 +14945,7 @@ MAPPED	p-ebvnh	gekv/ml	gekv/ml		3050079		47982-4	Epstein Barr virus DNA [#/volum
 MAPPED	p-ebvnh	iu/ml	iu/ml		3043849		43730-1	Epstein Barr virus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection	LOINC	FALSE	Epstein Barr virus DNA	Arbitrary Concentration				10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
 MAPPED	p-ebvnh	u/ml	u/ml		3043849		43730-1	Epstein Barr virus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection	LOINC	FALSE	Epstein Barr virus DNA	Arbitrary Concentration				10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
 MAPPED	p-ebvnh				3043849		43730-1	Epstein Barr virus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection	LOINC	FALSE	Epstein Barr virus DNA	Arbitrary Concentration				10*3.[iU]/L	lab2clean			
-NOT-MAPPED	p-edta				0															
+UNDECIDED	p-edta				0	Suggest IGNORE (Sample collection/processing code): EDTA plasma tube, not a lab result; no value, test_outcome N only; as p-edta2[] and as b-edta[] and b-edta20ml[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 UNDECIDED	p-edta2				0	Suggest IGNORE (Sample collection/processing code): second EDTA plasma tube (p-edta2, with b-edta2 and s-extra2 on the same 473 subjects), not a lab result; no value; as b-edta[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 UNDECIDED	p-edtapak				0	Suggest IGNORE (Sample collection/processing code): frozen EDTA plasma sample (EDTA-pakaste), not a lab result; no value, test_outcome N only; as s-pakkas[] and b-edta[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 MAPPED	p-efa				3042943		43676-6	Fatty acid essential (C12-C22) panel - Serum or Plasma	LOINC	TRUE	Fatty acid essential (C12-C22) panel	-					panel			
@@ -26447,9 +26447,9 @@ MAPPED	takrolimuusi,massaspektrometrinen,verestä	ug/l	ug/l		44786754		74097-7	T
 NOT-MAPPED	takrolimuusi,massaspektrometrinen,verestä				0															
 NOT-MAPPED	takrolimuusi,veri				0															
 NOT-MAPPED	talteen(likvori,kts.näytteenotto-ohje)				0															
-NOT-MAPPED	talteen(plasma,kts.näytteenotto-ohje)				0															
+UNDECIDED	talteen(plasma,kts.näytteenotto-ohje)				0	Suggest IGNORE (Sample collection/processing code): plasma sample saved for later (talteen, see the sampling instructions), not a lab result; no value, no test_outcome; as s-talteen[] and p-talteen.kttutkimusnäytteille[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 NOT-MAPPED	talteen(seerumi,7mlputki)				0															
-NOT-MAPPED	talteen(seerumi,kts.näytteenotto-ohje)				0															
+UNDECIDED	talteen(seerumi,kts.näytteenotto-ohje)				0	Suggest IGNORE (Sample collection/processing code): serum sample saved for later (talteen, see the sampling instructions), not a lab result; no value, no test_outcome; as s-talteen[] and p-talteen.kttutkimusnäytteille[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 NOT-MAPPED	talteenlikvori				0															
 NOT-MAPPED	targetedvarianttesting,dna-				0															
 NOT-MAPPED	targetedvarianttesting,dna-tutkimus				0															
@@ -26977,7 +26977,7 @@ MAPPED	ts-colseul				40768804		66121-5	Tissue Pathology biopsy report	LOINC	FALS
 NOT-MAPPED	ts-crcmut				0															
 MAPPED	ts-digoks				4104254		25514001	Digoxin measurement	SNOMED	FALSE	Digoxin									
 NOT-MAPPED	ts-disak-o				0															
-NOT-MAPPED	ts-dnaex				0															
+UNDECIDED	ts-dnaex				0	Suggest IGNORE (Procedure concept, not a measurement): DNA isolation (eristys) from a tissue sample, a pre-analytical step with no value and no test_outcome; as -dnaex[] and b-dnaex[] (UNDECIDED, Suggest IGNORE); dna-uutos[] (DNA extract) is IGNORE with this reason														
 NOT-MAPPED	ts-dnafc	form	form		0															
 MAPPED	ts-dnafc				3036940		30917-9	DNA ploidy [Interpretation] in Specimen by Flow cytometry (FC) Narrative	LOINC	FALSE	DNA ploidy	Impression/interpretation of study								
 MAPPED	ts-dnaflow				3019766		30911-2	DNA ploidy [Identifier] in Specimen by Flow cytometry (FC) Nominal	LOINC	FALSE	DNA ploidy	Presence or Identity								
@@ -26985,7 +26985,7 @@ NOT-MAPPED	ts-dnamet				0
 MAPPED	ts-dnamut	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	4038339		118117001	Gene mutation analysis	SNOMED	FALSE										
 MAPPED	ts-dnamut				4038339		118117001	Gene mutation analysis	SNOMED	FALSE										
 NOT-MAPPED	ts-dnamut(kudosnäyte)				0															
-NOT-MAPPED	ts-dnauut				0															
+UNDECIDED	ts-dnauut				0	Suggest IGNORE (Procedure concept, not a measurement): DNA extraction (DNA-uutto) from a tissue sample, a pre-analytical step with no value and no test_outcome; as -dnaex[] and b-dnaex[] (UNDECIDED, Suggest IGNORE); dna-uutos[] (DNA extract) is IGNORE with this reason														
 NOT-MAPPED	ts-egfpika				0															
 MAPPED	ts-egfr-d				3009224		21665-5	EGFR gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal	LOINC	FALSE	EGFR gene targeted mutation analysis	Presence or Identity								
 UNDECIDED	ts-egfrish				0	EGFR gene amplification by in situ hybridisation in tissue, no value; no EGFR amplification concept in the target. Options: 3049539 Genetic diseases [Identifier] by ISH (as ts-pad-ish[]), or 3009224 EGFR gene mutations (as ts-egfr-d[], but a mutation, not an amplification)														

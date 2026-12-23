@@ -12355,7 +12355,7 @@ urea,dialyysinjälkee	mmol/l	3042602			60	medium	Urea bcs urea in TEST_NAME ; [M
 8666		0	UNDECIDED	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; results are only POS/NEG flags, no unit or values (NEG[222]); codes 8665-8667 share their subjects (233 records, 179 subjects each), next to the series 8668-8678 (UNDECIDED, 292 subjects) of the batch group with pl-7, like a qualitative antibody panel, but no code can be tied to an analyte. Option: a [Presence] concept once the sending lab's local code list names it	1		TEST_NAME is an undecoded numeric code (8666) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified despite qualitative pos_neg_p (NEG 95%); candidate list only contains PL-7, PL-12, LW, B, and I antibodies.	
 8667		0	UNDECIDED	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; results are only POS/NEG or abnormal flags, no unit or values (POS[60];NEG[167], A[60]); codes 8665-8667 share their subjects (233 records, 179 subjects each), next to the series 8668-8678 (UNDECIDED, 292 subjects) of the batch group with pl-7, like a qualitative antibody panel, but no code can be tied to an analyte. Option: a [Presence] concept once the sending lab's local code list names it	1		TEST_NAME is an undecoded numeric code (8667) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified despite qualitative pos_neg_p (POS 26%, NEG 72%); candidate list only contains PL-7, PL-12, LW, B, and I antibodies.	
 am-unäkö		3006511			124	medium	Appearance bcs unäkö (ulkonäkö) and test_outcome N[52] ; of Amniotic fluid bcs prefix am-	
-bm-aso-qd		0			26		bm-aso-qd is a quantitative ASO-PCR minimal residual disease DNA assay in bone marrow, and no quantitative molecular genetics MRD concept in bone marrow was returned in the candidate list.	
+bm-aso-qd		0	UNDECIDED	Quantitative ASO-PCR minimal residual disease assay in bone marrow (bm-aso-qd, 37 subjects; no value, no test_outcome): the target has no MRD by allele-specific PCR concept in Bone marrow, as bm-aso2-qd[] (UNDECIDED). Options: none in the target	26		bm-aso-qd is a quantitative ASO-PCR minimal residual disease DNA assay in bone marrow, and no quantitative molecular genetics MRD concept in bone marrow was returned in the candidate list.	
 immunoglobuliinie,plasma	u/ml	3005322			260	high	IgE bcs TEST_NAME has immunoglobuliinie ; [Units/volume] bcs UNIT is u/ml and value_deciles are [6..385] ; in Serum or Plasma bcs TEST_NAME specifies plasma	
 p-ureaed	mmol/l	3039815			77	high	Urea bcs urea in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs p- prefix ; --pre dialysis bcs ed suffix (ennen dialyysia)	
 pt-glomerulussuodosnopeus,ckd-epi-kaava		40764999			199	high	same concept as pt-glomerulussuodosnopeus,ckd-epi-kaava[ml/min/173m2], the TEST_NAME with a unit	doubt: No UNIT or values in extract, /1.73 sq M inferred from Finnish CKD-EPI eGFR convention
@@ -13401,7 +13401,7 @@ b-igshm		3049502			95	medium	IgVH gene targeted mutation analysis bcs igshm in b
 b-tromboplastiiniaika,pikamittaus,inr		3032080			191	high	INR bcs inr in TEST_NAME and deciles 1-1.3 ; in Blood bcs b- prefix and Blood prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method for INR	
 chl.trachomatisjan.gonorrhoenukleiinihappo(kval		40766734			171	medium	Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chl.trachomatisjan.gonorrhoe in TEST_NAME ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo(kval in TEST_NAME	doubt: nukleiinihappo(kval does not specify DNA vs rRNA, and no CT+NG DNA panel - Specimen is in the candidate list
 coombs,suora(mono-/polyspes.antis.(kval)		3029581			196	high	Direct antiglobulin test bcs coombs,suora ; unspecified reagent bcs mono-/polyspes.antis. allows either mono- or polyspecific ; [Presence] bcs (kval) and pos_neg_p POS 19%, NEG 72% ; on Red Blood Cells bcs direct Coombs targets erythrocytes	
-dnauut1		0			58		not a laboratory test/measurement: dnauut1 (DNA-uutto) is a pre-analytical DNA extraction procedure	
+dnauut1		0	UNDECIDED	Suggest IGNORE (Procedure concept, not a measurement): DNA extraction (DNA-uutto), a pre-analytical step with no value and no test_outcome; as -dnaex[] and b-dnaex[] (UNDECIDED, Suggest IGNORE); dna-uutos[] (DNA extract) is IGNORE with this reason	58		not a laboratory test/measurement: dnauut1 (DNA-uutto) is a pre-analytical DNA extraction procedure	
 f-clostridiumdifficile,nukleiinihappo(kval),kiireellisenä		3966351			180	medium	Clostridioides difficile DNA bcs clostridiumdifficile,nukleiinihappo (toxin genes not stated in TEST_NAME) ; [Presence] bcs (kval), NEG 84%, and A[16] ; in Stool bcs prefix f- (Feces) ; by NAA with probe detection bcs nukleiinihappo states NAA	3051552 Clostridioides difficile toxin genes [Presence] in Stool by NAA with probe detection: Clinical C. difficile NAA in stool almost always targets toxin genes (5.5M records), though toxin gene is not stated in TEST_NAME.
 fl-bakteeri,värjäys		3000855			183	medium	Microscopic observation [Identifier] bcs bakteeri,värjäys ; in Vaginal fluid bcs fl- prefix meaning Vaginal discharge ; by Gram stain bcs värjäys for bacteria implies Gram stain though not literally stated	3036272 Microscopic observation [Identifier] in Genital fluid by Gram stain: Genital fluid is a broader specimen term, though fl- specifically denotes vaginal discharge
 glomerulussuodosnopeus	ml/min/173m2	40771922			199	high	Glomerular filtration rate bcs glomerulussuodosnopeus ; [Volume Rate/Area] and /1.73 sq M bcs UNIT ml/min/173m2 and values [66..101] ; in Serum, Plasma or Blood bcs no specimen stated in code ; no specific formula bcs TEST_NAME names no equation	
@@ -13768,7 +13768,7 @@ b-c/epi	s	3005807			125	high	Platelet function (closure time) collagen+EPINEPHri
 b-ohbutyr	mmol/l	1092084			118	medium	Beta hydroxybutyrate bcs LongName B -Beeta-hydroksibutyraatti ; [Moles/volume] bcs UNIT mmol/l and values 0.1-4.1 ; in Blood bcs b- prefix ; no method bcs code does not state test strip	40769111 Beta hydroxybutyrate [Moles/volume] in Blood by Test strip: Blood beta-hydroxybutyrate is frequently measured by POC test strip, though b-ohbutyr does not state pikatutkimus.
 b-takrolimuusi,massaspektrometrinen		44786754			249	high	same concept as b-takrolimuusi,massaspektrometrinen[ug/l], the TEST_NAME with a unit	doubt: UNIT and value_deciles are absent in this row, though BELOW 14% confirms a quantitative concentration and Finnish routine reporting is ug/L.
 b-ykrom-d		3034599			118	medium	Y chromosome deletion bcs LongName B -Y-kromosomin poikkeavuuksia and b-ykrom-d ; [Identifier] bcs qualitative DNA test ; in Blood or Tissue bcs b- prefix	doubt: Suffix -D indicates molecular genetics DNA method which is not explicitly stated in 3034599.
-bm-dnaex		0			114		DNA isolation in bone marrow (-DNA, eristys in analyte_meaning and bm- prefix) is a pre-analytical specimen preparation step; no DNA extraction/isolation concept is present in the candidate list	
+bm-dnaex		0	UNDECIDED	Suggest IGNORE (Procedure concept, not a measurement): DNA isolation (eristys) from bone marrow, a pre-analytical step with no value and no test_outcome; as -dnaex[] and b-dnaex[] (UNDECIDED, Suggest IGNORE); dna-uutos[] (DNA extract) is IGNORE with this reason	114		DNA isolation in bone marrow (-DNA, eristys in analyte_meaning and bm- prefix) is a pre-analytical specimen preparation step; no DNA extraction/isolation concept is present in the candidate list	
 cytomegalovirus,nukleiinihappo(kval),likvori		21493355			157	medium	Cytomegalovirus DNA bcs TEST_NAME starts with cytomegalovirus ; [Presence] bcs (kval) and pos_neg_p NEG 34% ; in Cerebral spinal fluid bcs likvori ; by NAA with non-probe detection bcs nukleiinihappo (probe vs non-probe unstated, larger record_count)	3011927 Cytomegalovirus DNA [Presence] in Cerebral spinal fluid by NAA with probe detection: The code states nukleiinihappo without specifying probe vs non-probe detection.
 du-5hiaa		3009461			118	high	same concept as du-5hiaa[umol], the TEST_NAME with a unit	3010801 5-Hydroxyindoleacetate [Moles/volume] in 24 hour Urine: Could be concentration [Moles/volume] in 24h urine if reported per liter instead of per 24h, as UNIT is missing.
 f-escherichiacoli,enterotoksigeeninen,nukleiinihappo(kval)		1617228			179	medium	Escherichia coli enterotoxigenic DNA bcs f-escherichiacoli,enterotoksigeeninen,nukleiinihappo(kval) ; [Presence] bcs (kval) ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nukleiinihappo	21493558 Escherichia coli enterotoxigenic eltA+estB genes [Presence] in Stool by NAA with probe detection: Escherichia coli enterotoxigenic eltA+estB genes [Presence] in Stool by NAA with probe detection has 22,580 records; 21492845 Escherichia coli enterotoxigenic ltA+st1a+st1b genes [Presence] in Stool by NAA with non-probe detection: Escherichia coli enterotoxigenic ltA+st1a+st1b genes [Presence] in Stool by NAA with non-probe detection has 69,620 records
@@ -13896,7 +13896,7 @@ s-allige,kissa(hilse)/katt(mjäll)	u/ml	3023430			226	high	Cat dander IgE Ab bcs
 s-cytomegalovirus,vasta-aineet,aviditeetti		3041375			203	medium	Cytomegalovirus IgG Ab avidity bcs cytomegalovirus,vasta-aineet,aviditeetti ; [Ratio] bcs standard quantitative avidity reporting and 5.6% non-missing values ; in Serum or Plasma bcs s- prefix ; by Immunoassay bcs only in-target LOINC Ratio candidate	21492711 Cytomegalovirus IgG Ab avidity [Presence] in Serum or Plasma by Immunoassay: Could be qualitative Presence if reported as low/high avidity without numeric ratio.
 s-gad65ab		3020148			130	medium	Glutamate decarboxylase 65 Ab bcs gad65ab ; [Units/volume] bcs standard Finnish reporting unit for GAD65 antibodies (no unit or values in extract) ; in Serum bcs s- prefix (Serum) ; no method bcs none stated	3026156 Glutamate decarboxylase 65 Ab [Moles/volume] in Serum: Could be [Moles/volume] if reported in nmol/l, though [Units/volume] is far more common; 40759660 Glutamate decarboxylase 65 Ab [Units/volume] in Serum by Immunoassay: Immunoassay variant if method-specific concept is preferred
 s-raab		3034702			37	low	Rabies virus Ab bcs raab in s-raab ; [Units/volume] bcs Finnish S-RaAb is standardly reported quantitatively in IU/ml though no unit or values in row ; in Serum bcs s- prefix	3001770 Rabies virus Ab [Titer] in Serum: Rabies virus Ab [Titer] in Serum is possible if neutralizing antibody results are reported as a titer; 3022109 Rabies virus Ab [Presence] in Serum: Rabies virus Ab [Presence] in Serum is possible if reported only qualitatively
-talteen(plasma,kts.näytteenotto-ohje)		0			242		Not a laboratory test: talteen(plasma,kts.näytteenotto-ohje) is an instruction/code to save plasma specimen	
+talteen(plasma,kts.näytteenotto-ohje)		0	UNDECIDED	Suggest IGNORE (Sample collection/processing code): plasma sample saved for later (talteen, see the sampling instructions), not a lab result; no value, no test_outcome; as s-talteen[] and p-talteen.kttutkimusnäytteille[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)	242		Not a laboratory test: talteen(plasma,kts.näytteenotto-ohje) is an instruction/code to save plasma specimen	
 u-kemiallinenseulonta,vieritestihoitoyksikössä		3037467			189	high	Urinalysis macro (dipstick) panel bcs TEST_NAME contains kemiallinenseulonta (chemical screening) and value_missing_p 100 ; in Urine bcs u- prefix ; no automated method stated	
 ulosteenripulivirukset,nukle		37021229			175	medium	Gastrointestinal viral pathogens panel bcs ulosteenripulivirukset (plural stool diarrhea viruses) ; in Stool bcs ulosteen (of stool) ; by NAA with probe detection bcs nukle (truncated nukleiinihappo) indicates NAA, probe detection assumed	
 uv-pco2	kpa	3007696			252	high	Carbon dioxide bcs pco2 and analyte_meaning Hiilidioksidiosapaine ; [Partial pressure] bcs pco2, UNIT kpa, values [4.5..7.9] ; in Venous cord blood bcs prefix uv- (Umbilical venous blood)	
@@ -13915,7 +13915,7 @@ hemoglobiini,arteriaverestä,osatutk	g/l	3002173			257	high	Hemoglobin bcs hemog
 hpvjanestepapa-yhdistelmä		3966445			126	medium	HPV and cervical cytology panel bcs hpvjanestepapa-yhdistelmä (HPV and liquid-based Pap combination) in TEST_NAME ; in Cervix bcs nestepapa	doubt: Candidate specifies high-risk genotypes whereas TEST_NAME only states hpv
 mb-pco2		3021513			32	high	same concept as mb-pco2[kpa], the TEST_NAME with a unit	
 mediscrn		37393256			19	low	Drug screening test bcs mediscrn (medication/drug screen) ; no specimen stated in mediscrn (LOINC candidates all hardcode Urine or Blood)	42870589 Drugs of abuse panel - Urine by Screen method: Drugs of abuse panel - Urine by Screen method if mediscrn is a urine drug screen; 43533384 Drugs of abuse panel - Blood by Screen method: Drugs of abuse panel - Blood by Screen method if mediscrn is a blood drug screen
-p-edta		0			73		Not a laboratory measurement: p-edta is an administrative/collection code for an EDTA plasma sample, with no unit, values, or analyte.	
+p-edta		0	UNDECIDED	Suggest IGNORE (Sample collection/processing code): EDTA plasma tube, not a lab result; no value, test_outcome N only; as p-edta2[] and as b-edta[] and b-edta20ml[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)	73		Not a laboratory measurement: p-edta is an administrative/collection code for an EDTA plasma sample, with no unit, values, or analyte.	
 p-inrosoitus		3022217			96	high	INR bcs 'inr' in TEST_NAME and value_deciles [1..2.6] despite 'osoitus' ; in Platelet poor plasma bcs 'p-' prefix and prefix_meaning Plasma ; by Coagulation assay bcs standard INR method in LOINC	
 pt-sppesu		0	UNDECIDED	Suggest IGNORE (Sample collection/processing code): sperm washing (siittiöiden pesu), a sample preparation for insemination, not a result; no value, no test_outcome (141 records on 68 subjects); as sp-pesu[] (UNDECIDED, Suggest IGNORE); the target has no sperm washing concept	43		Code pt-sppesu is sperm washing (siittiöiden pesu) with no unit or values, representing a post-wash semen panel/preparation; no post-wash semen panel or sperm washing concept is present in the candidate list (only individual --post washing analytes)	
 s-9-hrisp		3044532			114	high	same concept as s-9-hrisp[nmol/l], the TEST_NAME with a unit	3023194 9-Hydroxyrisperidone [Mass/volume] in Serum or Plasma: Mass/volume if this un-united subset used ug/L instead of nmol/L
@@ -14042,7 +14042,7 @@ b-perusverenkuvajatrombosyytit,vieritutkimus,osavastause-mcv-vt		3024731			215	h
 b-trom	%	3007461	UNDECIDED	Unit '%' does not fit a platelet count; values exist (0% missing) but their deciles are suppressed (fewer than 60 subjects), so the unit cannot be checked (outcome H only); options: 3007461 Platelets [#/volume] with a unit fix % -> e9/l if the values are counts, 3049178 Platelets Large/Platelets [Number Fraction] if they are a fraction, or Suggest IGNORE	269	low	Platelets bcs b-trom and LongName B -Trombosyytit ; [#/volume] bcs standard platelet reporting (unit % has 0% share with no values and is likely spurious) ; in Blood bcs prefix b- and prefix_meaning Blood	doubt: UNIT is % with no numeric values or reference ranges to verify whether % is a data-entry error for e9/l or a plateletcrit/ratio.
 cladhee		3005136			22	high	same concept as cladhee[u/ml], the TEST_NAME with a unit	
 dna,vasta-aineet(natiivi),if-menetelmä,seerumista		3000458			203	medium	DNA double strand Ab bcs TEST_NAME states dna,vasta-aineet(natiivi) ; [Presence] bcs no numeric values and BELOW 35% is under 50% ; in Serum bcs TEST_NAME states seerumista ; by Immunofluorescence bcs TEST_NAME states if-menetelmä	40758040 DNA double strand Ab [Units/volume] in Serum by Immunofluorescence: BELOW 35% indicates some results are below a numeric cutoff, which could be [Units/volume].; 3044946 DNA double strand Ab [Titer] in Serum by Immunofluorescence (IF) Crithidia luciliae: Native dsDNA by IF is often performed on Crithidia luciliae and reported as [Titer], though neither Crithidia nor titer is stated.
-edta-vara		0			73		Not a laboratory measurement: edta-vara (EDTA spare/reserve sample) is an administrative specimen storage code, with no unit, values, or analyte.	
+edta-vara		0	UNDECIDED	Suggest IGNORE (Sample collection/processing code): spare (vara) EDTA tube, not a lab result; no value, no test_outcome; as b-edta[] and b-edta20ml[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)	73		Not a laboratory measurement: edta-vara (EDTA spare/reserve sample) is an administrative specimen storage code, with no unit, values, or analyte.	
 f-norovirus,nukleiinihappo		3008909			158	high	Norovirus RNA bcs 'norovirus,nukleiinihappo' ; [Presence] bcs 'NEG 79%' in pos_neg_p and 'N[34];A[16]' flags ; in Stool bcs 'f-' prefix (Feces) ; by NAA with probe detection bcs 'nukleiinihappo'	
 gds-15		40482001			26	medium	Geriatric depression scale short form bcs gds-15 (15-item GDS is the short form; analyte_meaning EKG 15 kytkentaa is spurious from -15); SNOMED concept chosen bcs no LOINC GDS-15 candidate exists	4159706 Geriatric depression scale: Generic Geriatric depression scale without form length
 glukoosikoe,oraalinen,lyhyt(0,2h)		43054914			207	medium	Glucose tolerance 2 hours panel bcs glukoosikoe,oraalinen,lyhyt(0,2h) with no values ; in Serum or Plasma bcs routine OGTT specimen though not stated in code	
@@ -14067,7 +14067,7 @@ u-solut,muut		3038224			14	medium	Microscopic observation [Identifier] bcs 'solu
 b-ghba1cvt		3004410			31	low	Hemoglobin A1c/Hemoglobin.total bcs ghba1c in TEST_NAME ; no UNIT, values, or reference_ranges to separate % from mmol/mol so plainer concept chosen ; in Blood bcs b- prefix and Blood prefix_meaning	40762352 Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol: Modern Finnish HbA1c tests are often reported in mmol/mol (IFCC protocol) and this row lacks unit, values, and reference_ranges
 b-jak2-geeninmutaatioanalyysi		3048870			277	high	JAK2 gene targeted mutation analysis bcs TEST_NAME states jak2-geeninmutaatioanalyysi and pos_neg_p POS 4% NEG 54% ; in Blood or Tissue bcs b- prefix states Blood ; by Molecular genetics method bcs mutation analysis of JAK2 is molecular genetics	
 b-kem1-vt		4014134			10	low	Blood chemistry bcs b-kem1-vt combines Blood prefix b- with chemistry panel abbreviation kem1 and vieritesti vt ; no specific analytes stated so generic SNOMED Blood chemistry fits better than a fixed US metabolic panel	3041230 Basic metabolic panel - Blood: LOINC Basic metabolic panel - Blood if kem1 specifically corresponds to the 8-test basic metabolic panel
-b-paxgenp		0			46		b-paxgenp refers to a PAXgene Blood tube/sample (paxgenp = PAXgene-putki) for specimen storage rather than a laboratory analyte, and no candidate matches	
+b-paxgenp		0	UNDECIDED	Suggest IGNORE (Sample collection/processing code): PAXgene blood tube (PAXgene-putki), not a lab result; no value, test_outcome N only; as paxgene[] and b-edta[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)	46		b-paxgenp refers to a PAXgene Blood tube/sample (paxgenp = PAXgene-putki) for specimen storage rather than a laboratory analyte, and no candidate matches	
 b-perusverenkuvajatrombosyytit,vieritutkimus,osavastause-mch-vt		3035941			215	high	MCH bcs osavastause-mch-vt ; [Entitic mass] bcs value_deciles 29-33.8 fit pg ; no system or method in LOINC concept	
 b-t-cd3,t-solut	e9/l	3011412			133	high	CD3 cells bcs t-cd3,t-solut names CD3+ T-cells ; [#/volume] bcs UNIT e9/l and deciles 0.64-2.5 ; in Blood bcs b- prefix	
 b-t-cd8,t-estäjäsolut	e9/l	0			133		Code measures CD3+CD8+ (T8 suppressor) cells [#/volume] in Blood (b-t-cd8,t-estäjäsolut with e9/l unit and deciles 0.19-1.17), but no CD8 or CD3+CD8+ [#/volume] concept is in the candidate list (only specific double-positive CD8 subsets).	
@@ -14091,7 +14091,7 @@ s-frtuab	titre	3036048			156	high	Francisella tularensis Ab bcs analyte_meaning 
 s-igf-1	nmol/l	3014326			95	high	Insulin-like growth factor-I bcs igf-1 in s-igf-1 ; [Moles/volume] bcs UNIT is nmol/l, value_deciles 8-33 and reference_ranges AF[6,23] AM[6,23] ; in Serum or Plasma bcs s- prefix indicates Serum	
 s-mycoplasmapneumoniae,iggvasta-aineet		3018387			150	high	same concept as s-mycoplasmapneumoniae,iggvasta-aineet[eiu], the TEST_NAME with a unit	
 streptococcuspyogenes(a),antigeeni,nielueritteestä		3033319			169	high	Streptococcus pyogenes Ag bcs streptococcuspyogenes(a),antigeeni ; [Presence] bcs POS 23%, NEG 73% ; in Throat bcs nielueritteestä	
-talteen(seerumi,kts.näytteenotto-ohje)		0			242		Not a laboratory test: talteen(seerumi,kts.näytteenotto-ohje) is an instruction/code to save serum specimen	
+talteen(seerumi,kts.näytteenotto-ohje)		0	UNDECIDED	Suggest IGNORE (Sample collection/processing code): serum sample saved for later (talteen, see the sampling instructions), not a lab result; no value, no test_outcome; as s-talteen[] and p-talteen.kttutkimusnäytteille[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)	242		Not a laboratory test: talteen(seerumi,kts.näytteenotto-ohje) is an instruction/code to save serum specimen	
 vb-methemoglobiini		3024889			88	high	same concept as vb-methemoglobiini[%], the TEST_NAME with a unit	
 vt-hepatiittic-virus,antigeenijavasta-aineet,yhdistelmätutkimus		21494565			136	low	Hepatitis C virus core Ab+Ag bcs TEST_NAME 'vt-hepatiittic-virus,antigeenijavasta-aineet,yhdistelmätutkimus' ; [Presence] bcs qualitative combo screen ; in Serum bcs no Rapid immunoassay Blood/Serum/Plasma HCV Ab+Ag candidate available (vt- means point-of-care) ; no method bcs no Rapid immunoassay HCV Ab+Ag candidate available	43055007 Hepatitis C virus Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay: Matches Serum, Plasma or Blood by Rapid immunoassay (vt-) but drops the Ag component
 -icsi		0			121		Not a laboratory measurement: '-icsi' refers to intracytoplasmic sperm injection (a fertility procedure) and no candidate represents this.	
@@ -14420,7 +14420,7 @@ u-kemseula		3037467			9	medium	Urinalysis macro (dipstick) panel bcs kemseula (k
 23392		0			1		TEST_NAME is an undecoded numeric code (23392) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified; candidate list only contains PL-7, PL-12, LW, B, and I antibodies.	
 ab-po2(t)		3022803			42	high	same concept as ab-po2(t)[kpa], the TEST_NAME with a unit	
 b-edt		0			73		Not a laboratory measurement: b-edt is a truncated administrative/collection code for a blood EDTA sample tube, with no unit, values, or analyte.	
-b-edta20		0			73		Not a laboratory measurement: b-edta20 is an administrative/collection code for a 20 mL EDTA blood tube, with no unit, values, or analyte.	
+b-edta20		0	UNDECIDED	Suggest IGNORE (Sample collection/processing code): 20 ml EDTA blood tube, not a lab result; no value, no test_outcome; as b-edta[] and b-edta20ml[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)	73		Not a laboratory measurement: b-edta20 is an administrative/collection code for a 20 mL EDTA blood tube, with no unit, values, or analyte.	
 fluor,nat,muuta		3021466			16	medium	Microscopic observation [Identifier] bcs muuta (other findings) with binary 0/1 values [0, 0, 0, 1, 1, 1, 1, 1, 1] ; in Vaginal fluid bcs fluor ; by Wet preparation bcs nat (natiivi)	
 fs-transferiininrautakyllästeisyys,osatutk.		3000185			194	medium	Iron saturation bcs transferiininrautakyllästeisyys ; [Mass Fraction] bcs values [0.09..0.36] and ref [0.15,0.45] representing dimensionless fraction ; in Serum or Plasma bcs fs- prefix (no --fasting candidate available)	3009814 Iron saturation [Molar fraction] in Serum or Plasma: Finnish transferrin saturation is often calculated from molar Fe and transferrin; doubt: Candidate lacks --fasting qualifier carried by fs- prefix and row lacks UNIT
 hemoglobiini(vo:nyhteydessäotettu),tth		3000963			242	high	Hemoglobin bcs hemoglobiini ; [Mass/volume] bcs values 118-156 match g/L ; in Blood bcs standard specimen for hemoglobin (no specimen stated in code) ; no method bcs none stated	
@@ -15051,7 +15051,7 @@ vitascreen,paketti		0	UNDECIDED	Suggest IGNORE (Bundled test package): package (
 5382		0			4		no candidates returned for this group ; TEST_NAME '5382' is a bare numeric code with empty LongName, analyte_meaning, unit, and values, so the analyte and specimen cannot be identified	
 ab-verikaasuanalyysi,valtimoveri		3019060			253	high	Gas panel bcs verikaasuanalyysi ; in Arterial blood bcs prefix ab- and suffix word valtimoveri	
 abiras		46237026			237	medium	Ankle-brachial index bcs abiras in TEST_NAME and Alaraajavaltimoiden verenkierron mittaus in LongName ; post-exercise timing bcs rasituksen yhteydessa in LongName is omitted as no post-exercise ABI concept is in candidates	40489833 Ankle brachial pressure index: SNOMED equivalent Ankle brachial pressure index, also missing the post-exercise qualifier.; doubt: Code specifies exercise (rasituksen yhteydessa), which is absent from the candidate concept.
-b-aso2-qd		0			26		b-aso2-qd is a quantitative allele-specific oligonucleotide RQ-PCR minimal residual disease DNA assay in blood, and no LOINC quantitative molecular genetics MRD concept was returned (only flow cytometry, sequencing qualitative, myeloma NAA presence, Cancer Modifier, or out-of-target Clonal frequency).	
+b-aso2-qd		0	UNDECIDED	Quantitative ASO-PCR minimal residual disease assay in blood (b-aso2-qd, 12 subjects; no value, no test_outcome): the target has no MRD by allele-specific PCR concept, as bm-aso2-qd[] (UNDECIDED). Options: none in the target	26		b-aso2-qd is a quantitative allele-specific oligonucleotide RQ-PCR minimal residual disease DNA assay in blood, and no LOINC quantitative molecular genetics MRD concept was returned (only flow cytometry, sequencing qualitative, myeloma NAA presence, Cancer Modifier, or out-of-target Clonal frequency).	
 b-lakt-vt		3047181			56	high	same concept as b-lakt-vt[mmol/l], the TEST_NAME with a unit	
 b-leukos	e9/l	3010813			12	low	Leukocytes bcs 'leukos' ; [#/volume] bcs UNIT 'e9/l' ; in Blood bcs 'b-' prefix	doubt: Observed deciles (14.8-63.3) are unusually high for Blood leukocytes in e9/l and 'os' could indicate a fraction (%) or a selected hematology/leukocytosis cohort
 b-pnhfc		40758294			230	medium	Paroxysmal nocturnal panel bcs PNH, Immunofenotyypitys in LongName and pnhfc in TEST_NAME ; in Blood bcs b- prefix (Blood)	1175525 PNH GPI-Linked WBC and RBC Ag Panel - Blood: PNH GPI-Linked WBC and RBC Ag Panel - Blood explicitly names the GPI-linked antigens tested by PNH flow cytometry.
@@ -16593,7 +16593,7 @@ b-panel-d		0	UNDECIDED	b-panel-d (with b-panel-s, UNDECIDED with this reason, b-
 b-perusverenkuvajatrombosyytit,paketti		0						
 b-vervi3		0						
 di-k	mmol/l	0						
-dnaex		0						
+dnaex		0	UNDECIDED	Suggest IGNORE (Procedure concept, not a measurement): DNA isolation (eristys), a pre-analytical step with no value and no test_outcome; as -dnaex[] and b-dnaex[] (UNDECIDED, Suggest IGNORE); dna-uutos[] (DNA extract) is IGNORE with this reason				
 erikoispyyntögeenitutkimukselle		0						
 etanoli,plasma		0						
 f-bakteeripatogeenit,nukleiinihaponosoitus		0						
@@ -17575,7 +17575,7 @@ b-hla-dqb1,g-ryhmä,dna-tutkimus,ngs		0
 b-ohbutyr		0						
 b-veriryhmävasta-aineet,seulonta		3001079						
 bl-bal-sj		0						
-bm-asoal-d		0						
+bm-asoal-d		0	UNDECIDED	ASO-PCR minimal residual disease code in bone marrow (bm-asoal-d, of the bm-aso-qd / bm-aso2-qd family; no value, test_outcome N[11] only): the target has no MRD by allele-specific PCR concept, as bm-aso2-qd[] (UNDECIDED); the -d codes may be the diagnostic sample for designing the patient-specific assay. Options: none in the target				
 bm-fip1l1		0						
 bordetella,iga-vasta		0						
 bordetellapertussis,nukleiinihappo		0						
@@ -18471,7 +18471,7 @@ b-nrbc		0
 b-sprxkoe		0						
 bcr/abl-geenienfuusio-rna,t(9:22)(kvantitatiivinen),jäännöstautimääritys		0						
 blasti		0						
-bm-dnaex	form	0						
+bm-dnaex	form	0	UNDECIDED	Suggest IGNORE (Procedure concept, not a measurement): DNA isolation (eristys) from bone marrow, a pre-analytical step with no value; unit 'form' is not a lab unit; as -dnaex[] and b-dnaex[] (UNDECIDED, Suggest IGNORE); dna-uutos[] (DNA extract) is IGNORE with this reason				
 cvvuosikontrollit		0	UNDECIDED	Suggest IGNORE (Bundled test package): yearly cardiovascular follow-up package (cv vuosikontrollit), an order of several lab tests with no value of its own (no value, unit or test_outcome; 45 records on 39 subjects); as verenpainetauti,vuosikontrolli[] (UNDECIDED, Suggest IGNORE) and tark1/tark2 (IGNORE)				
 d-cmvabg	au/ml	0						
 dermatofyytit		0						
@@ -20395,7 +20395,7 @@ cl		0
 covtod		0						
 cv-vi		0						
 cytomegalovirus,nukleiinihapp		0						
-dnaex	form	0						
+dnaex	form	0	UNDECIDED	Suggest IGNORE (Procedure concept, not a measurement): DNA isolation (eristys), a pre-analytical step with no value; unit 'form' is not a lab unit; as -dnaex[] and b-dnaex[] (UNDECIDED, Suggest IGNORE); dna-uutos[] (DNA extract) is IGNORE with this reason				
 erytrosyytit,nivelnesteestä		0						
 glukoosi(verikaasulaite),las		0						
 glukoosi120minot	mmol/l	0						
@@ -20702,7 +20702,7 @@ virtsanstixleukosyytit		0
 -fidd-o		0						
 -lisävastaus4laskutuskuitatullenäytteelle		0						
 -lähdepot		0						
--rnaex		0						
+-rnaex		0	UNDECIDED	Suggest IGNORE (Procedure concept, not a measurement): RNA isolation (eristys), a pre-analytical step with no value and no test_outcome, the RNA sibling of -dnaex[]; as -dnaex[] and b-dnaex[] (UNDECIDED, Suggest IGNORE); dna-uutos[] (DNA extract) is IGNORE with this reason				
 -rsvnh0		0						
 -zoonoosivirus,nukleiinihappo(kval)		0						
 14026		0						
@@ -20718,7 +20718,7 @@ autoimmuunitutkimus,seerumista		0
 b-bakteeri,veriviljely,seulomatonnäyte		0						
 b-basofiilit,osuus	%	0						
 b-c9orf72		0						
-b-dnaeristys,veri		0						
+b-dnaeristys,veri		0	UNDECIDED	Suggest IGNORE (Procedure concept, not a measurement): DNA isolation (DNA-eristys) from blood, a pre-analytical step with no value and no test_outcome; as -dnaex[] and b-dnaex[] (UNDECIDED, Suggest IGNORE); dna-uutos[] (DNA extract) is IGNORE with this reason				
 b-eosinofiilit,osuus	%	0						
 b-hb-a1c	%/mmol	0						
 b-jak2-qd		0						
@@ -20902,7 +20902,7 @@ b-bglukos		0
 b-blodb+t		0						
 b-bluedta		0						
 b-cl-vt		0						
-b-edta10		0						
+b-edta10		0	UNDECIDED	Suggest IGNORE (Sample collection/processing code): 10 ml EDTA blood tube, not a lab result; no value, no test_outcome; as b-edta10ml[] and as b-edta[] and b-edta20ml[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)				
 b-fibriinind-dimeerit		0						
 b-fishkll		0						
 b-gicancer		0						
@@ -21519,7 +21519,7 @@ b-veriryhmävata-aineet,rask.aik,seur.tutk.immunisoituneetäidit		0
 b-vrab-gr,e-aborh-gr		0						
 bakteeriviljelyjanukleiinihappo(kval)ulosteesta		0						
 beeta-1-gl	%	0						
-bm-aso-d		0						
+bm-aso-d		0	UNDECIDED	ASO-PCR minimal residual disease code in bone marrow (bm-aso-d, of the bm-aso-qd / bm-aso2-qd family; no value, no test_outcome): the target has no MRD by allele-specific PCR concept, as bm-aso2-qd[] (UNDECIDED); the -d codes may be the diagnostic sample for designing the patient-specific assay. Options: none in the target				
 bu-gran		0						
 bu-lymf		0						
 cb-heta-mi		3022313						
@@ -22970,7 +22970,7 @@ aripipratsolinjadehydroaripipratsolinyht.lask.pitoisuus	ug/l	0
 aspeag		0						
 b-crp-vt	mmol/l	0						
 b-dm2alld	form	0						
-b-edta-put		0						
+b-edta-put		0	UNDECIDED	Suggest IGNORE (Sample collection/processing code): EDTA blood tube (putki), not a lab result; no value, test_outcome N only; as b-edtaputk[] and as b-edta[] and b-edta20ml[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)				
 b-fishdel		0						
 b-hba1cvt	mmol	0						
 b-hematologinenfuusiogeeniseulonta		0						
@@ -24199,7 +24199,7 @@ trichophytonviolaceum,nukleiinihappo		0
 trijodityroniini,vapaa,vertailumenetelmä	pmol/l	0						
 trikomonas,hiivajaclue,natiivi		0						
 ts-aches-o		0						
-ts-dnaex		0						
+ts-dnaex		0	UNDECIDED	Suggest IGNORE (Procedure concept, not a measurement): DNA isolation (eristys) from a tissue sample, a pre-analytical step with no value and no test_outcome; as -dnaex[] and b-dnaex[] (UNDECIDED, Suggest IGNORE); dna-uutos[] (DNA extract) is IGNORE with this reason				
 ts-extri-d		0						
 ts-mutaatiotutkimus,kudos		0						
 ts-myd88-d		0						
@@ -24687,7 +24687,7 @@ b-blast	%	0
 b-col/epi		0						
 b-diffi	form	0						
 b-dna-12		0						
-b-edta5		0						
+b-edta5		0	UNDECIDED	Suggest IGNORE (Sample collection/processing code): 5 ml EDTA blood tube, not a lab result; no value, no test_outcome; as b-edta[] and b-edta20ml[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)				
 b-eosonofiilit,b-diffiosatutkimus	e9/l	0						
 b-farmakogeneettinenlaajatestipaneeli,dna-tutkimusverestä		0						
 b-farmakogeneettinenpaneelilaaja(abomics)		0						
@@ -24732,7 +24732,7 @@ beeta-1-globuliini,fraktio,seerumi	g/l	0
 beeta-2-globuliini,fraktio,seerumi	g/l	0						
 beeta-hydroksibutyraatti,hoitoyksikönvieritesti,verimmol/l		0						
 bl-talt.kt		0						
-bm-dnaeristys,luuytimestä		0						
+bm-dnaeristys,luuytimestä		0	UNDECIDED	Suggest IGNORE (Procedure concept, not a measurement): DNA isolation (DNA-eristys) from bone marrow, a pre-analytical step with no value and no test_outcome; as -dnaex[] and b-dnaex[] (UNDECIDED, Suggest IGNORE); dna-uutos[] (DNA extract) is IGNORE with this reason				
 bm-fuus-mr	form	0						
 borreliaburgdorferi,nhosoitus,muukuinverinäyte		0						
 bronkoalveolaarinenhuuhtelunäyte,cd4/cd8		0						
@@ -25024,7 +25024,7 @@ tcra/b+,cd3+,cd4-,cd8-dnt-solut	%	0
 tcrg/d+cd3+t-solut	%	0						
 treg-solut(cd25hi,cd127lo,cd4+),osuuscd3+t-soluista	%	0						
 tregsolut(cd25hi,cd127lo,cd4+),osuuscd4+t-soluista	%	0						
-ts-dnauut		0						
+ts-dnauut		0	UNDECIDED	Suggest IGNORE (Procedure concept, not a measurement): DNA extraction (DNA-uutto) from a tissue sample, a pre-analytical step with no value and no test_outcome; as -dnaex[] and b-dnaex[] (UNDECIDED, Suggest IGNORE); dna-uutos[] (DNA extract) is IGNORE with this reason				
 ts-exseq-d		0						
 ts-hemmut		0						
 ts-hnpccre		0						
@@ -26105,7 +26105,7 @@ b-basofiilit,absoluuttiset	e9/l	0
 b-dna-4		0						
 b-dna-bps		0						
 b-dtd-d		0						
-b-edta20mu		0						
+b-edta20mu		0	UNDECIDED	Suggest IGNORE (Sample collection/processing code): 20 ml EDTA blood tube, not a lab result; no value, no test_outcome; as b-edta[] and b-edta20ml[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)				
 b-etoh	promille	0						
 b-gluk(vo.hoitaja)	atj/3t	0						
 b-hb-ef,hemoglobiini,elektroforeesi,verestä		0						
@@ -26660,7 +26660,7 @@ b-hladrld	form	0
 b-hnpcc-d		0						
 b-hyytymistekijävjaprotrombiinigeeni,dna-tutk		0						
 b-il17-proteiininilmentyminenlymfosyyteissä		0						
-b-kokoverinäyte,paxgeneblooddna,10ml		0						
+b-kokoverinäyte,paxgeneblooddna,10ml		0	UNDECIDED	Suggest IGNORE (Sample collection/processing code): 10 ml PAXgene Blood DNA whole blood tube (kokoverinäyte), not a lab result; no value, no test_outcome; as paxgene[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)				
 b-käsidiffi,morfologisetlöydökset		0						
 b-ldlre-2		0						
 b-lqtsmut		0						
