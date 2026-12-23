@@ -335,6 +335,7 @@ ab-erytrosyytit,tilavuusosuus	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 
 ab-happamuusaste-vt		fe497c5	Map NOT-MAPPED by records	POC arterial pH written out; same concept as ab-ph-vt[]	high	1
 ab-happikyllästeisyys(hemoglobiinin,osuustoimin	%	fe497c5	Map NOT-MAPPED by records	Arterial Hb O2 saturation written out; mapped like ab-hbo2sat[%] and its vb- twin (3024928)	high	1
 ab-happiosapaine-vt		fe497c5	Map NOT-MAPPED by records	POC arterial oxygen partial pressure written out; same concept as ab-po2-vt[]	high	1
+ab-hb-co	%	e725bff	Fix errors one by one	Mapping right (values agree, KS 0.1, D5 0); its lab range [0.4,2] differs from the Group modal [0.4,3] / [0.4,2.3] only in a lab-specific upper limit, warning accepted	high	1
 ab-hbo2		f89baa8	Manual mapping differences	Oxyhemoglobin reported in %: Fractional oxyhemoglobin (Mass fraction, %) of its specimen, as in the hand mapping; the batch concept was the decimal form (0-1) with no harmonised unit	high	1
 ab-hbo2	%	f89baa8	Manual mapping differences	Oxyhemoglobin reported in %: Fractional oxyhemoglobin (Mass fraction, %) of its specimen, as in the hand mapping; the batch concept was the decimal form (0-1) with no harmonised unit	high	1
 ab-het-oks		fe497c5	Map NOT-MAPPED by records	Arterial spot oximetry order; mapped to arterial O2 saturation like its venous twin vb-het-oks[] (3024928)	medium	1
