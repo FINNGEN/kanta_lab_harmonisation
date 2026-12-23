@@ -1,5 +1,6 @@
 TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correction_reason_confidence	number_of_iterations
 -agglut		b53329e	Map NOT-MAPPED by records	Unspecified agglutination order with N flags only; the analyte is unknown	medium	1
+-aldrc		aeba5e9	Fix errors one by one	Code form of a Nightingale disease risk (ALD, CKD, COPD or lung cancer), as its UNDECIDED long-name sibling; no fitting concept in the target	high	2
 -aptem/a10	mm	3a98a49	Fix errors one by one	ROTEM APTEM clot firmness at 10 min (A10); the target has no timed clot firmness concept, only MCF (3040527), a different parameter	high	1
 -aptem/a15	mm	3a98a49	Fix errors one by one	ROTEM APTEM clot firmness at 15 min (A15); the target has no timed clot firmness concept, only MCF (3040527), a different parameter	high	1
 -aptem/a5	mm	3a98a49	Fix errors one by one	ROTEM APTEM clot firmness at 5 min (A5); the target has no timed clot firmness concept, only MCF (3040527), a different parameter	high	1
@@ -11,6 +12,9 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -aspeag		1e21d96	Map NOT-MAPPED by records	Aspergillus antigen (galactomannan, POS/NEG/BELOW, index sibling) in an unstated specimen; mapped to Galactomannan Ag in Specimen	medium	1
 -bakt-he		3fec779	Fix errors one by one	Bacterial susceptibility order with no antibiotic named; mapped to the generic bacterial susceptibility panel as u-resist.	high	1
 -borrnho		1e21d96	Map NOT-MAPPED by records	Borrelia nucleic acid (POS/NEG) in an unstated specimen; Lyme Borrelia is the genus Borreliella; mapped to its DNA Presence in Specimen (b-borrnho is on the Blood concept)	medium	1
+-ckdrc		aeba5e9	Fix errors one by one	Code form of a Nightingale disease risk (ALD, CKD, COPD or lung cancer), as its UNDECIDED long-name sibling; no fitting concept in the target	high	2
+-copdrc		aeba5e9	Fix errors one by one	Code form of a Nightingale disease risk (ALD, CKD, COPD or lung cancer), as its UNDECIDED long-name sibling; no fitting concept in the target	high	2
+-cvdrc		aeba5e9	Fix errors one by one	Code form of the Nightingale CVD risk (sydän-javerisuonitautiriski[]); mapped to the same concept	medium	2
 -diagn.		1a35f53	Map NOT-MAPPED by records	Diagnosis field of the request, not a lab result; Suggest IGNORE (Non-test metadata/admin field)	high	1
 -diagn..		ed1b0fb	Fix errors one by one	Additional report, statement, surcharge, investigation-work or diagnosis field, not a lab result; left undecided with Suggest IGNORE (Non-test metadata/admin field)	high	1
 -dnaex		1e21d96	Map NOT-MAPPED by records	DNA isolation, a pre-analytical step; Suggest IGNORE (Procedure concept, not a measurement) as dna-uutos[]	high	1
@@ -62,6 +66,7 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -lab-läh		e091071	Fix errors one by one	Laboratory referral (lähete), an ordering field; left undecided suggesting IGNORE (Non-test metadata/admin field)	high	1
 -labkulj		a865707	Fix errors one by one	Laboratory sample transport code, not a lab result; left UNDECIDED suggesting IGNORE as näytekulje	high	1
 -labtutk		e091071	Fix errors one by one	Unspecified laboratory test, an ordering field; left undecided suggesting IGNORE (Non-test metadata/admin field)	high	1
+-lcrc		aeba5e9	Fix errors one by one	Code form of a Nightingale disease risk (ALD, CKD, COPD or lung cancer), as its UNDECIDED long-name sibling; no fitting concept in the target	high	2
 -lisäma1		ed1b0fb	Fix errors one by one	Additional report, statement, surcharge, investigation-work or diagnosis field, not a lab result; left undecided with Suggest IGNORE (Non-test metadata/admin field)	high	1
 -lisämaksukiireellisenäpyydetyllenäytteelle		1a35f53	Map NOT-MAPPED by records	Urgent sample fee, same text as an IGNORE row; Suggest IGNORE (Sample collection/processing code)	high	1
 -lisätutkimuspyyntöaiemmintutkitullenäytteelle		212bfa6	Fix errors one by one	Additional test request on an already tested sample, an ordering field; left UNDECIDED suggesting IGNORE	high	1
@@ -1688,8 +1693,13 @@ s-campaba	index	71f3793	Fix errors one by one	Campylobacter IgA as an EIA index;
 s-campaba	u/ml	71f3793	Fix errors one by one	Campylobacter IgA in EIA U/ml; no Campylobacter IgA [Units/volume] concept in the target, the other units are on the IgA Titer concept	medium	1
 s-campabg	u/ml	71f3793	Fix errors one by one	Campylobacter IgG in EIA U/ml; the target has no Campylobacter IgG [Units/volume] concept and the other units are on the IgG Titer concept; a person must choose	medium	1
 s-ccpab	form	81146ba	Fix errors one by one	'form' is no unit; deciles 0.6-2.2 and range [0,6.9] are those of s-ccpab[u/ml], unit fixed to u/ml	high	1
+s-cer1	umol/l	aeba5e9	Fix errors one by one	Cer(d18:1/16:0) of the ceramide CERT panel (deciles 0.20-0.35 umol/l, s-cer1/3 already on the 16:0/24:0 ratio); mapped to its Moles/volume concept	high	2
 s-cer1/3	umol/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'umol/l' is not the unit of the values; unitFix to ratio, checked against the deciles	high	1
+s-cer2	umol/l	aeba5e9	Fix errors one by one	Cer(d18:1/18:0) of the ceramide CERT panel (deciles 0.064-0.148 umol/l, s-cer2/3 already on the 18:0/24:0 ratio); mapped to its Moles/volume concept	high	2
 s-cer2/3	umol/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'umol/l' is not the unit of the values; unitFix to ratio, checked against the deciles	high	1
+s-cer3	umol/l	aeba5e9	Fix errors one by one	Cer(d18:1/24:0) of the ceramide panel; no N-Lignoceroylsphingosine [Moles/volume] concept in the target or vocabulary	high	2
+s-cer4	umol/l	aeba5e9	Fix errors one by one	Cer(d18:1/24:1) of the ceramide CERT panel (deciles 0.98-1.93 umol/l); mapped to its Moles/volume concept	high	2
+s-cer4/3	umol/l	aeba5e9	Fix errors one by one	Cer24:1/Cer24:0 ratio labelled umol/l (deciles 0.37-0.70 = s-cer4/s-cer3); unit fixed to ratio and mapped to the ratio concept, as s-cer1/3 and s-cer2/3	high	2
 s-chpnaba	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-chpnabg	bu/ml	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-chpnabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
@@ -1903,6 +1913,7 @@ s-päivke	ucarr	81146ba	Fix errors one by one	Deciles 310-537 are not kU/l (alle
 s-raskaudenaikaisetinfektioseulonnat		6a4662f	Map NOT-MAPPED by records	Pregnancy infection screens order, no value; mapped to the Routine prenatal assessment panel as s-äitseul and s-äitiysneuvoloideninfektioseulontapaketti	medium	1
 s-rasvahappotasapaino		1d464e1	Map NOT-MAPPED by records	Serum fatty acid balance index (52-89, no unit) of unknown formula; no Finnish source and no concept in the target	medium	2
 s-rekoveriini,vasta-aineet,seerumista		b930d17	Fix errors one by one	Long name of s-rekovab, mapped to the same concept	high	2
+s-riski		aeba5e9	Fix errors one by one	Integer risk points 1-10 reported with the ceramide panel (CERT score 0-12); mapped to the ceramide risk score of pt-cert[], unit ratio for the Score rule x1	medium	2
 s-rsvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-rsvcf		0755520				
 s-rsvcf	titre	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to 1	high	1
@@ -2197,6 +2208,14 @@ u-talt.kt		a865707	Fix errors one by one	Urine sample saved for later (talteen),
 u-talteen.kttutkimusnäytteille		f487030	Fix errors one by one	Sample saved for research samples, no value, not a lab result; left UNDECIDED, Suggest IGNORE (Sample collection/processing code), as s-talteen[] (UNDECIDED) and näyte[] (IGNORE)	high	1
 u-tml-o		8889607	Fix errors one by one	Qualitative urine tramadol (tml, NEG[28]); mapped as u-trama-o and u-tml	high	1
 u-tramact		8889607	Fix errors one by one	Urine tramadol confirmation (-ct); mapped to the confirmatory concept as u-buprect and u-metadct	high	1
+u-tryp2-o		aeba5e9	Fix errors one by one	Urine trypsinogen-2 (pancreatitis test); the target has trypsinogen only in serum/plasma and DBS	high	2
+u-tryp2ov		aeba5e9	Fix errors one by one	Urine trypsinogen-2 (pancreatitis test); the target has trypsinogen only in serum/plasma and DBS	high	2
+u-trypg-2		aeba5e9	Fix errors one by one	Urine trypsinogen-2 (pancreatitis test); the target has trypsinogen only in serum/plasma and DBS	high	2
+u-trypg2		aeba5e9	Fix errors one by one	Urine trypsinogen-2 (pancreatitis test); the target has trypsinogen only in serum/plasma and DBS	high	2
+u-trypg2	ug/l	aeba5e9	Fix errors one by one	Urine trypsinogen-2 (pancreatitis test); the target has trypsinogen only in serum/plasma and DBS	high	2
+u-trypg2-		aeba5e9	Fix errors one by one	Urine trypsinogen-2 (pancreatitis test); the target has trypsinogen only in serum/plasma and DBS	high	2
+u-trypg2-o		aeba5e9	Fix errors one by one	Urine trypsinogen-2 (pancreatitis test); the target has trypsinogen only in serum/plasma and DBS	high	2
+u-trypg2o		aeba5e9	Fix errors one by one	Urine trypsinogen-2 (pancreatitis test); the target has trypsinogen only in serum/plasma and DBS	high	2
 u-tubulep		05bd082	Manual mapping differences	The batch concept 3015023 Epithelial cells.renal [#/area] in Urine sediment by Microscopy high power field was in ERROR; took the hand mapping's 3043138 Epithelial cells.renal [#/area] in Urine by Computer assisted method, which has no error	medium	1
 u-tubulep	u/field	05bd082	Manual mapping differences	The batch concept 1091888 Epithelial cells.renal [#/area] in Urine sediment was in ERROR; took the hand mapping's 3043138 Epithelial cells.renal [#/area] in Urine by Computer assisted method, which has no error	medium	1
 u-tutk-1,ph		81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; other units remapped to 3022621 (pH of Urine by Test strip)	high	1
