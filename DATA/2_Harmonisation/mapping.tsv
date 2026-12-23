@@ -13153,7 +13153,7 @@ lisätutkim		0	UNDECIDED	Suggest IGNORE (Non-test metadata/admin field): additio
 mes		0	UNDECIDED	Unidentified 3-letter code (mes, no prefix; 179 records on 104 subjects, the same counts as cpd; no value, unit or flags); could be mesothelial cells, mesothelin or a non-lab code, and no Finnish source decodes it. Options: map it once its meaning is known	106		mes is a 3-letter code with no LongName, specimen prefix, unit, or values; it cannot be reliably disambiguated between soluble mesothelin in serum/plasma, mesothelin immune stain in tissue, or mesothelial cell count	
 p-troponiinit,pikatutkimus	ng/l	3019800			279	high	Troponin T.cardiac bcs troponiinit ; [Mass/volume] bcs UNIT ng/l, values [43..236] and reference_ranges [,50] (not high-sensitivity) ; in Serum or Plasma bcs prefix p-	
 s-borreliaburgdorferi,vasta-aineet(lyme)		3004072			152	low	Borrelia burgdorferi Ab bcs TEST_NAME contains borreliaburgdorferi,vasta-aineet(lyme) ; [Presence] bcs total Borrelia antibody screening is typically qualitative and no unit or values are present ; in Serum bcs s- prefix and prefix_meaning Serum	3025090 Borrelia burgdorferi Ab [Units/volume] in Serum: No unit or pos_neg_p is available, so quantitative Units/volume cannot be excluded
-s-crmp5ab		0			139		LongName 'S -CRMP-5/CV2, vasta-aineet' identifies Collapsin response mediator protein 5 (CRMP-5/CV2) antibodies, for which no candidate was returned in the candidate table	
+s-crmp5ab		3030855			139		LongName 'S -CRMP-5/CV2, vasta-aineet' identifies Collapsin response mediator protein 5 (CRMP-5/CV2) antibodies, for which no candidate was returned in the candidate table	
 s-igesiru		0	UNDECIDED	HUS 20684 S-IgESiru: allergen component IgE by microarray (ISAC, over 100 components in one test); no value, only test_outcome N[26]; one TEST_NAME holds a panel of many components and the target has no single microarray panel concept; options: a component-panel concept if one is added to the target, or Suggest IGNORE as a panel header whose component results are not reported under this code	95		s-igesiru combines si (siitepoly/sisailma, inhalant) and ru (ruoka, food) allergens, and no candidate covers a combined food and inhalant allergen IgE panel	
 s-teofy		3018851			119	high	same concept as s-teofy[umol/l], the TEST_NAME with a unit	
 sipro		3023143			109	medium	Ciprofloxacin bcs sipro (siprofloksasiini) ; [Susceptibility] bcs antibiotic susceptibility code ; no specimen or method stated	
@@ -16443,7 +16443,7 @@ l-lymfosyytti		0
 legionella,antigeeni,virtsasta		0						
 li-bakteeri,viljelylikvorista(sisältäävärjäyksen)		0						
 li-cmvabg		0						
-li-huab		0						
+li-huab		3046186						
 munanvalkuainenkomponentti(f1),ige-vasta-aineet		0						
 oma-krea		0						
 p-hivpäiv		0						
@@ -16559,7 +16559,7 @@ kalium,vieritestinä,sotekäyttää		0
 kalsium,ionisoitunut,7.4seerumi	mmol/l	0						
 koiranhilse(e5),ige-vasta-aineet	u/ml	0						
 kolesteroli/s-lipa	mmol/l	0						
-li-amfiab		0						
+li-amfiab		40760860						
 lisävast.		0						
 p-bk-virus,nukleiinihappo(kvant)		0						
 p-fid-hy		0						
@@ -16721,7 +16721,7 @@ l-monosyytit,automaatis	%	0
 l-neutrofiilit,automaatis	%	0						
 leukosyyttivasta-aineet,igg,seulonta,seerumi		0						
 li-enkefaliittienimmunologisettutkimukset,vasta-aineet		0						
-li-riab		0						
+li-riab		3013435						
 meh.myrkky		0						
 microsporumcanis		0						
 oma-keto-o		0						
@@ -16850,7 +16850,7 @@ happamuusaste,lämpötilakorjattu,arteriaverestä,osatutk		0
 immunofiksaatiotutkimus,seerumista		0						
 kipa-paketti		0						
 li-leukosyytit		0						
-li-yoab		0						
+li-yoab		40759855						
 mononukleaarisetsolut,askite		0						
 myeloperoksidaasi,vasta-aineet,seerumista	iu/ml	0						
 neutrofiilit+eosinofiilit,ask		0						
@@ -16980,7 +16980,7 @@ glukoosi,plasmasta,paastotilassa	mmol/l	0
 huomiot		0						
 iho,immunofluoresenssitutkimus		0						
 kissanhilse(e1),ige-vasta-aineet	u/ml	0						
-li-ma2ab		0						
+li-ma2ab		3965308						
 p-gluk-pt	mmol/l	0						
 p-kardiolipiini,iggvasta-aineet,plasmasta	u/ml	0						
 p-kreatiniini,pikatutkimus(emmlisännyt)	umol/l	0						
@@ -17235,10 +17235,10 @@ li-bam42/40suhde		0
 li-beeta-amyloidi40-proteiini	ng/l	0						
 li-borreliaigg,vasta-aineet		0						
 li-borreliaigm,vasta-aineet		0						
-li-crmp5ab		0						
+li-crmp5ab		40760563						
 li-mononukleaarisetvalkosolut	%	3033306						
 li-polymorfonukleaarisetvalkosolut	%	3042847						
-li-sox1ab		0						
+li-sox1ab		0	UNDECIDED	No target concept for SOX1 antibodies in cerebrospinal fluid: the only SOX1 concept is 37172574 SOX1 antibody arbitrary concentration in serum (used by s-sox1ab[]); this is the CSF code of the paraneoplastic line-blot panel (no value, NEG only). Options: a CSF SOX1 Ab concept if added to the target; 3051230 Paraneoplastic Ab [Presence] in CSF by Immunoblot (as li-aitpara, loses the antigen); 37172574 is wrong (serum)				
 myelooistenverisyöpiengeenimutaatioidendna-sekvensointi		0						
 nnoex		0						
 ntkmom(b)		0						
@@ -17311,8 +17311,8 @@ kokonaiskolesterolinjahdl-kolesterolinerotus		0
 kreatiniini,vieritutkimus	umol/l	0						
 l-mo	%	0						
 li-leukosyytit,erittelylaskenta,likvor		0						
-li-trab		0						
-li-zic4ab		0						
+li-trab		40759855						
+li-zic4ab		0	UNDECIDED	No target concept for Zic4 antibodies in cerebrospinal fluid: the Zic4 concepts are 3041038 Zic4 Ab [Presence] in Serum (used by s-zic4ab[]) and SNOMED 37172885 (serum); this is the CSF code of the paraneoplastic line-blot panel (no value, NEG only). Options: a CSF Zic4 Ab concept if added to the target; 3051230 Paraneoplastic Ab [Presence] in CSF by Immunoblot (as li-aitpara, loses the antigen); the serum concepts are wrong (specimen)				
 natrium,vieritutkimus	mmol/l	0						
 nt-b-sikiö		0						
 p-ancab		3001334						
@@ -17780,7 +17780,7 @@ l-lymfosyytit,suhde	%	0
 l-neutrofiilit,suhde	%	0						
 l-st	%	0						
 li-gad65ab		0						
-li-rekovab		0						
+li-rekovab		3965645						
 li-titiab		0						
 lupusantikoagulantti,drvv,varmistus(osatutkimus)		0						
 miehenterveysasiakaspaketti		0						
@@ -19660,7 +19660,7 @@ s-heinryh	u/ml	0
 s-heinäer		3006821						
 s-hepatiittib-virus,vasta-aineetydinantigeenille		0						
 s-histpab		0						
-s-hu-d,vasta-aineet		0						
+s-hu-d,vasta-aineet		3030628						
 s-häirtek		0						
 s-infliksimabivasta-aineet(s-inflipaosatutkimus)		0						
 s-karpune	u/ml	0						
@@ -19669,7 +19669,7 @@ s-pujonsiitepöly(w6),ige-vasta-aineet		0
 s-puumalavirus,vasta-aineet,aviditeetti		0	UNDECIDED	Puumala virus IgG antibody avidity (long name of s-puumavi; no value), as s-puumavi[] (UNDECIDED): the target has no Hantavirus puumala avidity concept. Options: none in the target; 3007471 Hantavirus puumala IgG Ab [Units/volume] would lose the avidity				
 s-pähkinäsarja,erittelyjakomponentit,igevast		0						
 s-ri/nova-1,vasta-aineet		0						
-s-sox1-antigeeni,vasta-aineet		0						
+s-sox1-antigeeni,vasta-aineet		37172574						
 s-syklinencitrullinoitupeptidi,vasta-aine	u/ml	0						
 s-tr(purkinjensolu,trotter),vasta-aineet		0						
 s-trpaab-tk		0						
@@ -19791,7 +19791,7 @@ s-allige,dermatophagoidespteronyssinus,pölypunkki/dammvalster	u/ml	0
 s-allige,maapähkinä/jordnötosatutkimus		0						
 s-allige,rcora8(f425,rekombinantti,hasselpäh		0						
 s-allige,rjugr3(f442,rekombinantti,saksanpähk		0						
-s-amfifysiini,vasta-aineet		0						
+s-amfifysiini,vasta-aineet		3045706						
 s-anti-myllerhormoni	ug/l	0						
 s-bta-2-fraktio	g/l	0						
 s-chlamydiapneumoniae(twar),iggvasta-aineet		0						
@@ -19808,7 +19808,7 @@ s-mykoplasma,vasta-aineet		0
 s-mypl-ab		0						
 s-parasetamoli	umol/l	0						
 s-prostatspesifinenantigeeni,kokonais		0						
-s-rekoveriini,vasta-aineet,seerumista		0						
+s-rekoveriini,vasta-aineet,seerumista		3964684						
 s-seerhec		0						
 s-seerl		0						
 s-sytomegalovirus,igm-vasta-aineet		0						
@@ -21005,7 +21005,7 @@ riki		0
 s-ada-i		0	UNDECIDED	No target concept: s-ada-i is the adenosine deaminase index, the ratio of pleural fluid ADA to serum ADA (pf-ada/s-ada; deciles 0.3-1.8 for pf-ada/s-ada[], 0.3-2.1 for pt-ada-i[], as pt-ada-ind[] 0.3-2.3), a unitless ratio; the target has only single-specimen ADA activity concepts (3036428 Pleural fluid, 3052649 Serum or Plasma, U/L), already used by pf-ada[u/l] and s-ada[u/l]. Options: (a) IGNORE, as sibling pt-ada-ind[] (IGNORE, Diagnostic procedure, not lab test), a person decides; (b) add a pleural fluid/serum ADA ratio concept to the target; 3036428 or 3052649 are wrong (U/L activity, not a ratio).				
 s-borabc6	li	0						
 s-cmv-abm		0						
-s-crmp5ab	index	0						
+s-crmp5ab	index	0	UNDECIDED	Index result of the CRMP-5/CV2 antibody line blot (band intensity index; s-crmp5ab[] is mapped to 3030855 CV2 Ab [Presence] in Serum or Plasma); on 3030855 it gives PropertyUnitMismatch (index on a Presence concept), and the target has no CV2 index/ratio concept. Options: 3030855 [Presence] (numeric values lost, as s-crmp5ab[]); 3038462 CV2 Ab [Units/volume] in Serum or Plasma with a rule index -> 10*3.[arb'U]/L x1 (an index is not U/mL); or a new index concept. As s-hepyabg[index], s-vzvabg[index] (UNDECIDED)				
 s-dmriskiluku	%	0						
 s-epstein-barr-virus,iggva,immuniteet	u/ml	0						
 s-gangabg	index	0						
@@ -22122,7 +22122,7 @@ s-varicella-zostervirus,iggvasta-aineet	eiu	0
 s-vehnspe	u/ml	0						
 s-yersabg	iu/ml	0						
 s-yersinia,vasta-aineet		0						
-s-zic4-antigeeni,vasta-aineet		0						
+s-zic4-antigeeni,vasta-aineet		3041038						
 s-znt8ab		0						
 s-zuklop		40758658						
 sappihapot,seerumista,paastotilassa	umol/l	0						
@@ -23164,7 +23164,7 @@ s-ld3	%	0
 s-ld4	%	0						
 s-legboab		0						
 s-legp4ab		0						
-s-ma2(ta),vasta-aineet		0						
+s-ma2(ta),vasta-aineet		3966229						
 s-morbillivirus,igmvasta-aineet		0						
 s-muu-abe	u/ml	0						
 s-natriumkela65	mmol/l	0						
@@ -23391,7 +23391,7 @@ kotinäytteenotto		0
 kreatiniini,virtsasta		0						
 l-agalak		0						
 li-beeta-amyloidi40proteiini	ng/l	0						
-li-crmp5ab	index	0						
+li-crmp5ab	index	0	UNDECIDED	Index result of the CSF CRMP-5/CV2 antibody line blot (band intensity index; li-crmp5ab[] is mapped to 40760563 CV2 Ab [Presence] in CSF by Immunoblot); on 40760563 it gives PropertyUnitMismatch (index on a Presence concept), and the target has no CV2 index/ratio concept. Options: 40760563 [Presence] (numeric values lost, as li-crmp5ab[]); 1175246 CV2 Ab [Units/volume] in CSF by Line blot with a rule index -> its unit x1 (an index is not U/mL); or a new index concept. As s-hepyabg[index] (UNDECIDED)				
 li-cxcl13-kemokiinipitoisuus	ng/l	0						
 li-mycoplasmapneumoniae,abmvasta-aineet		0						
 liukoistenena-vasta-aineidenjatkotutkimus,seerumista		0						
@@ -23476,8 +23476,8 @@ s-borabgo		0
 s-clostridiumtetani,vasta-aineet	iu/ml	0						
 s-coxiellaburnetii,igm-vasta-aineet		0						
 s-cpn-abg		0						
-s-crmp-5/cv2,vasta-aineet		0						
-s-crmp-5/cv2,vasta-aineet(kval)		0						
+s-crmp-5/cv2,vasta-aineet		3030855						
+s-crmp-5/cv2,vasta-aineet(kval)		3030855						
 s-dpteroe	form	0						
 s-epstein-barrinvirus,igg-vasta-aineet	u/ml	0						
 s-euamabe		0						
@@ -23804,7 +23804,7 @@ s-ld5	%	0
 s-leppspe		0						
 s-linssie	u/ml	0						
 s-ma1ab		0						
-s-ma2,vasta-aineet		0						
+s-ma2,vasta-aineet		3966229						
 s-mycoplasmapneumoniae,igm-vasta-aineet	s/co	0						
 s-myeloperoksidaasi,iggvta-aineet		0						
 s-mypnabm	form	0						
@@ -24407,7 +24407,7 @@ leukosyytit,virtsansolujenerittelylaskenta	u/field	0
 leukosyytit,yksitumaiset,nivelnesteestä,osatutk	%	0						
 li-glutamaattidekarboksylaasi65(gad65),vasta-aineet		0						
 li-myd88-d		0						
-li-rekoveriini,vasta-aineet		0						
+li-rekoveriini,vasta-aineet		3965645						
 li-titiini,vasta-aineet		0						
 li-treponemapallidum,hemagglutinaatio		0						
 lisämunuaislaskimokatetrisaatio		0	UNDECIDED	Suggest IGNORE (Diagnostic procedure, not lab test): lisämunuaislaskimokatetrisaatio is adrenal vein catheterisation (lisämunuaislaskimokatetrisaatio), the interventional radiology procedure of adrenal venous sampling, not a lab result; no value (100% missing), no test_outcome; its lab results are reported as aldosteroni,oikealisämunuainen[pmol/l] and kortisoli,oikealisämunuainen[nmol/l] etc. (MAPPED); as pt-pha-avs[] (UNDECIDED, Suggest IGNORE)				
@@ -25724,23 +25724,23 @@ latex		0
 lepidogl.d	u/ml	0						
 levetirasetaami	umol/l	0						
 li-aivo-selkäydinnestenäyte		0						
-li-amfifysiini,vasta-aineet		0						
+li-amfifysiini,vasta-aineet		40760860						
 li-borrelia,vasta-aineetiggvarmistustutkimus		0						
 li-enterovirus,nukl.haponos.		0						
 li-epsteinbarrvirus,nukleiinihappo(kvant)		0						
 li-haemophilusinflueenzaenukl.haponos.		0						
-li-hu-d,vasta-aineet		0						
+li-hu-d,vasta-aineet		3046186						
 li-humanherpesvirus6,nukleiinihappoos.(kval)		0						
 li-liuskat	%	0						
 li-parechovirusnukl.haponos.		0						
 li-puutiaisenkefaliittivirus,vasta-aineet		0						
 li-pyruv	umol/l	0						
 li-ri/nova-1,vasta-aineet		0						
-li-sox1-antigeeni,vasta-aineet		0						
+li-sox1-antigeeni,vasta-aineet		0	UNDECIDED	No target concept for SOX1 antibodies in cerebrospinal fluid: the only SOX1 concept is 37172574 SOX1 antibody arbitrary concentration in serum (used by s-sox1ab[]); this is the CSF code of the paraneoplastic line-blot panel (no value, NEG only). Options: a CSF SOX1 Ab concept if added to the target; 3051230 Paraneoplastic Ab [Presence] in CSF by Immunoblot (as li-aitpara, loses the antigen); 37172574 is wrong (serum)				
 li-tpha	titre	0						
 li-tr(purkinjensolu,trotter),vasta-aineet		0						
 li-yo(pca1,cdr62),vasta-aineet		0						
-li-zic4-antigeeni,vasta-aineet		0						
+li-zic4-antigeeni,vasta-aineet		0	UNDECIDED	No target concept for Zic4 antibodies in cerebrospinal fluid: the Zic4 concepts are 3041038 Zic4 Ab [Presence] in Serum (used by s-zic4ab[]) and SNOMED 37172885 (serum); this is the CSF code of the paraneoplastic line-blot panel (no value, NEG only). Options: a CSF Zic4 Ab concept if added to the target; 3051230 Paraneoplastic Ab [Presence] in CSF by Immunoblot (as li-aitpara, loses the antigen); the serum concepts are wrong (specimen)				
 lu-keuhkonäytteenhistologinentutkimus,laajaleikkauspreparaatt		0						
 ly-eliluov		0						
 ly-lymfosyytit,t-solujenosuus	%	0						
@@ -29627,13 +29627,13 @@ lehmänmaito,ige-va:t(s-)	u/ml	0
 leivinhiiv	u/ml	0						
 li-bor-abg		0						
 li-bor-abm		0						
-li-crmp-5/cv2,vasta-aineet		0						
-li-crmp-5/cv2,vasta-aineet(kval)		0						
+li-crmp-5/cv2,vasta-aineet		40760563						
+li-crmp-5/cv2,vasta-aineet(kval)		40760563						
 li-ebvnh	u/ml	0						
 li-hcg		0						
 li-laktaatti		0						
-li-ma2(ta),vasta-aineet		0						
-li-ma2,vasta-aineet		0						
+li-ma2(ta),vasta-aineet		3965308						
+li-ma2,vasta-aineet		3965308						
 li-mn		0						
 li-neurofilamentti,kevytketjut	ng/l	0						
 li-neurosyfilis,aivoselkäydinnestepakettitutkimustavarten		0						

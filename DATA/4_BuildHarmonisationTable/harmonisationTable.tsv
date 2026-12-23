@@ -12329,8 +12329,8 @@ NOT-MAPPED	li-alzheimerintaudindiag.merkkiaineet				0
 NOT-MAPPED	li-alzheimerintaudindiagnostisetmerkkiainetutkimuksetselkäydinnesteestä				0															
 NOT-MAPPED	li-alzheimertaudindiag.merkkiaineet				0															
 NOT-MAPPED	li-alzheimertaudinyhdistemätutkimus,fostau+tau+bam42				0															
-NOT-MAPPED	li-amfiab				0															
-NOT-MAPPED	li-amfifysiini,vasta-aineet				0															
+MAPPED	li-amfiab				40760860		57750-2	Amphiphysin Ab [Presence] in Cerebral spinal fluid by Immunoblot	LOINC	FALSE	Amphiphysin Ab	Presence or Threshold	40652601	LG24036-2	Amphiphysin Ab|Presence or Threshold|Moment in time|Cerebral spinal fluid		isQualitative			
+MAPPED	li-amfifysiini,vasta-aineet				40760860		57750-2	Amphiphysin Ab [Presence] in Cerebral spinal fluid by Immunoblot	LOINC	FALSE	Amphiphysin Ab	Presence or Threshold	40652601	LG24036-2	Amphiphysin Ab|Presence or Threshold|Moment in time|Cerebral spinal fluid		isQualitative			
 MAPPED	li-aminoh				3032940		34616-3	Amino acids [Identifier] in Cerebral spinal fluid	LOINC	FALSE	Amino acids	Presence or Identity								
 MAPPED	li-ampa1ab				1175312		90812-9	AMPAR1 Ab [Titer] in Cerebral spinal fluid by Cell binding immunofluorescent assay	LOINC	FALSE	AMPAR 1 Ab	Titer				1	lab2clean			
 MAPPED	li-ampa2ab				1176058		90814-5	AMPAR2 Ab [Titer] in Cerebral spinal fluid by Cell binding immunofluorescent assay	LOINC	FALSE	AMPAR2 Ab	Titer				1	lab2clean			
@@ -12430,10 +12430,10 @@ NOT-MAPPED	li-cmvabm				0
 MAPPED	li-cmvnho				3011927		30326-3	Cytomegalovirus DNA [Presence] in Cerebral spinal fluid by NAA with probe detection	LOINC	FALSE	Cytomegalovirus DNA	Presence or Threshold					isQualitative			
 MAPPED	li-cnab				3006804		31531-7	Neuronal Ab [Presence] in Cerebral spinal fluid	LOINC	FALSE	Neuronal Ab	Presence or Threshold	40653390	LG5084-1	Neuronal Ab|Presence or Threshold|Moment in time|Cerebral spinal fluid		isQualitative			
 UNDECIDED	li-cob5abg				0	Coxsackievirus B5 IgG antibody in CSF (no value): the target has no Coxsackievirus B or B5 IgG concept in CSF. Options: 3037509 Coxsackievirus B5 Ab [Titer] in CSF: no IgG class and a titer scale; none else in the target														
-NOT-MAPPED	li-crmp-5/cv2,vasta-aineet				0															
-NOT-MAPPED	li-crmp-5/cv2,vasta-aineet(kval)				0															
-NOT-MAPPED	li-crmp5ab	index	index		0															
-NOT-MAPPED	li-crmp5ab				0															
+MAPPED	li-crmp-5/cv2,vasta-aineet				40760563		57451-7	CV2 Ab [Presence] in Cerebral spinal fluid by Immunoblot	LOINC	FALSE	CV2 Ab	Presence or Threshold	40652882	LG23878-8	CV2 Ab|Presence or Threshold|Moment in time|Cerebral spinal fluid		isQualitative			
+MAPPED	li-crmp-5/cv2,vasta-aineet(kval)				40760563		57451-7	CV2 Ab [Presence] in Cerebral spinal fluid by Immunoblot	LOINC	FALSE	CV2 Ab	Presence or Threshold	40652882	LG23878-8	CV2 Ab|Presence or Threshold|Moment in time|Cerebral spinal fluid		isQualitative			
+UNDECIDED	li-crmp5ab	index	index		0	Index result of the CSF CRMP-5/CV2 antibody line blot (band intensity index; li-crmp5ab[] is mapped to 40760563 CV2 Ab [Presence] in CSF by Immunoblot); on 40760563 it gives PropertyUnitMismatch (index on a Presence concept), and the target has no CV2 index/ratio concept. Options: 40760563 [Presence] (numeric values lost, as li-crmp5ab[]); 1175246 CV2 Ab [Units/volume] in CSF by Line blot with a rule index -> its unit x1 (an index is not U/mL); or a new index concept. As s-hepyabg[index] (UNDECIDED)														
+MAPPED	li-crmp5ab				40760563		57451-7	CV2 Ab [Presence] in Cerebral spinal fluid by Immunoblot	LOINC	FALSE	CV2 Ab	Presence or Threshold	40652882	LG23878-8	CV2 Ab|Presence or Threshold|Moment in time|Cerebral spinal fluid		isQualitative			
 NOT-MAPPED	li-crneag				0															
 MAPPED	li-crnenho				21493347		82181-9	Cryptococcus gattii+neoformans DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection	LOINC	FALSE	Cryptococcus gattii+neoformans DNA	Presence or Threshold					isQualitative			
 MAPPED	li-crypnho				1175408		90337-7	Cryptococcus sp rRNA gene [Presence] in Cerebral spinal fluid by NAA with probe detection	LOINC	FALSE	Cryptococcus sp rRNA gene	Presence or Threshold					isQualitative			
@@ -12550,8 +12550,8 @@ MAPPED	li-hsvabg	eiu	eiu		3003400		16943-3	Herpes simplex virus IgG Ab [Units/vo
 MAPPED	li-hsvabg				3003400		16943-3	Herpes simplex virus IgG Ab [Units/volume] in Cerebral spinal fluid	LOINC	FALSE	Herpes simplex virus IgG	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			
 MAPPED	li-hsvabm				3044212		41150-4	Herpes simplex virus 1+2 IgM Ab [Presence] in Cerebral spinal fluid	LOINC	FALSE	Herpes simplex virus 1+2 IgM	Presence or Threshold					isQualitative			
 MAPPED	li-hsvnho				3008733		5013-8	Herpes simplex virus DNA [Presence] in Cerebral spinal fluid by NAA with probe detection	LOINC	FALSE	Herpes simplex virus DNA	Presence or Threshold					isQualitative			
-NOT-MAPPED	li-hu-d,vasta-aineet				0															
-NOT-MAPPED	li-huab				0															
+MAPPED	li-hu-d,vasta-aineet				3046186		44769-8	Neuronal nuclear type 1 Ab [Presence] in Cerebral spinal fluid by Immunoblot	LOINC	FALSE	Neuronal nuclear type 1 Ab	Presence or Threshold	40653398	LG17831-5	Neuronal nuclear type 1 Ab|Presence or Threshold|Moment in time|Cerebral spinal fluid		isQualitative			
+MAPPED	li-huab				3046186		44769-8	Neuronal nuclear type 1 Ab [Presence] in Cerebral spinal fluid by Immunoblot	LOINC	FALSE	Neuronal nuclear type 1 Ab	Presence or Threshold	40653398	LG17831-5	Neuronal nuclear type 1 Ab|Presence or Threshold|Moment in time|Cerebral spinal fluid		isQualitative			
 NOT-MAPPED	li-humanherpesvirus-6(hhv-6),nukleiinihappo(kval)				0															
 NOT-MAPPED	li-humanherpesvirus6,nukleiinihappoos.(kval)				0															
 NOT-MAPPED	li-hvirnho				0															
@@ -12658,9 +12658,9 @@ MAPPED	li-lymfosy				3004560		26475-4	Lymphocytes [#/volume] in Cerebral spinal 
 MAPPED	li-lzm	mg/l	mg/l		40759057		55936-9	Lysozyme [Mass/volume] in Cerebral spinal fluid	LOINC	FALSE	Lysozyme	Mass Concentration				mg/L	lab2clean	mg/L	1	
 MAPPED	li-lzm				40759057		55936-9	Lysozyme [Mass/volume] in Cerebral spinal fluid	LOINC	FALSE	Lysozyme	Mass Concentration				mg/L	lab2clean			
 NOT-MAPPED	li-ma1ab				0															
-NOT-MAPPED	li-ma2(ta),vasta-aineet				0															
-NOT-MAPPED	li-ma2,vasta-aineet				0															
-NOT-MAPPED	li-ma2ab				0															
+MAPPED	li-ma2(ta),vasta-aineet				3965308		101867-0	Ma2 Antibody [Presence] in Cerebral spinal fluid by Immunoassay	LOINC	FALSE	Ma2 Antibody	Presence or Threshold					isQualitative			
+MAPPED	li-ma2,vasta-aineet				3965308		101867-0	Ma2 Antibody [Presence] in Cerebral spinal fluid by Immunoassay	LOINC	FALSE	Ma2 Antibody	Presence or Threshold					isQualitative			
+MAPPED	li-ma2ab				3965308		101867-0	Ma2 Antibody [Presence] in Cerebral spinal fluid by Immunoassay	LOINC	FALSE	Ma2 Antibody	Presence or Threshold					isQualitative			
 NOT-MAPPED	li-meennho				0															
 NOT-MAPPED	li-menag				0															
 NOT-MAPPED	li-meningiitti,nukleiinihappo(kval)				0															
@@ -12766,10 +12766,10 @@ NOT-MAPPED	li-puutiaisenkefaliittivirus,igmvasta-aineet				0
 NOT-MAPPED	li-puutiaisenkefaliittivirus,vasta-aineet				0															
 NOT-MAPPED	li-puutiaisenkefaliittivirus,vasta-aineet,jatkotutkimus				0															
 NOT-MAPPED	li-pyruv	umol/l	umol/l		0															
-NOT-MAPPED	li-rekovab				0															
-NOT-MAPPED	li-rekoveriini,vasta-aineet				0															
+MAPPED	li-rekovab				3965645		101227-7	Recoverin Ab [Presence] in Cerebral spinal fluid by Immunoblot	LOINC	FALSE	Recoverin Ab	Presence or Threshold					isQualitative			
+MAPPED	li-rekoveriini,vasta-aineet				3965645		101227-7	Recoverin Ab [Presence] in Cerebral spinal fluid by Immunoblot	LOINC	FALSE	Recoverin Ab	Presence or Threshold					isQualitative			
 NOT-MAPPED	li-ri/nova-1,vasta-aineet				0															
-NOT-MAPPED	li-riab				0															
+MAPPED	li-riab				3013435		17343-5	Neuronal nuclear type 2 Ab [Presence] in Cerebral spinal fluid	LOINC	FALSE	Neuronal nuclear type 2 Ab	Presence or Threshold	40653403	LG5089-0	Neuronal nuclear type 2 Ab|Presence or Threshold|Moment in time|Cerebral spinal fluid		isQualitative			
 NOT-MAPPED	li-rinonho				0															
 NOT-MAPPED	li-rsvabg	eiu	eiu		0															
 MAPPED	li-rsvabg				3013027		31583-8	Respiratory syncytial virus IgG Ab [Units/volume] in Cerebral spinal fluid	LOINC	FALSE	Respiratory syncytial virus IgG	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			
@@ -12783,8 +12783,8 @@ NOT-MAPPED	li-siderof				0
 MAPPED	li-solut				3044290		34563-7	Cell count panel - Cerebral spinal fluid	LOINC	TRUE	Cell count panel	-					panel			
 MAPPED	li-solut,1.putki				3044290		34563-7	Cell count panel - Cerebral spinal fluid	LOINC	TRUE	Cell count panel	-					panel			
 MAPPED	li-solut,3.putki				3044290		34563-7	Cell count panel - Cerebral spinal fluid	LOINC	TRUE	Cell count panel	-					panel			
-NOT-MAPPED	li-sox1-antigeeni,vasta-aineet				0															
-NOT-MAPPED	li-sox1ab				0															
+UNDECIDED	li-sox1-antigeeni,vasta-aineet				0	No target concept for SOX1 antibodies in cerebrospinal fluid: the only SOX1 concept is 37172574 SOX1 antibody arbitrary concentration in serum (used by s-sox1ab[]); this is the CSF code of the paraneoplastic line-blot panel (no value, NEG only). Options: a CSF SOX1 Ab concept if added to the target; 3051230 Paraneoplastic Ab [Presence] in CSF by Immunoblot (as li-aitpara, loses the antigen); 37172574 is wrong (serum)														
+UNDECIDED	li-sox1ab				0	No target concept for SOX1 antibodies in cerebrospinal fluid: the only SOX1 concept is 37172574 SOX1 antibody arbitrary concentration in serum (used by s-sox1ab[]); this is the CSF code of the paraneoplastic line-blot panel (no value, NEG only). Options: a CSF SOX1 Ab concept if added to the target; 3051230 Paraneoplastic Ab [Presence] in CSF by Immunoblot (as li-aitpara, loses the antigen); 37172574 is wrong (serum)														
 NOT-MAPPED	li-spektri	form	form		0															
 MAPPED	li-spektri				3027572		13532-7	Xanthochromia [Presence] of Cerebral spinal fluid Qualitative	LOINC	FALSE	Xanthochromia	Presence or Threshold					isQualitative			
 NOT-MAPPED	li-spektri(320-640nm)				0															
@@ -12832,7 +12832,7 @@ NOT-MAPPED	li-toxoavi				0
 NOT-MAPPED	li-tpha	titre	titre		0															
 MAPPED	li-tpha				3029998		50689-9	Treponema pallidum Ab [Presence] in Cerebral spinal fluid by Hemagglutination	LOINC	FALSE	Treponema pallidum Ab	Presence or Threshold					isQualitative			
 NOT-MAPPED	li-tr(purkinjensolu,trotter),vasta-aineet				0															
-NOT-MAPPED	li-trab				0															
+MAPPED	li-trab				40759855		56736-2	Purkinje cells Ab [Presence] in Cerebral spinal fluid by Immunoblot	LOINC	FALSE	Purkinje cells Ab	Presence or Threshold	40653640	LG2726-0	Purkinje cells Ab|Presence or Threshold|Moment in time|Cerebral spinal fluid		isQualitative			
 NOT-MAPPED	li-treponemapallidum,hemagglutinaatio				0															
 NOT-MAPPED	li-trpaab				0															
 NOT-MAPPED	li-ulkonäkö				0															
@@ -12873,9 +12873,9 @@ NOT-MAPPED	li-yhdistelmätutkimusfostau+tau+bam42				0
 MAPPED	li-yksit	%	%		3033306		26492-9	Mononuclear cells/Leukocytes in Cerebral spinal fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean	%	1	
 MAPPED	li-yksit				3033306		26492-9	Mononuclear cells/Leukocytes in Cerebral spinal fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean			
 NOT-MAPPED	li-yo(pca1,cdr62),vasta-aineet				0															
-NOT-MAPPED	li-yoab				0															
-NOT-MAPPED	li-zic4-antigeeni,vasta-aineet				0															
-NOT-MAPPED	li-zic4ab				0															
+MAPPED	li-yoab				40759855		56736-2	Purkinje cells Ab [Presence] in Cerebral spinal fluid by Immunoblot	LOINC	FALSE	Purkinje cells Ab	Presence or Threshold	40653640	LG2726-0	Purkinje cells Ab|Presence or Threshold|Moment in time|Cerebral spinal fluid		isQualitative			
+UNDECIDED	li-zic4-antigeeni,vasta-aineet				0	No target concept for Zic4 antibodies in cerebrospinal fluid: the Zic4 concepts are 3041038 Zic4 Ab [Presence] in Serum (used by s-zic4ab[]) and SNOMED 37172885 (serum); this is the CSF code of the paraneoplastic line-blot panel (no value, NEG only). Options: a CSF Zic4 Ab concept if added to the target; 3051230 Paraneoplastic Ab [Presence] in CSF by Immunoblot (as li-aitpara, loses the antigen); the serum concepts are wrong (specimen)														
+UNDECIDED	li-zic4ab				0	No target concept for Zic4 antibodies in cerebrospinal fluid: the Zic4 concepts are 3041038 Zic4 Ab [Presence] in Serum (used by s-zic4ab[]) and SNOMED 37172885 (serum); this is the CSF code of the paraneoplastic line-blot panel (no value, NEG only). Options: a CSF Zic4 Ab concept if added to the target; 3051230 Paraneoplastic Ab [Presence] in CSF by Immunoblot (as li-aitpara, loses the antigen); the serum concepts are wrong (specimen)														
 NOT-MAPPED	lier	u/field	u/field		0															
 MAPPED	lieriöt	e6/l	e6/l		3030467		51483-6	Casts [#/volume] in Urine by Automated count	LOINC	FALSE	Casts	Number Concentration				10*6/L	lab2clean	10*6/L	1	
 MAPPED	lieriöt				3030467		51483-6	Casts [#/volume] in Urine by Automated count	LOINC	FALSE	Casts	Number Concentration				10*6/L	lab2clean			
@@ -19705,7 +19705,7 @@ NOT-MAPPED	s-amc				0
 NOT-MAPPED	s-amebab	titre	titre		0															
 NOT-MAPPED	s-amebab				0															
 MAPPED	s-amfiab				3045706		33422-7	Amphiphysin Ab [Presence] in Serum	LOINC	FALSE	Amphiphysin Ab	Presence or Threshold	40652600	LG13353-4	Amphiphysin Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
-NOT-MAPPED	s-amfifysiini,vasta-aineet				0															
+MAPPED	s-amfifysiini,vasta-aineet				3045706		33422-7	Amphiphysin Ab [Presence] in Serum	LOINC	FALSE	Amphiphysin Ab	Presence or Threshold	40652600	LG13353-4	Amphiphysin Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
 MAPPED	s-amh	ug/l	ug/l		3047826		38476-8	Mullerian inhibiting substance [Mass/volume] in Serum or Plasma	LOINC	FALSE	Mullerian inhibiting substance	Mass Concentration	40653357	LG15084-3	Mullerian inhibiting substance|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean	ug/L	1	
 MAPPED	s-amh				3047826		38476-8	Mullerian inhibiting substance [Mass/volume] in Serum or Plasma	LOINC	FALSE	Mullerian inhibiting substance	Mass Concentration	40653357	LG15084-3	Mullerian inhibiting substance|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean			
 MAPPED	s-ami	mg/l	mg/l		3036152		35669-1	Amikacin [Mass/volume] in Serum or Plasma	LOINC	FALSE	Amikacin	Mass Concentration				mg/L	lab2clean	mg/L	1	
@@ -20619,10 +20619,10 @@ NOT-MAPPED	s-cpept-a	nmol/l	nmol/l		0
 NOT-MAPPED	s-cpn-abg	eiu	eiu		0															
 NOT-MAPPED	s-cpn-abg				0															
 NOT-MAPPED	s-cpn-abm				0															
-NOT-MAPPED	s-crmp-5/cv2,vasta-aineet				0															
-NOT-MAPPED	s-crmp-5/cv2,vasta-aineet(kval)				0															
-NOT-MAPPED	s-crmp5ab	index	index		0															
-NOT-MAPPED	s-crmp5ab				0															
+MAPPED	s-crmp-5/cv2,vasta-aineet				3030855		34690-8	CV2 Ab [Presence] in Serum or Plasma	LOINC	FALSE	CV2 Ab	Presence or Threshold	40652881	LG14239-4	CV2 Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
+MAPPED	s-crmp-5/cv2,vasta-aineet(kval)				3030855		34690-8	CV2 Ab [Presence] in Serum or Plasma	LOINC	FALSE	CV2 Ab	Presence or Threshold	40652881	LG14239-4	CV2 Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
+UNDECIDED	s-crmp5ab	index	index		0	Index result of the CRMP-5/CV2 antibody line blot (band intensity index; s-crmp5ab[] is mapped to 3030855 CV2 Ab [Presence] in Serum or Plasma); on 3030855 it gives PropertyUnitMismatch (index on a Presence concept), and the target has no CV2 index/ratio concept. Options: 3030855 [Presence] (numeric values lost, as s-crmp5ab[]); 3038462 CV2 Ab [Units/volume] in Serum or Plasma with a rule index -> 10*3.[arb'U]/L x1 (an index is not U/mL); or a new index concept. As s-hepyabg[index], s-vzvabg[index] (UNDECIDED)														
+MAPPED	s-crmp5ab				3030855		34690-8	CV2 Ab [Presence] in Serum or Plasma	LOINC	FALSE	CV2 Ab	Presence or Threshold	40652881	LG14239-4	CV2 Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
 MAPPED	s-crneag				3039830		40768-4	Cryptococcus sp Ag [Titer] in Serum	LOINC	FALSE	Cryptococcus sp Ag	Titer				1	lab2clean			
 NOT-MAPPED	s-crp	form	form		0															
 MAPPED	s-crp	mg/l	mg/l		3020460		1988-5	C reactive protein [Mass/volume] in Serum or Plasma	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1	
@@ -21816,7 +21816,7 @@ NOT-MAPPED	s-hsvcf	titre	titre		0
 NOT-MAPPED	s-hsvcf				0															
 MAPPED	s-htlvab				3014389		22362-8	HTLV I+II Ab [Presence] in Serum	LOINC	FALSE	HTLV I+II Ab	Presence or Threshold					isQualitative			
 MAPPED	s-htlvjt				3008200		16982-1	HTLV I+II Ab [Presence] in Serum by Immunoblot	LOINC	FALSE	HTLV I+II Ab	Presence or Threshold					isQualitative			
-NOT-MAPPED	s-hu-d,vasta-aineet				0															
+MAPPED	s-hu-d,vasta-aineet				3030628		33615-6	Neuronal nuclear type 1 Ab [Presence] in Serum	LOINC	FALSE	Neuronal nuclear type 1 Ab	Presence or Threshold	40653397	LG13666-9	Neuronal nuclear type 1 Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
 MAPPED	s-huab				3030628		33615-6	Neuronal nuclear type 1 Ab [Presence] in Serum	LOINC	FALSE	Neuronal nuclear type 1 Ab	Presence or Threshold	40653397	LG13666-9	Neuronal nuclear type 1 Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
 NOT-MAPPED	s-humanherpesvirus6(hhv-6),iggvasta-aineet				0															
 NOT-MAPPED	s-humanherpesvirus6(hhv-6),igmvasta-aineet				0															
@@ -22958,8 +22958,8 @@ MAPPED	s-m-komponentti-3(valetietues-prot-fr)				3029338		50796-2	Protein.monocl
 NOT-MAPPED	s-m-komponentti1	g/l	g/l		0															
 NOT-MAPPED	s-m-komponentti2	g/l	g/l		0															
 NOT-MAPPED	s-ma1ab				0															
-NOT-MAPPED	s-ma2(ta),vasta-aineet				0															
-NOT-MAPPED	s-ma2,vasta-aineet				0															
+MAPPED	s-ma2(ta),vasta-aineet				3966229		101868-8	Ma2 Antibody [Presence] in Serum or Plasma by Immunoassay	LOINC	FALSE	Ma2 Antibody	Presence or Threshold					isQualitative			
+MAPPED	s-ma2,vasta-aineet				3966229		101868-8	Ma2 Antibody [Presence] in Serum or Plasma by Immunoassay	LOINC	FALSE	Ma2 Antibody	Presence or Threshold					isQualitative			
 MAPPED	s-ma2ab				3966229		101868-8	Ma2 Antibody [Presence] in Serum or Plasma by Immunoassay	LOINC	FALSE	Ma2 Antibody	Presence or Threshold					isQualitative			
 NOT-MAPPED	s-maapäek				0															
 NOT-MAPPED	s-maapäek,maapähkinäjakomponentit(f13)ige-vasta-aineet	u/ml	u/ml		0															
@@ -24115,7 +24115,7 @@ NOT-MAPPED	s-rcypc1e				0
 NOT-MAPPED	s-rder10e	u/ml	u/ml		0															
 NOT-MAPPED	s-rder10e				0															
 MAPPED	s-rekovab				3964684		101226-9	Recoverin Ab [Presence] in Serum by Immunoblot	LOINC	FALSE	Recoverin Ab	Presence or Threshold					isQualitative			
-NOT-MAPPED	s-rekoveriini,vasta-aineet,seerumista				0															
+MAPPED	s-rekoveriini,vasta-aineet,seerumista				3964684		101226-9	Recoverin Ab [Presence] in Serum by Immunoblot	LOINC	FALSE	Recoverin Ab	Presence or Threshold					isQualitative			
 NOT-MAPPED	s-repa				0															
 NOT-MAPPED	s-requc1e				0															
 MAPPED	s-reumafaktori	iu/ml	iu/ml		3021614		11572-5	Rheumatoid factor [Units/volume] in Serum or Plasma	LOINC	FALSE	Rheumatoid factor	Arbitrary Concentration	40653663	LG357-0	Rheumatoid factor|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
@@ -24582,7 +24582,7 @@ NOT-MAPPED	s-soijapapu,rekombinantti(rglym4pr-10,f353),igevasta-aineet				0
 MAPPED	s-soijape	u/ml	u/ml		3015076		6248-9	Soybean IgE Ab [Units/volume] in Serum	LOINC	FALSE	Soybean (Glycine max) IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
 MAPPED	s-soijape				3015076		6248-9	Soybean IgE Ab [Units/volume] in Serum	LOINC	FALSE	Soybean (Glycine max) IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean			
 NOT-MAPPED	s-sojaböna				0															
-NOT-MAPPED	s-sox1-antigeeni,vasta-aineet				0															
+MAPPED	s-sox1-antigeeni,vasta-aineet				37172574		53061000237102	SOX1 antibody arbitrary concentration in serum	SNOMED	FALSE	Antibody	Arbitrary concentration								
 MAPPED	s-sox1ab				37172574		53061000237102	SOX1 antibody arbitrary concentration in serum	SNOMED	FALSE	Antibody	Arbitrary concentration								
 NOT-MAPPED	s-sp100,vasta-aineet				0															
 MAPPED	s-sp100ab				3050937		54024-5	sp100 Ab [Presence] in Serum	LOINC	FALSE	sp100 Ab	Presence or Threshold	40653772	LG21918-4	sp100 Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
@@ -25564,7 +25564,7 @@ MAPPED	s-ypstu1a				3040926		40497-0	Yersinia pseudotuberculosis 1 Ab [Titer] in
 NOT-MAPPED	s-ypstu3	titre	titre		0															
 NOT-MAPPED	s-ypstu3				0															
 NOT-MAPPED	s-yskät				0															
-NOT-MAPPED	s-zic4-antigeeni,vasta-aineet				0															
+MAPPED	s-zic4-antigeeni,vasta-aineet				3041038		38915-5	Zinc finger protein of the cerebellum 4 Ab [Presence] in Serum	LOINC	FALSE	Zinc finger protein of the cerebellum 4 Ab	Presence or Threshold	3967194	LG51426-1	Zinc finger protein of the cerebellum 4 Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
 MAPPED	s-zic4ab				3041038		38915-5	Zinc finger protein of the cerebellum 4 Ab [Presence] in Serum	LOINC	FALSE	Zinc finger protein of the cerebellum 4 Ab	Presence or Threshold	3967194	LG51426-1	Zinc finger protein of the cerebellum 4 Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
 NOT-MAPPED	s-zikaabm				0															
 NOT-MAPPED	s-zikavirus,igm-vasta-aineet				0															
