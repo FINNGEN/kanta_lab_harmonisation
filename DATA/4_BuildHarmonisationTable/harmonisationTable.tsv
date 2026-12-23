@@ -3040,8 +3040,8 @@ NOT-MAPPED	as-urea	mmol/l	mmol/l		0
 NOT-MAPPED	as-väri				0															
 NOT-MAPPED	as-väri,askitesnesteestä				0															
 NOT-MAPPED	as-yksit	%	%		0															
-NOT-MAPPED	asat/trombosyytit-indeksi				0															
-NOT-MAPPED	asat/trombosyytti-indeksi				0															
+MAPPED	asat/trombosyytit-indeksi				36204154		86465-2	AST to platelet ratio index in Serum and Blood by calculation	LOINC	FALSE	AST to platelet ratio index	Ratio				%	lab2clean			
+MAPPED	asat/trombosyytti-indeksi				36204154		86465-2	AST to platelet ratio index in Serum and Blood by calculation	LOINC	FALSE	AST to platelet ratio index	Ratio				%	lab2clean			
 NOT-MAPPED	ascites				0															
 MAPPED	asetoniaineet(kval)	estimate	estimate		3028893		33903-6	Ketones [Presence] in Urine	LOINC	FALSE	Ketones	Presence or Threshold	40656264;40653222	LG35342-1;LG8878-3	Ketones|Presence or Threshold|Urine;Ketones|Presence or Threshold|Moment in time|Any Urine specimen		isQualitative		1	
 MAPPED	asetoniaineet(kval)				3028893		33903-6	Ketones [Presence] in Urine	LOINC	FALSE	Ketones	Presence or Threshold	40656264;40653222	LG35342-1;LG8878-3	Ketones|Presence or Threshold|Urine;Ketones|Presence or Threshold|Moment in time|Any Urine specimen		isQualitative			
@@ -8542,11 +8542,11 @@ MAPPED	fertil.sel				37175373		143461000237104	Fertility testing observable	SNOM
 NOT-MAPPED	fertiliteettiselvitys/y				0															
 MAPPED	fev				3011505		19926-5	FEV1/FVC	LOINC	FALSE	Volume expired during 1.0 s of forced expiration/Forced vital capacity	Volume Ratio								
 MAPPED	fev/brdil				42868459		69970-2	FEV1/FVC --post bronchodilation	LOINC	FALSE	Volume expired during 1.0 s of forced expiration/Forced vital capacity^post bronchodilation	Volume Ratio								
-NOT-MAPPED	fev1	%	%		0															
+MAPPED	fev1	%		MEASUREMENT_UNIT '%' on fev1 (FEV1 % of predicted) with no values (value_missing_p 100); joins fev1[] (FEV1 measured/predicted, unitless as fvc[] and fev1/brdil[]); no unit, no conversion	3011708		20152-5	FEV1 measured/predicted	LOINC	FALSE	Volume expired during 1.0 s of forced expiration/Predicted	Relative Volume								
 NOT-MAPPED	fev1	l	l		0															
 MAPPED	fev1				3011708		20152-5	FEV1 measured/predicted	LOINC	FALSE	Volume expired during 1.0 s of forced expiration/Predicted	Relative Volume								
 NOT-MAPPED	fev1-vieri				0															
-NOT-MAPPED	fev1/brdil				0															
+MAPPED	fev1/brdil				3011708		20152-5	FEV1 measured/predicted	LOINC	FALSE	Volume expired during 1.0 s of forced expiration/Predicted	Relative Volume								
 NOT-MAPPED	ffolaatti	nmol/l	nmol/l		0															
 NOT-MAPPED	fgf14-geenintoistojaksoalueenekspansiontutkimusverinäytteestä				0															
 NOT-MAPPED	fgf14-geenintoistojaksolaajentuma,jatkotutkimus				0															
@@ -17024,8 +17024,8 @@ MAPPED	pf-ace	u/l	u/l		3040491		51835-7	Angiotensin converting enzyme [Enzymatic
 MAPPED	pf-ace				3040491		51835-7	Angiotensin converting enzyme [Enzymatic activity/volume] in Pleural fluid	LOINC	FALSE	Angiotensin converting enzyme	Catalytic Concentration				U/L	lab2clean			
 MAPPED	pf-ada	u/l	u/l		3036428		35704-6	Adenosine deaminase [Enzymatic activity/volume] in Pleural fluid	LOINC	FALSE	Adenosine deaminase	Catalytic Concentration				U/L	lab2clean	U/L	1	
 MAPPED	pf-ada				3036428		35704-6	Adenosine deaminase [Enzymatic activity/volume] in Pleural fluid	LOINC	FALSE	Adenosine deaminase	Catalytic Concentration				U/L	lab2clean			
-NOT-MAPPED	pf-ada/s-ada				0															
-NOT-MAPPED	pf-ada/s-ada-suhde				0															
+UNDECIDED	pf-ada/s-ada				0	No target concept: pf-ada/s-ada is the adenosine deaminase index, the ratio of pleural fluid ADA to serum ADA (pf-ada/s-ada; deciles 0.3-1.8 for pf-ada/s-ada[], 0.3-2.1 for pt-ada-i[], as pt-ada-ind[] 0.3-2.3), a unitless ratio; the target has only single-specimen ADA activity concepts (3036428 Pleural fluid, 3052649 Serum or Plasma, U/L), already used by pf-ada[u/l] and s-ada[u/l]. Options: (a) IGNORE, as sibling pt-ada-ind[] (IGNORE, Diagnostic procedure, not lab test), a person decides; (b) add a pleural fluid/serum ADA ratio concept to the target; 3036428 or 3052649 are wrong (U/L activity, not a ratio).														
+UNDECIDED	pf-ada/s-ada-suhde				0	No target concept: pf-ada/s-ada-suhde is the adenosine deaminase index, the ratio of pleural fluid ADA to serum ADA (pf-ada/s-ada; deciles 0.3-1.8 for pf-ada/s-ada[], 0.3-2.1 for pt-ada-i[], as pt-ada-ind[] 0.3-2.3), a unitless ratio; the target has only single-specimen ADA activity concepts (3036428 Pleural fluid, 3052649 Serum or Plasma, U/L), already used by pf-ada[u/l] and s-ada[u/l]. Options: (a) IGNORE, as sibling pt-ada-ind[] (IGNORE, Diagnostic procedure, not lab test), a person decides; (b) add a pleural fluid/serum ADA ratio concept to the target; 3036428 or 3052649 are wrong (U/L activity, not a ratio).														
 NOT-MAPPED	pf-adenosiinideaminaasi	u/l	u/l		0															
 MAPPED	pf-alb	g/l	g/l		3011544		1748-3	Albumin [Mass/volume] in Pleural fluid	LOINC	FALSE	Albumin	Mass Concentration				g/L	lab2clean	g/L	1	
 MAPPED	pf-alb	mg/l	mg/l		3011544		1748-3	Albumin [Mass/volume] in Pleural fluid	LOINC	FALSE	Albumin	Mass Concentration				g/L	lab2clean	g/L	0.001	
@@ -17719,9 +17719,9 @@ NOT-MAPPED	pt-acthr1k				0
 NOT-MAPPED	pt-acthr1p				0															
 UNDECIDED	pt-acthrma				0	pt-acthrma is an ACTH stimulation test variant (Pt-ACTH-R family; the suffix rm and the last letter, k or a, are not decoded: k may be cortisol and a aldosterone or androstenedione; siblings pt-acthr1k, pt-acthr1a, pt-acth/lk, pt-acth/la are NOT-MAPPED); no value, no test_outcome; not in the national code list (only Pt-ACTH-R1 to R4) and no Finnish source found. Options: 2212138 ACTH stimulation panel (cortisol), as pt-acth-r1[] (MAPPED): for k, against a; 4089510 Cosyntropin test (SNOMED, any variant); a person should decide the whole pt-acth* family together														
 UNDECIDED	pt-acthrmk				0	pt-acthrmk is an ACTH stimulation test variant (Pt-ACTH-R family; the suffix rm and the last letter, k or a, are not decoded: k may be cortisol and a aldosterone or androstenedione; siblings pt-acthr1k, pt-acthr1a, pt-acth/lk, pt-acth/la are NOT-MAPPED); no value, no test_outcome; not in the national code list (only Pt-ACTH-R1 to R4) and no Finnish source found. Options: 2212138 ACTH stimulation panel (cortisol), as pt-acth-r1[] (MAPPED): for k, against a; 4089510 Cosyntropin test (SNOMED, any variant); a person should decide the whole pt-acth* family together														
-NOT-MAPPED	pt-ada-i				0															
+UNDECIDED	pt-ada-i				0	No target concept: pt-ada-i is the adenosine deaminase index, the ratio of pleural fluid ADA to serum ADA (pf-ada/s-ada; deciles 0.3-1.8 for pf-ada/s-ada[], 0.3-2.1 for pt-ada-i[], as pt-ada-ind[] 0.3-2.3), a unitless ratio; the target has only single-specimen ADA activity concepts (3036428 Pleural fluid, 3052649 Serum or Plasma, U/L), already used by pf-ada[u/l] and s-ada[u/l]. Options: (a) IGNORE, as sibling pt-ada-ind[] (IGNORE, Diagnostic procedure, not lab test), a person decides; (b) add a pleural fluid/serum ADA ratio concept to the target; 3036428 or 3052649 are wrong (U/L activity, not a ratio).														
 IGNORE	pt-ada-ind				0	Diagnostic procedure, not lab test														
-NOT-MAPPED	pt-ada-indeksi				0															
+UNDECIDED	pt-ada-indeksi				0	No target concept: pt-ada-indeksi is the adenosine deaminase index, the ratio of pleural fluid ADA to serum ADA (pf-ada/s-ada; deciles 0.3-1.8 for pf-ada/s-ada[], 0.3-2.1 for pt-ada-i[], as pt-ada-ind[] 0.3-2.3), a unitless ratio; the target has only single-specimen ADA activity concepts (3036428 Pleural fluid, 3052649 Serum or Plasma, U/L), already used by pf-ada[u/l] and s-ada[u/l]. Options: (a) IGNORE, as sibling pt-ada-ind[] (IGNORE, Diagnostic procedure, not lab test), a person decides; (b) add a pleural fluid/serum ADA ratio concept to the target; 3036428 or 3052649 are wrong (U/L activity, not a ratio).														
 NOT-MAPPED	pt-adrenokortikotropiini-koe,lyhyt				0															
 NOT-MAPPED	pt-afpmom	mom	mom		0															
 NOT-MAPPED	pt-agr-psg				0															
@@ -17753,7 +17753,7 @@ NOT-MAPPED	pt-arg-r				0
 NOT-MAPPED	pt-arr	pmol/l:mu/l	pmol/l:mu/l		0															
 NOT-MAPPED	pt-arr	pmol/mu	pmol/mu		0															
 NOT-MAPPED	pt-arr				0															
-NOT-MAPPED	pt-asat/trombosyytit-indeksi				0															
+MAPPED	pt-asat/trombosyytit-indeksi				36204154		86465-2	AST to platelet ratio index in Serum and Blood by calculation	LOINC	FALSE	AST to platelet ratio index	Ratio				%	lab2clean			
 NOT-MAPPED	pt-astma				0															
 NOT-MAPPED	pt-atch-rm				0															
 NOT-MAPPED	pt-ater-r1				0															
@@ -19337,7 +19337,7 @@ NOT-MAPPED	s-acrkilg	mg/l	mg/l		0
 NOT-MAPPED	s-acsiroe	u/ml	u/ml		0															
 MAPPED	s-ada	u/l	u/l		3052649		47826-3	Adenosine deaminase [Enzymatic activity/volume] in Serum or Plasma	LOINC	FALSE	Adenosine deaminase	Catalytic Concentration	40652520	LG4670-8	Adenosine deaminase|Catalytic Concentration|Moment in time|Blood, Serum or Plasma	U/L	lab2clean	U/L	1	
 MAPPED	s-ada				3052649		47826-3	Adenosine deaminase [Enzymatic activity/volume] in Serum or Plasma	LOINC	FALSE	Adenosine deaminase	Catalytic Concentration	40652520	LG4670-8	Adenosine deaminase|Catalytic Concentration|Moment in time|Blood, Serum or Plasma	U/L	lab2clean			
-NOT-MAPPED	s-ada-i				0															
+UNDECIDED	s-ada-i				0	No target concept: s-ada-i is the adenosine deaminase index, the ratio of pleural fluid ADA to serum ADA (pf-ada/s-ada; deciles 0.3-1.8 for pf-ada/s-ada[], 0.3-2.1 for pt-ada-i[], as pt-ada-ind[] 0.3-2.3), a unitless ratio; the target has only single-specimen ADA activity concepts (3036428 Pleural fluid, 3052649 Serum or Plasma, U/L), already used by pf-ada[u/l] and s-ada[u/l]. Options: (a) IGNORE, as sibling pt-ada-ind[] (IGNORE, Diagnostic procedure, not lab test), a person decides; (b) add a pleural fluid/serum ADA ratio concept to the target; 3036428 or 3052649 are wrong (U/L activity, not a ratio).														
 MAPPED	s-adali	mg/l	mg/l		44786774		74117-3	Adalimumab [Mass/volume] in Serum or Plasma	LOINC	FALSE	Adalimumab	Mass Concentration	40652519	LG28982-3	Adalimumab|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1	
 MAPPED	s-adali				44786774		74117-3	Adalimumab [Mass/volume] in Serum or Plasma	LOINC	FALSE	Adalimumab	Mass Concentration	40652519	LG28982-3	Adalimumab|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			
 MAPPED	s-adaliab	au/ml	au/ml		36304052		87742-3	Adalimumab Ab [Units/volume] in Serum or Plasma	LOINC	FALSE	Adalimumab Ab	Arbitrary Concentration	1177400	LG50118-5	Adalimumab Ab|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	10*3.[arb'U]/L	lab2clean	10*3.[arb'U]/L	1	

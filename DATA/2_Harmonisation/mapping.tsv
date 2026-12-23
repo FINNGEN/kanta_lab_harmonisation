@@ -12739,7 +12739,7 @@ u-huume-jalääkeaineseulonta,laaja(seulontajavarmistus)		36305828			219	medium	
 14021		0	UNDECIDED	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; Kanta has no unit, value or abnormal flag for it (203 records, 176 subjects), so the analyte cannot be identified. Option: map it once the sending lab's local code list names it	2		TEST_NAME 14021 is an opaque numeric code with no LongName, no UNIT, no value_deciles, and no reference_ranges	
 48390		0	UNDECIDED	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; Kanta has no unit, value or abnormal flag for it (203 records, 175 subjects), so the analyte cannot be identified. Option: map it once the sending lab's local code list names it	1		TEST_NAME is an undecoded numeric code (48390) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified; candidate list only contains PL-7, PL-12, LW, B, and I antibodies.	
 afer-hkr	ratio	3042668			78	medium	Hematocrit bcs hkr in afer-hkr ; [Volume Fraction] bcs UNIT osuus (fraction) and values 0.01-0.13 ; of Stem cell product bcs afer- prefix in stem cell apheresis series ; by calculation bcs no un-methoded stem cell product hematocrit candidate exists	doubt: by calculation is not stated in afer-hkr, and target_unit is % whereas UNIT is osuus (pure fraction)
-asat/trombosyytit-indeksi		0			115		'asat/trombosyytit-indeksi' is the AST-to-platelet ratio index (APRI, deciles 0.17-0.8), and no APRI candidate is in the list (only AST/ALT ratio and FIB-4/other fibrosis scores were retrieved)	
+asat/trombosyytit-indeksi		36204154			115		'asat/trombosyytit-indeksi' is the AST-to-platelet ratio index (APRI, deciles 0.17-0.8), and no APRI candidate is in the list (only AST/ALT ratio and FIB-4/other fibrosis scores were retrieved)	
 b-protrombiinigeeni,dna-tutkimus		3025008			278	medium	F2 gene c.20210G>A bcs TEST_NAME 'protrombiinigeeni' ; [Genotype] and Nominal bcs DNA test with no numeric values ; in Blood or Tissue bcs prefix 'b-' and prefix_meaning 'Blood' ; by Molecular genetics method bcs TEST_NAME 'dna-tutkimus'	3011836 F2 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal: F2 gene mutations found [Identifier] Nominal does not assume the specific c.20210G>A variant, which is not explicitly stated in TEST_NAME
 b-tnt-o-p		3048529			85	medium	Troponin T.cardiac bcs tnt in b-tnt-o-p ; [Mass/volume] bcs pos_neg_p BELOW 70% (>=50%) and reference_ranges AF[0,2000] override -o ; in Blood bcs b- prefix	1469858 Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay: Trailing -p may be truncated pika (rapid immunoassay), consistent with the [0,2000] ng/L POC range
 beeta-2-glykoproteiini,igmvasta-aineet,plasma		3046171			153	medium	Beta 2 glycoprotein 1 IgM Ab bcs TEST_NAME beeta-2-glykoproteiini,igmvasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 91% indicating censored numeric reporting ; in Serum or Plasma bcs TEST_NAME plasma ; by Immunoassay bcs no methodless Serum or Plasma candidate exists	3014300 Beta 2 glycoprotein 1 IgM Ab [Units/volume] in Serum: Methodless concept, though specimen is Serum rather than Serum or Plasma
@@ -12774,7 +12774,7 @@ gamma-globuliini,seerumi,elektroforeesifraktio,osatutk.2522	g/l	3023465			192	hi
 igg-summa	g/l	3005719			95	high	IgG bcs igg-summa indicates total/sum IgG ; [Mass/volume] bcs UNIT is g/l and value_deciles 7.03-16.25 ; in Serum or Plasma bcs no specimen stated in the code, but values 7.03-16.25 g/L match serum/plasma IgG concentration	
 lymfosyytit,erittely		4293725			269	low	Lymphocyte subsets bcs lymfosyytit,erittely with no unit, no values, and no specimen prefix	21493690 Lymphocyte T-cell and B-cell and Natural killer subsets panel - Blood: LOINC Lymphocyte T-cell and B-cell and Natural killer subsets panel - Blood if this corresponds to the standard blood B-LyDiff panel.; 40768448 T-cell subsets CD4 and CD8 panel - Blood: T-cell subsets CD4 and CD8 panel - Blood if only CD4/CD8 subsets are ordered.
 p-glukoosi,toimintakokeissa,1h	mmol/l	3015024			207	high	Glucose bcs glukoosi in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and deciles 5.5 to 9.9 ; in Serum or Plasma bcs p- prefix ; --1 hour post dose glucose bcs toimintakokeissa,1h	
-pf-ada/s-ada		0			26		pf-ada/s-ada is a pleural fluid-to-serum adenosine deaminase activity ratio (deciles 0.3-1.8), and no pleural fluid/serum ADA ratio concept was returned in the candidate list (only single-specimen U/L activity concepts).	
+pf-ada/s-ada		0	UNDECIDED	No target concept: pf-ada/s-ada is the adenosine deaminase index, the ratio of pleural fluid ADA to serum ADA (pf-ada/s-ada; deciles 0.3-1.8 for pf-ada/s-ada[], 0.3-2.1 for pt-ada-i[], as pt-ada-ind[] 0.3-2.3), a unitless ratio; the target has only single-specimen ADA activity concepts (3036428 Pleural fluid, 3052649 Serum or Plasma, U/L), already used by pf-ada[u/l] and s-ada[u/l]. Options: (a) IGNORE, as sibling pt-ada-ind[] (IGNORE, Diagnostic procedure, not lab test), a person decides; (b) add a pleural fluid/serum ADA ratio concept to the target; 3036428 or 3052649 are wrong (U/L activity, not a ratio).	26		pf-ada/s-ada is a pleural fluid-to-serum adenosine deaminase activity ratio (deciles 0.3-1.8), and no pleural fluid/serum ADA ratio concept was returned in the candidate list (only single-specimen U/L activity concepts).	
 s-frtuabg		3018198			156	medium	Francisella tularensis IgG Ab bcs LongName S -Francisella tularensis, IgG-vasta-aineet ; [Presence] bcs value_missing_p 100 and pos_neg_p POS 18%, NEG 58% (76% qualitative) ; in Serum bcs prefix s- ; no method bcs none stated	42868604 Francisella tularensis IgG Ab [Units/volume] in Serum or Plasma: pos_neg_p BELOW 16% suggests some records may be limit-censored [Units/volume] EIA results.; 3029737 Francisella tularensis IgG Ab [Titer] in Serum: Alternative quantitative [Titer] concept with 2,080 records.
 s-hsv1abg	index	3012208	UNDECIDED	Index result (cutoff ratio, not U/mL) on a [Units/volume] concept; no rule converts index to 10*3.[arb'U]/L and the target has no single-specimen index/ratio concept (only 1st/2nd specimen ratios). Options: keep 3012208 Herpes simplex virus 1 IgG Ab and relabel index -> 10*3.[arb'U]/L x1 like the kit units (mixes a cutoff index with the U/mL pairs of the concept); a [Presence] concept (numeric values lost); or a new index concept	214	medium	Herpes simplex virus 1 IgG Ab bcs hsv1abg and LongName ; [Units/volume] bcs UNIT index and values [0.09..45.4] with ref range [,0.9] (LOINC maps single-serum index to [Units/volume]; candidate [Ratio] concepts are 1st/2nd specimen only) ; in Serum bcs s- prefix ; no method stated in code	3028799 Herpes simplex virus 1 glycoprotein G IgG Ab [Units/volume] in Serum: Has target_unit 1 matching index (3012208 has target_unit 10*3.[arb'U]/L) and type-specific HSV-1 IgG index assays are usually gG-based, though glycoprotein G is not stated in code.; doubt: Doubt: target_unit of 3012208 is 10*3.[arb'U]/L which does not match dimensionless index.
 trhicl-na		3047204			81	medium	Trichomonas vaginalis bcs trhicl-na (misspelled trich-na) ; [Presence] bcs qualitative -na suffix and value_missing_p 100 ; in Specimen bcs no specimen stated in code ; by Wet preparation bcs -na suffix (native preparation)	3035363 Trichomonas vaginalis [Presence] in Vaginal fluid by Wet preparation: If specimen is known locally to be vaginal fluid
@@ -13460,7 +13460,7 @@ strepa-pikatesti,tth		21491660			250	medium	Streptococcus pyogenes Ag bcs strepa
 b-panel-l		0	UNDECIDED	b-panel-l (with b-panel-s, UNDECIDED with this reason, b-panel-m and b-panel-d) is a blood panel order whose content is not stated (no LongName, no value, test_outcome N[77]); not found in a Finnish catalogue. Possibly a flow cytometry or other haematology panel; no panel concept can be chosen. Suggest IGNORE (Bundled test package) if it is confirmed to be a package order	58		generic local panel code in Blood (b-panel-l) without specifying which analytes are bundled, so no specific panel candidate can be chosen	
 ekg-24o		3010479			244	medium	ambulatory cardiac rhythm monitor (Holter) study bcs TEST_NAME ekg-24o and LongName EKG, pitkäaikaisrekisteröinti (24 h), kytkentä, analysointi ilman lausuntoa denote 24h Holter ECG recording and analysis ; no property or specimen bcs study-level order with no unit or values	
 fev/brdil		42868459			99	medium	FEV1/FVC bcs fev and deciles 56-86 ; --post bronchodilation bcs /brdil in fev/brdil	4250005 Forced expiratory volume 1 (FEV1)/ forced vital capacity (FVC) ratio after bronchodilator: SNOMED FEV1/FVC ratio after bronchodilator
-fev1/brdil		0			99		Candidate list lacks FEV1 post bronchodilation measured/predicted; deciles 54-106 show % predicted rather than absolute FEV1 volume (3023550) or predicted value (3022830)	
+fev1/brdil		3011708			99		Candidate list lacks FEV1 post bronchodilation measured/predicted; deciles 54-106 show % predicted rather than absolute FEV1 volume (3023550) or predicted value (3022830)	
 fs-kol/hdl/mbo		3011163			132	medium	Cholesterol.total/Cholesterol in HDL bcs kol/hdl in fs-kol/hdl/mbo and deciles 2.1-4 ; [Molar ratio] bcs Finnish cholesterol is measured in mmol/l ; in Serum or Plasma bcs fs- indicates fasting serum and no --fasting candidate exists	3011163 Cholesterol.total/Cholesterol in HDL [Mass Ratio] in Serum or Plasma: Mass ratio is numerically identical for total/HDL cholesterol and has 75M records, though Finnish labs compute from molar concentrations.
 fs-non-hdl/mbo	mmol/l	42868678			132	high	Cholesterol non HDL bcs non-hdl in fs-non-hdl/mbo ; [Moles/volume] bcs UNIT mmol/l and deciles 2-4.2 ; in Serum or Plasma bcs fs- indicates fasting serum and no --fasting candidate exists	
 fvc/brdil		3004424			99	high	FVC bcs fvc in fvc/brdil ; post bronchodilation bcs /brdil ; measured/predicted bcs deciles 68-106 reflecting % predicted	
@@ -15773,8 +15773,8 @@ nt,niskaturvotus		0
 omap-crp-pika		0						
 p-bk-virus,nukleiinihappo(kvant)	iu/ml	0						
 premiumhis		0						
-pt-ada-i		0						
-pt-asat/trombosyytit-indeksi		0						
+pt-ada-i		0	UNDECIDED	No target concept: pt-ada-i is the adenosine deaminase index, the ratio of pleural fluid ADA to serum ADA (pf-ada/s-ada; deciles 0.3-1.8 for pf-ada/s-ada[], 0.3-2.1 for pt-ada-i[], as pt-ada-ind[] 0.3-2.3), a unitless ratio; the target has only single-specimen ADA activity concepts (3036428 Pleural fluid, 3052649 Serum or Plasma, U/L), already used by pf-ada[u/l] and s-ada[u/l]. Options: (a) IGNORE, as sibling pt-ada-ind[] (IGNORE, Diagnostic procedure, not lab test), a person decides; (b) add a pleural fluid/serum ADA ratio concept to the target; 3036428 or 3052649 are wrong (U/L activity, not a ratio).				
+pt-asat/trombosyytit-indeksi		36204154						
 pt-lausuntoveeg-tutkimuksesta1vrk		0						
 puumalavirus,igmvasta-aineet,osoittaminen		0						
 s-beta-1-fraktio		0						
@@ -18132,7 +18132,7 @@ p-kloridi,vierilaitteella	mmol/l	0
 p-metnef	nmol/l	0						
 p-osmolaliteetti	mosm/kgh2o	0						
 p-troponiinit,hoitoyksiköntekemä		0						
-pf-ada/s-ada-suhde		0						
+pf-ada/s-ada-suhde		0	UNDECIDED	No target concept: pf-ada/s-ada-suhde is the adenosine deaminase index, the ratio of pleural fluid ADA to serum ADA (pf-ada/s-ada; deciles 0.3-1.8 for pf-ada/s-ada[], 0.3-2.1 for pt-ada-i[], as pt-ada-ind[] 0.3-2.3), a unitless ratio; the target has only single-specimen ADA activity concepts (3036428 Pleural fluid, 3052649 Serum or Plasma, U/L), already used by pf-ada[u/l] and s-ada[u/l]. Options: (a) IGNORE, as sibling pt-ada-ind[] (IGNORE, Diagnostic procedure, not lab test), a person decides; (b) add a pleural fluid/serum ADA ratio concept to the target; 3036428 or 3052649 are wrong (U/L activity, not a ratio).				
 pika-bas	%	0						
 pika-eos	%	0						
 pika-lym		0						
@@ -20559,7 +20559,6 @@ f-ehec(enterohemorraaginene.coli),nukl.haponos		0
 f-etec(enterotoksigeeninene.coli),nukl.haponos		0						
 f-salmonellaspp.,nukl.haponos		0						
 f-ulosteenveri,kvantitatiivinen		0						
-fev1	%	0						
 fm1le		0						
 fp-aaa		0						
 fp-gluk-p3		0						
@@ -21003,7 +21002,7 @@ raskkesto		0
 respiratorisetvirustennukleiinihaponosoitus		0						
 respiratoristenmikrobiennukleiinihappo(kval),vieritutkimus		0						
 riki		0						
-s-ada-i		0						
+s-ada-i		0	UNDECIDED	No target concept: s-ada-i is the adenosine deaminase index, the ratio of pleural fluid ADA to serum ADA (pf-ada/s-ada; deciles 0.3-1.8 for pf-ada/s-ada[], 0.3-2.1 for pt-ada-i[], as pt-ada-ind[] 0.3-2.3), a unitless ratio; the target has only single-specimen ADA activity concepts (3036428 Pleural fluid, 3052649 Serum or Plasma, U/L), already used by pf-ada[u/l] and s-ada[u/l]. Options: (a) IGNORE, as sibling pt-ada-ind[] (IGNORE, Diagnostic procedure, not lab test), a person decides; (b) add a pleural fluid/serum ADA ratio concept to the target; 3036428 or 3052649 are wrong (U/L activity, not a ratio).				
 s-borabc6	li	0						
 s-cmv-abm		0						
 s-crmp5ab	index	0						
@@ -23606,7 +23605,7 @@ antifaktori-x-aktiivisuus,plasmasta,3h-näyte	iu/ml	0
 antistreptolysiini,seerumista		0						
 as-afp		0						
 as-mn		0						
-asat/trombosyytti-indeksi		0						
+asat/trombosyytti-indeksi		36204154						
 b-farmakogenpaneeli,dna		0						
 b-hb-a1	%	0						
 b-hbf-fc	%	0						
@@ -27559,7 +27558,7 @@ prostataspesifinenantigeeni,plasma		0
 proteiinit,muupunktioneste	g/l	0						
 psavapaanjatotaalinsuhde(osatutkimus)		0						
 pt-acth-rm		0						
-pt-ada-indeksi		0						
+pt-ada-indeksi		0	UNDECIDED	No target concept: pt-ada-indeksi is the adenosine deaminase index, the ratio of pleural fluid ADA to serum ADA (pf-ada/s-ada; deciles 0.3-1.8 for pf-ada/s-ada[], 0.3-2.1 for pt-ada-i[], as pt-ada-ind[] 0.3-2.3), a unitless ratio; the target has only single-specimen ADA activity concepts (3036428 Pleural fluid, 3052649 Serum or Plasma, U/L), already used by pf-ada[u/l] and s-ada[u/l]. Options: (a) IGNORE, as sibling pt-ada-ind[] (IGNORE, Diagnostic procedure, not lab test), a person decides; (b) add a pleural fluid/serum ADA ratio concept to the target; 3036428 or 3052649 are wrong (U/L activity, not a ratio).				
 pt-audio/seula		0						
 pt-ekg,12kytkentää(ambulanssi-ekg)		0						
 pt-ekg,pitkäaikaisrek.(24h),kytkentä,anal,laus		0						
