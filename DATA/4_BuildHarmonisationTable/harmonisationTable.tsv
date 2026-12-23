@@ -60,7 +60,7 @@ MAPPED	-albumiini,seerumi,elektroforeesifraktio(g/l)	g/l	g/l		3028286		2862-1	Al
 NOT-MAPPED	-albumiini,seerumi,elektroforeesifraktio(g/l)				0															
 NOT-MAPPED	-albumiini,virtsa,elektroforeesifraktio()	%	%		0															
 NOT-MAPPED	-albumiini,virtsa,elektroforeesifraktio(mg/l)	mg/l	mg/l		0															
-NOT-MAPPED	-aldrc				0															
+UNDECIDED	-aldrc				0	Alcoholic liver disease risk code of the Nightingale blood-test lifestyle disease risk report of Terveystalo health checks (-aldrc, -ckdrc, -copdrc, -cvdrc, -lcrc, -mirc, -t2drc, -fibrc: 132-148 records, one per subject, no value, unit or flag in Kanta), the code form of alkoholimaksasairausriski[] (UNDECIDED); the target has no alcoholic liver disease risk concept (only NAFLD/NASH and steatosis concepts); options: such a concept if one enters the target, or Suggest IGNORE (Calculated risk index, not measured)														
 NOT-MAPPED	-alfa-1-globuliini,elektroforeesifraktio,osatutk2522	g/l	g/l		0															
 MAPPED	-alfa-1-globuliini,seerumi,elektroforeesifraktio	g/l	g/l		3015322		2865-4	Alpha 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis	LOINC	FALSE	Alpha 1 globulin	Mass Concentration	1094403	LG51635-7	Alpha 1 globulin|Mass Concentration|Moment in time|Blood, Serum or Plasma	g/L	lab2clean	g/L	1	
 NOT-MAPPED	-alfa-2-globuliini,eletroforeesifraktio,osatutk2522	g/l	g/l		0															
@@ -236,7 +236,7 @@ MAPPED	-chpnvi				3019540		21184-7	Chlamydophila pneumoniae [Presence] in Specim
 MAPPED	-chtrnho				3006093		21613-5	Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Chlamydia trachomatis DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	-chtrvi				0															
 NOT-MAPPED	-cilfunk				0															
-NOT-MAPPED	-ckdrc				0															
+UNDECIDED	-ckdrc				0	Chronic kidney disease risk code of the Nightingale blood-test lifestyle disease risk report of Terveystalo health checks (-aldrc, -ckdrc, -copdrc, -cvdrc, -lcrc, -mirc, -t2drc, -fibrc: 132-148 records, one per subject, no value, unit or flag in Kanta), the code form of krooninenmunuaistenvajaatoimintariski[] (UNDECIDED); the target has only named calculators (44808357 QKidney) and panels, not this model; options: a CKD risk concept if one enters the target, or Suggest IGNORE (Calculated risk index, not measured)														
 NOT-MAPPED	-cmvhe				0															
 MAPPED	-cmvnh	iu/ml	iu/ml		3030558		34720-3	Cytomegalovirus DNA [Units/volume] (viral load) in Specimen by NAA with probe detection	LOINC	FALSE	Cytomegalovirus DNA	Arbitrary Concentration				10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
 MAPPED	-cmvnh	u/ml	u/ml		3030558		34720-3	Cytomegalovirus DNA [Units/volume] (viral load) in Specimen by NAA with probe detection	LOINC	FALSE	Cytomegalovirus DNA	Arbitrary Concentration				10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
@@ -248,7 +248,7 @@ NOT-MAPPED	-codinho				0
 MAPPED	-codivi				3006392		16676-9	Corynebacterium diphtheriae [Presence] in Specimen by Organism specific culture	LOINC	FALSE	Corynebacterium diphtheriae	Presence or Threshold					isQualitative			
 MAPPED	-coinrsv				36031861		95941-1	Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection	LOINC	TRUE	Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel	-					panel			
 NOT-MAPPED	-colnrsv				0															
-NOT-MAPPED	-copdrc				0															
+UNDECIDED	-copdrc				0	COPD risk code of the Nightingale blood-test lifestyle disease risk report of Terveystalo health checks (-aldrc, -ckdrc, -copdrc, -cvdrc, -lcrc, -mirc, -t2drc, -fibrc: 132-148 records, one per subject, no value, unit or flag in Kanta), the code form of keuhkoahtaumatautiriski(tupakoivilla)[] (UNDECIDED); the target has no COPD risk concept; options: a COPD risk concept if one enters the target, or Suggest IGNORE (Calculated risk index, not measured)														
 MAPPED	-covid-19-koronavirustauti,antigeeni				36032419		96119-3	SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Immunoassay	LOINC	FALSE	SARS-CoV-2 (COVID-19) Ag	Presence or Threshold					isQualitative			
 NOT-MAPPED	-covid-19-koronavirustauti,antigeeni,standardq				0															
 MAPPED	-covid-19-koronavirustauti,antigeeni,vieritutkimus				723477		94558-4	SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay	LOINC	FALSE	SARS-CoV-2 (COVID-19) Ag	Presence or Threshold					isQualitative			
@@ -319,7 +319,7 @@ MAPPED	-cv19nho-covid-19koronavirustauti,nukleiinihappo(kval)				706170		94309-2
 MAPPED	-cv19pika				723477		94558-4	SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay	LOINC	FALSE	SARS-CoV-2 (COVID-19) Ag	Presence or Threshold					isQualitative			
 NOT-MAPPED	-cv19sva				0															
 MAPPED	-cv19vt				723477		94558-4	SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay	LOINC	FALSE	SARS-CoV-2 (COVID-19) Ag	Presence or Threshold					isQualitative			
-NOT-MAPPED	-cvdrc				0															
+MAPPED	-cvdrc				1988260		99055-6	Cardiovascular disease 10Y risk [Likelihood]	LOINC	FALSE	Cardiovascular disease 10Y risk	Likelihood				%	lab2clean gives no unit; a risk [Likelihood] is reported in %			
 MAPPED	-cyp2b6				43534056		72882-4	CYP2B6 gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal	LOINC	FALSE	CYP2B6 gene allele	Genotype								
 NOT-MAPPED	-cyp2b6-geeninnukleotidivariaatiot,dna-tutkimus				0															
 MAPPED	-cyp2c19				40769150		66489-6	CYP2C19 gene targeted mutation analysis in Blood by Molecular genetics method	LOINC	FALSE	CYP2C19 gene targeted mutation analysis	Finding								
@@ -794,7 +794,7 @@ NOT-MAPPED	-lak/sak				0
 NOT-MAPPED	-laktaatti-pyruvaatti-suhde				0															
 NOT-MAPPED	-lasiaisnestetutkimus				0															
 NOT-MAPPED	-lausunto-kenttäb-diffi-tutkimuksessa				0															
-NOT-MAPPED	-lcrc				0															
+UNDECIDED	-lcrc				0	Lung cancer risk code of the Nightingale blood-test lifestyle disease risk report of Terveystalo health checks (-aldrc, -ckdrc, -copdrc, -cvdrc, -lcrc, -mirc, -t2drc, -fibrc: 132-148 records, one per subject, no value, unit or flag in Kanta), the code form of keuhkosyöpäriski(tupakoivilla)[] (UNDECIDED); the target has only named calculators (44808352 QCancer lung cancer risk, 37155033 PLCOm2012), not this model; options: one of those if a broad lung cancer risk is accepted, or Suggest IGNORE (Calculated risk index, not measured)														
 MAPPED	-ld	u/l	u/l		3007869		32324-6	Lactate dehydrogenase [Enzymatic activity/volume] in Specimen	LOINC	FALSE	Lactate dehydrogenase	Catalytic Concentration				U/L	lab2clean	U/L	1	
 NOT-MAPPED	-ld				0															
 MAPPED	-legi-o				3010385		26621-3	Legionella sp Ag [Presence] in Specimen	LOINC	FALSE	Legionella sp Ag	Presence or Threshold					isQualitative			
@@ -20408,15 +20408,16 @@ NOT-MAPPED	s-cenp-a-ab(ib)				0
 MAPPED	s-cenp-ab	u/ml	u/ml		3038026		8068-9	Centromere Ab [Units/volume] in Serum	LOINC	FALSE	Centromere Ab	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean	10*3.[arb'U]/L	1	
 MAPPED	s-cenp-ab				3038026		8068-9	Centromere Ab [Units/volume] in Serum	LOINC	FALSE	Centromere Ab	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			
 NOT-MAPPED	s-cenp-b-ab(ib)				0															
-NOT-MAPPED	s-cer1	umol/l	umol/l		0															
+MAPPED	s-cer1	umol/l	umol/l		1002151		93882-9	N-Palmitoylsphingosine [Moles/volume] in Plasma	LOINC	FALSE	N-Palmitoylsphingosine	Substance Concentration				umol/L	lab2clean	umol/L	1	
 MAPPED	s-cer1/3	ratio	ratio		1002011		93879-5	N-Palmitoylsphingosine/N-Lignoceroylsphingosine [Molar ratio] in Plasma	LOINC	FALSE	N-Palmitoylsphingosine/N-Lignoceroylsphingosine	Substance Ratio				1	lab2clean	1	1	
 MAPPED	s-cer1/3	umol/l	ratio	MEASUREMENT_UNIT 'umol/l' is not the unit of the values (Substance Ratio); deciles 0.072-0.127 are in ratio	1002011		93879-5	N-Palmitoylsphingosine/N-Lignoceroylsphingosine [Molar ratio] in Plasma	LOINC	FALSE	N-Palmitoylsphingosine/N-Lignoceroylsphingosine	Substance Ratio				1	lab2clean	1	1	
-NOT-MAPPED	s-cer2	umol/l	umol/l		0															
+MAPPED	s-cer2	umol/l	umol/l		1002298		93881-1	N-Stearoylsphingosine [Moles/volume] in Plasma	LOINC	FALSE	N-Stearoylsphingosine	Substance Concentration				umol/L	lab2clean	umol/L	1	
 MAPPED	s-cer2/3	ratio	ratio		1001574		93878-7	N-Stearoylsphingosine/N-Lignoceroylsphingosine [Molar ratio] in Plasma	LOINC	FALSE	N-Stearoylsphingosine/N-Lignoceroylsphingosine	Substance Ratio				1	lab2clean	1	1	
 MAPPED	s-cer2/3	umol/l	ratio	MEASUREMENT_UNIT 'umol/l' is not the unit of the values (Substance Ratio); deciles 0.022-0.053 are in ratio	1001574		93878-7	N-Stearoylsphingosine/N-Lignoceroylsphingosine [Molar ratio] in Plasma	LOINC	FALSE	N-Stearoylsphingosine/N-Lignoceroylsphingosine	Substance Ratio				1	lab2clean	1	1	
-NOT-MAPPED	s-cer3	umol/l	umol/l		0															
-NOT-MAPPED	s-cer4	umol/l	umol/l		0															
-NOT-MAPPED	s-cer4/3	umol/l	umol/l		0															
+UNDECIDED	s-cer3	umol/l	umol/l		0	Ceramide Cer(d18:1/24:0) (N-lignoceroylsphingosine) of the ceramide CERT panel (s-cer1, s-cer2, s-cer4 and the ratios s-cer1/3, s-cer2/3, s-cer4/3 to it): umol/l deciles 1.87-3.79 fit Cer(d18:1/24:0), but the target and the vocabulary (Hecate) have no N-Lignoceroylsphingosine [Moles/volume] concept, only its ratios; options: such a concept if one enters the target, or 1002013 Ceramide panel - Plasma (a panel, not this analyte)														
+MAPPED	s-cer4	umol/l	umol/l		1001687		93880-3	N-Nervonoylsphingosine [Moles/volume] in Plasma	LOINC	FALSE	N-Nervonoylsphingosine	Substance Concentration				umol/L	lab2clean	umol/L	1	
+MAPPED	s-cer4/3	ratio	ratio		1001734		93877-9	N-Nervonoylsphingosine/N-Lignoceroylsphingosine [Molar ratio] in Plasma	LOINC	FALSE	N-Nervonoylsphingosine/N-Lignoceroylsphingosine	Substance Ratio				1	lab2clean	1	1	
+MAPPED	s-cer4/3	umol/l	ratio	MEASUREMENT_UNIT 'umol/l' is not the unit of the values (Substance Ratio); deciles 0.374-0.702 are in ratio (s-cer4 1.39 / s-cer3 2.73 = 0.51), as s-cer1/3 and s-cer2/3	1001734		93877-9	N-Nervonoylsphingosine/N-Lignoceroylsphingosine [Molar ratio] in Plasma	LOINC	FALSE	N-Nervonoylsphingosine/N-Lignoceroylsphingosine	Substance Ratio				1	lab2clean	1	1	
 MAPPED	s-ch100				3018993		13088-0	Complement total hemolytic CH100 [Units/volume] in Serum or Plasma	LOINC	FALSE	Complement total hemolytic CH100	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			
 MAPPED	s-ch100al	%	%		44817194		74520-8	Complement alternate pathway AH50 actual/normal in Serum by Immunoassay	LOINC	FALSE	Complement alternate pathway AH50 actual/normal	Relative Arbitrary Concentration				%	lab2clean	%	1	
 MAPPED	s-ch100al				44817194		74520-8	Complement alternate pathway AH50 actual/normal in Serum by Immunoassay	LOINC	FALSE	Complement alternate pathway AH50 actual/normal	Relative Arbitrary Concentration				%	lab2clean			
@@ -24188,7 +24189,8 @@ NOT-MAPPED	s-ris+9hr	nmol/l	nmol/l		0
 NOT-MAPPED	s-ris+9hr				0															
 NOT-MAPPED	s-ris9hrs	nmol/l	nmol/l		0															
 NOT-MAPPED	s-ris9hrs	ug/l	ug/l		0															
-NOT-MAPPED	s-riski				0															
+MAPPED	s-riski	ratio	ratio		1001586		93876-1	Ceramide risk score in Plasma by calculation	LOINC	FALSE	Ceramide risk score	Score				1	lab2clean	1	1	
+MAPPED	s-riski		ratio	The ceramide risk score (CERT, integer points, deciles 1-10) has no unit; ratio lets the Score rule ratio -> 1 convert it x1	1001586		93876-1	Ceramide risk score in Plasma by calculation	LOINC	FALSE	Ceramide risk score	Score				1	lab2clean	1	1	
 NOT-MAPPED	s-risp9hs	nmol/l	nmol/l		0															
 NOT-MAPPED	s-risp9hs				0															
 MAPPED	s-risper	nmol/l	nmol/l		3038864		39799-2	risperiDONE [Moles/volume] in Serum or Plasma	LOINC	FALSE	risperiDONE	Substance Concentration				nmol/L	lab2clean	nmol/L	1	
@@ -29106,15 +29108,15 @@ MAPPED	u-trisy-o				3017013		11004-9	Tricyclic antidepressants [Presence] in Uri
 NOT-MAPPED	u-trisyct				0															
 MAPPED	u-trisyklisetantidepressantit(kval)				3017013		11004-9	Tricyclic antidepressants [Presence] in Urine	LOINC	FALSE	Tricyclic antidepressants	Presence or Threshold	40653859	LG590-6	Tricyclic antidepressants|Presence or Threshold|Moment in time|Any Urine specimen		isQualitative			
 NOT-MAPPED	u-trisyklisetantidepressantit,kvalitatiivinen				0															
-NOT-MAPPED	u-tryp2-o				0															
-NOT-MAPPED	u-tryp2ov				0															
-NOT-MAPPED	u-trypg-2				0															
+UNDECIDED	u-tryp2-o				0	Urine trypsinogen-2 qualitative test (pancreatitis strip; NEG 113, N 12, no value), as its spellings u-trypg2o, u-trypg2, u-tryp2ov, u-trypg2-, u-trypg2-o, u-trypg-2; the target has no urine trypsinogen concept (findConcepts and Hecate find trypsinogen only in Serum or Plasma, DBS, and trypsin in Stool); options: a Trypsinogen-2 in Urine concept if one enters the target, or 3023245 Trypsinogen [Presence] in Serum or Plasma (wrong specimen)														
+UNDECIDED	u-tryp2ov				0	Urine trypsinogen-2 (pancreatitis test), a spelling of u-tryp2-o[] (UNDECIDED), qualitative (POS/NEG or flags, too few values to show); the target has no urine trypsinogen concept (findConcepts and Hecate find trypsinogen only in Serum or Plasma, DBS, and trypsin in Stool); options: a Trypsinogen-2 in Urine concept if one enters the target, or 3023245 Trypsinogen [Presence] in Serum or Plasma (wrong specimen)														
+UNDECIDED	u-trypg-2				0	Urine trypsinogen-2 (pancreatitis test), a spelling of u-tryp2-o[] (UNDECIDED), qualitative (POS/NEG or flags, too few values to show); the target has no urine trypsinogen concept (findConcepts and Hecate find trypsinogen only in Serum or Plasma, DBS, and trypsin in Stool); options: a Trypsinogen-2 in Urine concept if one enters the target, or 3023245 Trypsinogen [Presence] in Serum or Plasma (wrong specimen)														
 NOT-MAPPED	u-trypg-2-ospkl				0															
-NOT-MAPPED	u-trypg2	ug/l	ug/l		0															
-NOT-MAPPED	u-trypg2				0															
-NOT-MAPPED	u-trypg2-				0															
-NOT-MAPPED	u-trypg2-o				0															
-NOT-MAPPED	u-trypg2o				0															
+UNDECIDED	u-trypg2	ug/l	ug/l		0	Quantitative urine trypsinogen-2 in ug/l (41 records, reference range 0.3-12 ug/l, too few subjects for deciles), sibling of u-trypg2[] and u-tryp2-o[] (UNDECIDED); the target has no urine trypsinogen concept, only 3023763 Trypsinogen [Mass/volume] in Serum or Plasma (wrong specimen); options: a Trypsinogen-2 [Mass/volume] in Urine concept if one enters the target														
+UNDECIDED	u-trypg2				0	Urine trypsinogen-2 (pancreatitis test), a spelling of u-tryp2-o[] (UNDECIDED), qualitative (POS/NEG or flags, too few values to show); the target has no urine trypsinogen concept (findConcepts and Hecate find trypsinogen only in Serum or Plasma, DBS, and trypsin in Stool); options: a Trypsinogen-2 in Urine concept if one enters the target, or 3023245 Trypsinogen [Presence] in Serum or Plasma (wrong specimen)														
+UNDECIDED	u-trypg2-				0	Urine trypsinogen-2 (pancreatitis test), a spelling of u-tryp2-o[] (UNDECIDED), qualitative (POS/NEG or flags, too few values to show); the target has no urine trypsinogen concept (findConcepts and Hecate find trypsinogen only in Serum or Plasma, DBS, and trypsin in Stool); options: a Trypsinogen-2 in Urine concept if one enters the target, or 3023245 Trypsinogen [Presence] in Serum or Plasma (wrong specimen)														
+UNDECIDED	u-trypg2-o				0	Urine trypsinogen-2 (pancreatitis test), a spelling of u-tryp2-o[] (UNDECIDED), qualitative (POS/NEG or flags, too few values to show); the target has no urine trypsinogen concept (findConcepts and Hecate find trypsinogen only in Serum or Plasma, DBS, and trypsin in Stool); options: a Trypsinogen-2 in Urine concept if one enters the target, or 3023245 Trypsinogen [Presence] in Serum or Plasma (wrong specimen)														
+UNDECIDED	u-trypg2o				0	Urine trypsinogen-2 (pancreatitis test), a spelling of u-tryp2-o[] (UNDECIDED), qualitative (POS/NEG or flags, too few values to show); the target has no urine trypsinogen concept (findConcepts and Hecate find trypsinogen only in Serum or Plasma, DBS, and trypsin in Stool); options: a Trypsinogen-2 in Urine concept if one enters the target, or 3023245 Trypsinogen [Presence] in Serum or Plasma (wrong specimen)														
 NOT-MAPPED	u-tryptofaani				0															
 NOT-MAPPED	u-ttca				0															
 MAPPED	u-tub.ep	u/field	u/field		1091888		105116-8	Epithelial cells.renal [#/area] in Urine sediment	LOINC	FALSE	Epithelial cells.renal	Number Areic (per area)				/[HPF]	lab2clean	/[HPF]	1	
