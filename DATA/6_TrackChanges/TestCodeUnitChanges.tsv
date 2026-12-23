@@ -40,6 +40,7 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -microsporumcanis/ferrugineumnho		44e4186	Map NOT-MAPPED by records	One PCR target for M. canis/ferrugineum; no combined concept; mapped to M. canis DNA as -mcannho[] and microsporumcanis,nukleiinihappo(kval)[]	medium	1
 -mikerik		ed1b0fb	Fix errors one by one	Catch-all order line or free-text field naming no analyte; left undecided with Suggest IGNORE (Non-test metadata/admin field) as muut[]	medium	1
 -mikerik	form	ed1b0fb	Fix errors one by one	Catch-all order line or free-text field naming no analyte; left undecided with Suggest IGNORE (Non-test metadata/admin field) as muut[]	medium	1
+-mikrobi-x,vasta-aineet		17329d1	Fix errors one by one	Antibody order for an unnamed microbe (Mikrobi X); the analyte is not stated, as s-virab[]	high	1
 -mirc		99cc6fd	Fix errors one by one	Unidentified code -mirc, one record per subject and no value, unit or flags; left UNDECIDED	high	1
 -myhecp		e0c7dec	Map NOT-MAPPED by records	Code not identified (no prefix, LongName, unit or values; no Finnish source found); left UNDECIDED	medium	1
 -niskaturvotus		0755520				
@@ -930,11 +931,14 @@ la-cd34	e6/kg	3006e50	Batch error fixing	Unit e6/kg had no rule for Number Conte
 laajatutkimuspaketti,mies		141db0b	Map NOT-MAPPED by records	Comprehensive male check-up package of unstated content, no value; Suggest IGNORE (Bundled test package) as tark1/tark2	medium	2
 laajatutkimuspaketti,nainen		141db0b	Map NOT-MAPPED by records	Comprehensive female check-up package of unstated content, no value; Suggest IGNORE (Bundled test package) as tark1/tark2	medium	2
 lausunto,hemostaasi-jatrombosyyttitutkimukset		212bfa6	Fix errors one by one	Specialist statement on hemostasis and platelet studies; mapped to Coagulation specialist review of results, as hyytlaus[]	high	1
+li-adenabg		17329d1	Fix errors one by one	CSF adenovirus IgG and the target has no CSF adenovirus IgG concept; options drop the IgG class	medium	1
 li-bio		007eddf	Map NOT-MAPPED by records	Biobank CSF sample, not a lab result; Suggest IGNORE (Sample collection/processing code) as b-bio[]	high	1
 li-borrabg	u	81146ba	Fix errors one by one	Unit 'u' (deciles 6-2240, scale of the wme pair) had no rule; concept rule relabels it to 10*3.[arb'U]/L x1	medium	1
 li-borrabg	wme	81146ba	Fix errors one by one	Kit unit 'wme' (only on li-borrab*) had no rule; relabelled to 10*3.[arb'U]/L x1, values of different kits not comparable	medium	1
 li-borrabl		e0c7dec	Map NOT-MAPPED by records	CSF Borrelia Ab immunoblot with no Ig class; the target has no total or IgG+IgM CSF immunoblot concept; left UNDECIDED with options	medium	1
 li-borrabm	wme	81146ba	Fix errors one by one	Kit unit 'wme' had no rule; relabelled to 10*3.[arb'U]/L x1, values of different kits not comparable	medium	1
+li-cob5abg		17329d1	Fix errors one by one	CSF Coxsackievirus B5 IgG and the target has no Coxsackie B IgG concept in CSF; only a class-less titer	high	1
+li-evirabg	eiu	17329d1	Fix errors one by one	CSF enterovirus IgG in EIU; li-evirabg[] is on the IgG [Presence] concept, which cannot hold EIU values	medium	1
 li-hemafc		63ae229	Fix errors one by one	Haematological flow cytometry (hemafc) on CSF / fluid; mapped like bm-, ts-, b-hemafc[] and li-lmark[] on 3966204 (generic specimen)	high	1
 li-hemafc	form	63ae229	Fix errors one by one	'form' is a report, not a unit; unit dropped as for bm-hemafc[form] and ts-hemafc[form], so the pair takes 3966204 of its unitless row	high	1
 li-hsvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
@@ -944,13 +948,20 @@ li-igg-ind	osuus	a288265,0e9d6ba	Fix errors one by one	Concept 3020222 had no ta
 li-igg-ind	ratio	a288265,0e9d6ba	Fix errors one by one	Concept 3020222 had no target unit and no rule from ratio for property Ratio; the IgG index is a unitless ratio (deciles 0.37-0.88), target set to 1 with ratio -> 1 x1	high	1
 li-igg/alb	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 li-iglck-i		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+li-infaabg		17329d1	Fix errors one by one	CSF influenza A IgG and the target has no CSF IgG concept in units or presence for it; options drop the IgG class	medium	1
+li-infaabg	eiu	17329d1	Fix errors one by one	CSF influenza A IgG in EIU, as li-infaabg[]; no CSF IgG unit concept in the target	medium	1
+li-infbabg		17329d1	Fix errors one by one	CSF influenza B IgG and the target has no CSF IgG concept in units or presence for it; options drop the IgG class	medium	1
+li-infbabg	eiu	17329d1	Fix errors one by one	CSF influenza B IgG in EIU, as li-infbabg[]; no CSF IgG unit concept in the target	medium	1
 li-mypnabm		b53329e	Map NOT-MAPPED by records	CSF Mycoplasma IgM (NEG flags, no values); the target has no CSF Presence concept, mapped to Units/volume CSF as its IgG sibling li-mypnabg[] (3002823)	medium	1
+li-pin1abg		17329d1	Fix errors one by one	CSF parainfluenza 1 IgG and the target has no parainfluenza 1 IgG concept in CSF; only a class-less titer	high	1
+li-pin1abg	eiu	17329d1	Fix errors one by one	CSF parainfluenza 1 IgG in EIU (7 records), as li-pin1abg[]; no concept in the target	high	1
 li-säilyt		1b9718f	Fix errors one by one	No-value sample/storage/handling code, not a lab result; left UNDECIDED with Suggest IGNORE (Sample collection/processing code), following the precedents of its series	high	1
 li-talt.kn		007eddf	Map NOT-MAPPED by records	CSF sample saved for later (talteen), not a lab result; Suggest IGNORE (Sample collection/processing code) as s-talt.kn[]	high	1
 li-talteen		1b9718f	Fix errors one by one	No-value sample/storage/handling code, not a lab result; left UNDECIDED with Suggest IGNORE (Sample collection/processing code), following the precedents of its series	high	1
 li-tbeab		b53329e	Map NOT-MAPPED by records	CSF TBE antibody order; results are in li-tbeabg/li-tbeabm, no CSF panel or interpretation concept in the target	high	1
 li-unäkö-s		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 li-vara		1e21d96	Map NOT-MAPPED by records	Spare CSF tube (Li-Vara, national code 15001), not a result; Suggest IGNORE (Sample collection/processing code)	high	1
+li-vireia		17329d1	Fix errors one by one	CSF virus antibody screen by EIA whose viruses are not named, as s-virab[]; no generic panel in the target	high	1
 li-värisup		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 lisälaus		ed1b0fb	Fix errors one by one	Additional report, statement, surcharge, investigation-work or diagnosis field, not a lab result; left undecided with Suggest IGNORE (Non-test metadata/admin field)	high	1
 lisälausuntotutkimukselle		6a4662f	Map NOT-MAPPED by records	Additional statement for a study, not a lab result; left UNDECIDED, Suggest IGNORE (Non-test metadata/admin field) as pt-lisälau	high	1
@@ -1320,6 +1331,8 @@ s-cmvabg	au/ml	81a409f	Batch error fixing	One concept per TEST_NAME: method only
 s-cmvabg	eiu	48bd32d,81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; remapped to 3010130 (Cytomegalovirus IgG Ab, no method)	high	1
 s-cmvabg	u/ml	81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; other units remapped to 3010130 (Cytomegalovirus IgG Ab, no method)	high	1
 s-cmvavi	index	4cde30d	Fix errors one by one	Avidity index given as a fraction (deciles 0.07-0.73) had no rule to the target %; added Ratio index -> % x100	medium	1
+s-cob5abg		17329d1	Fix errors one by one	Coxsackievirus B5 IgG with no value, as s-cob5abg[eiu]; no B5 IgG concept in the target	medium	1
+s-cob5abg	eiu	17329d1	Fix errors one by one	Coxsackievirus B5 IgG (EIU) and the target has no B5 IgG concept; options lose the serotype or the class	medium	1
 s-covid-19-koronavirustauti,piikkiproteiinivasta-aineet	au/ml	0755520	Batch error fixing	AU/ml is a kit unit, not convertible to IU; harmonisedUnitOverwrite to 10*3.[arb'U]/L (user decision)	medium	1
 s-crp-o	form	8455fb3	Fix errors one by one	form means no unit; deciles 5-80 and range 0-10 are mg/l, as s-crp-o[mg/l]; unit fixed to mg/l	high	1
 s-crpsens		a288265	Batch error fixing	Plasma or serum CRP mapped to Body fluid; remapped to CRP in Serum or Plasma	high	1
@@ -1332,7 +1345,10 @@ s-diabetesresistenssi		63ae229	Fix errors one by one	Composite index of the Nigh
 s-dokosaheksaeenihaponsuhdekokonaisrasvahappoih	%	8455fb3	Fix errors one by one	No rule for Substance Fraction in %; added the property rule % -> % x1	high	1
 s-ebvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-enaab	ratio	8637630	Fix errors one by one	ENA screen as a cutoff ratio (ref under 0.7), not U/mL; no rule converts ratio to kU/L and the target has no ENA ratio concept	medium	1
+s-epstein-barrvirus,igmvasta-aineet		17329d1	Fix errors one by one	The long name of s-ebvabm (LongName 'Epstein-Barrin virus, IgM-vasta-aineet'); mapped to the concept of s-ebvabm[]	medium	1
 s-etoh	promille	2435887	Fix errors one by one	No rule from promille to mg/L; added promille -> mg/L x1000 for the plasma ethanol concept (values match s-etoh[g/l])	medium	1
+s-evirabg		17329d1	Fix errors one by one	Enterovirus IgG in serum with no value; mapped to the IgG [Presence] concept like s-enteabg[] and li-evirabg[] (CSF)	medium	1
+s-evirabg	eiu	17329d1	Fix errors one by one	Quantitative enterovirus IgG (EIU) and the target has no Enterovirus IgG [Units/volume] in Serum; options lose the values or the class	medium	1
 s-extra		1a35f53	Map NOT-MAPPED by records	Extra serum tube, not a lab result; Suggest IGNORE (Sample collection/processing code) as näyte[]	high	1
 s-extra2		007eddf	Map NOT-MAPPED by records	Second extra serum tube, not a lab result; Suggest IGNORE (Sample collection/processing code) as s-extra[]	high	1
 s-fascab	od	4cde30d	Fix errors one by one	Raw ELISA optical density (mostly 0) is not an arbitrary concentration; relabel to arb'U/L, a [Presence] concept or Suggest IGNORE is for a person to choose	high	1
@@ -1451,6 +1467,8 @@ s-pisto1		6a4662f	Map NOT-MAPPED by records	Needlestick panel 1 (HIV/HBV/HCV), n
 s-pisto2		1a35f53	Map NOT-MAPPED by records	Needlestick follow-up panel 2 (HIV/HBV/HCV), no value, no panel in the target; Suggest IGNORE (Bundled test package)	medium	1
 s-pmdm-t		8637630	Fix errors one by one	Polymyositis/dermatomyositis antibody panel order with no values, as s-myosab[] (UNDECIDED); the target has no myositis Ab panel	medium	1
 s-pujoe	ucor	81146ba	Fix errors one by one	Deciles 2090-2960 are not kU/l (sibling u/ml 0.01-1.9) and no factor relates them; unit unknown	medium	1
+s-puumalavirus,vasta-aineet		17329d1	Fix errors one by one	The long name of s-puumab (LongName 'Puumala-virus, vasta-aineet'); mapped to the concept of s-puumab[]	high	1
+s-puumalavirus,vasta-aineet,aviditeetti		17329d1	Fix errors one by one	The long name of s-puumavi (Puumala IgG avidity), UNDECIDED; the target has no Puumala avidity concept	high	1
 s-puumavi		1e21d96	Map NOT-MAPPED by records	Puumala virus IgG avidity; the target has no hantavirus avidity concept	high	1
 s-päivke	ucarr	81146ba	Fix errors one by one	Deciles 310-537 are not kU/l (allergen IgE) and no factor relates them; unit unknown	medium	1
 s-raskaudenaikaisetinfektioseulonnat		6a4662f	Map NOT-MAPPED by records	Pregnancy infection screens order, no value; mapped to the Routine prenatal assessment panel as s-äitseul and s-äitiysneuvoloideninfektioseulontapaketti	medium	1
@@ -1519,6 +1537,7 @@ s-veritapaturmatutkimus,mahdollisentartunnankohde		2e15e30	Fix errors one by one
 s-veritapaturmatutkimus,mahdollisentartunnanlähde		2e15e30	Fix errors one by one	Blood exposure accident panel (HIV/HBV/HCV) of the possible source; twin of veritapaturmatutk,kohde[]; no such panel in the target	high	1
 s-vet-koh		1a35f53	Map NOT-MAPPED by records	Blood exposure panel of the exposed person (HIV/HBV/HCV), no value, no panel in the target; Suggest IGNORE (Bundled test package)	medium	1
 s-virab		b53329e	Map NOT-MAPPED by records	Generic virus antibody order (S -Virus, vasta-aineet) with no named virus; no target panel	high	1
+s-vireia		17329d1	Fix errors one by one	Virus antibody screen by EIA whose viruses are not named, as s-virab[]; no generic virus Ab panel in the target	high	1
 s-vlseabg	au/ml	48bd32d				
 s-vlseabm	au/ml	48bd32d				
 s-vrabtu1		8739e0d	Map NOT-MAPPED by records	Blood group antibody identification (VRAb tunnistus), as b-vrabtu1[]	high	2
