@@ -5660,7 +5660,7 @@ MAPPED	bakteeri,viljely2,pinnallinenmärkänäyte(aerobi)				3014137		17915-0	Ba
 NOT-MAPPED	bakteeri,viljely3(bac.cer.,cl.perfr.,st.aur.,yersinia)				0															
 NOT-MAPPED	bakteeri,viljely3(viljely1+bac.cer.,cl.perf				0															
 NOT-MAPPED	bakteeri,viljely3,ulosteesta				0															
-NOT-MAPPED	bakteeri,viljelyjanuk				0															
+MAPPED	bakteeri,viljelyjanuk				1091245		106061-5	Enteric bacteria panel - Stool by NAA with probe detection	LOINC	TRUE	Enteric bacteria panel	-					panel			
 NOT-MAPPED	bakteeri,viljelyjanukleiinihappo(kval)				0															
 NOT-MAPPED	bakteeri,viljelyjanukleiinihappo(kval),ulosteesta				0															
 NOT-MAPPED	bakteeri,viljelyverestä				0															
@@ -6865,7 +6865,7 @@ NOT-MAPPED	crp-vier				0
 MAPPED	crp-vieri	mg/l	mg/l		1469985		106736-2	C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1	
 MAPPED	crp-vieri		mg/l	No unit given; point-of-care CRP, deciles 6-103 and reference range 0-10 are mg/l, as crp-pika[mg/l] (6-104, range 0-10)	1469985		106736-2	C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1	
 MAPPED	crp-vt				3020460		1988-5	C reactive protein [Mass/volume] in Serum or Plasma	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			
-NOT-MAPPED	crphbpika				0															
+UNDECIDED	crphbpika				0	Combined rapid (pika) C-reactive protein and hemoglobin order (crp + hb), no value, no test_outcome (118 records on 113 subjects); the target has no CRP and hemoglobin panel. Options: 3020460 C reactive protein in Capillary blood (cp-crp-hy[mg/l]) covers the CRP only; a Hemoglobin in Blood concept covers the Hb only; or Suggest IGNORE (Bundled test package) if the two results are coded separately, as b-crco[] (UNDECIDED). Related NOT-MAPPED codes tthp-crp+hb[] and itsetehtäväp-crp+hb[] (n <= 100) carry the same choice														
 NOT-MAPPED	crpherkkä	mg/l	mg/l		0															
 MAPPED	crppika	mg/l	mg/l		1469985		106736-2	C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1	
 NOT-MAPPED	crppika	mg/ml	mg/ml		0															
@@ -11681,7 +11681,7 @@ MAPPED	ku72/86,vasta-aine				3022761		18484-6	Ku Ab [Presence] in Serum	LOINC	FA
 NOT-MAPPED	kubico				0															
 IGNORE	kudoksenhistologinentutkimus,pienikudosnäyte				40768804	Histology/pathology procedure	66121-5	Tissue Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
 NOT-MAPPED	kudoksenpikaleiketutkimus				0															
-NOT-MAPPED	kudos,vasta-aineet,seerumista				0															
+UNDECIDED	kudos,vasta-aineet,seerumista				0	Tissue autoantibody screen order (Kudosvasta-aineet, seerumista: rodent tissue IIF for AMA, SMA, parietal cell, LKM), no result of its own (no value, no test_outcome; 120 records on 93 subjects), the same test as s-kudos,vasta-aineet[] (UNDECIDED with this reason); the target has no tissue Ab screen panel. Options: none in the target; 36659620 Liver diseases autoimmune Ab panel covers only part of the screen														
 NOT-MAPPED	kudosantigeenib27				0															
 MAPPED	kudosantigeenib27,dna-tutkimus				3036779		26043-0	HLA-B27 [Presence] by NAA with probe detection	LOINC	FALSE	HLA-B27	Presence or Threshold					isQualitative			
 NOT-MAPPED	kudosantigeenib27,lymfosyyteistä				0															
@@ -15393,7 +15393,7 @@ MAPPED	p-hepar5				40769146		66483-9	Heparin unfractionated [Units/volume] in Pl
 NOT-MAPPED	p-hepariini,pienimolekyylinen,estovaikutusakt.	iu/ml	iu/ml		0															
 MAPPED	p-heparm				3045452		32684-3	LMW Heparin [Units/volume] in Platelet poor plasma	LOINC	FALSE	LMW Heparin	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			
 UNDECIDED	p-hepatiittic,iggvasta-aineetjanukleiinihappo,(kvant)				0	Combined HCV IgG Ab and quantitative HCV RNA order (N flags, no values): the target has no panel with both. Options: 36659896 Hepatitis C virus Ab panel - Serum or Plasma: covers the antibody only; 3030141 Hepatitis C virus RNA panel (viral load): covers the RNA only														
-NOT-MAPPED	p-hepatiittic,iggvasta-aineetjanukleiinihappo,(kvant),osa				0															
+UNDECIDED	p-hepatiittic,iggvasta-aineetjanukleiinihappo,(kvant),osa				0	Unnamed part (osa, osatutkimus) of the combined HCV IgG Ab and quantitative HCV RNA order, no value, no test_outcome (104 records on 100 subjects); the parent p-hepatiittic,iggvasta-aineetjanukleiinihappo,(kvant)[] is UNDECIDED: the target has no panel with both. Options: 36659896 Hepatitis C virus Ab panel - Serum or Plasma: covers the antibody only; 3030141 Hepatitis C virus RNA panel (viral load): covers the RNA only; which part this code reports is not stated														
 NOT-MAPPED	p-hepatiittic-virus,genotyypitys				0															
 MAPPED	p-hepg				3003728		16937-5	Hepatitis G virus RNA [Presence] in Serum by NAA with probe detection	LOINC	FALSE	Hepatitis G virus RNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	p-hepneu	form	form		0															
@@ -17163,7 +17163,7 @@ MAPPED	pf-ph	ph	ph		3035880		2750-8	pH of Pleural fluid	LOINC	FALSE	pH	Log molar
 MAPPED	pf-ph				3035880		2750-8	pH of Pleural fluid	LOINC	FALSE	pH	Log molar concentration	40653535	LG11105-0	pH|Log Substance Concentration|Moment in time|Pleural fluid	[pH]	lab2clean	[pH]	1	
 NOT-MAPPED	pf-ph,punktioneste				0															
 NOT-MAPPED	pf-ph-o				0															
-NOT-MAPPED	pf-phglula				0															
+UNDECIDED	pf-phglula				0	Pleural fluid pH, glucose and lactate panel order (pH, gluk, la), no value, no test_outcome (168 records on 118 subjects); its components come as their own codes (happamuusaste,pleuraneste[ph], glukoosi(verikaasulaite),pleuraneste[mmol/l], laktaatti,pleuraneste[mmol/l], ph,glukoosijalaktaatti,pleuraneste[]). The target has no such panel in Pleural fluid (only 3012441 Differential panel, 3045788 Cell count panel, 3044282 Cell count and Differential panel). Options: add a pleural fluid pH/glucose/lactate panel to the target; or Suggest IGNORE (Bundled test package) as the components are coded separately, as b-crco[] (UNDECIDED)														
 MAPPED	pf-pleuranesteenirtosolututkimus				40758731		55602-7	Microscopic observation [Identifier] in Pleural fluid by Cyto stain	LOINC	FALSE	Observation	Presence or Identity								
 MAPPED	pf-pmn	%	%		3026051		26519-9	Granulocytes/Leukocytes in Pleural fluid	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean	%	1	
 MAPPED	pf-pmn				3026051		26519-9	Granulocytes/Leukocytes in Pleural fluid	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean			
@@ -19027,7 +19027,7 @@ NOT-MAPPED	pölyerittely,ige-vasta-aineet				0
 NOT-MAPPED	pölyerittely,ige-vasta-aineet,seerumista	u/ml	u/ml		0															
 NOT-MAPPED	pölyerittely,ige-vasta-aineet,seerumista				0															
 MAPPED	pölyerittely,ige:vat(s-)	u/ml	u/ml		3023351		6096-2	European house dust mite IgE Ab [Units/volume] in Serum	LOINC	FALSE	Dermatophagoides pteronyssinus IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
-NOT-MAPPED	pölyerittely,ruokaerittelyjakomponentit,igevasta-aineet,seerumista				0															
+UNDECIDED	pölyerittely,ruokaerittelyjakomponentit,igevasta-aineet,seerumista				0	S -AllComE package (Pölyerittely, ruokaerittely ja komponentit, IgE vasta-aineet; Tykslab tiedote 12/2019): an inhalant screen (S -PölyEr) and a food screen (S -RuokaEr, fx5), each broken down into single allergens when positive, and egg/milk/wheat/soy/peanut components when raised; no value, test_outcome N[31] (104 records on 102 subjects). No target concept covers the package: 3002670 Multiple inhalant allergen IgE Ab covers the inhalant screen only; 3004817 Food Allergen Mix 5 IgE Ab covers the food screen only; 3050153 Food allergen panel - Serum covers foods only; 36660136 Multiplex allergen panel is a multiplex array (ISAC/ALEX), against. Or Suggest IGNORE (Bundled test package) as its subtests are reported as their own codes														
 NOT-MAPPED	pölyryhmä(phadiatop),ige-va:t(s-)	u/ml	u/ml		0															
 MAPPED	pölyryhmä(phadiatop),igevasta-aineet,seerumista	u/ml	u/ml		40760155		57036-6	Phadiatop inhalant allergen IgE Ab [Units/volume] in Serum	LOINC	FALSE	Phadiatop inhalant allergen IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
 MAPPED	pölyryhmä(phadiatop),igevasta-aineet,seerumista				40760155		57036-6	Phadiatop inhalant allergen IgE Ab [Units/volume] in Serum	LOINC	FALSE	Phadiatop inhalant allergen IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean			
@@ -24314,8 +24314,8 @@ NOT-MAPPED	s-ruokae,ruoka-aineryhmäjakomponentit	u/ml	u/ml		0
 NOT-MAPPED	s-ruokae,ruoka-aineryhmäjakomponentit				0															
 MAPPED	s-ruokaer	u/ml	u/ml		21492784		79420-6	Miscellaneous allergen IgE Ab [Units/volume] in Serum	LOINC	FALSE	Allergen.miscellaneous IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
 MAPPED	s-ruokaer				21492784		79420-6	Miscellaneous allergen IgE Ab [Units/volume] in Serum	LOINC	FALSE	Allergen.miscellaneous IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean			
-NOT-MAPPED	s-ruokaerittely	u/ml	u/ml		0															
-NOT-MAPPED	s-ruokaerittely				0															
+MAPPED	s-ruokaerittely	u/ml	u/ml		3004817		30187-9	Food Allergen Mix 5 (Peanut+Cow milk+Egg white+Cod+Soybean+Wheat) IgE Ab [Units/volume] in Serum by Multidisk	LOINC	FALSE	Food Allergen Mix 5 (Peanut+Cow milk+Egg white+Cod+Soybean+Wheat) IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
+MAPPED	s-ruokaerittely				3004817		30187-9	Food Allergen Mix 5 (Peanut+Cow milk+Egg white+Cod+Soybean+Wheat) IgE Ab [Units/volume] in Serum by Multidisk	LOINC	FALSE	Food Allergen Mix 5 (Peanut+Cow milk+Egg white+Cod+Soybean+Wheat) IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean			
 NOT-MAPPED	s-ruokaerittely,cla-mastr,s-ige-1ruo				0															
 NOT-MAPPED	s-ruokaerittely,igevasta-aineet	u/ml	u/ml		0															
 NOT-MAPPED	s-ruokaerittelyjaerittelytarvittaessa,igevasta-aineet	u/ml	u/ml		0															
@@ -26865,15 +26865,15 @@ MAPPED	tromboplastiiniaika,inr-tulostus	1	inr	MEASUREMENT_UNIT '1' means no unit
 MAPPED	tromboplastiiniaika,inr-tulostus	inr	inr		3022217		6301-6	INR in Platelet poor plasma by Coagulation assay	LOINC	FALSE	INR	Relative time				1	lab2clean	1	1	
 MAPPED	tromboplastiiniaika,inr-tulostus				3022217		6301-6	INR in Platelet poor plasma by Coagulation assay	LOINC	FALSE	INR	Relative time				1	lab2clean	1	1	
 MAPPED	tromboplastiiniaika,inr-tulostus,kapillaariverestä				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time				1	INR has no unit; lab2clean gives no unit for INR in Capillary blood, as INR in Blood and in Plasma (1)	1	1	
-NOT-MAPPED	tromboplastiiniaika,inr-tulostus,laaduntarkkailu	inr	inr		0															
-MAPPED	tromboplastiiniaika,inr-tulostus,laaduntarkkailu				3032080		34714-6	INR in Blood by Coagulation assay	LOINC	FALSE	INR	Relative time				1	lab2clean	1	1	
+MAPPED	tromboplastiiniaika,inr-tulostus,laaduntarkkailu	inr	inr		3022217		6301-6	INR in Platelet poor plasma by Coagulation assay	LOINC	FALSE	INR	Relative time				1	lab2clean	1	1	
+MAPPED	tromboplastiiniaika,inr-tulostus,laaduntarkkailu				3022217		6301-6	INR in Platelet poor plasma by Coagulation assay	LOINC	FALSE	INR	Relative time				1	lab2clean	1	1	
 NOT-MAPPED	tromboplastiiniaika,inr-tulostus,pikatutkimus	inr	inr		0															
 MAPPED	tromboplastiiniaika,inr-tulostus,plasma	inr	inr		3022217		6301-6	INR in Platelet poor plasma by Coagulation assay	LOINC	FALSE	INR	Relative time				1	lab2clean	1	1	
 MAPPED	tromboplastiiniaika,inr-tulostus,plasma				3022217		6301-6	INR in Platelet poor plasma by Coagulation assay	LOINC	FALSE	INR	Relative time				1	lab2clean	1	1	
 MAPPED	tromboplastiiniaika,inr-tulostus,plasmasta	inr	inr		3022217		6301-6	INR in Platelet poor plasma by Coagulation assay	LOINC	FALSE	INR	Relative time				1	lab2clean	1	1	
 MAPPED	tromboplastiiniaika,inr-tulostus,plasmasta				3022217		6301-6	INR in Platelet poor plasma by Coagulation assay	LOINC	FALSE	INR	Relative time				1	lab2clean	1	1	
 NOT-MAPPED	tromboplastiiniaika,inr-tulostus,vieritutkimus	inr	inr		0															
-NOT-MAPPED	tromboplastiiniaika,inr-tulostusjahoitotasapaino				0															
+MAPPED	tromboplastiiniaika,inr-tulostusjahoitotasapaino				3022217		6301-6	INR in Platelet poor plasma by Coagulation assay	LOINC	FALSE	INR	Relative time				1	lab2clean	1	1	
 MAPPED	tromboplastiiniaika,pikamääritys,plasmasta	inr	inr		3022217		6301-6	INR in Platelet poor plasma by Coagulation assay	LOINC	FALSE	INR	Relative time				1	lab2clean	1	1	
 NOT-MAPPED	tromboplastiiniaika,pikamääritys,plasmasta				0															
 NOT-MAPPED	tromboplastiiniaika,pikatesti	inr	inr		0															
