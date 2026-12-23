@@ -3862,7 +3862,8 @@ NOT-MAPPED	b-hb	mg/l	mg/l		0
 MAPPED	b-hb				3000963		718-7	Hemoglobin [Mass/volume] in Blood	LOINC	FALSE	Hemoglobin	Mass Concentration				g/L	lab2clean			
 MAPPED	b-hb(pika)	g/l	g/l		3000963		718-7	Hemoglobin [Mass/volume] in Blood	LOINC	FALSE	Hemoglobin	Mass Concentration				g/L	lab2clean	g/L	1	
 MAPPED	b-hb(pika)				3000963		718-7	Hemoglobin [Mass/volume] in Blood	LOINC	FALSE	Hemoglobin	Mass Concentration				g/L	lab2clean			
-MAPPED	b-hb,tk				3000963		718-7	Hemoglobin [Mass/volume] in Blood	LOINC	FALSE	Hemoglobin	Mass Concentration				g/L	lab2clean			
+MAPPED	b-hb,tk	g/l	g/l		3000963		718-7	Hemoglobin [Mass/volume] in Blood	LOINC	FALSE	Hemoglobin	Mass Concentration				g/L	lab2clean	g/L	1	
+MAPPED	b-hb,tk		g/l	No unit given; blood hemoglobin, deciles 99-150 are g/l as b-hb[g/l] (99-152)	3000963		718-7	Hemoglobin [Mass/volume] in Blood	LOINC	FALSE	Hemoglobin	Mass Concentration				g/L	lab2clean	g/L	1	
 NOT-MAPPED	b-hb-a1	%	%		0															
 NOT-MAPPED	b-hb-a1	mmol/mol	mmol/mol		0															
 MAPPED	b-hb-a1c	%	%		3004410		4548-4	Hemoglobin A1c/Hemoglobin.total in Blood	LOINC	FALSE	Hemoglobin A1c/Hemoglobin.total	Mass fraction	1621295	LG51070-7	Hemoglobin A1c/Hemoglobin.total|Mass Fraction|Moment in time|Blood, Serum or Plasma	%	lab2clean	%	1	
@@ -10600,7 +10601,8 @@ MAPPED	i-stathb	g/l	g/l		3000963		718-7	Hemoglobin [Mass/volume] in Blood	LOINC	
 MAPPED	i-stathb				3000963		718-7	Hemoglobin [Mass/volume] in Blood	LOINC	FALSE	Hemoglobin	Mass Concentration				g/L	lab2clean			
 NOT-MAPPED	i-stathct	%	%		0															
 NOT-MAPPED	i-stathct	%pcv	%pcv		0															
-MAPPED	i-stathct				3009542		20570-8	Hematocrit [Volume Fraction] of Blood by calculation	LOINC	FALSE	Erythrocyte/Blood	Volume Fraction				%	lab2clean			
+MAPPED	i-stathct	ratio	ratio		3009542		20570-8	Hematocrit [Volume Fraction] of Blood by calculation	LOINC	FALSE	Erythrocyte/Blood	Volume Fraction				%	lab2clean	%	100	
+MAPPED	i-stathct		ratio	No unit given; i-STAT hematocrit, deciles 0.34-0.52 are a volume fraction as b-hkr[osuus->ratio] (0.31-0.46); the top decile (40) is a minority of values written in %	3009542		20570-8	Hematocrit [Volume Fraction] of Blood by calculation	LOINC	FALSE	Erythrocyte/Blood	Volume Fraction				%	lab2clean	%	100	
 MAPPED	i-statk	mmol/l	mmol/l		3005456		6298-4	Potassium [Moles/volume] in Blood	LOINC	FALSE	Potassium	Substance Concentration	40653596	LG10990-6	Potassium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 MAPPED	i-statna	mmol/l	mmol/l		3000285		2947-0	Sodium [Moles/volume] in Blood	LOINC	FALSE	Sodium	Substance Concentration	40653762	LG11363-5	Sodium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 NOT-MAPPED	i-staturea	mmol/l	mmol/l		0															
@@ -17321,7 +17323,8 @@ NOT-MAPPED	pikadiffimonosyytit	%	%		0
 NOT-MAPPED	pikadiffineutrofiilit				0															
 NOT-MAPPED	pikafidd				0															
 IGNORE	pikagluk				3013826	Point-of-care rapid test	14749-6	Glucose [Moles/volume] in Serum or Plasma	LOINC	FALSE	Glucose	Substance Concentration	40653087	LG2432-5	Glucose|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
-MAPPED	pikahb				3000963		718-7	Hemoglobin [Mass/volume] in Blood	LOINC	FALSE	Hemoglobin	Mass Concentration				g/L	lab2clean			
+MAPPED	pikahb	g/l	g/l		3000963		718-7	Hemoglobin [Mass/volume] in Blood	LOINC	FALSE	Hemoglobin	Mass Concentration				g/L	lab2clean	g/L	1	
+MAPPED	pikahb		g/l	No unit given; point-of-care hemoglobin, deciles 111-154 are g/l as hbpika[g/l] (105-157) and b-hb/pika[g/l] (102-152)	3000963		718-7	Hemoglobin [Mass/volume] in Blood	LOINC	FALSE	Hemoglobin	Mass Concentration				g/L	lab2clean	g/L	1	
 MAPPED	pikainr				3032080		34714-6	INR in Blood by Coagulation assay	LOINC	FALSE	INR	Relative time				1	lab2clean	1	1	
 NOT-MAPPED	pikanielustrep-a				0															
 NOT-MAPPED	pikastrep				0															
