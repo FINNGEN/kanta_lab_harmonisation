@@ -112,11 +112,29 @@ table.data .sub { color: var(--muted); }
 .vfoot .vtotal { color: var(--muted); font-size: 12px; }
 .vlegend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; font-size: 12px; color: var(--muted); }
 .vlegend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+/* help: the ? after the title and its panel (ask Claude about the mapping) */
+h1 .help-btn { margin-left: 14px; padding: 5px 14px 5px 11px; border-radius: 999px; border: 0; background: linear-gradient(135deg, #d97757, #b4532f); color: #ffffff; font: 600 13px/1.2 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; vertical-align: 3px; cursor: pointer; box-shadow: 0 2px 8px rgba(180, 83, 47, .35); transition: transform .12s, box-shadow .12s; }
+h1 .help-btn .spark { margin-right: 5px; }
+h1 .help-btn .beta { margin-left: 6px; font-weight: 500; font-size: 11px; opacity: .85; }
+dialog#help h2 .beta { margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: var(--warn-bg); color: var(--fg); font-size: 11px; font-weight: 600; vertical-align: 2px; }
+h1 .help-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(180, 83, 47, .45); }
+dialog#help { max-width: 720px; width: calc(100% - 32px); max-height: calc(100vh - 48px); overflow: auto; padding: 18px 22px; background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+dialog#help::backdrop { background: rgba(0,0,0,.35); }
+dialog#help h2 { margin: 0 0 8px; font-size: 17px; }
+dialog#help h3 { margin: 16px 0 6px; font-size: 14px; }
+dialog#help p, dialog#help li { max-width: 660px; }
+dialog#help ul { margin: 4px 0; padding-left: 20px; }
+dialog#help pre { margin: 6px 0; padding: 8px 10px; background: var(--head); border: 1px solid var(--line); border-radius: 4px; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; }
+dialog#help code { font-size: 12px; }
+dialog#help a { color: var(--accent); }
+dialog#help .help-close { float: right; font: inherit; padding: 2px 10px; background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
+dialog#help .copy { font: inherit; font-size: 12px; padding: 2px 8px; background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
+dialog#help .muted { color: var(--muted); }
 </style>
 </head>
 <body>
 <header>
-  <h1>Kanta harmonisation dashboard</h1>
+  <h1>Kanta harmonisation dashboard<button type="button" class="help-btn" id="help-open" title="Ask Claude about the mapping"><span class="spark" aria-hidden="true">&#x2728;</span>Connect to Claude<span class="beta">(beta)</span></button></h1>
   <nav role="tablist">
     <button role="tab" id="tab-input" aria-selected="false" aria-controls="panel-input">Input Data</button>
     <button role="tab" id="tab-target" aria-selected="false" aria-controls="panel-target">Target Data</button>
@@ -168,6 +186,49 @@ table.data .sub { color: var(--muted); }
   </section>
 </main>
 
+<dialog id="help" aria-labelledby="help-title">
+  <button type="button" class="help-close" id="help-close">Close</button>
+  <h2 id="help-title">Ask Claude about the mapping<span class="beta">beta</span></h2>
+  <p class="muted">Experimental: the answers are drafted by Claude from the repository; check the sources it cites before acting on them.</p>
+  <p>Every lab code of this dashboard has a story behind its mapping: the reasoning of the batch mapping, the fixes made
+  since, and the evidence behind each. Rather than reading it all in the table, ask Claude. The <code>ask-mapping</code>
+  skill reads the tables and the history of the <a id="help-repo" target="_blank" rel="noopener">repository</a> at
+  the version of this dashboard, answers in plain words with its sources, and links back to this page filtered to the
+  answer. It only reads; it never changes the mapping.</p>
+
+  <h3>What you can ask</h3>
+  <ul>
+    <li>Why is <code>p-krea[umol/l]</code> mapped to this concept? What else was considered?</li>
+    <li>Which lab codes are mapped to concept 3020564, and how many records do they have?</li>
+    <li>Why is <code>b-hb[g/l]</code> UNDECIDED / in ERROR? What does this warning mean?</li>
+    <li>Why do the values of this code disagree with its reference? When and why did its mapping change?</li>
+    <li>Give me a link to the dashboard with all the units of <code>-neut</code>.</li>
+    <li>I think <code>u-xyz[mmol/l]</code> is mapped wrong: report it. Claude checks the evidence, drafts a GitHub
+      issue with it, and gives a link that opens the issue ready to submit.</li>
+  </ul>
+
+  <h3>Install it once</h3>
+  <p><b>Claude Code</b>: run this command in Claude Code, then ask your question (or start it with
+  <code>/kanta-lab:ask-mapping</code>).</p>
+  <pre id="help-install">/plugin install kanta-lab --marketplace FINNGEN/kanta_lab_harmonisation</pre>
+  <p class="muted">On a Claude Code older than 2.1.275, in two steps: <code>/plugin marketplace add FINNGEN/kanta_lab_harmonisation</code>,
+  then <code>/plugin install kanta-lab@kanta-lab-harmonisation</code>.</p>
+  <p><b>claude.ai</b>: download the skill <a id="help-zip">ask-mapping.zip</a> and upload it in Settings, under
+  Capabilities, Skills. Code execution must be on, with network access to <code>github.com</code>, so the skill can
+  read the repository.</p>
+
+  <h3>This dashboard</h3>
+  <p>Built from commit <code id="help-commit"></code> (release heading <code id="help-release"></code> of
+  <code>NEWS.md</code>).<span id="help-dirty" class="muted" hidden> The data had uncommitted changes when it was
+  built, so Claude cannot read exactly this version.</span></p>
+  <p>Start your question with this line, so the answers match this page:
+  <button type="button" class="copy" id="help-copy">Copy</button></p>
+  <pre id="help-prompt"></pre>
+
+  <h3>Report a problem without Claude</h3>
+  <p>Open an <a id="help-issue" target="_blank" rel="noopener">issue on GitHub</a> with the lab codes, what is wrong, and a link to this page.</p>
+</dialog>
+
 <script id="config" type="application/json">__CONFIG_JSON__</script>
 <script id="data" type="application/json">__DATA_JSON__</script>
 <script>
@@ -176,6 +237,39 @@ table.data .sub { color: var(--muted); }
   var D = JSON.parse(document.getElementById("data").textContent);
   var CFG = JSON.parse(document.getElementById("config").textContent);
   var N = D.status.length;
+
+  // ---- help: the ? after the title opens the panel on asking Claude (install, version of this page, a prompt)
+  (function () {
+    var dlg = document.getElementById("help");
+    var fromFile = location.protocol === "file:";
+    var pageUrl = fromFile ? "" : location.origin + location.pathname;
+    var commit = CFG.commit || "unknown";
+    document.getElementById("help-commit").textContent = commit;
+    document.getElementById("help-release").textContent = CFG.release || "unknown";
+    document.getElementById("help-dirty").hidden = !CFG.commitDirty;
+    document.getElementById("help-repo").href = CFG.githubUrl;
+    document.getElementById("help-issue").href = CFG.githubUrl + "/issues/new";
+    // A published dashboard has the skill next to it; a dashboard opened from a file links the one of the latest release.
+    document.getElementById("help-zip").href = fromFile ? CFG.pagesUrl + "/ask-mapping.zip" : "ask-mapping.zip";
+    var prompt = "Using the ask-mapping skill, about the Kanta harmonisation dashboard at commit " + commit +
+      (pageUrl ? " (" + pageUrl + ")" : "") + ": ";
+    document.getElementById("help-prompt").textContent = prompt;
+    document.getElementById("help-open").addEventListener("click", function () { dlg.showModal(); });
+    document.getElementById("help-close").addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    var copyButton = document.getElementById("help-copy");
+    copyButton.addEventListener("click", function () {
+      function selectIt() {
+        var range = document.createRange();
+        range.selectNodeContents(document.getElementById("help-prompt"));
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+        copyButton.textContent = "Selected: press Ctrl/Cmd+C";
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(prompt).then(function () { copyButton.textContent = "Copied"; }, selectIt);
+      } else selectIt();
+    });
+  })();
 
   // ---- tabs
   var tabs = { input: document.getElementById("tab-input"), target: document.getElementById("tab-target"), summary: document.getElementById("tab-summary"), table: document.getElementById("tab-table") };

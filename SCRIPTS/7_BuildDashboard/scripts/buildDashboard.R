@@ -47,6 +47,24 @@ log10D5Warning <- readSetting(settingsFile, "5_EvaluateHarmonisedData", "log10_d
 # The GitHub repository the changelog of the Mapping Notes hover refers to.
 githubUrl <- sub("/+$", "", yaml::read_yaml(settingsFile)[["7_BuildDashboard"]][["github_url"]])
 if (!is.character(githubUrl) || length(githubUrl) != 1) stop("7_BuildDashboard: github_url is missing in ", settingsFile)
+# The published dashboards (GitHub Pages), where the help panel links the skill ask-mapping.zip.
+pagesUrl <- sub("/+$", "", yaml::read_yaml(settingsFile)[["7_BuildDashboard"]][["pages_url"]])
+if (!is.character(pagesUrl) || length(pagesUrl) != 1) stop("7_BuildDashboard: pages_url is missing in ", settingsFile)
+# The version the dashboard is built from, shown in the help panel so the ask-mapping skill reads the same version:
+# the commit of the repository of DATA/, whether DATA/ has uncommitted changes, and the first heading of NEWS.md.
+dataDir <- dirname(normalizePath(settingsFile))
+gitOutput <- function(...) {
+  out <- suppressWarnings(tryCatch(system2("git", c("-C", shQuote(dataDir), ...), stdout = TRUE, stderr = FALSE), error = function(e) character()))
+  if (!is.null(attr(out, "status")) && attr(out, "status") != 0) character() else out
+}
+buildCommit <- gitOutput("rev-parse", "--short=7", "HEAD")
+buildCommit <- if (length(buildCommit) == 1) buildCommit else ""
+buildCommitDirty <- buildCommit != "" && length(gitOutput("status", "--porcelain", "--", ".")) > 0
+newsFile <- file.path(dirname(dataDir), "NEWS.md")
+buildRelease <- if (file.exists(newsFile)) {
+  heading <- grep("^# ", readLines(newsFile, warn = FALSE), value = TRUE)
+  if (length(heading) > 0) strsplit(sub("^# *", "", heading[1]), " ")[[1]][1] else ""
+} else ""
 
 ParallelLogger::clearLoggers()
 ParallelLogger::logInfo("Configuration:")
@@ -58,6 +76,9 @@ ParallelLogger::logInfo("  contextUnitMissingWarningFile = ", contextUnitMissing
 ParallelLogger::logInfo("  loincGroupUnitMismatchWarningFile = ", loincGroupUnitMismatchWarningFile)
 ParallelLogger::logInfo("  measurementFile = ", measurementFile)
 ParallelLogger::logInfo("  targetFile = ", targetFile)
+ParallelLogger::logInfo("  githubUrl = ", githubUrl)
+ParallelLogger::logInfo("  pagesUrl = ", pagesUrl)
+ParallelLogger::logInfo("  build commit = ", buildCommit, if (buildCommitDirty) " (DATA/ has uncommitted changes)" else "", ", release = ", buildRelease)
 ParallelLogger::logInfo("  templateFile = ", templateFile)
 ParallelLogger::logInfo("  outDir = ", outDir)
 ParallelLogger::logInfo("  ksAgree = ", ksAgree)
@@ -798,7 +819,8 @@ toJson <- function(x) {
 }
 dataJson <- toJson(as.list(table))
 configJson <- toJson(list(
-  ksAgree = ksAgree, ksDisagree = ksDisagree, rangePass = rangePass, githubUrl = githubUrl,
+  ksAgree = ksAgree, ksDisagree = ksDisagree, rangePass = rangePass, githubUrl = githubUrl, pagesUrl = pagesUrl,
+  commit = buildCommit, commitDirty = buildCommitDirty, release = buildRelease,
   statusOrder = c(setdiff(statusOrder, "ERROR"), paste0("ERROR:", errorReasons$reason)),
   valueStatusOrder = valueStatus$short
 ))
