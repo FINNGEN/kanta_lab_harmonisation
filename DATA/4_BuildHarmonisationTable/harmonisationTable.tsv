@@ -899,7 +899,7 @@ MAPPED	-microsporumcanis/ferrugineum,nukleiinihappo				3964758		101772-2	Microsp
 MAPPED	-microsporumcanis/ferrugineumnho				3964758		101772-2	Microsporum canis DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Microsporum canis DNA	Presence or Threshold					isQualitative			
 UNDECIDED	-mikerik	form	form		0	Suggest IGNORE (Non-test metadata/admin field): microbiology special test (mikrobiologian erikoistutkimus) request form (unit form), not a lab result; no value; sibling of -mikerik[]														
 UNDECIDED	-mikerik				0	Suggest IGNORE (Non-test metadata/admin field): microbiology special test (mikrobiologian erikoistutkimus), a catch-all order line that names no analyte or organism, not a lab result; no value, no test_outcome; its sibling unit is form (a request form); as muut[] (IGNORE)														
-NOT-MAPPED	-mikrobi-x,vasta-aineet				0															
+UNDECIDED	-mikrobi-x,vasta-aineet				0	Antibodies against an unnamed microbe (Mikrobi X, vasta-aineet: an order for a microbe not on the request list; no value, no test_outcome, no specimen): the analyte is not stated, as s-virab[] (UNDECIDED). Options: none in the target; map only if the microbe were known														
 NOT-MAPPED	-mikrobiologianerikoistutkimukset				0															
 NOT-MAPPED	-mikrosporumaudouiniinho				0															
 MAPPED	-mikrx				1091136		105059-0	Microscopic observation [Identifier] in Specimen	LOINC	FALSE	Observation	Presence or Identity								
@@ -12308,7 +12308,7 @@ MAPPED	li-ace	u/l	u/l		3009991		12480-0	Angiotensin converting enzyme [Enzymatic
 MAPPED	li-ace				3009991		12480-0	Angiotensin converting enzyme [Enzymatic activity/volume] in Cerebral spinal fluid	LOINC	FALSE	Angiotensin converting enzyme	Catalytic Concentration				U/L	lab2clean			
 MAPPED	li-ada	u/l	u/l		3034552		35703-8	Adenosine deaminase [Enzymatic activity/volume] in Cerebral spinal fluid	LOINC	FALSE	Adenosine deaminase	Catalytic Concentration				U/L	lab2clean	U/L	1	
 MAPPED	li-ada				3034552		35703-8	Adenosine deaminase [Enzymatic activity/volume] in Cerebral spinal fluid	LOINC	FALSE	Adenosine deaminase	Catalytic Concentration				U/L	lab2clean			
-NOT-MAPPED	li-adenabg				0															
+UNDECIDED	li-adenabg				0	Adenovirus IgG antibody in CSF (Li -AdenAbG, EIA; no value): the target has no CSF IgG concept for this virus with an arbitrary-unit or presence scale (only the IgG [Mass/volume] in g/L or the class-less Ab concepts); the CSF IgG concepts mapped so far keep the class (li-evirabg[] 42868499, li-vzvabg[] 3012561). Options: 3038217 Adenovirus Ab [Units/volume] in CSF or 3047318 Ab [Presence] in CSF: drop the IgG class														
 MAPPED	li-aitneu				3006804		31531-7	Neuronal Ab [Presence] in Cerebral spinal fluid	LOINC	FALSE	Neuronal Ab	Presence or Threshold	40653390	LG5084-1	Neuronal Ab|Presence or Threshold|Moment in time|Cerebral spinal fluid		isQualitative			
 MAPPED	li-aitpara				3051230		53715-9	Paraneoplastic Ab [Presence] in Cerebral spinal fluid by Immunoblot	LOINC	FALSE	Paraneoplastic Ab	Presence or Threshold					isQualitative			
 NOT-MAPPED	li-aivo-selkäydinnestenäyte				0															
@@ -12427,7 +12427,7 @@ NOT-MAPPED	li-cmvabg				0
 NOT-MAPPED	li-cmvabm				0															
 MAPPED	li-cmvnho				3011927		30326-3	Cytomegalovirus DNA [Presence] in Cerebral spinal fluid by NAA with probe detection	LOINC	FALSE	Cytomegalovirus DNA	Presence or Threshold					isQualitative			
 MAPPED	li-cnab				3006804		31531-7	Neuronal Ab [Presence] in Cerebral spinal fluid	LOINC	FALSE	Neuronal Ab	Presence or Threshold	40653390	LG5084-1	Neuronal Ab|Presence or Threshold|Moment in time|Cerebral spinal fluid		isQualitative			
-NOT-MAPPED	li-cob5abg				0															
+UNDECIDED	li-cob5abg				0	Coxsackievirus B5 IgG antibody in CSF (no value): the target has no Coxsackievirus B or B5 IgG concept in CSF. Options: 3037509 Coxsackievirus B5 Ab [Titer] in CSF: no IgG class and a titer scale; none else in the target														
 NOT-MAPPED	li-crmp-5/cv2,vasta-aineet				0															
 NOT-MAPPED	li-crmp-5/cv2,vasta-aineet(kval)				0															
 NOT-MAPPED	li-crmp5ab	index	index		0															
@@ -12478,7 +12478,7 @@ NOT-MAPPED	li-erytrosyytit,likvorista	e6/l	e6/l		0
 NOT-MAPPED	li-escherichiacolik1,nukleiinihappo(kval)				0															
 MAPPED	li-escherichiacolik1nukl.haponos.				1988643		99089-5	Escherichia coli K1 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection	LOINC	FALSE	Escherichia coli K1 DNA	Presence or Threshold					isQualitative			
 MAPPED	li-evirab				3031659		42903-5	Enterovirus Ab [Titer] in Cerebral spinal fluid	LOINC	FALSE	Enterovirus Ab	Titer				1	lab2clean			
-NOT-MAPPED	li-evirabg	eiu	eiu		0															
+UNDECIDED	li-evirabg	eiu	eiu		0	Enterovirus IgG antibody in CSF in EIA units (7 records); li-evirabg[] (no value) is MAPPED to 42868499 Enterovirus IgG Ab [Presence] in CSF, which cannot hold EIA values, and the target has no Enterovirus IgG [Units/volume] in CSF. Options: 42868499 (values lost); 3031659 Enterovirus Ab [Titer] in CSF: no IgG class, a titer scale														
 MAPPED	li-evirabg				42868499		70010-4	Enterovirus IgG Ab [Presence] in Cerebral spinal fluid by Immunoassay	LOINC	FALSE	Enterovirus IgG	Presence or Threshold					isQualitative			
 MAPPED	li-evirabm				42868497		70008-8	Enterovirus IgM Ab [Presence] in Cerebral spinal fluid by Immunoassay	LOINC	FALSE	Enterovirus IgM	Presence or Threshold					isQualitative			
 MAPPED	li-evirnho				3002433		29558-4	Enterovirus RNA [Presence] in Cerebral spinal fluid by NAA with probe detection	LOINC	FALSE	Enterovirus RNA	Presence or Threshold					isQualitative			
@@ -12592,10 +12592,10 @@ NOT-MAPPED	li-immunoglobuliinig,oligoklonaalinen,aivo-selkäydinnesteestä				0
 NOT-MAPPED	li-immunoglobuliinig,oligoklonaalinen,likvorista				0															
 NOT-MAPPED	li-immunoglobuliinig:njaalbumiininsuhde				0															
 NOT-MAPPED	li-indtutk				0															
-NOT-MAPPED	li-infaabg	eiu	eiu		0															
-NOT-MAPPED	li-infaabg				0															
-NOT-MAPPED	li-infbabg	eiu	eiu		0															
-NOT-MAPPED	li-infbabg				0															
+UNDECIDED	li-infaabg	eiu	eiu		0	Influenza A virus IgG antibody in CSF in EIA units (values too few to show), as li-infaabg[] (UNDECIDED): the target has no CSF IgG concept for this virus with an arbitrary-unit or presence scale (only the IgG [Mass/volume] in g/L or the class-less Ab concepts); the CSF IgG concepts mapped so far keep the class (li-evirabg[] 42868499, li-vzvabg[] 3012561). Options: 3014742 Influenza virus A Ab [Units/volume] in CSF: drops the IgG class; 3048553 IgG Ab [Mass/volume] in CSF: against, EIA units are not g/L														
+UNDECIDED	li-infaabg				0	Influenza A virus IgG antibody in CSF (Li -InfAAbG, EIA; no value): the target has no CSF IgG concept for this virus with an arbitrary-unit or presence scale (only the IgG [Mass/volume] in g/L or the class-less Ab concepts); the CSF IgG concepts mapped so far keep the class (li-evirabg[] 42868499, li-vzvabg[] 3012561). Options: 3014742 Influenza virus A Ab [Units/volume] in CSF or 3042911 Ab [Presence] in CSF: drop the IgG class; 3048553 IgG Ab [Mass/volume] in CSF: against, EIA units are not g/L														
+UNDECIDED	li-infbabg	eiu	eiu		0	Influenza B virus IgG antibody in CSF in EIA units (values too few to show), as li-infbabg[] (UNDECIDED): the target has no CSF IgG concept for this virus with an arbitrary-unit or presence scale (only the IgG [Mass/volume] in g/L or the class-less Ab concepts); the CSF IgG concepts mapped so far keep the class (li-evirabg[] 42868499, li-vzvabg[] 3012561). Options: 3015828 Influenza virus B Ab [Units/volume] in CSF: drops the IgG class; 3048901 IgG Ab [Mass/volume] in CSF: against, EIA units are not g/L														
+UNDECIDED	li-infbabg				0	Influenza B virus IgG antibody in CSF (Li -InfBAbG, EIA; no value): the target has no CSF IgG concept for this virus with an arbitrary-unit or presence scale (only the IgG [Mass/volume] in g/L or the class-less Ab concepts); the CSF IgG concepts mapped so far keep the class (li-evirabg[] 42868499, li-vzvabg[] 3012561). Options: 3015828 Influenza virus B Ab [Units/volume] in CSF: drops the IgG class; 3048901 IgG Ab [Mass/volume] in CSF: against, EIA units are not g/L														
 MAPPED	li-jcvnh				3032492		49410-4	JC virus DNA [#/volume] (viral load) in Cerebral spinal fluid by NAA with probe detection	LOINC	FALSE	JC virus DNA	Number Concentration				10*3/L	lab2clean			
 MAPPED	li-kardab				3002446		5290-2	Reagin Ab [Presence] in Cerebral spinal fluid by VDRL	LOINC	FALSE	Reagin Ab	Presence or Threshold					isQualitative			
 MAPPED	li-kkab				40771459		68913-3	Voltage-gated potassium channel Ab [Moles/volume] in Cerebral spinal fluid	LOINC	FALSE	Voltage-gated potassium channel Ab	Substance Concentration				pmol/L	lab2clean			
@@ -12739,8 +12739,8 @@ MAPPED	li-perust3				40757361		54230-8	Cell count and Diff panel with Gluc and P
 NOT-MAPPED	li-perustutkimus				0															
 NOT-MAPPED	li-pi13abg				0															
 NOT-MAPPED	li-piconho				0															
-NOT-MAPPED	li-pin1abg	eiu	eiu		0															
-NOT-MAPPED	li-pin1abg				0															
+UNDECIDED	li-pin1abg	eiu	eiu		0	Parainfluenza virus 1 IgG antibody in CSF in EIA units (7 records), as li-pin1abg[] (UNDECIDED): the target has no parainfluenza 1 IgG concept in CSF. Options: 3046808 Parainfluenza virus 1 Ab [Titer] in CSF: no IgG class and a titer scale														
+UNDECIDED	li-pin1abg				0	Parainfluenza virus 1 IgG antibody in CSF (no value): the target has no parainfluenza 1 IgG concept in CSF. Options: 3046808 Parainfluenza virus 1 Ab [Titer] in CSF: no IgG class and a titer scale; none else in the target														
 NOT-MAPPED	li-pmn				0															
 NOT-MAPPED	li-polymorfonukleaarisetvalkosolut	%	%		0															
 NOT-MAPPED	li-polymorfonukleaarisetvalkosolut				0															
@@ -12854,7 +12854,7 @@ MAPPED	li-vesirokkovirus,nukleiinihappo				21493354		82188-4	Varicella zoster vi
 MAPPED	li-vgkcab				40771459		68913-3	Voltage-gated potassium channel Ab [Moles/volume] in Cerebral spinal fluid	LOINC	FALSE	Voltage-gated potassium channel Ab	Substance Concentration				pmol/L	lab2clean			
 NOT-MAPPED	li-virab				0															
 NOT-MAPPED	li-virabkh				0															
-NOT-MAPPED	li-vireia				0															
+UNDECIDED	li-vireia				0	CSF virus antibody screen by EIA (Li -VirEIA; no value, no test_outcome): the viruses of the panel are not named, as s-virab[] and s-vireia[] (UNDECIDED). Options: none in the target (no generic virus Ab panel in CSF); the results are in the single-virus codes (li-adenabg, li-infaabg, li-evirabg, ...)														
 MAPPED	li-vzvab				3036419		35679-0	Varicella zoster virus IgG and IgM panel - Cerebral spinal fluid	LOINC	TRUE	Varicella zoster virus IgG and IgM panel	-					panel			
 NOT-MAPPED	li-vzvabg	eiu	eiu		0															
 MAPPED	li-vzvabg	miu/ml	miu/ml		3012561		17764-2	Varicella zoster virus IgG Ab [Units/volume] in Cerebral spinal fluid	LOINC	FALSE	Varicella zoster virus IgG	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean	10*3.[arb'U]/L	0.001	
@@ -20584,8 +20584,8 @@ NOT-MAPPED	s-cmvcf	titre	titre		0
 NOT-MAPPED	s-cmvcf				0															
 MAPPED	s-cnab				3024869		31533-3	Neuronal Ab [Presence] in Serum	LOINC	FALSE	Neuronal Ab	Presence or Threshold	40653389	LG5083-3	Neuronal Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
 NOT-MAPPED	s-cnpnab				0															
-NOT-MAPPED	s-cob5abg	eiu	eiu		0															
-NOT-MAPPED	s-cob5abg				0															
+UNDECIDED	s-cob5abg	eiu	eiu		0	Coxsackievirus B5 IgG antibody in serum (EIA units, deciles 23-85); the target has no Coxsackievirus B5 IgG concept. Options: 3002224 Coxsackievirus B IgG Ab [Units/volume] in Serum (as s-cobuabg[]): right class and scale, but the B group, not serotype B5; 3022293 Coxsackievirus B5 Ab [Presence] in Serum: right serotype, but no IgG class and the values are lost														
+UNDECIDED	s-cob5abg				0	Coxsackievirus B5 IgG antibody in serum with no value, as s-cob5abg[eiu] (UNDECIDED); the target has no Coxsackievirus B5 IgG concept. Options: 3002224 Coxsackievirus B IgG Ab [Units/volume] in Serum (as s-cobuabg[]): the B group, not serotype B5; 3022293 Coxsackievirus B5 Ab [Presence] in Serum: no IgG class														
 MAPPED	s-cobuab				3019768		23020-1	Coxiella burnetii Ab [Presence] in Serum	LOINC	FALSE	Coxiella burnetii Ab	Presence or Threshold					isQualitative			
 MAPPED	s-cobuabg				3002224		22223-2	Coxsackievirus B IgG Ab [Units/volume] in Serum	LOINC	FALSE	Coxsackievirus B IgG	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			
 MAPPED	s-cobuabm				3001120		22224-0	Coxsackievirus B IgM Ab [Units/volume] in Serum	LOINC	FALSE	Coxsackievirus B IgM	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			
@@ -20993,7 +20993,7 @@ NOT-MAPPED	s-epstein-barrvirus,iggvasta-aineet	u/ml	u/ml		0
 NOT-MAPPED	s-epstein-barrvirus,iggvasta-aineet				0															
 NOT-MAPPED	s-epstein-barrvirus,iggvasta-aineet,immuniteettitutkimus	u/ml	u/ml		0															
 NOT-MAPPED	s-epstein-barrvirus,iggvasta-aineet,immuniteettitutkimus				0															
-NOT-MAPPED	s-epstein-barrvirus,igmvasta-aineet				0															
+MAPPED	s-epstein-barrvirus,igmvasta-aineet				3008105		30340-4	Epstein Barr virus capsid IgM Ab [Presence] in Serum	LOINC	FALSE	Epstein Barr virus capsid IgM	Presence or Threshold					isQualitative			
 NOT-MAPPED	s-epstein-barrvirus,tuma-antigeeni,vasta-aineet,osatutk.1335				0															
 MAPPED	s-epstein-barrvirus,vasta-aineet				3048929		49178-7	Epstein Barr virus Ab [Presence] in Serum	LOINC	FALSE	Epstein Barr virus Ab	Presence or Threshold					isQualitative			
 NOT-MAPPED	s-epstein-barrvirus,vasta-aineet,aviditeetti				0															
@@ -21033,8 +21033,8 @@ MAPPED	s-etosux				3012787		14720-7	Ethosuximide [Moles/volume] in Serum or Plas
 NOT-MAPPED	s-etyleeniglykoli				0															
 NOT-MAPPED	s-euamabe				0															
 MAPPED	s-evirab				3007647		31367-6	Enterovirus Ab [Units/volume] in Serum	LOINC	FALSE	Enterovirus Ab	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			
-NOT-MAPPED	s-evirabg	eiu	eiu		0															
-NOT-MAPPED	s-evirabg				0															
+UNDECIDED	s-evirabg	eiu	eiu		0	Quantitative enterovirus IgG antibody in serum (EIA units, deciles 13-90, like s-adenabg[eiu] 29-123); the target has no Enterovirus IgG Ab [Units/volume] in Serum. Options: 42868500 Enterovirus IgG Ab [Presence] in Serum or Plasma (as s-evirabg[], s-enteabg[]): against, the values are lost; 3007647 Enterovirus Ab [Units/volume] in Serum (as s-evirab[]): against, drops the IgG class														
+MAPPED	s-evirabg				42868500		70011-2	Enterovirus IgG Ab [Presence] in Serum or Plasma by Immunoassay	LOINC	FALSE	Enterovirus IgG	Presence or Threshold					isQualitative			
 MAPPED	s-evirabm				42868498		70009-6	Enterovirus IgM Ab [Presence] in Serum or Plasma by Immunoassay	LOINC	FALSE	Enterovirus IgM	Presence or Threshold					isQualitative			
 MAPPED	s-evircf	titre	titre		3021070		26022-4	Enterovirus Ab [Titer] in Serum by Complement fixation	LOINC	FALSE	Enterovirus Ab	Titer				1	lab2clean	1	1	
 MAPPED	s-evircf				3021070		26022-4	Enterovirus Ab [Titer] in Serum by Complement fixation	LOINC	FALSE	Enterovirus Ab	Titer				1	lab2clean			
@@ -23977,8 +23977,8 @@ NOT-MAPPED	s-puumalavirus,igmvasta-aineet(nefropatiaepid.)				0
 NOT-MAPPED	s-puumalavirus,igmvasta-aineet(pikatesti)				0															
 NOT-MAPPED	s-puumalavirus,pikatesti				0															
 NOT-MAPPED	s-puumalavirus,pikatestiigm				0															
-NOT-MAPPED	s-puumalavirus,vasta-aineet				0															
-NOT-MAPPED	s-puumalavirus,vasta-aineet,aviditeetti				0															
+MAPPED	s-puumalavirus,vasta-aineet				3021990		16928-4	Hantavirus puumala IgG+IgM Ab [Units/volume] in Serum	LOINC	FALSE	Hantavirus IgG+IgM	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			
+UNDECIDED	s-puumalavirus,vasta-aineet,aviditeetti				0	Puumala virus IgG antibody avidity (long name of s-puumavi; no value), as s-puumavi[] (UNDECIDED): the target has no Hantavirus puumala avidity concept. Options: none in the target; 3007471 Hantavirus puumala IgG Ab [Units/volume] would lose the avidity														
 MAPPED	s-puumalavirus,vasta-aineet,igmluokanvasta-aineidenpikatesti				42868544		70058-3	Hantavirus puumala IgM Ab [Presence] in Serum or Plasma by Immunofluorescence	LOINC	FALSE	Hantavirus puumala IgM	Presence or Threshold					isQualitative			
 NOT-MAPPED	s-puumalavirus,vasta-aineidenaviditeetti				0															
 UNDECIDED	s-puumavi				0	Puumala virus IgG antibody avidity (S -Puumala-virus, vasta-aineet, aviditeetti; values 99% missing); the target has no Hantavirus puumala avidity concept (only IgG/IgM Ab and the avidity of CMV, EBV, Toxoplasma, rubella). Options: none in the target; 3007471 Hantavirus puumala IgG Ab [Units/volume] would lose the avidity														
@@ -25421,7 +25421,7 @@ NOT-MAPPED	s-viljryh	u/ml	u/ml		0
 NOT-MAPPED	s-viljryh				0															
 UNDECIDED	s-virab				0	Generic virus antibody order (S -Virus, vasta-aineet; N flags only, no values): the viruses tested are not named. Options: none in the target (no generic virus Ab panel); map only if the panel content were known														
 NOT-MAPPED	s-virabh				0															
-NOT-MAPPED	s-vireia				0															
+UNDECIDED	s-vireia				0	Virus antibody screen by EIA (S -VirEIA; no value, no test_outcome): the viruses of the panel are not named, as s-virab[] (UNDECIDED). Options: none in the target (no generic virus Ab panel); map only if the panel content were known; the results are in the single-virus codes (s-adenabg, s-infaabg, s-pin1abg, ...)														
 NOT-MAPPED	s-viseabg	au/ml	au/ml		0															
 MAPPED	s-viseabg				3016888		7817-0	Borrelia burgdorferi IgG Ab [Units/volume] in Serum	LOINC	FALSE	Borrelia burgdorferi IgG	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean gives 1 with no volume; Borrelia IgG Ab is reported in U/mL			
 NOT-MAPPED	s-viseabg,borreliaburgdorferinvise-proteiini,vasta-aineetigg	au/ml	au/ml		0															
