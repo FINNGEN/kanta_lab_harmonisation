@@ -1430,6 +1430,7 @@ p-inr	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable un
 p-inr	ng	3006e50	Batch error fixing	MEASUREMENT_UNIT 'ng' is not the unit of the values; unitFix to inr, checked against the deciles	high	1
 p-inr(pikamittari)		81a409f,279f676	Fix errors one by one	Point-of-care INR under a p- code was on INR in PPP or blood, unlike every other p- INR code; both rows remapped to INR in Platelet poor plasma	medium	1
 p-inr-hy,hoitoyksikkö	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to inr, checked against the deciles	high	1
+p-inr-pika	%	0ea4cd3	Fix errors one by one	Unit '%' was wrong: deciles 1.9-3.5 are INR values, so the % -> 1 conversion of 0.01 shrank them 100-fold; unit fixed to inr (conversion 1), now agrees	high	1
 p-inrviitasaari	inr	a288265	Batch error fixing	Plasma prefix on INR in Blood; remapped to INR in Platelet poor plasma, as cp-inr	high	1
 p-k	mmol/mol	3006e50	Batch error fixing	MEASUREMENT_UNIT 'mmol/mol' is not the unit of the values; unitFix to mmol/l, checked against the deciles	high	1
 p-k-vt	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mmol/l, checked against the deciles	high	1
