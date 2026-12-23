@@ -97,6 +97,7 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -pyör.s.	e6/ml	3006e50	Batch error fixing	Unit e6/ml had no rule for Number Concentration; rule added (e6/ml = 10*9/L)	high	1
 -rbaktnho		1e21d96	Map NOT-MAPPED by records	Respiratory bacteria nucleic acid panel (M. pneumoniae and other atypical bacteria); mapped to the atypical pneumonia pathogens NAA panel, as -rvirnho on the viral panel	medium	1
 -respiratoristenbakteeriennukleiinihaponosoitus		44e4186	Map NOT-MAPPED by records	Respiratory bacteria nucleic acid panel; mapped to the atypical pneumonia pathogens NAA panel, as -rbaktnho[]	medium	1
+-rnaex		80e39f4	Fix errors one by one	DNA/RNA extraction step, not a lab result; left UNDECIDED suggesting IGNORE, as -dnaex and b-dnaex (UNDECIDED) and dna-uutos (IGNORE)	high	1
 -s.yht.	e6	3006e50	Batch error fixing	Unit e6 had no rule for Number (count); rule added (e6 = 10*6)	high	1
 -sae1		8361b9e	Map NOT-MAPPED by records	Anti-SAE1 of the myositis line-blot panel (NEG/POS, no unit); the batch's SAE-1 concept is not in the target, mapped to the in-target SUMO-activating enzyme subunit 1 Ab Presence by Line blot	high	1
 -selvtyö		ed1b0fb	Fix errors one by one	Additional report, statement, surcharge, investigation-work or diagnosis field, not a lab result; left undecided with Suggest IGNORE (Non-test metadata/admin field)	high	1
@@ -389,6 +390,7 @@ b-aborhab		8739e0d	Map NOT-MAPPED by records	ABO, RhD and antibody screen, as b-
 b-acinetobactercalcoaceticus-baumannii		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-adp	auc	d18d8a1	Fix errors one by one	Multiplate ADP area under curve in U (deciles 9-83, same scale as b-mpadp[u]) had no rule from auc; concept rule auc -> 10*3.[arb'U]/L x1	high	1
 b-agalak		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-aso2-qd		80e39f4	Fix errors one by one	ASO-PCR MRD assay with no value; the target has no MRD by allele-specific PCR concept, as bm-aso2-qd (UNDECIDED)	high	1
 b-aspi	auc	d18d8a1	Fix errors one by one	Multiplate ASPI area under curve in U (deciles 7-105) had no rule from auc; concept rule auc -> 10*3.[arb'U]/L x1	high	1
 b-asyykar		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-auria10		8d96b3e	Map NOT-MAPPED by records	10 ml blood tube for Auria Biobank, not a lab result; Suggest IGNORE (Sample collection/processing code)	medium	1
@@ -410,6 +412,7 @@ b-crppika	mg/l	d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or
 b-cryptococcusneoformans/gattii		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-ctx-m-geeni		d7f6895,a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-diffi	%	b6b2469	Fix errors one by one	Blood differential panel code with '%': the leukocyte fraction is not named and the deciles are suppressed; as b-pvk+tmd[%] (UNDECIDED)	medium	1
+b-dnaeristys,veri		80e39f4	Fix errors one by one	DNA/RNA extraction step, not a lab result; left UNDECIDED suggesting IGNORE, as -dnaex and b-dnaex (UNDECIDED) and dna-uutos (IGNORE)	high	1
 b-dnaex		5a66ade	Map NOT-MAPPED by records	DNA extraction from a blood sample, a preparation step, not a lab result; Suggest IGNORE (Sample collection/processing code) as b-biodna[]	high	1
 b-dnaex	form	5a66ade	Map NOT-MAPPED by records	DNA extraction from a blood sample (unit form), not a lab result; Suggest IGNORE (Sample collection/processing code) as b-dnaex[]	high	1
 b-dnamut	form	0755520	Batch error fixing	Report, not a unit; unitFix form to no unit	medium	1
@@ -418,9 +421,14 @@ b-edta		1a35f53	Map NOT-MAPPED by records	EDTA blood tube, not a lab result; Sug
 b-edta-blo		5a66ade	Map NOT-MAPPED by records	EDTA blood tube, not a lab result; Suggest IGNORE (Sample collection/processing code) as b-edta[]	high	1
 b-edta-nä		e091071	Fix errors one by one	EDTA blood sample tube code, not a lab result; left undecided suggesting IGNORE (Sample collection/processing code) as b-edtanäy	high	1
 b-edta-näy		8d96b3e	Map NOT-MAPPED by records	EDTA blood sample tube, not a lab result; Suggest IGNORE (Sample collection/processing code) as näyte[]	high	1
+b-edta-put		80e39f4	Fix errors one by one	EDTA sample tube code, not a lab result; left UNDECIDED suggesting IGNORE, as b-edta and b-edta20ml (UNDECIDED) and näyte (IGNORE)	high	1
+b-edta10		80e39f4	Fix errors one by one	EDTA sample tube code, not a lab result; left UNDECIDED suggesting IGNORE, as b-edta and b-edta20ml (UNDECIDED) and näyte (IGNORE)	high	1
 b-edta10ml		8d96b3e	Map NOT-MAPPED by records	10 ml EDTA blood tube, not a lab result; Suggest IGNORE (Sample collection/processing code) as näyte[]	high	1
 b-edta2		007eddf	Map NOT-MAPPED by records	Second EDTA blood tube, not a lab result; Suggest IGNORE (Sample collection/processing code) as b-edta[]	high	1
+b-edta20		80e39f4	Fix errors one by one	EDTA sample tube code, not a lab result; left UNDECIDED suggesting IGNORE, as b-edta and b-edta20ml (UNDECIDED) and näyte (IGNORE)	high	1
 b-edta20ml		1a35f53	Map NOT-MAPPED by records	20 ml EDTA blood tube, not a lab result; Suggest IGNORE (Sample collection/processing code) as b-edta10ml[]	high	1
+b-edta20mu		80e39f4	Fix errors one by one	EDTA sample tube code, not a lab result; left UNDECIDED suggesting IGNORE, as b-edta and b-edta20ml (UNDECIDED) and näyte (IGNORE)	high	1
+b-edta5		80e39f4	Fix errors one by one	EDTA sample tube code, not a lab result; left UNDECIDED suggesting IGNORE, as b-edta and b-edta20ml (UNDECIDED) and näyte (IGNORE)	high	1
 b-edta5/4		5a66ade	Map NOT-MAPPED by records	EDTA blood tube, not a lab result; Suggest IGNORE (Sample collection/processing code) as b-edta[]	high	1
 b-edtanäy		8d96b3e	Map NOT-MAPPED by records	EDTA blood sample tube, not a lab result; Suggest IGNORE (Sample collection/processing code) as näyte[]	high	1
 b-edtaproj		5a66ade	Map NOT-MAPPED by records	EDTA blood tube for a research project, not a lab result; Suggest IGNORE (Sample collection/processing code) as b-edta[]	high	1
@@ -507,6 +515,7 @@ b-klebsiellaaerogenes		d7f6895	Batch error fixing	The prefix covers the has_syst
 b-klebsiellapneumoniaegroup		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-kllfish		b2a88b4	Manual mapping differences	The batch concept 3966544 Chronic lymphocytic leukemia gene rearrangements in Blood or Marrow by FISH was in ERROR:SpecimenMismatch; took the hand mapping's 21493619 Chromosome 12 trisomy and chromosome region 11q22.3 and 13q14 and 17p13.1 deletion in Blood or Tissue by FISH, which has no error	medium	1
 b-kokonaishemoglobiini,verikaasuanalysaattorista	g/l	fe497c5	Map NOT-MAPPED by records	Total Hb from the gas analyser with the b- prefix (no blood type); mapped to Hb in Blood like b-hb-vt[g/l]	medium	1
+b-kokoverinäyte,paxgeneblooddna,10ml		80e39f4	Fix errors one by one	PAXgene blood tube, not a lab result; left UNDECIDED suggesting IGNORE, as paxgene (UNDECIDED) and näyte (IGNORE)	high	1
 b-kpc,karbapenemaasigeeni		d7f6895,a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-kromijakoboltti		2fee920	Fix errors one by one	Blood Cr+Co panel order with no value, the same order as b-crco[] (UNDECIDED); the target has no Blood Cr+Co panel	high	1
 b-kromikobolttititaani		2fee920	Fix errors one by one	Blood Cr+Co+Ti panel order with no value; components mapped on b-cr, b-co, b-ti; the target has no such panel, as for b-crco[] (UNDECIDED)	high	1
@@ -541,6 +550,7 @@ b-panel-l		63ae229	Fix errors one by one	Blood panel order of unstated content, 
 b-panel-m		63ae229	Fix errors one by one	Blood panel order of unstated content, as b-panel-s[] (UNDECIDED with the same reason); no panel concept can be chosen	medium	1
 b-panel-s		1a69947	Map NOT-MAPPED by records	Blood panel order (with b-panel-m, b-panel-l) whose content is not stated and not found in a Finnish catalogue	medium	1
 b-pax-dna		1b9718f	Fix errors one by one	No-value sample/storage/handling code, not a lab result; left UNDECIDED with Suggest IGNORE (Sample collection/processing code), following the precedents of its series	high	1
+b-paxgenp		80e39f4	Fix errors one by one	PAXgene blood tube, not a lab result; left UNDECIDED suggesting IGNORE, as paxgene (UNDECIDED) and näyte (IGNORE)	high	1
 b-pbnp-pt	ng/l	d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma concept; remapped to the blood concept of the same LOINC group	high	1
 b-pcr-kim		e0c7dec	Map NOT-MAPPED by records	Post-transplant chimerism by PCR in blood; no LOINC chimerism concept in Blood in the target; left UNDECIDED	high	1
 b-perusverenkuva,leukos.kon.eritt.,tromb.jaretik.		8a9105a	Map NOT-MAPPED by records	Blood count + automated differential + reticulocytes order; mapped to the CBC W Auto Differential panel as the other koneellinen erittelylaskenta orders	medium	1
@@ -663,8 +673,14 @@ biopctdna		5a66ade	Map NOT-MAPPED by records	Biobank circulating tumour DNA samp
 biopdna		8d96b3e	Map NOT-MAPPED by records	Biobank DNA sample, not a lab result; Suggest IGNORE (Sample collection/processing code)	high	1
 bl-bal		968d3a2	Map NOT-MAPPED by records	Hospital-specific BAL group order of varying content; options are 3044045 as bl-bal-1[] or Suggest IGNORE (Bundled test package)	medium	1
 blankko		e091071	Fix errors one by one	Blank placeholder code; left undecided suggesting IGNORE (Non-test metadata/admin field)	medium	1
+bm-aso-d		80e39f4	Fix errors one by one	ASO-PCR MRD assay with no value; the target has no MRD by allele-specific PCR concept, as bm-aso2-qd (UNDECIDED)	medium	1
+bm-aso-qd		80e39f4	Fix errors one by one	ASO-PCR MRD assay with no value; the target has no MRD by allele-specific PCR concept, as bm-aso2-qd (UNDECIDED)	high	1
 bm-aso2-qd		e0c7dec	Map NOT-MAPPED by records	Quantitative ASO-PCR minimal residual disease in bone marrow; no MRD concept in the target; left UNDECIDED	high	1
+bm-asoal-d		80e39f4	Fix errors one by one	ASO-PCR MRD assay with no value; the target has no MRD by allele-specific PCR concept, as bm-aso2-qd (UNDECIDED)	medium	1
 bm-blapcr		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+bm-dnaeristys,luuytimestä		80e39f4	Fix errors one by one	DNA/RNA extraction step, not a lab result; left UNDECIDED suggesting IGNORE, as -dnaex and b-dnaex (UNDECIDED) and dna-uutos (IGNORE)	high	1
+bm-dnaex		80e39f4	Fix errors one by one	DNA/RNA extraction step, not a lab result; left UNDECIDED suggesting IGNORE, as -dnaex and b-dnaex (UNDECIDED) and dna-uutos (IGNORE)	high	1
+bm-dnaex	form	80e39f4	Fix errors one by one	DNA/RNA extraction step, not a lab result; left UNDECIDED suggesting IGNORE, as -dnaex and b-dnaex (UNDECIDED) and dna-uutos (IGNORE)	high	1
 bm-fuus-mr		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 bm-genesik		63ae229	Fix errors one by one	Genetic special test order whose gene, method and result are not stated (no LongName, value or flag); no concept can be chosen	medium	1
 bm-hemafc	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
@@ -761,6 +777,9 @@ diabetes	form	8455fb3	Fix errors one by one	Points 3-17 are the Finnish FINDRISC
 diabetesvuosikontrolli		212bfa6	Fix errors one by one	Diabetes yearly follow-up package with no value of its own; left UNDECIDED suggesting IGNORE	high	1
 dihomo-gamma-linoleenihappo	%	1d464e1	Map NOT-MAPPED by records	DGLA % of total fatty acids; the target has only a Moles/volume concept, no fraction concept	high	2
 dna-läh		ed1b0fb	Fix errors one by one	Special agreement, referral, DNA send-out, ordering unit or analyser name, not a lab result; left undecided with Suggest IGNORE (Non-test metadata/admin field)	high	1
+dnaex		80e39f4	Fix errors one by one	DNA/RNA extraction step, not a lab result; left UNDECIDED suggesting IGNORE, as -dnaex and b-dnaex (UNDECIDED) and dna-uutos (IGNORE)	high	1
+dnaex	form	80e39f4	Fix errors one by one	DNA/RNA extraction step, not a lab result; left UNDECIDED suggesting IGNORE, as -dnaex and b-dnaex (UNDECIDED) and dna-uutos (IGNORE)	high	1
+dnauut1		80e39f4	Fix errors one by one	DNA/RNA extraction step, not a lab result; left UNDECIDED suggesting IGNORE, as -dnaex and b-dnaex (UNDECIDED) and dna-uutos (IGNORE)	high	1
 docratessytostaattirutiinit1		212bfa6	Fix errors one by one	Clinic package of routine tests before cytostatic treatment, content not stated, no value; left UNDECIDED suggesting IGNORE	high	1
 dokosaheksaeenihappo	%	8455fb3	Fix errors one by one	No rule for Substance Fraction in %; added the property rule % -> % x1	high	1
 du-5hiaa	umol	48bd32d	Batch error fixing	amount of a 24 h collection, unitFix to umol/24h	high	1
@@ -797,6 +816,7 @@ e-mchc	e9/l	983e1e9	Fix errors one by one	Deciles 186-340 e9/l fall below the MC
 e-mcv	l/l	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'l/l' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 e-mcv	pg	3006e50	Batch error fixing	MEASUREMENT_UNIT 'pg' is not the unit of the values; unitFix to fl, checked against the deciles	high	1
 e-vrabosp		8739e0d	Map NOT-MAPPED by records	Blood group antibody screen as p-vrabosp[]; e- prefix on a plasma concept as e-allover[] (accepted)	medium	2
+edta-vara		80e39f4	Fix errors one by one	EDTA sample tube code, not a lab result; left UNDECIDED suggesting IGNORE, as b-edta and b-edta20ml (UNDECIDED) and näyte (IGNORE)	high	1
 edta-veril		007eddf	Map NOT-MAPPED by records	EDTA blood tube code, not a lab result; Suggest IGNORE (Sample collection/processing code) as b-edta[]	high	1
 eikosadieenihappo	%	1d464e1	Map NOT-MAPPED by records	Eicosadienoic acid % of total fatty acids; the target has only a Moles/volume concept, no fraction concept	high	2
 eikosapentaeenihappo	%	8455fb3	Fix errors one by one	No rule for Substance Fraction in %; added the property rule % -> % x1 (141 of its concepts have target %)	high	1
@@ -1173,6 +1193,7 @@ p-ca-ion.	mmol/l	d74442b	Manual mapping differences	Ca-Ion is reported adjusted 
 p-crp-v		a288265	Batch error fixing	Plasma or serum CRP mapped to Body fluid; remapped to CRP in Serum or Plasma	high	1
 p-crp-v	mg/l	a288265	Batch error fixing	Plasma or serum CRP mapped to Body fluid; remapped to CRP in Serum or Plasma	high	1
 p-ebvnh	gekv/ml	3006e50	Batch error fixing	Unit gekv/ml had no rule for Number Concentration; rule added (gekv/ml = 10*3/L)	high	1
+p-edta		80e39f4	Fix errors one by one	EDTA sample tube code, not a lab result; left UNDECIDED suggesting IGNORE, as b-edta and b-edta20ml (UNDECIDED) and näyte (IGNORE)	high	1
 p-edta2		007eddf	Map NOT-MAPPED by records	Second EDTA plasma tube, not a lab result; Suggest IGNORE (Sample collection/processing code) as b-edta[]	high	1
 p-edtapak		5a66ade	Map NOT-MAPPED by records	Frozen EDTA plasma sample, not a lab result; Suggest IGNORE (Sample collection/processing code) as s-pakkas[] and b-edta[]	high	1
 p-etanoli	promille	2435887	Fix errors one by one	No rule from promille to mg/L; added promille -> mg/L x1000 for the plasma ethanol concept (values match plasma g/L)	medium	1
@@ -1751,6 +1772,8 @@ sydän-javerisuonitautiriski		bcf6a10	Map NOT-MAPPED by records	Cardiovascular d
 sydän-javerisuonitautiriski,vertailu		bcf6a10	Map NOT-MAPPED by records	Risk compared with people of the same age and sex; a relative risk group with no value and no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
 sydäninfarktiriski		bcf6a10	Map NOT-MAPPED by records	Myocardial infarction risk group; no infarction risk concept in the target, only broader ones (4201940, 1988260); left undecided for a person to choose or IGNORE	medium	1
 sydäninfarktiriski,vertailu		bcf6a10	Map NOT-MAPPED by records	Risk compared with people of the same age and sex; a relative risk group with no value and no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
+talteen(plasma,kts.näytteenotto-ohje)		80e39f4	Fix errors one by one	Sample saved for later (talteen), not a lab result; left UNDECIDED suggesting IGNORE, as s-talteen (UNDECIDED) and näyte (IGNORE)	high	1
+talteen(seerumi,kts.näytteenotto-ohje)		80e39f4	Fix errors one by one	Sample saved for later (talteen), not a lab result; left UNDECIDED suggesting IGNORE, as s-talteen (UNDECIDED) and näyte (IGNORE)	high	1
 tark4		0fe57f9	Fix errors one by one	Check-up package order with no stated content and no value, like tark1/tark2 (IGNORE); left undecided, Suggest IGNORE (Bundled test package)	high	1
 tarkastuspaketti1		1a69947	Map NOT-MAPPED by records	Check-up package 1, the long form of tark1 (IGNORE, Bundled test package); no value; option 4101715 as tarkastuspaketti[]	high	1
 tarkastuspaketti3		6a4662f	Map NOT-MAPPED by records	Numbered check-up package with no stated content and no value; left UNDECIDED, Suggest IGNORE (Bundled test package) as tarkastuspaketti1 and tark1/tark2	high	1
@@ -1775,7 +1798,9 @@ troponiinimääritys,tk:ntekemä		3e3908d	Fix errors one by one	Troponin done at
 ts-abortti		564daf9	Map NOT-MAPPED by records	4034 Ts-Abortti, autopsy-like dissection of an abortion specimen; options are a tissue pathology concept (as ts-pad-3[]) or IGNORE as the autopsy codes	medium	1
 ts-colonoskopianäytteidenhistologinentutkimus		564daf9	Map NOT-MAPPED by records	Free-text spelling of ts-kolonoskopianäytteidenhistologinentutkimus[], which is IGNORE; Suggest IGNORE (Histology/pathology procedure)	high	1
 ts-colseul		968d3a2	Map NOT-MAPPED by records	Histology of colonoscopy samples of colorectal cancer screening (6606 Ts-ColSeul); no colon pathology report in the target, so mapped to Tissue Pathology biopsy report as ts-padcolo[]	medium	1
+ts-dnaex		80e39f4	Fix errors one by one	DNA/RNA extraction step, not a lab result; left UNDECIDED suggesting IGNORE, as -dnaex and b-dnaex (UNDECIDED) and dna-uutos (IGNORE)	high	1
 ts-dnamut	form	0755520	Batch error fixing	Report, not a unit; unitFix form to no unit	medium	1
+ts-dnauut		80e39f4	Fix errors one by one	DNA/RNA extraction step, not a lab result; left UNDECIDED suggesting IGNORE, as -dnaex and b-dnaex (UNDECIDED) and dna-uutos (IGNORE)	high	1
 ts-egfrish		564daf9	Map NOT-MAPPED by records	EGFR amplification by ISH in tissue; no EGFR amplification concept in the target, options 3049539 (as ts-pad-ish[]) or 3009224 EGFR mutations	medium	1
 ts-fnab-p		564daf9	Map NOT-MAPPED by records	Variant of the fine needle aspiration cytology code Ts-FNAB; mapped as ts-fnab[]	medium	1
 ts-hemafc	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
