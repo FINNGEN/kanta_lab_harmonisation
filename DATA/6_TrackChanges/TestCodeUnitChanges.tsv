@@ -1,5 +1,12 @@
 TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correction_reason_confidence	number_of_iterations
 -agglut		b53329e	Map NOT-MAPPED by records	Unspecified agglutination order with N flags only; the analyte is unknown	medium	1
+-aptem/a10	mm	3a98a49	Fix errors one by one	ROTEM APTEM clot firmness at 10 min (A10); the target has no timed clot firmness concept, only MCF (3040527), a different parameter	high	1
+-aptem/a15	mm	3a98a49	Fix errors one by one	ROTEM APTEM clot firmness at 15 min (A15); the target has no timed clot firmness concept, only MCF (3040527), a different parameter	high	1
+-aptem/a5	mm	3a98a49	Fix errors one by one	ROTEM APTEM clot firmness at 5 min (A5); the target has no timed clot firmness concept, only MCF (3040527), a different parameter	high	1
+-aptem/cft	s	3a98a49	Fix errors one by one	Not mapped; ROTEM APTEM clot formation time, mapped to its Rotational TEG concept as the EXTEM siblings and heptem/ml	high	1
+-aptem/ct	s	3a98a49	Fix errors one by one	Not mapped; ROTEM APTEM clotting time, mapped to its Rotational TEG concept as the EXTEM siblings and heptem/ml	high	1
+-aptem/mcf	mm	3a98a49	Fix errors one by one	Not mapped; ROTEM APTEM maximum clot firmness, mapped to its Rotational TEG concept as the EXTEM siblings and heptem/ml	high	1
+-aptem/ml	%	3a98a49	Fix errors one by one	Not mapped; ROTEM APTEM maximum lysis, mapped to its Rotational TEG concept as the EXTEM siblings and heptem/ml	high	1
 -askirje		1a35f53	Map NOT-MAPPED by records	Patient letter, not a lab result; Suggest IGNORE (Non-test metadata/admin field)	medium	1
 -aspeag		1e21d96	Map NOT-MAPPED by records	Aspergillus antigen (galactomannan, POS/NEG/BELOW, index sibling) in an unstated specimen; mapped to Galactomannan Ag in Specimen	medium	1
 -bakt-he		3fec779	Fix errors one by one	Bacterial susceptibility order with no antibiotic named; mapped to the generic bacterial susceptibility panel as u-resist.	high	1
@@ -9,6 +16,10 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -dnaex		1e21d96	Map NOT-MAPPED by records	DNA isolation, a pre-analytical step; Suggest IGNORE (Procedure concept, not a measurement) as dna-uutos[]	high	1
 -ebvnh		b53329e	Map NOT-MAPPED by records	Quantitative EBV DNA in Specimen reported in U/ml; the Units/volume concept is not in the target and the #/volume one is copies	medium	1
 -eiaikaa		1b9718f	Fix errors one by one	No-value administrative note, not a lab result; left UNDECIDED with Suggest IGNORE (Non-test metadata/admin field), following the precedents of its series	medium	1
+-extem/a10	mm	3a98a49	Fix errors one by one	ROTEM EXTEM clot firmness at 10 min (A10); the target has no timed clot firmness concept, only MCF (3039607), a different parameter	high	1
+-extem/a15	mm	3a98a49	Fix errors one by one	ROTEM EXTEM clot firmness at 15 min (A15); the target has no timed clot firmness concept, only MCF (3039607), a different parameter	high	1
+-extem/a5	mm	3a98a49	Fix errors one by one	ROTEM EXTEM clot firmness at 5 min (A5); the target has no timed clot firmness concept, only MCF (3039607), a different parameter	high	1
+-fibtem/mcf	mm	3a98a49	Fix errors one by one	Not mapped; ROTEM FIBTEM maximum clot firmness (dash spelling of fibtem/mcf), mapped to its Rotational TEG concept as the EXTEM siblings and heptem/ml	high	1
 -genläh		24e2f6a	Map NOT-MAPPED by records	Genetic test referral field, no value or flag; an ordering field, not a lab result	medium	1
 -genpyy		24e2f6a	Map NOT-MAPPED by records	Genetic test request field, no value or flag; an ordering field, not a lab result	medium	1
 -gluk-tbr	%	8455fb3	Fix errors one by one	No rule for Time Fraction in %; added the property rule % -> % x1 (target % from lab2clean)	high	1
@@ -27,6 +38,13 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -influenssavirus,nukleiinihaponosoitus		44e4186	Map NOT-MAPPED by records	Influenza virus nucleic acid with no subtype; mapped as its twin -influenssavirus,nukleiinihaponosoitus.[] and -inabnho[]	medium	1
 -infrpak		b53329e	Map NOT-MAPPED by records	Influenza A/B and RSV package (N flags only); mapped to the panel of -inabrsv[] and -infrsv[]; NAA is assumed, the code does not state it	medium	1
 -inrc-vt		b081607				
+-intem/a10	mm	3a98a49	Fix errors one by one	ROTEM INTEM clot firmness at 10 min (A10); the target has no timed clot firmness concept, only MCF (3039870), a different parameter	high	1
+-intem/a15	mm	3a98a49	Fix errors one by one	ROTEM INTEM clot firmness at 15 min (A15); the target has no timed clot firmness concept, only MCF (3039870), a different parameter	high	1
+-intem/a5	mm	3a98a49	Fix errors one by one	ROTEM INTEM clot firmness at 5 min (A5); the target has no timed clot firmness concept, only MCF (3039870), a different parameter	high	1
+-intem/cft	s	3a98a49	Fix errors one by one	Not mapped; ROTEM INTEM clot formation time, mapped to its Rotational TEG concept as the EXTEM siblings and heptem/ml	high	1
+-intem/ct	s	3a98a49	Fix errors one by one	Not mapped; ROTEM INTEM clotting time, mapped to its Rotational TEG concept as the EXTEM siblings and heptem/ml	high	1
+-intem/mcf	mm	3a98a49	Fix errors one by one	Not mapped; ROTEM INTEM maximum clot firmness, mapped to its Rotational TEG concept as the EXTEM siblings and heptem/ml	high	1
+-intem/ml	%	3a98a49	Fix errors one by one	Not mapped; ROTEM INTEM maximum lysis, mapped to its Rotational TEG concept as the EXTEM siblings and heptem/ml	high	1
 -ivf-bl		e091071	Fix errors one by one	IVF blastocyst culture or transfer code, a treatment step with no value; left undecided suggesting IGNORE (Procedure concept, not a measurement)	high	1
 -ivf-et		e091071	Fix errors one by one	IVF embryo transfer code, a treatment step with no value; left undecided suggesting IGNORE (Procedure concept, not a measurement)	high	1
 -kemerik		ed1b0fb	Fix errors one by one	Catch-all order line or free-text field naming no analyte; left undecided with Suggest IGNORE (Non-test metadata/admin field) as muut[]	medium	1
@@ -817,6 +835,12 @@ fe-b2-vit	ug/l	0755520	Batch error fixing	SNOMED concept with no unit; harmonise
 fe-b2-vitentsyymiaktiivisuus		b74dd17	Fix errors one by one	Spelling of b2-vitentsyymiaktiivisuus; mapped to the same glutathione reductase measurement concept	medium	1
 fe-b6-vitentsyymiaktiivisuus		b74dd17	Fix errors one by one	Spelling of b6-vitentsyymiaktiivisuus; same options, left for a person	medium	1
 fibrosis-4-indeksi		5196d7d	Fix errors one by one	No unit given; FIB-4 deciles 0.74-2.55 are the dimensionless index; unit fixed to ratio (-> 1, x1) like pt-fibrosis-4indeksi (KS 0.2, AGREE)	high	1
+fibtem/a10		3a98a49	Fix errors one by one	No unit; ROTEM FIBTEM clot firmness at 10 min (A10); the target has no timed clot firmness concept, only MCF (3040782), a different parameter	high	1
+fibtem/a10	mm	3a98a49	Fix errors one by one	ROTEM FIBTEM clot firmness at 10 min (A10); the target has no timed clot firmness concept, only MCF (3040782), a different parameter	high	1
+fibtem/a15		3a98a49	Fix errors one by one	No unit; ROTEM FIBTEM clot firmness at 15 min (A15); the target has no timed clot firmness concept, only MCF (3040782), a different parameter	high	1
+fibtem/a15	mm	3a98a49	Fix errors one by one	ROTEM FIBTEM clot firmness at 15 min (A15); the target has no timed clot firmness concept, only MCF (3040782), a different parameter	high	1
+fibtem/a5		3a98a49	Fix errors one by one	No unit; ROTEM FIBTEM clot firmness at 5 min (A5); the target has no timed clot firmness concept, only MCF (3040782), a different parameter	high	1
+fibtem/a5	mm	3a98a49	Fix errors one by one	ROTEM FIBTEM clot firmness at 5 min (A5); the target has no timed clot firmness concept, only MCF (3040782), a different parameter	high	1
 fl-trihivi		5435611	Fix errors one by one	Combined Trichomonas + yeast vaginal culture; no combined culture concept in the target, each option covers one organism	medium	1
 fosfatidyyli,verestä	umol/l	0a2b9ae	Map NOT-MAPPED by records	Batch left PEth unmapped (umol/l, no Moles/volume concept); mapped to 44816559 as b-peth, umol/l converted to ug/L by x703 (PEth 16:0/18:1 molar mass)	medium	1
 fosfatidyylietanoli		0a2b9ae	Map NOT-MAPPED by records	Batch left PEth unmapped (umol/l, no Moles/volume concept); mapped to 44816559 as b-peth[], no unit so no values harmonised	high	1
@@ -904,6 +928,12 @@ hemoglobiini-a1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as I
 hemoglobiini-a1c,glykoitunut(6128b-hba1c)	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 hemoglobiini-a1c,glykoitunut(b-hba1c)	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 hemoglobiini-a1c,verestä	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
+heptem/a10	mm	3a98a49	Fix errors one by one	ROTEM HEPTEM clot firmness at 10 min (A10); the target has no timed clot firmness concept, only MCF (3039879), a different parameter	high	1
+heptem/a15	mm	3a98a49	Fix errors one by one	ROTEM HEPTEM clot firmness at 15 min (A15); the target has no timed clot firmness concept, only MCF (3039879), a different parameter	high	1
+heptem/a5	mm	3a98a49	Fix errors one by one	ROTEM HEPTEM clot firmness at 5 min (A5); the target has no timed clot firmness concept, only MCF (3039879), a different parameter	high	1
+heptem/cft	s	3a98a49	Fix errors one by one	Not mapped; ROTEM HEPTEM clot formation time, mapped to its Rotational TEG concept as the EXTEM siblings and heptem/ml	high	1
+heptem/ct	s	3a98a49	Fix errors one by one	Not mapped; ROTEM HEPTEM clotting time, mapped to its Rotational TEG concept as the EXTEM siblings and heptem/ml	high	1
+heptem/mcf	mm	3a98a49	Fix errors one by one	Not mapped; ROTEM HEPTEM maximum clot firmness, mapped to its Rotational TEG concept as the EXTEM siblings and heptem/ml	high	1
 hiivaviljelyjaherkkyysmäärityslimakalvonäyte		3fec779	Fix errors one by one	Yeast culture of a mucosal sample with susceptibility; mapped as its sibling hiiva,viljely,limakalvo	medium	1
 hitachi		ed1b0fb	Fix errors one by one	Special agreement, referral, DNA send-out, ordering unit or analyser name, not a lab result; left undecided with Suggest IGNORE (Non-test metadata/admin field)	high	1
 hoi-crp-pi		7c46ac8	Fix errors one by one	No unit given; nursing rapid CRP deciles 7-99 (POC floor) are mg/l as crp-pika[mg/l]; unit fixed to mg/l, concept kept	high	1
