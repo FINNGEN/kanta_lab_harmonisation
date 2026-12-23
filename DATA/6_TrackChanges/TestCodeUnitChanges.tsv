@@ -861,12 +861,12 @@ cp-glucos	mmol/l	1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-
 cp-gluk		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 cp-gluk	mmol/l	1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 cp-gluk-hy		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
-cp-gluk-hy	mmol/l	1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
+cp-gluk-hy	mmol/l	1aff49f,a75b5c2	Fix errors one by one	Mapping right (KS 0.4, D5 0.15, higher deciles of monitored inpatients); range [4,11] is the capillary POC glucose target range, not the fasting [4,6] of the Group; warning accepted	high	1
 cp-gluk-lb		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
-cp-gluk-lb	mmol/l	1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
+cp-gluk-lb	mmol/l	1aff49f,a75b5c2	Fix errors one by one	Mapping right (KS 0.2, D5 0.04); range [4,11] is the capillary POC glucose target range, not the fasting [4,6] of the Group; warning accepted	high	1
 cp-gluk-oliuska		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
-cp-gluk-po	mmol/l	1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
-cp-glukoosi,ihopistosn,vieritestihoitoyksikössä	mmol/l	1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
+cp-gluk-po	mmol/l	1aff49f,a75b5c2	Fix errors one by one	Mapping right (KS 0.4, D5 0.14); range [4,11] is the capillary POC glucose target range, not the fasting [4,6] of the Group; warning accepted	high	1
+cp-glukoosi,ihopistosn,vieritestihoitoyksikössä	mmol/l	1aff49f,a75b5c2	Fix errors one by one	Mapping right (KS 0.4, D5 0.14); ward point-of-care code with range [4,11] (monitoring target), not the fasting [4,6] of the Group; warning accepted	high	1
 cp-glukpaa	mmol/l	1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 cp-glukpot		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 cp-hco3st		81a409f	Batch error fixing	Plasma prefix; no-unit row remapped to standard bicarbonate in Plasma, as the mmol/l row	high	1
@@ -2413,6 +2413,7 @@ vitascreen		1a69947	Map NOT-MAPPED by records	Named screening order not identifi
 vitascreen,paketti		0fe57f9	Fix errors one by one	Named check-up package order with no value and no matching panel in the target; left undecided, Suggest IGNORE (Bundled test package)	high	1
 vp-cl		d7f6895,1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 vp-cl	mmol/l	d7f6895,1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
+vp-gluk	mmol/l	a75b5c2	Fix errors one by one	Mapping right (KS 0.1, D5 0.03); its range [3,10] is a random-glucose monitoring range, not the fasting [4,6] of the Group; warning accepted	high	1
 vp-hco3st		d7f6895,81a409f	Batch error fixing	Plasma prefix; no-unit row remapped to standard bicarbonate in Plasma, as the mmol/l row	high	1
 vp-hco3st	mmol/l	81a409f	Batch error fixing	Plasma prefix; no-unit row remapped to standard bicarbonate in Plasma, as the mmol/l row	high	1
 vp-k		d7f6895,1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
