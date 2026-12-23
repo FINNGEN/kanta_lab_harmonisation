@@ -477,8 +477,14 @@ b-cardiac,ckmb	ng/ml	d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Se
 b-cd8-positiivisett-lymfosyytit	e6/l	24e2f6a	Map NOT-MAPPED by records	CD8-positive T lymphocyte count in blood (deciles 105-1400 e6/l); mapped to the concept of b-t-cd8[e6/l] (deciles 142-1170)	high	1
 b-crco		141db0b	Map NOT-MAPPED by records	Blood Cr+Co panel order; the target has only the Synovial fluid Cr+Co panel; components b-cr and b-co are mapped on their own rows	high	2
 b-crcoti		1a69947	Map NOT-MAPPED by records	Blood Cr+Co+Ti panel order; components mapped on b-cr, b-co, b-ti; no such panel in Blood in the target, as b-crco[]	high	1
+b-crp	mg/l	f88cb8a	Fix errors one by one	CRP has only an upper reference limit and Finnish labs write <3, <4, <8 or <10 mg/l; the group range is a weighted median no lab uses. Values agree (KS <= 0.2); range warning accepted	high	1
+b-crp-o	mg/l	f88cb8a	Fix errors one by one	CRP has only an upper reference limit and Finnish labs write <3, <4, <8 or <10 mg/l; the group range is a weighted median no lab uses. Values agree (KS <= 0.2); range warning accepted	high	1
+b-crp-pik	mg/l	f88cb8a	Fix errors one by one	CRP has only an upper reference limit and Finnish labs write <3, <4, <8 or <10 mg/l; the group range is a weighted median no lab uses. Values agree (KS <= 0.2); range warning accepted	high	1
+b-crp-pika	mg/l	f88cb8a	Fix errors one by one	CRP has only an upper reference limit and Finnish labs write <3, <4, <8 or <10 mg/l; the group range is a weighted median no lab uses. Values agree (KS <= 0.2); range warning accepted	high	1
 b-crp-tth		d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma concept; remapped to the blood concept of the same LOINC group	high	1
 b-crp-tth	mg/l	d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma concept; remapped to the blood concept of the same LOINC group	high	1
+b-crp-v	mg/l	f88cb8a	Fix errors one by one	CRP has only an upper reference limit and Finnish labs write <3, <4, <8 or <10 mg/l; the group range is a weighted median no lab uses. Values agree (KS <= 0.2); range warning accepted	high	1
+b-crpp	mg/l	f88cb8a	Fix errors one by one	CRP has only an upper reference limit and Finnish labs write <3, <4, <8 or <10 mg/l; the group range is a weighted median no lab uses. Values agree (KS <= 0.2); range warning accepted	high	1
 b-crppika		d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma concept; remapped to the blood concept of the same LOINC group	high	1
 b-crppika	mg/l	d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma concept; remapped to the blood concept of the same LOINC group	high	1
 b-cryptococcusneoformans/gattii		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
@@ -651,6 +657,7 @@ b-peth	umol/l	0a2b9ae
 b-peth,fosfatidyylietanoli		0a2b9ae	Map NOT-MAPPED by records	Batch left PEth unmapped (umol/l, no Moles/volume concept); mapped to 44816559 as b-peth[], no unit so no values harmonised	high	1
 b-peth,fosfatidyylietanoli	umol/l	0a2b9ae	Map NOT-MAPPED by records	Batch left PEth unmapped (umol/l, no Moles/volume concept); mapped to 44816559 as b-peth, umol/l converted to ug/L by x703 (PEth 16:0/18:1 molar mass)	high	1
 b-pfa		861980b	Fix errors one by one	PFA-100 platelet function order with no values (100% missing); mapped to the PFA panel concept 43055222, as b-trfupfa[]	high	2
+b-pikacrp	mg/l	f88cb8a	Fix errors one by one	CRP has only an upper reference limit and Finnish labs write <3, <4, <8 or <10 mg/l; the group range is a weighted median no lab uses. Values agree (KS <= 0.2); range warning accepted	high	1
 b-probnpo	ng/l	d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma concept; remapped to the blood concept of the same LOINC group	high	1
 b-proteussp.		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-pseudomonasaeruginosa		e0c7dec	Map NOT-MAPPED by records	Target of the positive blood culture PCR panel (same records as b-serratiamarcescens); mapped to P. aeruginosa DNA in Positive blood culture by non-probe NAA, as its Serratia sibling	high	1
@@ -802,10 +809,12 @@ bpserum-os		1b9718f	Fix errors one by one	No-value sample/storage/handling code,
 bu-mononuk		3d5617e	Fix errors one by one	Mononuclear fraction in bursa fluid was unmapped; no bursa concept, mapped to Body fluid as bu-diffi	medium	1
 bu-mononuk	%	3d5617e	Fix errors one by one	Mononuclear fraction in bursa fluid was unmapped; no bursa concept, mapped to Body fluid as bu-diffi	medium	1
 c-reaktiivinenproteiini	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mg/l, checked against the deciles	high	1
+c-reaktiivinenproteiini	mg/l	f88cb8a	Fix errors one by one	CRP has only an upper reference limit and Finnish labs write <3, <4, <8 or <10 mg/l; the group range is a weighted median no lab uses. Values agree (KS <= 0.2); range warning accepted	high	1
 c-reaktiivinenproteiini,tk:ntekemä		7c46ac8	Fix errors one by one	No unit given; deciles 1.8-92 are mg/l as crp,tk[->mg/l] (2-73) and c-reaktiivinenproteiini[mg/l]; unit fixed to mg/l, concept kept	high	1
 c-solubl		24e2f6a	Map NOT-MAPPED by records	Cytology cell block (solublokki), a pathology procedure with no value or flag	medium	1
 c6-indeksi		c4b1745	Fix errors one by one	C6 EIA result is a unitless cutoff index (cutoff 1.09) on a [Units/volume] concept; no rule converts an index, as for the other index pairs (s-mypnabm, s-vzvabg); a person must choose	medium	1
 cb-bepika		50134d4	Fix errors one by one	No unit given; point-of-care capillary base excess, integer deciles -4..12 with reference range [-2.5,2.5] are mmol/L; unit fixed to mmol/l, concept kept, now agrees with cb-be	high	2
+cb-crp(qr)	mg/l	f88cb8a	Fix errors one by one	CRP has only an upper reference limit and Finnish labs write <3, <4, <8 or <10 mg/l; the group range is a weighted median no lab uses. Values agree (KS <= 0.2); range warning accepted	high	1
 cb-hba1cnla		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 cb-hba1cnla	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 cb-het+nak		fe497c5	Map NOT-MAPPED by records	Urgent capillary gas with Na and K; mapped to the capillary gas panel like cb-heta+el[] (no capillary gas+electrolytes panel used)	medium	1
@@ -837,6 +846,7 @@ cd4/cd8		05bd082	Manual mapping differences	The batch concept 3020073 CD3+CD4+ (
 covid-19-koronavirustauti,poistettukäytöstä1.11.2023		212bfa6	Fix errors one by one	Withdrawn COVID-19 code whose name does not say whether it was a nucleic acid, antigen or antibody test; left UNDECIDED with the options	high	1
 cp-c-reaktiivinenproteiini,ihopiston,hoitoyksikössä		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 cp-c-reaktiivinenproteiini,ihopiston,hoitoyksikössä	mg/l	1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
+cp-crp	mg/l	f88cb8a	Fix errors one by one	CRP has only an upper reference limit and Finnish labs write <3, <4, <8 or <10 mg/l; the group range is a weighted median no lab uses. Values agree (KS <= 0.2); range warning accepted	high	1
 cp-crp-hy		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 cp-crp-hy	mg/l	1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 cp-crp-lb		b2a88b4	Manual mapping differences	The batch concept 3051387 C reactive protein [Mass/volume] in Capillary blood was in ERROR:SpecimenMismatch; took the hand mapping's 3020460 C reactive protein [Mass/volume] in Serum or Plasma, which has no error	medium	1
@@ -867,8 +877,12 @@ cp-shco3		81a409f	Batch error fixing	Plasma prefix; no-unit row remapped to stan
 cp-shco3	mmol/l	81a409f	Batch error fixing	Plasma prefix; no-unit row remapped to standard bicarbonate in Plasma, as the mmol/l row	high	1
 cp-tromboplastiiniaika,ihopistosnäyte,vieritesti		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 cpd		99cc6fd	Fix errors one by one	Unidentified 3-letter code cpd (same counts as mes) with no value, unit or flags; left UNDECIDED	high	1
+crp,tk		f88cb8a	Fix errors one by one	CRP has only an upper reference limit and Finnish labs write <3, <4, <8 or <10 mg/l; the group range is a weighted median no lab uses. Values agree (KS <= 0.2); range warning accepted	high	1
+crp-p	mg/l	f88cb8a	Fix errors one by one	CRP has only an upper reference limit and Finnish labs write <3, <4, <8 or <10 mg/l; the group range is a weighted median no lab uses. Values agree (KS <= 0.2); range warning accepted	high	1
+crp-pika	mg/l	f88cb8a	Fix errors one by one	CRP has only an upper reference limit and Finnish labs write <3, <4, <8 or <10 mg/l; the group range is a weighted median no lab uses. Values agree (KS <= 0.2); range warning accepted	high	1
 crp-vieri		7c46ac8	Fix errors one by one	No unit given; POC CRP deciles 6-103 and range 0-10 are mg/l as crp-pika[mg/l]; unit fixed to mg/l, concept kept	high	1
 crphbpika		d72e09a	Fix errors one by one	Combined rapid CRP and hemoglobin order with no value; no CRP+Hb panel in the target; the CRP or Hb concept covers only one part, or suggest IGNORE	high	2
+crppika	mg/l	f88cb8a	Fix errors one by one	CRP has only an upper reference limit and Finnish labs write <3, <4, <8 or <10 mg/l; the group range is a weighted median no lab uses. Values agree (KS <= 0.2); range warning accepted	high	1
 cu-alb		0755520				
 cu-alb	ug/min	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to mg/(24.h)	high	1
 cu-alb-mi		0755520				
@@ -1357,6 +1371,7 @@ oma-ca++(kalsiumioni)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' give
 oma-chco3-(karbonaatti)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mmol/l, checked against the deciles	high	1
 oma-chgb(hemoglobiini)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to g/l, checked against the deciles	high	1
 oma-cl-(kloridi)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mmol/l, checked against the deciles	high	1
+oma-crp	mg/l	f88cb8a	Fix errors one by one	CRP has only an upper reference limit and Finnish labs write <3, <4, <8 or <10 mg/l; the group range is a weighted median no lab uses. Values agree (KS <= 0.2); range warning accepted	high	1
 oma-ghb-a1	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 oma-ghb-a1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 oma-ghba1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
@@ -1391,12 +1406,21 @@ p-aptt.	s	05bd082
 p-asat	umol/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'umol/l' is not the unit of the values; unitFix to u/l, checked against the deciles	high	1
 p-c-reaktiivinenproteiini,hoitoyksikkö	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mg/l, checked against the deciles	high	1
 p-c-reaktiivinenproteiini,pikatesti		7c46ac8	Fix errors one by one	No unit given; deciles 6-97 are mg/l as p-c-reaktiivinenproteiini,pikatesti[mg/l] (6-86); unit fixed to mg/l, concept kept	high	1
+p-c-reaktiivinenproteiinipikahoitoyksiköt	mg/l	f88cb8a	Fix errors one by one	CRP has only an upper reference limit and Finnish labs write <3, <4, <8 or <10 mg/l; the group range is a weighted median no lab uses. Values agree (KS <= 0.2); range warning accepted	high	1
 p-ca-ion		d74442b	Manual mapping differences	Ca-Ion is reported adjusted to pH 7.4 (HUS: S-Ca-Ion normalised to pH 7.40, S-Ca-IonA the measured value); mapped to Calcium.ionized adjusted to pH 7.4, as in the hand mapping	high	1
 p-ca-ion	mmol/l	d74442b	Manual mapping differences	Ca-Ion is reported adjusted to pH 7.4 (HUS: S-Ca-Ion normalised to pH 7.40, S-Ca-IonA the measured value); mapped to Calcium.ionized adjusted to pH 7.4, as in the hand mapping	high	1
 p-ca-ion.		d74442b	Manual mapping differences	Ca-Ion is reported adjusted to pH 7.4 (HUS: S-Ca-Ion normalised to pH 7.40, S-Ca-IonA the measured value); mapped to Calcium.ionized adjusted to pH 7.4, as in the hand mapping	high	1
 p-ca-ion.	mmol/l	d74442b	Manual mapping differences	Ca-Ion is reported adjusted to pH 7.4 (HUS: S-Ca-Ion normalised to pH 7.40, S-Ca-IonA the measured value); mapped to Calcium.ionized adjusted to pH 7.4, as in the hand mapping	high	1
+p-crp	mg/l	f88cb8a	Fix errors one by one	CRP has only an upper reference limit and Finnish labs write <3, <4, <8 or <10 mg/l; the group range is a weighted median no lab uses. Values agree (KS <= 0.2); range warning accepted	high	1
+p-crp-hy	mg/l	f88cb8a	Fix errors one by one	CRP has only an upper reference limit and Finnish labs write <3, <4, <8 or <10 mg/l; the group range is a weighted median no lab uses. Values agree (KS <= 0.2); range warning accepted	high	1
+p-crp-o	mg/l	f88cb8a	Fix errors one by one	CRP has only an upper reference limit and Finnish labs write <3, <4, <8 or <10 mg/l; the group range is a weighted median no lab uses. Values agree (KS <= 0.2); range warning accepted	high	1
+p-crp-oma	mg/l	f88cb8a	Fix errors one by one	CRP has only an upper reference limit and Finnish labs write <3, <4, <8 or <10 mg/l; the group range is a weighted median no lab uses. Values agree (KS <= 0.2); range warning accepted	high	1
 p-crp-v		a288265	Batch error fixing	Plasma or serum CRP mapped to Body fluid; remapped to CRP in Serum or Plasma	high	1
 p-crp-v	mg/l	a288265	Batch error fixing	Plasma or serum CRP mapped to Body fluid; remapped to CRP in Serum or Plasma	high	1
+p-crp-vt	mg/l	f88cb8a	Fix errors one by one	CRP has only an upper reference limit and Finnish labs write <3, <4, <8 or <10 mg/l; the group range is a weighted median no lab uses. Values agree (KS <= 0.2); range warning accepted	high	1
+p-crp/pik	mg/l	f88cb8a	Fix errors one by one	CRP has only an upper reference limit and Finnish labs write <3, <4, <8 or <10 mg/l; the group range is a weighted median no lab uses. Values agree (KS <= 0.2); range warning accepted	high	1
+p-crp/pika	mg/l	f88cb8a	Fix errors one by one	CRP has only an upper reference limit and Finnish labs write <3, <4, <8 or <10 mg/l; the group range is a weighted median no lab uses. Values agree (KS <= 0.2); range warning accepted	high	1
+p-crphoi	mg/l	f88cb8a	Fix errors one by one	CRP has only an upper reference limit and Finnish labs write <3, <4, <8 or <10 mg/l; the group range is a weighted median no lab uses. Values agree (KS <= 0.2); range warning accepted	high	1
 p-ebvnh	gekv/ml	3006e50	Batch error fixing	Unit gekv/ml had no rule for Number Concentration; rule added (gekv/ml = 10*3/L)	high	1
 p-edta		80e39f4	Fix errors one by one	EDTA sample tube code, not a lab result; left UNDECIDED suggesting IGNORE, as b-edta and b-edta20ml (UNDECIDED) and näyte (IGNORE)	high	1
 p-edta2		007eddf	Map NOT-MAPPED by records	Second EDTA plasma tube, not a lab result; Suggest IGNORE (Sample collection/processing code) as b-edta[]	high	1
@@ -1533,11 +1557,14 @@ pf-mononukleaarisetvalkosolut		3d5617e	Fix errors one by one	Unit-less row of pf
 pf-phglula		d72e09a	Fix errors one by one	Pleural fluid pH, glucose and lactate panel order with no value; the target has no such panel and the components are coded separately; add a panel or suggest IGNORE	high	2
 pf-polymorfonukleaarisetvalkosolut		3d5617e	Fix errors one by one	Unit-less row of pf-polymorfonukleaarisetvalkosolut was unmapped; mapped like its [%] unit	high	1
 pfosfatidyylietanoliverestä		0a2b9ae	Map NOT-MAPPED by records	Batch left PEth unmapped (umol/l, no Moles/volume concept); mapped to 44816559 as b-peth[], no unit so no values harmonised	medium	1
+pika-crp	mg/l	f88cb8a	Fix errors one by one	CRP has only an upper reference limit and Finnish labs write <3, <4, <8 or <10 mg/l; the group range is a weighted median no lab uses. Values agree (KS <= 0.2); range warning accepted	high	1
+pika-crp-o	mg/l	f88cb8a	Fix errors one by one	CRP has only an upper reference limit and Finnish labs write <3, <4, <8 or <10 mg/l; the group range is a weighted median no lab uses. Values agree (KS <= 0.2); range warning accepted	high	1
 pika-ghb-a,pika-hba1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 pika-ghb-a1c,pika-hba1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 pikahb		5d620ca	Fix errors one by one	No unit given; point-of-care hemoglobin deciles 111-154 are g/l as hbpika[g/l] and b-hb/pika[g/l]; unit fixed to g/l, now agrees	high	1
 pituus	cm	e97fdba				
 pituus(cm)		e97fdba				
+plasmanc-reaktiivinenproteiiniosoitus	mg/l	f88cb8a	Fix errors one by one	CRP has only an upper reference limit and Finnish labs write <3, <4, <8 or <10 mg/l; the group range is a weighted median no lab uses. Values agree (KS <= 0.2); range warning accepted	high	1
 plasmanph	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 polikliininennäytteenotto		007eddf	Map NOT-MAPPED by records	Outpatient sampling code, not a lab result; Suggest IGNORE (Sample collection/processing code) as nottopkl[]	high	1
 polynuk		3d5617e	Fix errors one by one	Same test as polynuk[osuus] without unit; mapped to the same concept	high	1
@@ -1779,6 +1806,7 @@ s-crmp-5/cv2,vasta-aineet(kval)		b930d17	Fix errors one by one	CRMP-5 is the CV2
 s-crmp5ab		b930d17	Fix errors one by one	CRMP-5 is the CV2 antigen (long name 'S -CRMP-5/CV2, vasta-aineet'); the batch found no CRMP5 candidate, mapped to the methodless CV2 Ab presence concept, as the other serum antibodies of the panel	high	2
 s-crmp5ab	index	b930d17	Fix errors one by one	Line-blot band index of CRMP-5/CV2; on the presence concept it gives PropertyUnitMismatch and the target has no CV2 index concept	medium	2
 s-crp-o	form	8455fb3	Fix errors one by one	form means no unit; deciles 5-80 and range 0-10 are mg/l, as s-crp-o[mg/l]; unit fixed to mg/l	high	1
+s-crp-o	mg/l	f88cb8a	Fix errors one by one	CRP has only an upper reference limit and Finnish labs write <3, <4, <8 or <10 mg/l; the group range is a weighted median no lab uses. Values agree (KS <= 0.2); range warning accepted	high	1
 s-crpsens		a288265	Batch error fixing	Plasma or serum CRP mapped to Body fluid; remapped to CRP in Serum or Plasma	high	1
 s-crpsens	mg/l	a288265	Batch error fixing	Plasma or serum CRP mapped to Body fluid; remapped to CRP in Serum or Plasma	high	1
 s-cv19sab		0755520				
