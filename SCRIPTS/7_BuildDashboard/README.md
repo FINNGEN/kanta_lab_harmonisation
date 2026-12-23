@@ -13,7 +13,12 @@ an interactive table with one row per pair.
 - `DATA/2_Harmonisation/unitFix.tsv` — only to count the fixes (its rows).
 - `DATA/settings.yaml` — the no-value thresholds (section `1_Input`) and the KS thresholds (section
   `5_EvaluateHarmonisedData`), for the Harmonised Values table; `github_url` (section `7_BuildDashboard`),
-  the repository of the commits (not used by the hover, which lists them as text).
+  the repository of the commits (not used by the hover, which lists them as text) and of the issue link of the help
+  panel; `pages_url` (section `7_BuildDashboard`), the published dashboards, where the help panel links the
+  `ask-mapping.zip` of the latest release.
+- The version the dashboard is built from, for the help panel: the commit of the repository that holds `DATA/`
+  (`git rev-parse`; empty when it is not a git repository), whether `DATA/` has uncommitted changes (`git status`),
+  and the first word of the first `# ` heading of `NEWS.md` (e.g. `df14.0`).
 - `DATA/6_TrackChanges/TestCodeUnitChanges.tsv` — the commits that changed each pair (changelog) and, for a
   corrected pair, `correction_source`, `correction_reason`, `correction_reason_confidence` and `number_of_iterations`, for the hover
   of Mapping Notes. The step stops if a `TEST_NAME` + `MEASUREMENT_UNIT` is repeated in it.
@@ -33,7 +38,13 @@ an interactive table with one row per pair.
 In `DATA/7_BuildDashboard/`:
 
 - `dashboard.html` — ignored by git, run the step to get it. One file with no external libraries or fonts: the data is inside
-  the page, so it opens offline in a browser. Four tabs, in this order (Mapping Summary is the one shown when the page opens):
+  the page, so it opens offline in a browser. A bubble after the title, **✨ Connect to Claude (beta)**, opens the help panel, **Ask Claude about the
+  mapping** (marked beta, experimental: check the sources Claude cites): what the `ask-mapping` skill can answer (with examples), how to install it (the Claude Code plugin of this
+  repository, `/plugin install kanta-lab --marketplace FINNGEN/kanta_lab_harmonisation`, or `ask-mapping.zip` to
+  upload in claude.ai: the one next to the page when it is published, else that of `pages_url`), the commit and
+  release heading the page was built from (with a note when `DATA/` had uncommitted changes), a first line to copy
+  into the question so the answers match the page (`Using the ask-mapping skill, about the Kanta harmonisation
+  dashboard at commit <commit> (<page URL>): `), and a link to open an issue on GitHub. Four tabs, in this order (Mapping Summary is the one shown when the page opens):
   - **Input Data**: the tables of `kantaAgregatedTable.summary.md` (Name Unit Value combinations,
     Units, Values, Reference Ranges, Test Outcomes, Test Pos/Neg), computed from the same pairs of the evaluated table.
   - **Target Data**: the tables of `targetTable.summary.md` and `targetTable.validation.md` (Concepts, Groups, Validations and the Groups with
@@ -152,7 +163,9 @@ query string works when the file is opened from disk or from a web server that k
    `KS` of the table.
 3. Builds the data of the table: the columns of values as JSON (compact; the missing
    values are `null`).
-4. Writes `dashboard.html`: the template with the tables and the JSON filled in. The
+4. Reads the version of the build (commit, uncommitted changes of `DATA/`, `NEWS.md` heading) and puts it, with
+   `github_url` and `pages_url`, in the configuration of the page, for the help panel.
+5. Writes `dashboard.html`: the template with the tables and the JSON filled in. The
    page is plain HTML, CSS and JavaScript, with no libraries.
 
 ## Env vars
@@ -174,6 +187,9 @@ step is rerun) and publishes it to the `gh-pages` branch, on every push (a merge
 - `master`: the dashboard is copied to a new folder `master/<VERSION>/`, so each release is kept. `<VERSION>` is the first word of the first `# ` heading of
   `NEWS.md` (e.g. `# df13.0`); the action fails if it is not `df<number>.<number>` or if that release is already
   published, so add a new heading at the top of `NEWS.md` in each pull request to `master`.
+
+Next to each `index.html` the action writes `ask-mapping.zip`, the folder `PLUGIN/skills/ask-mapping` zipped, the
+skill to upload in claude.ai; a publish of `master` (or the first publish) also copies it to the root of `gh-pages`.
 
 `index.html` at the root of `gh-pages` has two sections: Main, a link to every release, newest version first, and Development, a link to `development/`
 (`.github/scripts/buildPagesIndex.sh`). The action can also be run by hand (`workflow_dispatch`) from either branch.

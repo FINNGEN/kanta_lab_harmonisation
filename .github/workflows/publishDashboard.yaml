@@ -3,6 +3,8 @@
 #   master/<VERSION>/               one frozen dashboard per merge into master (a release); <VERSION> is the
 #                                   first word of the first '# ' heading of NEWS.md (e.g. df13.0)
 #   index.html                      links to both, rebuilt on every publish
+#   <folder>/ask-mapping.zip        the ask-mapping skill (PLUGIN/skills/ask-mapping) to upload in claude.ai, next to each
+#                                   dashboard; ask-mapping.zip at the root is that of the latest release (master)
 name: Publish dashboard
 
 on:
@@ -84,6 +86,10 @@ jobs:
           fi
           mkdir -p "$TARGET"
           cp "$DASHBOARD" "$TARGET/index.html"
+          # The skill for claude.ai (a zip of its folder), next to the dashboard; at the root for a release
+          (cd "$GITHUB_WORKSPACE/PLUGIN/skills" && zip -qr "$RUNNER_TEMP/ask-mapping.zip" ask-mapping)
+          cp "$RUNNER_TEMP/ask-mapping.zip" "$TARGET/ask-mapping.zip"
+          if [[ "$REF_NAME" != "development" || ! -e ask-mapping.zip ]]; then cp "$RUNNER_TEMP/ask-mapping.zip" ask-mapping.zip; fi
           printf 'commit=%s\nbranch=%s\nbuilt_utc=%s\n' "$SHA" "$REF_NAME" "$STAMP" > "$TARGET/info.txt"
 
           touch .nojekyll

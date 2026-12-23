@@ -1,0 +1,14 @@
+{
+  "name": "kanta-lab-harmonisation",
+  "owner": { "name": "FinnGen" },
+  "metadata": {
+    "description": "Ask questions about the Kanta lab harmonisation: how each Finnish lab code is mapped to OMOP and why."
+  },
+  "plugins": [
+    {
+      "name": "kanta-lab",
+      "source": "./PLUGIN",
+      "description": "Explains the mapping of the Kanta lab codes (TEST_NAME[unit]) to OMOP concepts, builds filtered links to the dashboard, and drafts GitHub issues to report a wrong mapping."
+    }
+  ]
+}

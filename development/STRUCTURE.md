@@ -75,6 +75,9 @@ read-only to it.
 │   │   └── <N>_<ActionInPascalCase>/   # results of a step, folder named after the step
 │   │       └── log.txt            # run log, written by every step
 ├── DOCUMENTATION/                 # explanatory documents (diagrams, table descriptions)
+├── PLUGIN/                        # the Claude Code plugin kanta-lab: skills for the users of the mapping (ask-mapping)
+├── .claude-plugin/marketplace.json  # makes this repository a plugin marketplace that lists PLUGIN/
+├── .claude/skills/                # the skills of the agents that work on the repository (a link for a PLUGIN/ skill)
 └── ARCHIVE/                       # previous version of the project; gitignored, frozen
 ```
 
