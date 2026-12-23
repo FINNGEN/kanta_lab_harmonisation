@@ -303,3 +303,4 @@ p-inr-pika	%	inr	MEASUREMENT_UNIT '%' is not the unit of the values (Relative ti
 hct	%	ratio	MEASUREMENT_UNIT '%' but deciles 0.34-0.46 and ranges AF[0.35,0.46] AM[0.39,0.5] are a volume fraction in ratio, as b-hkr[osuus->ratio]	VALID
 p-uraat	mmol/l	umol/l	deciles 244-503 and ranges AF[155,400] AM[230,480] are umol/l, as p-uraat[umol/l]	VALID
 s-uraat	mmol/l	umol/l	reference ranges AF[155,350] AM[230,480] are umol/l, as s-uraat[umol/l]	VALID
+-lymph	%	ratio	The values are fractions of the leukocytes (deciles 0.167-0.424), not %, as -neut, -mono, -eos, -baso[%->ratio]	VALID

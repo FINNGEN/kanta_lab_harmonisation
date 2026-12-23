@@ -856,7 +856,8 @@ NOT-MAPPED	-lkm-1				0
 MAPPED	-llajitt				42870588		69738-3	Differential panel, method unspecified - Blood	LOINC	TRUE	Differential panel, method unspecified	-					panel			
 NOT-MAPPED	-lmark				0															
 NOT-MAPPED	-lymf	%	%		0															
-MAPPED	-lymph	%	%		3002030		26478-8	Lymphocytes/Leukocytes in Blood	LOINC	FALSE	Lymphocytes/leukocytes	Number Fraction				%	lab2clean	%	1	
+MAPPED	-lymph	%	ratio	The values are fractions of the leukocytes (deciles 0.167-0.424), not %, as -neut, -mono, -eos, -baso[%->ratio]	3002030		26478-8	Lymphocytes/Leukocytes in Blood	LOINC	FALSE	Lymphocytes/leukocytes	Number Fraction				%	lab2clean	%	100	
+MAPPED	-lymph	ratio	ratio		3002030		26478-8	Lymphocytes/Leukocytes in Blood	LOINC	FALSE	Lymphocytes/leukocytes	Number Fraction				%	lab2clean	%	100	
 NOT-MAPPED	-lymphogranulomavenereum(lgv),nukleiinihappo(kval)				0															
 NOT-MAPPED	-lähdepot				0															
 UNDECIDED	-lähete				0	Suggest IGNORE (Non-test metadata/admin field): referral (lähete), an ordering field, not a lab result; no value, no test_outcome; as -genläh[] and lisäpyyntö[] (UNDECIDED, Suggest IGNORE) and lisävast[] (IGNORE)														
