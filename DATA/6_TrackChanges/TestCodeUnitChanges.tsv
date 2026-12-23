@@ -1000,12 +1000,17 @@ hemoglobiini-a1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as I
 hemoglobiini-a1c,glykoitunut(6128b-hba1c)	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 hemoglobiini-a1c,glykoitunut(b-hba1c)	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 hemoglobiini-a1c,verestä	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
+hepatiittib-virus,pinta-antigeeni(kval)osoitusseerumista(verialtistus)		fec8a69	Fix errors one by one	HBsAg qualitative in serum (blood exposure component) was not mapped; mapped as s-hbsag[] and s-hepatiittib-virus,pinta-antigeeni[]	high	1
+hepatiittic-virus,vasta-aineet,osoitusseerumista(verialtistus)		fec8a69	Fix errors one by one	HCV antibodies in serum (blood exposure component) were not mapped; mapped as s-hcvab[] and s-hepatiittic-virus,vasta-aineet[]	high	1
+hepatiittic-virus,vasta-aineet,osoitusseerumista(verialtistustapaturma)		fec8a69	Fix errors one by one	HCV antibodies in serum (blood exposure accident component) were not mapped; mapped as s-hcvab[]	high	1
 heptem/a10	mm	3a98a49	Fix errors one by one	ROTEM HEPTEM clot firmness at 10 min (A10); the target has no timed clot firmness concept, only MCF (3039879), a different parameter	high	1
 heptem/a15	mm	3a98a49	Fix errors one by one	ROTEM HEPTEM clot firmness at 15 min (A15); the target has no timed clot firmness concept, only MCF (3039879), a different parameter	high	1
 heptem/a5	mm	3a98a49	Fix errors one by one	ROTEM HEPTEM clot firmness at 5 min (A5); the target has no timed clot firmness concept, only MCF (3039879), a different parameter	high	1
 heptem/cft	s	3a98a49	Fix errors one by one	Not mapped; ROTEM HEPTEM clot formation time, mapped to its Rotational TEG concept as the EXTEM siblings and heptem/ml	high	1
 heptem/ct	s	3a98a49	Fix errors one by one	Not mapped; ROTEM HEPTEM clotting time, mapped to its Rotational TEG concept as the EXTEM siblings and heptem/ml	high	1
 heptem/mcf	mm	3a98a49	Fix errors one by one	Not mapped; ROTEM HEPTEM maximum clot firmness, mapped to its Rotational TEG concept as the EXTEM siblings and heptem/ml	high	1
+hi-virus,antigeenijavasta-aineet,seerumista(verialtistus)		fec8a69	Fix errors one by one	HIV antigen+antibody combination test in serum (blood exposure component) was not mapped; mapped as hi-virus,antigeenijavasta-aineet,seerumista[]	high	1
+hi-virus,antigeenijavasta-aineet,seerumista(verialtistustapaturma)		fec8a69	Fix errors one by one	HIV antigen+antibody combination test in serum (blood exposure accident component) was not mapped; mapped as s-hivagab[]	high	1
 hiivaviljelyjaherkkyysmäärityslimakalvonäyte		3fec779	Fix errors one by one	Yeast culture of a mucosal sample with susceptibility; mapped as its sibling hiiva,viljely,limakalvo	medium	1
 hitachi		ed1b0fb	Fix errors one by one	Special agreement, referral, DNA send-out, ordering unit or analyser name, not a lab result; left undecided with Suggest IGNORE (Non-test metadata/admin field)	high	1
 hoi-crp-pi		7c46ac8	Fix errors one by one	No unit given; nursing rapid CRP deciles 7-99 (POC floor) are mg/l as crp-pika[mg/l]; unit fixed to mg/l, concept kept	high	1
@@ -1219,8 +1224,11 @@ n.otto		ed1b0fb	Fix errors one by one	Sampling (näytteenotto), not a lab result
 nakglukrep		b6b2469	Fix errors one by one	Na+K+glucose panel order not seen by the batch; no such panel in the target; as nakglupika	medium	1
 nakglupika		b6b2469	Fix errors one by one	Point-of-care Na+K+glucose panel order; no such panel in the target; as natrium,kalium,glukoosijakreatiniini,pikatesti (UNDECIDED)	medium	1
 natrium,kalium,glukoosijakreatiniini,pikatesti		0fe57f9	Fix errors one by one	Point-of-care Na, K, glucose, creatinine panel order with no value; 3041230 Basic metabolic panel is broader; left undecided with that option or Suggest IGNORE	high	1
+neulanpisto,altistunut		fec8a69	Fix errors one by one	Needlestick panel of the exposed person, no value; no HBV+HCV+HIV panel in the target; suggest IGNORE as s-neulanpisto,altistunut[]	high	1
 neulanpistopaketti(kohde)		0fe57f9	Fix errors one by one	Needlestick source-person HIV/HBV/HCV package with N flags only and no such panel in the target; left undecided, Suggest IGNORE (Bundled test package)	high	1
 neulanpistopaketti(kohde)pyydäerikseenp-alat		0fe57f9	Fix errors one by one	Needlestick source-person HIV/HBV/HCV package with N flags only and no such panel in the target; left undecided, Suggest IGNORE (Bundled test package)	high	1
+neulanpistotapaturmatutkimus1(verenlähde)		fec8a69	Fix errors one by one	Needlestick accident panel 1 of the source person, no value; no HBV+HCV+HIV panel in the target; suggest IGNORE as neulanpistopaketti(kohde)[]	high	1
+neulanpistotapaturmatutkimus2(altistunut)		fec8a69	Fix errors one by one	Needlestick accident panel 2 of the exposed person, no value; no HBV+HCV+HIV panel in the target; suggest IGNORE as s-neulanpisto,altistunut[]	high	1
 neutrofiiliensytoplasma-antigeeni,vasta-aine		c56404f	Fix errors one by one	Spelling of the ANCA antibody test with no unit and no pattern; mapped to 3009628 as neutrofiiliensytoplasma-antigeeni,vasta-aineet[] and s-anca[]	high	1
 neutrofiiliensytoplasma-antigeenienvasta-ainetutkimus,seerumista		c56404f	Fix errors one by one	Spelling of the ANCA antibody test with no unit and no pattern; mapped to 3009628 as neutrofiiliensytoplasma-antigeeni,vasta-aineet[] and s-anca[]	high	1
 neutrofiilinensytopagc		c56404f	Fix errors one by one	Serum c-ANCA with no unit and no method stated; mapped to 3036073 as s-sytoplasminenneutrofiiliensytoplasmava[] and c-ancapika[]	high	1
@@ -1767,6 +1775,7 @@ s-mypnabg	ru/ml	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3
 s-mypnabm	index	4cde30d	Fix errors one by one	Index result (cutoff ratio, not U/mL) on a [Units/volume] concept; no single-specimen index concept in the target; relabel to arb'U/L, a [Presence] concept or a new concept is for a person to choose	high	1
 s-mypnabm	s/co	4cde30d	Fix errors one by one	Signal-to-cutoff result on a [Units/volume] concept; no index concept in the target; relabel, [Presence] or a new concept is for a person to choose	high	1
 s-neulanpisto,altistunut		6a4662f	Map NOT-MAPPED by records	Needlestick exposure panel (HIV/HBV/HCV), no such panel in the target; left UNDECIDED, Suggest IGNORE (Bundled test package) as s-pisto2	high	1
+s-neulanpisto,verenlähde		fec8a69	Fix errors one by one	Needlestick panel of the blood source person, no value; no HBV+HCV+HIV panel in the target; suggest IGNORE as neulanpistopaketti(kohde)[]	high	1
 s-neurofiiliensytoplasma-antigeeni,vasta-ainetutkimus		c56404f	Fix errors one by one	Spelling of the ANCA antibody test with no unit and no pattern; mapped to 3009628 as neutrofiiliensytoplasma-antigeeni,vasta-aineet[] and s-anca[]	high	1
 s-neutrof.sytoplasma-antigeeni,vasta-aineet		c56404f	Fix errors one by one	Spelling of the ANCA antibody test with no unit and no pattern; mapped to 3009628 as neutrofiiliensytoplasma-antigeeni,vasta-aineet[] and s-anca[]	high	1
 s-neutrofiiliensytoplasma-antigeeni	titre	c56404f	Fix errors one by one	Titre unit of s-neutrofiiliensytoplasma-antigeeni, whose [] unit is already on the ANCA titre concept 3026712; mapped to the same concept	high	1
@@ -1889,6 +1898,8 @@ s-valpr	%	983e1e9	Fix errors one by one	Unit % is not a valproate unit and the d
 s-vara		007eddf	Map NOT-MAPPED by records	Spare serum tube (varanäyte), not a lab result; Suggest IGNORE (Sample collection/processing code) as li-vara[]	high	1
 s-varah		1b9718f	Fix errors one by one	No-value sample/storage/handling code, not a lab result; left UNDECIDED with Suggest IGNORE (Sample collection/processing code), following the precedents of its series	high	1
 s-varseer		7d03e2c	Fix errors one by one	Spare serum tube (varaseerumi), not a lab result; suggest IGNORE like s-vara[] and li-vara[]	high	1
+s-verialt		fec8a69	Fix errors one by one	Blood exposure panel order (HIV/HBV/HCV serology), no value; the target has no HBV+HCV+HIV panel; suggest IGNORE as the needlestick panels	high	1
+s-verialt,verialtistus,tutkimuksetaltistuneesta		fec8a69	Fix errors one by one	Blood exposure panel of the exposed person, no value; no HBV+HCV+HIV panel in the target; suggest IGNORE as s-neulanpisto,altistunut[]	high	1
 s-verikoh		1a35f53	Map NOT-MAPPED by records	Blood exposure panel of the exposed person (HIV/HBV/HCV), no value, no panel in the target; Suggest IGNORE (Bundled test package)	medium	1
 s-veriläh		1a35f53	Map NOT-MAPPED by records	Blood exposure panel of the source person (HIV/HBV/HCV), no value, no panel in the target; Suggest IGNORE (Bundled test package)	medium	1
 s-veriryhmävasta-aineet,tunnistus		8739e0d	Map NOT-MAPPED by records	Blood group antibody identification (tunnistus), as s-vrabtu[]	high	2
@@ -1898,6 +1909,8 @@ s-veritapaturmankohde-tutkimuspaketti		2e15e30	Fix errors one by one	Blood expos
 s-veritapaturmanlähde-tutkimuspaketti		2e15e30	Fix errors one by one	Blood exposure accident panel (HIV/HBV/HCV) of the possible source; twin of veritapaturmatutk,kohde[]; no such panel in the target	high	1
 s-veritapaturmatutkimus,mahdollisentartunnankohde		2e15e30	Fix errors one by one	Blood exposure accident panel (HIV/HBV/HCV) of the exposed person; as veritapaturmatutk,kohde[]; no such panel in the target	high	1
 s-veritapaturmatutkimus,mahdollisentartunnanlähde		2e15e30	Fix errors one by one	Blood exposure accident panel (HIV/HBV/HCV) of the possible source; twin of veritapaturmatutk,kohde[]; no such panel in the target	high	1
+s-veritartuntaaltistus		fec8a69	Fix errors one by one	Blood-borne infection exposure panel, no value; no HBV+HCV+HIV panel in the target; suggest IGNORE as s-neulanpisto,altistunut[]	high	1
+s-veritartuntaaltistus,seerumista		fec8a69	Fix errors one by one	Blood-borne infection exposure panel, no value; no HBV+HCV+HIV panel in the target; suggest IGNORE as s-neulanpisto,altistunut[]	high	1
 s-vet-koh		1a35f53	Map NOT-MAPPED by records	Blood exposure panel of the exposed person (HIV/HBV/HCV), no value, no panel in the target; Suggest IGNORE (Bundled test package)	medium	1
 s-virab		b53329e	Map NOT-MAPPED by records	Generic virus antibody order (S -Virus, vasta-aineet) with no named virus; no target panel	high	1
 s-vireia		17329d1	Fix errors one by one	Virus antibody screen by EIA whose viruses are not named, as s-virab[]; no generic virus Ab panel in the target	high	1
@@ -2157,6 +2170,9 @@ verenpainetauti,erotusdiagnostiikka		63ae229	Fix errors one by one	Hypertension 
 verenpainetauti,laajakontrolli		63ae229	Fix errors one by one	Hypertension test package order with no value of its own; suggest IGNORE (Bundled test package)	high	1
 verenpainetauti,vuosikontrolli		63ae229	Fix errors one by one	Hypertension test package order with no value of its own; suggest IGNORE (Bundled test package)	high	1
 veri-toim		2e15e30	Fix errors one by one	Blood product delivery line, not a lab result; no value or flags	medium	1
+verialtistus,tutkimuksetaltistuneesta		fec8a69	Fix errors one by one	Blood exposure panel of the exposed person, no value; no HBV+HCV+HIV panel in the target; suggest IGNORE as s-neulanpisto,altistunut[]	high	1
+verialtistus,tutkimuksetvere		fec8a69	Fix errors one by one	Truncated blood exposure panel of the source person, no value; no HBV+HCV+HIV panel in the target; suggest IGNORE as neulanpistopaketti(kohde)[]	high	1
+verialtistus,tutkimuksetverenlähteestä		fec8a69	Fix errors one by one	Blood exposure panel of the blood source person, no value; no HBV+HCV+HIV panel in the target; suggest IGNORE as neulanpistopaketti(kohde)[]	high	1
 verikaasuanalyysi,laaja,valtimoverestä		fe497c5	Map NOT-MAPPED by records	Extended arterial blood gas order; mapped like ab-verikaasuanalyysi,laaja[] (1988420)	high	1
 verinäyte		007eddf	Map NOT-MAPPED by records	Generic blood sample code, not a lab result; Suggest IGNORE (Sample collection/processing code) as näyte[]	high	1
 veriryhmävasta-aineet,tunnistus,lisänäyte		8739e0d	Map NOT-MAPPED by records	Blood group antibody identification on an additional sample, as s-vrabtu[]	high	2
@@ -2166,6 +2182,7 @@ veritapaturmatutk,kohde		ed1b0fb	Fix errors one by one	Blood exposure panel of t
 veritapaturmatutk,lähde		2e15e30	Fix errors one by one	Blood exposure accident panel (HIV/HBV/HCV) of the possible source; twin of veritapaturmatutk,kohde[]; no such panel in the target	high	1
 veritapaturmatutkimus,mahdollisentartunnanlähde		2e15e30	Fix errors one by one	Blood exposure accident panel (HIV/HBV/HCV) of the possible source; twin of veritapaturmatutk,kohde[]; no such panel in the target	high	1
 veritartunnankohde		ed1b0fb	Fix errors one by one	Blood exposure panel of the exposed person (HIV/HBV/HCV), no value and no such panel in the target; left undecided with Suggest IGNORE (Bundled test package) as s-verikoh[]	high	1
+veritartuntaaltistus,seerumista		fec8a69	Fix errors one by one	Blood-borne infection exposure panel, no value; no HBV+HCV+HIV panel in the target; suggest IGNORE as s-neulanpisto,altistunut[]	high	1
 vi	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
 virtaus		99cc6fd	Fix errors one by one	virtaus (flow) has no specimen, value or unit, likely uroflowmetry or spirometry rather than a lab test; left UNDECIDED	medium	1
 virtaus	l	99cc6fd	Fix errors one by one	Same flow code as virtaus[] with 7 values in l; likely not a lab test; left UNDECIDED with virtaus[]	medium	1
