@@ -175,3 +175,132 @@ ts-tupa15	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no con
 askivuosia	u/24h		MEASUREMENT_UNIT 'u/24h' is meaningless for smoking pack-years (deciles 0-30), a count; no unit, no conversion	VALID
 astmatesti	u		MEASUREMENT_UNIT 'u' is meaningless for the asthma control test score (deciles 14-24); no unit, no conversion	VALID
 pt-krea-cl	ml/s/173	ml/s/173m2	MEASUREMENT_UNIT 'ml/s/173' is ml/s/173m2 written short; deciles 0.27-1.9	VALID
+p-etoh	promillea	promille	MEASUREMENT_UNIT 'promillea' is promille written in the Finnish partitive (promillea); deciles 1-4 as p-etoh[promille]	VALID
+u-keto-o	form	estimate	MEASUREMENT_UNIT 'form' means no unit given (Presence or Threshold); ordinal strip result 0-3, as u-keto-o[estimate] and u-hb-o[form->estimate]	
+u-prot-o	form	estimate	MEASUREMENT_UNIT 'form' means no unit given (Presence or Threshold); ordinal strip result 0-3, as u-prot-o[estimate] and u-hb-o[form->estimate]	
+u-leuk-o	form	estimate	MEASUREMENT_UNIT 'form' means no unit given (Presence or Threshold); ordinal strip result 0-3, as u-leuk-o[estimate] and u-hb-o[form->estimate]	
+u-gluk-o	form	estimate	MEASUREMENT_UNIT 'form' means no unit given (Presence or Threshold); ordinal strip result 0-3, as u-gluk-o[estimate] and u-hb-o[form->estimate]	
+u-nitr-o	form	estimate	MEASUREMENT_UNIT 'form' means no unit given (Presence or Threshold); ordinal strip result 0-3, as u-nitr-o[estimate] and u-hb-o[form->estimate]	
+u-eryt-o	form	estimate	MEASUREMENT_UNIT 'form' means no unit given (Presence or Threshold); ordinal strip result 0-3, as u-eryt-o[estimate] and u-hb-o[form->estimate]	
+u-alb-o	form	estimate	MEASUREMENT_UNIT 'form' means no unit given (Presence or Threshold); ordinal strip result 0-3, as u-alb-o[estimate] and u-hb-o[form->estimate]	
+virtsanliuskakoe(labmuu),osavastausu-eryt-o	1	estimate	MEASUREMENT_UNIT '1' is not a unit of Presence or Threshold; ordinal strip result 0-3, as u-eryt-o[estimate]	
+virtsanliuskakoe(labmuu),osavastausu-gluk-o	1	estimate	MEASUREMENT_UNIT '1' is not a unit of Presence or Threshold; ordinal strip result 0-3, as u-gluk-o[estimate]	
+virtsanliuskakoe(labmuu),osavastausu-keto-o	1	estimate	MEASUREMENT_UNIT '1' is not a unit of Presence or Threshold; ordinal strip result 0-3, as u-keto-o[estimate]	
+virtsanliuskakoe(labmuu),osavastausu-prot-o	1	estimate	MEASUREMENT_UNIT '1' is not a unit of Presence or Threshold; ordinal strip result 0-3, as u-prot-o[estimate]	
+virtsanliuskakoe(labmuu),osavastausu-nitr-o	1	estimate	MEASUREMENT_UNIT '1' is not a unit of Presence or Threshold; ordinal strip result 0-3, as u-nitr-o[estimate]	
+virtsanliuskakoe(labmuu),osavastausu-leuk-o	1	estimate	MEASUREMENT_UNIT '1' is not a unit of Presence or Threshold; ordinal strip result 0-3, as u-leuk-o[estimate]	
+bm-hemafc	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	VALID
+ts-hemafc	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	VALID
+b-dpyd-d	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	VALID
+b-jak2-d	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	VALID
+b-fv-d	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	VALID
+b-fii-d	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	VALID
+s-immfix	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	VALID
+b-morfo	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	VALID
+tu-fish	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	VALID
+vi	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	VALID
+b-bcr-qr	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no values in form or in b-bcr-qr[], same concept as b-bcr-qr[]; no unit, no conversion	VALID
+u-muuta	u/field		MEASUREMENT_UNIT 'u/field' does not fit other elements of the urine sediment (a finding; no count concept in the target); 10% of the records carry 0; same test as u-muuta[]; no unit, no conversion	VALID
+u-annat	u/field		MEASUREMENT_UNIT 'u/field' does not fit other elements of the urine sediment (a finding; no count concept in the target); 10% of the records carry 0; same test as u-annat[]; no unit, no conversion	VALID
+pulssi	form	times/min	form is not a unit; deciles 56-88 are beats per minute as pt-pulssi[times/min] and pt-syke[times/min]	
+happi	l	l/min	oxygen flow is given in l/min; deciles 1-6 are supplemental oxygen flow, not a volume	
+b-pvk	paketti		MEASUREMENT_UNIT 'paketti' marks a panel order (values are order flags), not a unit; the panel has no unit, no conversion, same concept as b-pvk[]	
+b-pvk+t	paketti		MEASUREMENT_UNIT 'paketti' marks a panel order (values are order flags), not a unit; the panel has no unit, no conversion, same concept as b-pvk+t[]	
+fs-lipidit	paketti		MEASUREMENT_UNIT 'paketti' marks a panel order (values are order flags), not a unit; the panel has no unit, no conversion, same concept as fs-lipidit[]	
+rasvahappoprofiili	paketti		MEASUREMENT_UNIT 'paketti' marks a panel order (values are order flags), not a unit; the panel has no unit, no conversion, same concept as rasvahappoprofiili[]	
+b-pvk+t	form		MEASUREMENT_UNIT 'form' marks a panel order (values are order flags), not a unit; the panel has no unit, no conversion, same concept as b-pvk+t[]	
+s-ccpab	form	u/ml	MEASUREMENT_UNIT 'form' means no unit given (Arbitrary Concentration); deciles 0.6-2.2 and range [0,6.9] are those of s-ccpab[u/ml]	VALID
+s-ttgaba	form	u/ml	MEASUREMENT_UNIT 'form' means no unit given (Arbitrary Concentration); deciles 0.2-2.1 and range [0,7] are those of s-ttgaba[u/ml]	VALID
+s-pappa	form	mu/l	MEASUREMENT_UNIT 'form' means no unit given (Arbitrary Concentration); deciles 311-2120 are those of s-pappa[mu/l] (270-2220)	VALID
+myeliiniinassosioituvaglykoproteiini,vasta-aineet	e6/l		MEASUREMENT_UNIT 'e6/l' is not the unit of the values (Arbitrary Concentration); deciles 0-6 are those of the same test with no unit (0-16, range [,10]); no unit, no conversion	VALID
+sulfatidi,igmvasta-aineet	e6/l		MEASUREMENT_UNIT 'e6/l' is not the unit of the values (Arbitrary Concentration); deciles 0-4 are those of the same test with no unit (0-4, range [,10]); no unit, no conversion	VALID
+transferiininrautakyllästeisyys,seerumista,paastotilassa	osuus	ratio	MEASUREMENT_UNIT 'osuus' is a fraction (Mass fraction); deciles 0.09-0.43 are in ratio, as fs-trfesat[osuus->ratio]	
+diabetes	form	ratio	MEASUREMENT_UNIT 'form' means no unit given (Score); FINDRISC points 3-17 have no unit, as ratio	
+s-leuabpr	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no values (100% missing), as s-leuabpr[]	
+s-crp-o	form	mg/l	MEASUREMENT_UNIT 'form' means no unit given (Mass Concentration); deciles 5-80 and range 0-10 are in mg/l, as s-crp-o[mg/l]	
+b-la	form	mm/h	MEASUREMENT_UNIT 'form' means no unit given (Velocity (distance/time)); deciles 2-16 and ranges 0-20 are in mm/h, as b-la[mm/h]	
+fs-lipidit	form		MEASUREMENT_UNIT 'form' marks a panel order (no values), not a unit; the panel has no unit, no conversion, same concept as fs-lipidit[]	VALID
+fs-lipidit	tehty		MEASUREMENT_UNIT 'tehty' (done) marks a panel order (no values), not a unit; the panel has no unit, no conversion, same concept as fs-lipidit[]	VALID
+p-gluk-120min		mmol/l	No unit given (Substance Concentration); glucose tolerance test deciles 4.7-10.3 are in mmol/l, as its mmol/l pairs	VALID
+p-gluk-0min		mmol/l	No unit given (Substance Concentration); glucose tolerance test deciles 4.5-6.7 are in mmol/l, as its mmol/l pairs	VALID
+p-gluk-60min		mmol/l	No unit given (Substance Concentration); glucose tolerance test deciles 5.4-10.3 are in mmol/l, as its mmol/l pairs	VALID
+p-gluk-vt-0min		mmol/l	No unit given (Substance Concentration); glucose tolerance test baseline deciles 4.3-5.3 are in mmol/l	VALID
+b-glukoosi,hoitoyksikönvieritesti,kokoveri		mmol/l	No unit given (Substance Concentration); point-of-care whole blood glucose deciles 5.6-13.3 are in mmol/l	VALID
+b-gluk/pika		mmol/l	No unit given (Substance Concentration); rapid whole blood glucose deciles 5.3-11.9 and reference range 3.5-5.5 are in mmol/l	VALID
+u-albkrea		mg/mmol	No unit given; urine albumin/creatinine deciles 0.4-37.6 and ranges [,3.5]/[,2.5] are mg/mmol as u-albkrea[mg/mmol]	VALID
+u-albumiininjakreatiniininsuhde,klooni		mg/mmol	No unit given; urine albumin/creatinine deciles 0.4-12.3 and range [,3] are mg/mmol as u-albumiininjakreatiniininsuhde[mg/mmol]	VALID
+pt-glomerulussuodosnopeus,estimoitu,kreatiniinista		ml/min/173m2	No unit given (Volume Rate/Area); creatinine eGFR deciles 42-95 and range [59,] are in ml/min/173m2	VALID
+pt-gfrekre		ml/min/173m2	No unit given (Volume Rate/Area); creatinine eGFR deciles 46-95 and range [59,] are in ml/min/173m2	VALID
+p-gfrtest		ml/min/173m2	No unit given (Volume Rate/Area); eGFR deciles 70.8-110 are in ml/min/173m2	VALID
+pt-gfreepinosatutkimus		ml/min/173m2	No unit given (Volume Rate/Area); CKD-EPI eGFR deciles 67-109 are in ml/min/173m2 as pt-gfreepi[ml/min/173m2]	VALID
+pt-fib-4		ratio	No unit given (Score); FIB-4 deciles 0.55-2.38 and range [,2.67] are the dimensionless index, as pt-fibrosis-4indeksi[1->ratio]	VALID
+fibrosis-4-indeksi		ratio	No unit given (Score); FIB-4 deciles 0.74-2.55 are the dimensionless index, as pt-fibrosis-4indeksi[1->ratio]	VALID
+fs-ca++/7.40		mmol/l	No unit given; ionized calcium pH 7.4 deciles 1.18-1.32 and range 1.16-1.3 are mmol/l, as the other pairs of 3016431 (e.g. fs-ca-ion/ph7.40[mmol/l])	VALID
+s-ca++/7.40		mmol/l	No unit given; ionized calcium pH 7.4 deciles 1.18-1.32 and range 1.16-1.3 are mmol/l, as the other pairs of 3016431 (e.g. fs-ca-ion/ph7.40[mmol/l])	VALID
+s-ca-ion/ph7.40		mmol/l	No unit given; ionized calcium pH 7.4 deciles 1.19-1.33 and range 1.16-1.3 are mmol/l, as the other pairs of 3016431 (e.g. fs-ca-ion/ph7.40[mmol/l])	VALID
+b-hba1c,t		mmol/mol	No unit given; deciles 33-78 and the code b-hba1c,t are HbA1c in mmol/mol (IFCC) as b-hba1c,tk[->mmol/mol]	VALID
+p-non-hdl.		mmol/l	No unit given; non-HDL cholesterol deciles 1.6-4.1 are mmol/l as p-non-hdl[mmol/l] (1.7-4.2)	VALID
+non-hdl(paasto)		mmol/l	No unit given; non-HDL cholesterol deciles 2.1-4.8 are mmol/l as non-hdl[->mmol/l] (2.2-4.9)	VALID
+non-hdlvv65		mmol/l	No unit given; non-HDL cholesterol deciles 2.1-4.5 are mmol/l as non-hdl[->mmol/l] (2.2-4.9)	VALID
+p-kolesteroli,highdensitylipoproteiinit,osa		mmol/l	No unit given; HDL cholesterol deciles 1.02-2.09 are mmol/l, as p-kolesteroli,highdensitylipoproteiinit[mmol/l] (1.04-2.05)	VALID
+mononukleaariset		%	No unit given (Number Fraction); mononuclear cell share of a body fluid differential, deciles 9-97 are percent and complement neutrofiilit[] (2-90) to about 100	VALID
+eosinofiil.		%	No unit given (Number Fraction); eosinophil share of a body fluid differential, deciles 0-3 are percent as pf-eos[%] and li-eos[%]	VALID
+u-bact		e6/l	No unit given (Number Concentration); urine bacteria deciles 0.9-1910 are e6/l (= /µl) as u-bakt[e6/l] (1-5240) and u-baktbv[e6/l] (1-12900)	VALID
+fs-transferiininrautakyllästeisyys		ratio	No unit given; transferrin saturation deciles 0.08-0.40 and reference range 0.15-0.45 are a fraction, as fs-trfesat[osuus->ratio] (0.09-0.42)	VALID
+hoi-crp-pi		mg/l	No unit given; nursing rapid CRP, deciles 7-99 with the POC floor are mg/l, as crp-pika[mg/l] (6-104)	VALID
+hoicrp		mg/l	No unit given; nursing CRP, deciles 7-95 as hoicrp[mg/l] (7-84)	VALID
+p-c-reaktiivinenproteiini,pikatesti		mg/l	No unit given; rapid CRP, deciles 6-97 as p-c-reaktiivinenproteiini,pikatesti[mg/l] (6-86)	VALID
+snabb-crp		mg/l	No unit given; rapid CRP, deciles 3.7-84 and reference range 0-8 are mg/l, as crp-pika[mg/l] (6-104, range 0-10)	VALID
+crp-vieri		mg/l	No unit given; point-of-care CRP, deciles 6-103 and reference range 0-10 are mg/l, as crp-pika[mg/l] (6-104, range 0-10)	VALID
+c-reaktiivinenproteiini,tk:ntekemä		mg/l	No unit given; CRP made by the health centre, deciles 1.8-92 are mg/l, as crp,tk[->mg/l] (2-73) and c-reaktiivinenproteiini[mg/l] (4-125)	VALID
+nt-		mm	No unit given; fetal nuchal translucency by ultrasound, deciles 0.8-1.8 are mm, as -nt[mm] (0.8-1.8) and -niskaturvotus[mm] (0.9-1.9)	VALID
+cb-bepika		mmol/l	No unit given; point-of-care capillary base excess, integer deciles -4..12 with reference range [-2.5,2.5] are mmol/L as cb-be[mmol/l]	VALID
+emäsylimäärä,laskimoveri		mmol/l	No unit given on the negative results only; deciles -8..-0.4 complement emäsylimäärä,laskimoveri[mmol/l] (0.5..6.9), same base excess in mmol/L	VALID
+s-b12-vitamiini,transkobalamiiniii:eensitoutunut		pmol/l	No unit given; active B12 (holotranscobalamin), deciles 58..203 with reference range [38,] are pmol/L as the [pmol/l] pairs of the same test (s-b12-tc2, s-b12-vitamiini,transkobalamiiniii:eensitoutun)	VALID
+sao2		%	No unit given; arterial oxygen saturation, deciles 94..99 are % as sao2[%] (94..99) and ab-o2sat[%] (92..99.7)	VALID
+li-hemafc	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	VALID
+b-hemafc	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	VALID
+af-hemafc	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	VALID
+afer-leukt	e9/tuote	e9	MEASUREMENT_UNIT 'e9/tuote' is the count per product unit, written e9 (Number (count)); deciles 33.7-131 are in e9, as afer-mnst[e9/tuote->e9]	VALID
+am-dnamut	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	
+cv-dnamut	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	
+am-trinho	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	
+am-kromos	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	
+cv-kromos	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	
+u-huuml-o	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	
+sy-diffi	%		MEASUREMENT_UNIT '%' on the synovial fluid differential panel order with no values (value_missing_p 100); no unit, no conversion	
+fev1	%		MEASUREMENT_UNIT '%' on fev1 (FEV1 % of predicted) with no values (value_missing_p 100); joins fev1[] (FEV1 measured/predicted, unitless as fvc[] and fev1/brdil[]); no unit, no conversion	
+polynuk	osuus	ratio	MEASUREMENT_UNIT 'osuus' is a fraction (Number Fraction); as mononuk[osuus->ratio] and sy-mononuk[osuus->ratio] of the same differential	VALID
+pd-mononuk	osuus	ratio	MEASUREMENT_UNIT 'osuus' is a fraction (Number Fraction); as mononuk[osuus->ratio] and sy-mononuk[osuus->ratio] of the same differential	VALID
+pd-polynuk	osuus	ratio	MEASUREMENT_UNIT 'osuus' is a fraction (Number Fraction); as mononuk[osuus->ratio] and sy-mononuk[osuus->ratio] of the same differential	VALID
+as-mononuk	osuus	ratio	MEASUREMENT_UNIT 'osuus' is a fraction (Number Fraction); as mononuk[osuus->ratio] and sy-mononuk[osuus->ratio] of the same differential	VALID
+as-polynuk	osuus	ratio	MEASUREMENT_UNIT 'osuus' is a fraction (Number Fraction); as mononuk[osuus->ratio] and sy-mononuk[osuus->ratio] of the same differential	VALID
+b-tromto	form		MEASUREMENT_UNIT 'form' means no unit given; a platelet function test statement with no numeric unit, as b-tromto[] (MAPPED 4197648 Platelet function test, no unit)	VALID
+b-p2y12-reseptoriestonseuranta	form		MEASUREMENT_UNIT 'form' means no unit given; a P2Y12 monitoring statement with no numeric unit, as b-p2y12-reseptoriestonseuranta[] (4197648 Platelet function test, no unit)	VALID
+s-cer4/3	umol/l	ratio	MEASUREMENT_UNIT 'umol/l' is not the unit of the values (Substance Ratio); deciles 0.374-0.702 are in ratio (s-cer4 1.39 / s-cer3 2.73 = 0.51), as s-cer1/3 and s-cer2/3	VALID
+s-riski		ratio	The ceramide risk score (CERT, integer points, deciles 1-10) has no unit; ratio lets the Score rule ratio -> 1 convert it x1	VALID
+pt-klr-tje	form		MEASUREMENT_UNIT 'form' means no unit given; pt-klr-tje is a clinical exercise test with no value (as pt-klr-tje[] on 4094501)	VALID
+se-likvo-o	form		MEASUREMENT_UNIT 'form' means no unit given; se-likvo-o has no value (as se-likvo-o[])	VALID
+ly-tcd4/8.		ratio	No unit given; CD4/CD8 ratio, deciles 0.5-3.2 are a plain ratio, as ly-t-cd4/8[ratio] (0.5-3.6) and ly-cd4/cd8[->ratio]	VALID
+-cd4-solujensuhdecd8-soluihin		ratio	No unit given; CD4/CD8 cell ratio (suhde), deciles 0.27-2.9 are a plain ratio, as cd4/cd8[->ratio] (0.3-3.29)	VALID
+ly-cd4/cd8suhde		ratio	No unit given; CD4/CD8 ratio (suhde), deciles 0.45-3.69 are a plain ratio, as ly-cd4/cd8[->ratio] (0.37-3.21)	VALID
+ly-lymfosyytit,t-cd4/cd8-suhde		ratio	No unit given; T-cell CD4/CD8 ratio (suhde), deciles 0.5-2.8 are a plain ratio, as ly-t-cd4/8[ratio] (0.5-3.6)	VALID
+ly-t-cd4/cd8,t-auttaja/estäjäsolujensuhde		ratio	No unit given; T helper/suppressor (CD4/CD8) ratio, deciles 0.9-4.3 are a plain ratio, as ly-t-cd4/8[ratio] (0.5-3.6)	VALID
+p-transferriinireseptori		mg/l	No unit given; deciles 2.2-6.3 with reference range 1.7-4.1 are soluble transferrin receptor in mg/l, as s-transferriinireseptori[mg/l] (2.3-7, ref 1.7-4.1)	VALID
+p-prostataspesifinenantigeeni,vapaajakokonais		ug/l	No unit given; total PSA, deciles 0.3-6.4 with reference range AM[,6.5] as p-psa[ug/l] (0.26-9.64, AM[0,6.5])	VALID
+p-psa,sädehoidettupotilas		ug/l	No unit given; PSA follow-up after radiotherapy, deciles 0.016-0.47 in ug/l as p-psasäde[ug/l] (0.08-1.73) and p-psagen[ug/l] (0.013-4.1)	VALID
+pikahb		g/l	No unit given; point-of-care hemoglobin, deciles 111-154 are g/l as hbpika[g/l] (105-157) and b-hb/pika[g/l] (102-152)	VALID
+b-hb,tk		g/l	No unit given; blood hemoglobin, deciles 99-150 are g/l as b-hb[g/l] (99-152)	VALID
+i-stathct		ratio	No unit given; i-STAT hematocrit, deciles 0.34-0.52 are a volume fraction as b-hkr[osuus->ratio] (0.31-0.46); the top decile (40) is a minority of values written in %	VALID
+fp-gluk,tk		mmol/l	No unit given; fasting glucose, deciles 4.8-9.3 and reference range AF/AM[,6.1] are mmol/l as fp-gluk[mmol/l] (5-7.9)	VALID
+b-kreatiniini,hoitoyksikönvieritesti,veri		umol/l	No unit given; point-of-care blood creatinine, deciles 63-172 are umol/l as b-krea-vt[umol/l] (56-162)	VALID
+b-krea		umol/l	No unit given; blood creatinine, deciles 57-160 and reference range AF[50,90] AM[60,100] are umol/l	VALID
+oma-kreaepoc		umol/l	No unit given; point-of-care blood creatinine, deciles 42-139 are umol/l as oma-kreaepoc[1->umol/l] (55-138)	VALID
+b-kreatiniini		umol/l	No unit given; blood creatinine, deciles 66-162 and reference range AF[50,90] AM[60,100] are umol/l	VALID
+b-krea-pt		umol/l	No unit given; point-of-care blood creatinine, deciles 60-155 and reference range AF[50,90] are umol/l as b-krea-pt[umol/l] (60-167)	VALID
+kreatiniiniverestä,vieritutkimuksena		umol/l	No unit given; point-of-care blood creatinine, deciles 54-173 are umol/l as b-krea-vt[umol/l] (56-162)	VALID
+p-inr-pika	%	inr	MEASUREMENT_UNIT '%' is not the unit of the values (Relative time); deciles 1.9-3.5 are INR, as p-inr-pika[inr]; INR has no unit	
+hct	%	ratio	MEASUREMENT_UNIT '%' but deciles 0.34-0.46 and ranges AF[0.35,0.46] AM[0.39,0.5] are a volume fraction in ratio, as b-hkr[osuus->ratio]	VALID
+p-uraat	mmol/l	umol/l	deciles 244-503 and ranges AF[155,400] AM[230,480] are umol/l, as p-uraat[umol/l]	VALID
+s-uraat	mmol/l	umol/l	reference ranges AF[155,350] AM[230,480] are umol/l, as s-uraat[umol/l]	VALID
+-lymph	%	ratio	The values are fractions of the leukocytes (deciles 0.167-0.424), not %, as -neut, -mono, -eos, -baso[%->ratio]	VALID
