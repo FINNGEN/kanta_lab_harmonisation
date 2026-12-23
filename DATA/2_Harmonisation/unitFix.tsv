@@ -270,3 +270,8 @@ cv-kromos	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no con
 u-huuml-o	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	
 sy-diffi	%		MEASUREMENT_UNIT '%' on the synovial fluid differential panel order with no values (value_missing_p 100); no unit, no conversion	
 fev1	%		MEASUREMENT_UNIT '%' on fev1 (FEV1 % of predicted) with no values (value_missing_p 100); joins fev1[] (FEV1 measured/predicted, unitless as fvc[] and fev1/brdil[]); no unit, no conversion	
+polynuk	osuus	ratio	MEASUREMENT_UNIT 'osuus' is a fraction (Number Fraction); as mononuk[osuus->ratio] and sy-mononuk[osuus->ratio] of the same differential	VALID
+pd-mononuk	osuus	ratio	MEASUREMENT_UNIT 'osuus' is a fraction (Number Fraction); as mononuk[osuus->ratio] and sy-mononuk[osuus->ratio] of the same differential	VALID
+pd-polynuk	osuus	ratio	MEASUREMENT_UNIT 'osuus' is a fraction (Number Fraction); as mononuk[osuus->ratio] and sy-mononuk[osuus->ratio] of the same differential	VALID
+as-mononuk	osuus	ratio	MEASUREMENT_UNIT 'osuus' is a fraction (Number Fraction); as mononuk[osuus->ratio] and sy-mononuk[osuus->ratio] of the same differential	VALID
+as-polynuk	osuus	ratio	MEASUREMENT_UNIT 'osuus' is a fraction (Number Fraction); as mononuk[osuus->ratio] and sy-mononuk[osuus->ratio] of the same differential	VALID

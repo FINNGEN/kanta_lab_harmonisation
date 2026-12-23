@@ -13032,7 +13032,7 @@ b-edta-nä		0	UNDECIDED	Suggest IGNORE (Sample collection/processing code): EDTA
 j-papa		3025156			21	medium	Microscopic observation bcs j-papa is the Finnish Pap smear cytology code ; [Identifier] bcs qualitative cytology classification ; in Cervical or vaginal smear or scraping bcs Pap smear samples vaginal/cervical smear ; by Cyto stain bcs Papanicolaou stain	3025378 Microscopic observation [Identifier] in Cervix by Cyto stain: Microscopic observation [Identifier] in Cervix by Cyto stain has 2.28M records if reported specifically as cervix.; 3025991 Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain Narrative: Narrative form for cervical or vaginal smear or scraping by Cyto stain if results are free-text cytology reports.
 k2-vitamiini,menakinoni-7(mk7)osatutkimus	ug/l	0	UNDECIDED	Vitamin K2 menaquinone-7 subtest (ug/l, part of the K1 and K2 package k-vitamiinitk1jak2,pakettitutkimus). The target has no menaquinone or vitamin K2 concept (findConcepts and Hecate: menaquinone only as drug concepts). Options: 37173660 Vitamin K mass concentration in serum (SNOMED, generic vitamin K) for: in target, against: MK-4, MK-7 and K1 would share one concept with different values; 3002431 Phytonadione (K1) or 3016220 Menadione (K3): wrong analyte. A gap of the target: a person must choose or add a concept	278		No Menaquinone-7 or Vitamin K2 concept is present in the candidate list (only Phytonadione/K1 and Menadione/K3)	
 li-mononukleaarisetvalkosolut		3033306			208	low	Mononuclear cells bcs mononukleaarisetvalkosolut ; /Leukocytes (%) bcs most common CSF mononuclear differential representation (no unit or values in this row) ; in Cerebral spinal fluid bcs li- prefix ; no method stated in code	3021855 Mononuclear cells [#/volume] in Cerebral spinal fluid: Mononuclear cells [#/volume] in Cerebral spinal fluid could be right if reported as an absolute count (e6/l) rather than percentage
-li-polymorfonukleaarisetvalkosolut		0			208	low	Polymorphonuclear cells bcs polymorfonukleaarisetvalkosolut ; /100 leukocytes (%) bcs most common CSF differential representation (no unit or values in this row) ; in Cerebral spinal fluid bcs li- prefix ; chosen over in-target Granulocytes candidate (in_target=FALSE gap in target)	3042847 Granulocytes/Leukocytes in Cerebral spinal fluid: Granulocytes/Leukocytes in Cerebral spinal fluid is in_target=TRUE and used as the target-set equivalent for polymorphonuclear leukocytes; 3030884 Polymorphonuclear cells [#/volume] in Cerebral spinal fluid: Polymorphonuclear cells [#/volume] in Cerebral spinal fluid (in_target=FALSE) could be right if reported as an absolute count rather than percentage
+li-polymorfonukleaarisetvalkosolut		3042847			208	low	Polymorphonuclear cells bcs polymorfonukleaarisetvalkosolut ; /100 leukocytes (%) bcs most common CSF differential representation (no unit or values in this row) ; in Cerebral spinal fluid bcs li- prefix ; chosen over in-target Granulocytes candidate (in_target=FALSE gap in target)	3042847 Granulocytes/Leukocytes in Cerebral spinal fluid: Granulocytes/Leukocytes in Cerebral spinal fluid is in_target=TRUE and used as the target-set equivalent for polymorphonuclear leukocytes; 3030884 Polymorphonuclear cells [#/volume] in Cerebral spinal fluid: Polymorphonuclear cells [#/volume] in Cerebral spinal fluid (in_target=FALSE) could be right if reported as an absolute count rather than percentage
 likvorivaraputki		0	UNDECIDED	Suggest IGNORE (Sample collection/processing code): spare CSF tube (likvori varaputki) kept for later extra requests, not a lab result; no value, no test_outcome; as li-vara[] and varanäytepyyntö,likvori[] (UNDECIDED, Suggest IGNORE)	276		Not a laboratory test: likvorivaraputki means a CSF backup/spare tube for specimen storage rather than a measurement.	
 opiaatit(kval),virtsasta		3027008			190	high	Opiates bcs opiaatit ; [Presence] bcs (kval) and NEG 95% ; in Urine bcs virtsasta	
 p-prostataspesifinenantigeenivapaanjakok.psa:	%	3001784			200	high	Prostate Specific Ag Free/Prostate specific Ag.total bcs prostataspesifinenantigeenivapaanjakok.psa: in TEST_NAME ; % ratio bcs UNIT % and deciles 9-34 ; in Serum or Plasma bcs prefix p- (Plasma)	
@@ -13124,7 +13124,7 @@ cryptosporidiumspp.,nukleiinihappo-osoitus		40763599			180	medium	Cryptosporidiu
 li-hhvnho		3008733			30	medium	Herpes simplex virus DNA bcs hhvnho (HHV = HSV in Finnish Li-HHVNhO, nh nucleic acid) ; [Presence] bcs -o qualitative suffix and value_missing_p 100 ; in Cerebral spinal fluid bcs li- prefix ; by NAA with probe detection bcs nh (nukleiinihappo)	3002781 Herpes simplex virus 1+2 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection: Explicitly specifies HSV 1+2 DNA if the assay detects and reports combined HSV-1/2.
 mononuk	ratio	3033861			105	medium	Mononuclear cells bcs mononuk ; /Leukocytes (%) bcs UNIT osuus (fraction) and deciles 0.18-0.97 representing 18%-97% ; in Body fluid bcs no specimen stated in mononuk and values fit body fluid mononuclear fraction	doubt: No specific fluid specimen stated in mononuk
 ns-infab/r		36203320			97	medium	Influenza virus A and B and RSV RNA panel bcs infab and truncated /r (RSV) in ns-infab/r ; RNA by NAA with probe detection bcs no A+B+RSV Ag panel in candidates ; in Upper respiratory specimen bcs ns- (nasal secretion)	648704 Influenza virus A and B and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection: Same RNA panel in unspecified Specimen, though in_target=FALSE and ns- specifies nasal secretion (upper respiratory)
-polynuk	osuus	0			42	medium	Polymorphonuclear cells/100 leukocytes bcs polynuk, osuus fraction unit, and deciles 0.03-0.82 ; in Body fluid bcs no specimen stated in code, body fluid differential context; chosen despite in_target=FALSE as exact component match	44786800 Granulocytes/Leukocytes in Body fluid: Granulocytes/Leukocytes in Body fluid is in_target=TRUE and biologically corresponds to polymorphonuclear cells.; 3014502 Neutrophils/Leukocytes in Body fluid: Neutrophils/Leukocytes in Body fluid is in_target=TRUE with high record count.
+polynuk	ratio	44786800			42	medium	Polymorphonuclear cells/100 leukocytes bcs polynuk, osuus fraction unit, and deciles 0.03-0.82 ; in Body fluid bcs no specimen stated in code, body fluid differential context; chosen despite in_target=FALSE as exact component match	44786800 Granulocytes/Leukocytes in Body fluid: Granulocytes/Leukocytes in Body fluid is in_target=TRUE and biologically corresponds to polymorphonuclear cells.; 3014502 Neutrophils/Leukocytes in Body fluid: Neutrophils/Leukocytes in Body fluid is in_target=TRUE with high record count.
 pt-aktig		3661433			232	medium	Accelerometry bcs TEST_NAME pt-aktig and LongName Pt-Liikeativiteettirekisteröinti, aktigrafia (SNOMED concept chosen as no LOINC actigraphy concept is in candidates)	
 pt-ekg,pitkäaikaisrekisteröinti(48h),kytkentä,analysointi,lausunto		3010479			244	medium	ambulatory cardiac rhythm monitor (Holter) study bcs TEST_NAME pt-ekg,pitkäaikaisrekisteröinti(48h),kytkentä,analysointi,lausunto denotes a full 48h Holter ECG study ; no property or specimen bcs patient-level study with no unit or values	
 s-glpepabg	au	40761804			37	high	Gliadin peptide IgG Ab bcs glpepabg in s-glpepabg ; [Units/volume] bcs unit au and deciles 2-38 ; in Serum bcs s- prefix	
@@ -16785,7 +16785,7 @@ listeriamonocytogenes,nho,likvorista		0
 luusto-is		0						
 m2-3e(bpo)		0						
 meningiitti,enkefaliitti,viruksetjabakteerit,nho,likvorista		0						
-mononuk		0						
+mononuk		3033861						
 neisseriameningitidis,nho,likvorista		0						
 no/mrsa		0						
 p-alat	umol/l	0						
@@ -16855,10 +16855,10 @@ mononukleaarisetsolut,askite		0
 myeloperoksidaasi,vasta-aineet,seerumista	iu/ml	0						
 neutrofiilit+eosinofiilit,ask		0						
 p-natrium,pikatutkimus(emmlisännyt)	mmol/l	0						
-pd-mononuk	osuus	0						
-pd-polynuk	osuus	0						
+pd-mononuk	ratio	40761896						
+pd-polynuk	ratio	44786798						
 pef-työ		0						
-polynuk		0						
+polynuk		44786800						
 pt-rtmsnav		0						
 pt-taksim4		0	UNDECIDED	pt-taksim4 is not identified (series pt-taksim1 to pt-taksim4; taksim not decoded): no LongName, no value, test_outcome N[16] only, 66 records on 55 subjects; no Finnish source found. Options: Suggest IGNORE once a person identifies it as a procedure or admin code, or map it once its meaning is known; as pt-taksim1[] (UNDECIDED)				
 pt-unipolygrafiaunilaboratoriossa,ilmanlausuntoa		0						
@@ -17208,8 +17208,8 @@ virvi		0
 5383		0						
 ab-hemoglobiini		0						
 ab-kokonaishemoglobiiniverikaasuanalysaattorista	g/l	3002173						
-as-mononukleaarisetvalkosolut	%	0						
-as-polymorfonukleaarisetvalkosolut	%	0						
+as-mononukleaarisetvalkosolut	%	3022764						
+as-polymorfonukleaarisetvalkosolut	%	3008838						
 b-dend-fc		0						
 b-gluk-pi	mmol/l	0						
 b-hla-drb1,g-ryhmä,dna-tutkimus,ngs		0						
@@ -17236,8 +17236,8 @@ li-beeta-amyloidi40-proteiini	ng/l	0
 li-borreliaigg,vasta-aineet		0						
 li-borreliaigm,vasta-aineet		0						
 li-crmp5ab		0						
-li-mononukleaarisetvalkosolut	%	0						
-li-polymorfonukleaarisetvalkosolut	%	0						
+li-mononukleaarisetvalkosolut	%	3033306						
+li-polymorfonukleaarisetvalkosolut	%	3042847						
 li-sox1ab		0						
 myelooistenverisyöpiengeenimutaatioidendna-sekvensointi		0						
 nnoex		0						
@@ -17579,7 +17579,7 @@ bm-asoal-d		0	UNDECIDED	ASO-PCR minimal residual disease code in bone marrow (bm
 bm-fip1l1		0						
 bordetella,iga-vasta		0						
 bordetellapertussis,nukleiinihappo		0						
-bu-mononuk	%	0						
+bu-mononuk	%	3033861						
 bu-neut+eo	%	0						
 diffuusiokapasiteetti,kertahengitysmenetelmä,ilmanlausunto		0						
 du-globul	mg/l	0						
@@ -17667,8 +17667,8 @@ y.pse1abg		0
 -pan-dermatofyytti,nukleiinihappo		0						
 21625		0						
 amp.myrkky		0						
-as-mononuk	osuus	0						
-as-polynuk	osuus	0						
+as-mononuk	ratio	3022764						
+as-polynuk	ratio	3008838						
 b-beeta-hydroksibutyraatti,pika	mmol/l	0						
 b-brcadel		0						
 b-hbpäiv		0						
@@ -17747,7 +17747,7 @@ ylipainonlaajaseuranta		0
 10101ts-ngscomp		0						
 14638	nmol/l	0						
 ab-hetasel		3019060						
-af-mononuk	%	0						
+af-mononuk	%	3033861						
 b-erytbl	%	0						
 b-gluk-pt	mmol/l	0						
 b-glukhoi	mmol/l	0						
@@ -18257,8 +18257,8 @@ s-tuma,liukoisetantigeenit,vasta-aineet,laajatutkimus		0
 s-vzvcf		0						
 s-yersiniapseudotuberculosis1a,vasta-aineet		0						
 se-gluk		0						
-se-mononukleaarisetvalkosolut	%	0						
-se-polymorfonukleaarisetvalkosolut	%	0						
+se-mononukleaarisetvalkosolut	%	3033861						
+se-polymorfonukleaarisetvalkosolut	%	44786800						
 seksivälitteisetmikrobit,nukleiinihapp(kval)		0						
 sk-sieni,viljely(iho,kynsi,hius)		0						
 straag,vieritesti		0						
@@ -20851,8 +20851,8 @@ s-yee3abm		0
 sappihapot		0						
 se-eryt		0						
 se-k	mmol/l	0						
-se-mononukleaarisetvalkosolut		0						
-se-polymorfonukleaarisetvalkosolut		0						
+se-mononukleaarisetvalkosolut		3033861						
+se-polymorfonukleaarisetvalkosolut		44786800						
 sp-siitt.	e6/ml	0						
 spr-lausunto		0						
 stearidonihappo		0	UNDECIDED	Stearidonic acid C18:4w3 of the serum fatty acid profile without unit (N flags only, no values), the unitless row of stearidonihappo[%]; the target has no stearidonate concept (fraction or concentration); options: a stearidonate fraction concept if one is added to the target, then as stearidonihappo[%]				
@@ -21104,7 +21104,7 @@ b-veriryhmävasta-aineet,raskaudenaikaiset,seura		0
 b-verjvi1		0						
 b-verjvi2		0						
 bl-bal-ind		0						
-bu-mononuk		0						
+bu-mononuk		3033861						
 bu-muutsol	%	0						
 bu-neut+eo		0						
 c-reaktiivinenproteiini,pikatesti	mg/l	0						
@@ -21877,8 +21877,8 @@ se-eryt	e6/l	0
 sentromeeri,vasta-aineet(ena-jatko,maksuton)		0						
 siklosporiinia,massaspektrometrinen,veri		0						
 streptokokkiviljely		0						
-sy-mononukleaarisetvalkosolutmikroskopoidut	%	0						
-sy-polymorfonukleaarisetvalkosolutmikroskopoidut	%	0						
+sy-mononukleaarisetvalkosolutmikroskopoidut	%	3012215						
+sy-polymorfonukleaarisetvalkosolutmikroskopoidut	%	3006571						
 transferriinireseptori,liukoinen,seerumista		0						
 trichophytonbenhamiae,nukleiinihappo(kval)		0						
 trichophytonrubrum/soudanense,nukleiinihappo(kval)		0						
@@ -23428,8 +23428,8 @@ parainfluenssa2virus,nukleiinihaponosoittaminen(kval)		0
 parainfluenssa3virus,nukleiinihaponosoittaminen(kval)		0						
 partikkelienperuslaskenta		0						
 pf-leukmuu		0						
-pf-mononukleaarisetvalkosolut		0						
-pf-polymorfonukleaarisetvalkosolut		0						
+pf-mononukleaarisetvalkosolut		3034459						
+pf-polymorfonukleaarisetvalkosolut		3026051						
 pikadiffieosinofiilit	%	0						
 pikadiffilymfosyytit		0						
 pistaasi	u/ml	0						
@@ -25557,7 +25557,7 @@ ab-erytrosyytit,tilavuusosuus		0
 ab-lämpöti		0						
 adrenokortikotropiini,plasmasta	ng/l	0						
 af-ada	u/l	0						
-af-mononuk		0						
+af-mononuk		3033861						
 af-muutsol	%	0						
 aldosteroni,alaonttolaskimo,perifeerinennäyte	pmol/l	3001788						
 alfa-1-globuliini	g/l	0						
@@ -29426,8 +29426,8 @@ allergeeni,heinäerittely/grässpecificeringgx1	u/ml	0
 am-kelk-d		0	UNDECIDED	Unidentified code: am-kelk-d has no unit, no value and no test_outcome (6 records); no Finnish lab test of this name was found (am- = amniotic fluid, -d a DNA suffix); it cannot be mapped until the test is known; option if it is a gene test: 4038339 Gene mutation analysis, as am-dnamut[] and am-mut-d[]				
 amoxycilli	u/ml	0						
 amylaasi,haimaperäinen		0						
-as-mononukleaarisetvalkosolut		0						
-as-polymorfonukleaarisetvalkosolut		0						
+as-mononukleaarisetvalkosolut		3022764						
+as-polymorfonukleaarisetvalkosolut		3008838						
 aspergillus,antigeeninosoitus,muukuinverinäyte		0						
 audiogr.		0						
 b-360ne-d		0						

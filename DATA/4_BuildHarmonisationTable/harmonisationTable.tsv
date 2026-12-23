@@ -2522,8 +2522,8 @@ NOT-MAPPED	af-liuskat	%	%		0
 NOT-MAPPED	af-liuskat				0															
 NOT-MAPPED	af-ly	%	%		0															
 NOT-MAPPED	af-ly+mono	%	%		0															
-NOT-MAPPED	af-mononuk	%	%		0															
-NOT-MAPPED	af-mononuk				0															
+MAPPED	af-mononuk	%	%		3033861		26493-7	Mononuclear cells/Leukocytes in Body fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean	%	1	
+MAPPED	af-mononuk				3033861		26493-7	Mononuclear cells/Leukocytes in Body fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean			
 NOT-MAPPED	af-muutsol	%	%		0															
 NOT-MAPPED	af-muutsol				0															
 NOT-MAPPED	af-neut	%	%		0															
@@ -2989,12 +2989,13 @@ MAPPED	as-lymf				3004437		26482-0	Lymphocytes/Leukocytes in Peritoneal fluid	LO
 NOT-MAPPED	as-mn				0															
 NOT-MAPPED	as-monit	%	%		0															
 MAPPED	as-mononuk	%	%		3022764		26495-2	Mononuclear cells/Leukocytes in Peritoneal fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean	%	1	
-NOT-MAPPED	as-mononuk	osuus	osuus		0															
+MAPPED	as-mononuk	osuus	ratio	MEASUREMENT_UNIT 'osuus' is a fraction (Number Fraction); as mononuk[osuus->ratio] and sy-mononuk[osuus->ratio] of the same differential	3022764		26495-2	Mononuclear cells/Leukocytes in Peritoneal fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean	%	100	
+MAPPED	as-mononuk	ratio	ratio		3022764		26495-2	Mononuclear cells/Leukocytes in Peritoneal fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean	%	100	
 MAPPED	as-mononuk				3022764		26495-2	Mononuclear cells/Leukocytes in Peritoneal fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean			
 NOT-MAPPED	as-mononukleaarisetsolut	%	%		0															
 NOT-MAPPED	as-mononukleaarisetsolut				0															
-NOT-MAPPED	as-mononukleaarisetvalkosolut	%	%		0															
-NOT-MAPPED	as-mononukleaarisetvalkosolut				0															
+MAPPED	as-mononukleaarisetvalkosolut	%	%		3022764		26495-2	Mononuclear cells/Leukocytes in Peritoneal fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean	%	1	
+MAPPED	as-mononukleaarisetvalkosolut				3022764		26495-2	Mononuclear cells/Leukocytes in Peritoneal fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean			
 NOT-MAPPED	as-muut				0															
 MAPPED	as-muutsol	%	%		46234826		75350-9	Other cells/Leukocytes in Peritoneal fluid by Manual count	LOINC	FALSE	Other cells/Leukocytes	Number Fraction				%	lab2clean	%	1	
 MAPPED	as-muutsol				46234826		75350-9	Other cells/Leukocytes in Peritoneal fluid by Manual count	LOINC	FALSE	Other cells/Leukocytes	Number Fraction				%	lab2clean			
@@ -3014,10 +3015,11 @@ MAPPED	as-perust				40480857		441813004	Evaluation of peritoneal fluid	SNOMED	FA
 NOT-MAPPED	as-ph				0															
 MAPPED	as-pmn	%	%		3008838		26520-7	Granulocytes/Leukocytes in Peritoneal fluid	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean	%	1	
 NOT-MAPPED	as-pmn				0															
-NOT-MAPPED	as-polymorfonukleaarisetvalkosolut	%	%		0															
-NOT-MAPPED	as-polymorfonukleaarisetvalkosolut				0															
+MAPPED	as-polymorfonukleaarisetvalkosolut	%	%		3008838		26520-7	Granulocytes/Leukocytes in Peritoneal fluid	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean	%	1	
+MAPPED	as-polymorfonukleaarisetvalkosolut				3008838		26520-7	Granulocytes/Leukocytes in Peritoneal fluid	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean			
 MAPPED	as-polynuk	%	%		3008838		26520-7	Granulocytes/Leukocytes in Peritoneal fluid	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean	%	1	
-NOT-MAPPED	as-polynuk	osuus	osuus		0															
+MAPPED	as-polynuk	osuus	ratio	MEASUREMENT_UNIT 'osuus' is a fraction (Number Fraction); as mononuk[osuus->ratio] and sy-mononuk[osuus->ratio] of the same differential	3008838		26520-7	Granulocytes/Leukocytes in Peritoneal fluid	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean	%	100	
+MAPPED	as-polynuk	ratio	ratio		3008838		26520-7	Granulocytes/Leukocytes in Peritoneal fluid	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean	%	100	
 MAPPED	as-polynuk				3008838		26520-7	Granulocytes/Leukocytes in Peritoneal fluid	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean			
 MAPPED	as-prot	g/l	g/l		3002331		2883-7	Protein [Mass/volume] in Peritoneal fluid	LOINC	FALSE	Protein	Mass Concentration				g/L	lab2clean	g/L	1	
 MAPPED	as-prot				3002331		2883-7	Protein [Mass/volume] in Peritoneal fluid	LOINC	FALSE	Protein	Mass Concentration				g/L	lab2clean			
@@ -6181,8 +6183,8 @@ NOT-MAPPED	bu-kide-o	estimate	estimate		0
 NOT-MAPPED	bu-kide-o				0															
 NOT-MAPPED	bu-lymf	%	%		0															
 NOT-MAPPED	bu-lymf				0															
-NOT-MAPPED	bu-mononuk	%	%		0															
-NOT-MAPPED	bu-mononuk				0															
+MAPPED	bu-mononuk	%	%		3033861		26493-7	Mononuclear cells/Leukocytes in Body fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean	%	1	
+MAPPED	bu-mononuk				3033861		26493-7	Mononuclear cells/Leukocytes in Body fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean			
 NOT-MAPPED	bu-muutsol	%	%		0															
 NOT-MAPPED	bu-muutsol				0															
 NOT-MAPPED	bu-neut+eo	%	%		0															
@@ -12675,7 +12677,7 @@ MAPPED	li-mononuk	%	%		3033306		26492-9	Mononuclear cells/Leukocytes in Cerebral
 MAPPED	li-mononuk				3033306		26492-9	Mononuclear cells/Leukocytes in Cerebral spinal fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean			
 NOT-MAPPED	li-mononukleaarisetsolut	%	%		0															
 MAPPED	li-mononukleaarisetsolut				3033306		26492-9	Mononuclear cells/Leukocytes in Cerebral spinal fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean			
-NOT-MAPPED	li-mononukleaarisetvalkosolut	%	%		0															
+MAPPED	li-mononukleaarisetvalkosolut	%	%		3033306		26492-9	Mononuclear cells/Leukocytes in Cerebral spinal fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean	%	1	
 MAPPED	li-mononukleaarisetvalkosolut				3033306		26492-9	Mononuclear cells/Leukocytes in Cerebral spinal fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean			
 MAPPED	li-monos	%	%		3037577		26486-1	Monocytes/Leukocytes in Cerebral spinal fluid	LOINC	FALSE	Monocytes/leukocytes	Number Fraction				%	lab2clean	%	1	
 MAPPED	li-monos				3037577		26486-1	Monocytes/Leukocytes in Cerebral spinal fluid	LOINC	FALSE	Monocytes/leukocytes	Number Fraction				%	lab2clean			
@@ -12742,8 +12744,8 @@ NOT-MAPPED	li-piconho				0
 UNDECIDED	li-pin1abg	eiu	eiu		0	Parainfluenza virus 1 IgG antibody in CSF in EIA units (7 records), as li-pin1abg[] (UNDECIDED): the target has no parainfluenza 1 IgG concept in CSF. Options: 3046808 Parainfluenza virus 1 Ab [Titer] in CSF: no IgG class and a titer scale														
 UNDECIDED	li-pin1abg				0	Parainfluenza virus 1 IgG antibody in CSF (no value): the target has no parainfluenza 1 IgG concept in CSF. Options: 3046808 Parainfluenza virus 1 Ab [Titer] in CSF: no IgG class and a titer scale; none else in the target														
 NOT-MAPPED	li-pmn				0															
-NOT-MAPPED	li-polymorfonukleaarisetvalkosolut	%	%		0															
-NOT-MAPPED	li-polymorfonukleaarisetvalkosolut				0															
+MAPPED	li-polymorfonukleaarisetvalkosolut	%	%		3042847		33963-0	Granulocytes/Leukocytes in Cerebral spinal fluid	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean	%	1	
+MAPPED	li-polymorfonukleaarisetvalkosolut				3042847		33963-0	Granulocytes/Leukocytes in Cerebral spinal fluid	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean			
 NOT-MAPPED	li-proj				0															
 MAPPED	li-prot	g/l	g/l		3019473		2880-3	Protein [Mass/volume] in Cerebral spinal fluid	LOINC	FALSE	Protein	Mass Concentration				mg/L	lab2clean	mg/L	1000	
 MAPPED	li-prot	mg/l	mg/l		3019473		2880-3	Protein [Mass/volume] in Cerebral spinal fluid	LOINC	FALSE	Protein	Mass Concentration				mg/L	lab2clean	mg/L	1	
@@ -13533,7 +13535,7 @@ MAPPED	mono	e9/l	e9/l		3001604		26484-6	Monocytes [#/volume] in Blood	LOINC	FALS
 MAPPED	mono				3019069		26485-3	Monocytes/Leukocytes in Blood	LOINC	FALSE	Monocytes/leukocytes	Number Fraction				%	lab2clean			
 MAPPED	mononuk	osuus	ratio	MEASUREMENT_UNIT 'osuus' has no rule for the property (Number Fraction); deciles 0.18-0.97 are in ratio	3033861		26493-7	Mononuclear cells/Leukocytes in Body fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean	%	100	
 MAPPED	mononuk	ratio	ratio		3033861		26493-7	Mononuclear cells/Leukocytes in Body fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean	%	100	
-NOT-MAPPED	mononuk				0															
+MAPPED	mononuk				3033861		26493-7	Mononuclear cells/Leukocytes in Body fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean			
 MAPPED	mononukleaariset	%	%		3033861		26493-7	Mononuclear cells/Leukocytes in Body fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean	%	1	
 MAPPED	mononukleaariset		%	No unit given (Number Fraction); mononuclear cell share of a body fluid differential, deciles 9-97 are percent and complement neutrofiilit[] (2-90) to about 100	3033861		26493-7	Mononuclear cells/Leukocytes in Body fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean	%	1	
 NOT-MAPPED	mononukleaarisetleukosyytit	%	%		0															
@@ -16909,7 +16911,8 @@ NOT-MAPPED	pd-ly				0
 MAPPED	pd-lymf+mo	%	%		40761896		58802-0	Mononuclear cells/Leukocytes in Peritoneal dialysis fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean	%	1	
 MAPPED	pd-lymf+mo				40761896		58802-0	Mononuclear cells/Leukocytes in Peritoneal dialysis fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean			
 MAPPED	pd-mononuk	%	%		40761896		58802-0	Mononuclear cells/Leukocytes in Peritoneal dialysis fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean	%	1	
-NOT-MAPPED	pd-mononuk	osuus	osuus		0															
+MAPPED	pd-mononuk	osuus	ratio	MEASUREMENT_UNIT 'osuus' is a fraction (Number Fraction); as mononuk[osuus->ratio] and sy-mononuk[osuus->ratio] of the same differential	40761896		58802-0	Mononuclear cells/Leukocytes in Peritoneal dialysis fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean	%	100	
+MAPPED	pd-mononuk	ratio	ratio		40761896		58802-0	Mononuclear cells/Leukocytes in Peritoneal dialysis fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean	%	100	
 MAPPED	pd-mononuk				40761896		58802-0	Mononuclear cells/Leukocytes in Peritoneal dialysis fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean			
 NOT-MAPPED	pd-mononukleaarisetsolut	%	%		0															
 NOT-MAPPED	pd-mononukleaarisetsolut				0															
@@ -16924,7 +16927,8 @@ NOT-MAPPED	pd-neutrofiilitjaeosinofiilit	%	%		0
 NOT-MAPPED	pd-neutrofiilitjaeosinofiilit				0															
 MAPPED	pd-perust				4260778		412859006	Dialysis fluid examination	SNOMED	FALSE										
 MAPPED	pd-polynuk	%	%		44786798		74141-3	Granulocytes/Leukocytes in Peritoneal dialysis fluid	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean	%	1	
-NOT-MAPPED	pd-polynuk	osuus	osuus		0															
+MAPPED	pd-polynuk	osuus	ratio	MEASUREMENT_UNIT 'osuus' is a fraction (Number Fraction); as mononuk[osuus->ratio] and sy-mononuk[osuus->ratio] of the same differential	44786798		74141-3	Granulocytes/Leukocytes in Peritoneal dialysis fluid	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean	%	100	
+MAPPED	pd-polynuk	ratio	ratio		44786798		74141-3	Granulocytes/Leukocytes in Peritoneal dialysis fluid	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean	%	100	
 MAPPED	pd-polynuk				44786798		74141-3	Granulocytes/Leukocytes in Peritoneal dialysis fluid	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean			
 MAPPED	pd-prot	g/l	g/l		3033926		12843-9	Protein [Mass/volume] in Peritoneal dialysis fluid	LOINC	FALSE	Protein	Mass Concentration				g/L	lab2clean	g/L	1	
 MAPPED	pd-prot	mg/l	mg/l		3033926		12843-9	Protein [Mass/volume] in Peritoneal dialysis fluid	LOINC	FALSE	Protein	Mass Concentration				g/L	lab2clean	g/L	0.001	
@@ -17140,7 +17144,7 @@ MAPPED	pf-mononuk				3034459		26494-5	Mononuclear cells/Leukocytes in Pleural fl
 MAPPED	pf-mononukleaarisetsolut	%	%		3034459		26494-5	Mononuclear cells/Leukocytes in Pleural fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean	%	1	
 NOT-MAPPED	pf-mononukleaarisetsolut				0															
 MAPPED	pf-mononukleaarisetvalkosolut	%	%		3034459		26494-5	Mononuclear cells/Leukocytes in Pleural fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean	%	1	
-NOT-MAPPED	pf-mononukleaarisetvalkosolut				0															
+MAPPED	pf-mononukleaarisetvalkosolut				3034459		26494-5	Mononuclear cells/Leukocytes in Pleural fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean			
 NOT-MAPPED	pf-muut				0															
 MAPPED	pf-muutsol	%	%		46234832		75356-6	Other cells/Leukocytes in Pleural fluid by Manual count	LOINC	FALSE	Other cells/Leukocytes	Number Fraction				%	lab2clean	%	1	
 MAPPED	pf-muutsol				46234832		75356-6	Other cells/Leukocytes in Pleural fluid by Manual count	LOINC	FALSE	Other cells/Leukocytes	Number Fraction				%	lab2clean			
@@ -17164,7 +17168,7 @@ MAPPED	pf-pleuranesteenirtosolututkimus				40758731		55602-7	Microscopic observa
 MAPPED	pf-pmn	%	%		3026051		26519-9	Granulocytes/Leukocytes in Pleural fluid	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean	%	1	
 MAPPED	pf-pmn				3026051		26519-9	Granulocytes/Leukocytes in Pleural fluid	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean			
 MAPPED	pf-polymorfonukleaarisetvalkosolut	%	%		3026051		26519-9	Granulocytes/Leukocytes in Pleural fluid	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean	%	1	
-NOT-MAPPED	pf-polymorfonukleaarisetvalkosolut				0															
+MAPPED	pf-polymorfonukleaarisetvalkosolut				3026051		26519-9	Granulocytes/Leukocytes in Pleural fluid	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean			
 MAPPED	pf-polynuk	%	%		3026051		26519-9	Granulocytes/Leukocytes in Pleural fluid	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean	%	1	
 MAPPED	pf-polynuk				3026051		26519-9	Granulocytes/Leukocytes in Pleural fluid	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean			
 MAPPED	pf-probnp	ng/l	ng/l		46236287		77621-1	Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Pleural fluid by Immunoassay	LOINC	FALSE	Natriuretic peptide.B prohormone N-Terminal	Mass Concentration				ng/L	lab2clean	ng/L	1	
@@ -17433,8 +17437,9 @@ NOT-MAPPED	polymorfonukleaarisetleukosyytit	%	%		0
 NOT-MAPPED	polymorfonukleaarisetleukosyytit				0															
 NOT-MAPPED	polymyosiitti/sklerodermavasta-aineet				0															
 NOT-MAPPED	polymyosiittijo1,vasta-aineet,seer,kiinnittämätön2819jaeriks.tilattava				0															
-NOT-MAPPED	polynuk	osuus	osuus		0															
-NOT-MAPPED	polynuk				0															
+MAPPED	polynuk	osuus	ratio	MEASUREMENT_UNIT 'osuus' is a fraction (Number Fraction); as mononuk[osuus->ratio] and sy-mononuk[osuus->ratio] of the same differential	44786800		74143-9	Granulocytes/Leukocytes in Body fluid	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean	%	100	
+MAPPED	polynuk	ratio	ratio		44786800		74143-9	Granulocytes/Leukocytes in Body fluid	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean	%	100	
+MAPPED	polynuk				44786800		74143-9	Granulocytes/Leukocytes in Body fluid	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean			
 NOT-MAPPED	polyomavirus(bkv,jcv),nukleiinihappo(kvant)				0															
 NOT-MAPPED	polyomavirus(jcv,bkv),nukleiinihaponosoitus(pcr)kvant.				0															
 UNDECIDED	polyomavirus,nukleiinihappo(kvant)				0	Quantitative polyomavirus nucleic acid with no virus named and no values or flags reaching Kanta: BK and JC are mapped separately (bk-virus,nukleiinihappo(kvant) to 3032264, jc-virus,nukleiinihappo(kvant) to 3031287). Options: 3032264 BK virus DNA [Units/volume] (viral load) by NAA; 3031287 JC virus DNA [#/volume] (viral load) by NAA; 1176173 BK virus + JC virus DNA [Presence] by NAA (covers both but qualitative); the virus tested decides														
@@ -25692,14 +25697,14 @@ MAPPED	se-leuk				3022174		26466-3	Leukocytes [#/volume] in Body fluid	LOINC	FAL
 NOT-MAPPED	se-leukosyyttienerittelylaskenta,(mikrosk.)				0															
 NOT-MAPPED	se-likvo-o	form	form		0															
 NOT-MAPPED	se-likvo-o				0															
-NOT-MAPPED	se-mononukleaarisetvalkosolut	%	%		0															
-NOT-MAPPED	se-mononukleaarisetvalkosolut				0															
+MAPPED	se-mononukleaarisetvalkosolut	%	%		3033861		26493-7	Mononuclear cells/Leukocytes in Body fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean	%	1	
+MAPPED	se-mononukleaarisetvalkosolut				3033861		26493-7	Mononuclear cells/Leukocytes in Body fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean			
 NOT-MAPPED	se-na	mmol/l	mmol/l		0															
 NOT-MAPPED	se-neste-o				0															
 NOT-MAPPED	se-pmn	%	%		0															
 NOT-MAPPED	se-pmn				0															
-NOT-MAPPED	se-polymorfonukleaarisetvalkosolut	%	%		0															
-NOT-MAPPED	se-polymorfonukleaarisetvalkosolut				0															
+MAPPED	se-polymorfonukleaarisetvalkosolut	%	%		44786800		74143-9	Granulocytes/Leukocytes in Body fluid	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean	%	1	
+MAPPED	se-polymorfonukleaarisetvalkosolut				44786800		74143-9	Granulocytes/Leukocytes in Body fluid	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean			
 MAPPED	se-prot	g/l	g/l		3005029		2881-1	Protein [Mass/volume] in Body fluid	LOINC	FALSE	Protein	Mass Concentration				g/L	lab2clean	g/L	1	
 NOT-MAPPED	se-prot				0															
 MAPPED	se-solut				3044039		34556-1	Cell count panel - Body fluid	LOINC	TRUE	Cell count panel	-					panel			
@@ -26324,7 +26329,7 @@ MAPPED	sy-mononukleaarisetsolut	%	%		3012215		26497-8	Mononuclear cells/Leukocyt
 MAPPED	sy-mononukleaarisetsolut				3012215		26497-8	Mononuclear cells/Leukocytes in Synovial fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean			
 MAPPED	sy-mononukleaarisetvalkosolut	%	%		3012215		26497-8	Mononuclear cells/Leukocytes in Synovial fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean	%	1	
 MAPPED	sy-mononukleaarisetvalkosolut				3012215		26497-8	Mononuclear cells/Leukocytes in Synovial fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean			
-NOT-MAPPED	sy-mononukleaarisetvalkosolutmikroskopoidut	%	%		0															
+MAPPED	sy-mononukleaarisetvalkosolutmikroskopoidut	%	%		3012215		26497-8	Mononuclear cells/Leukocytes in Synovial fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean	%	1	
 NOT-MAPPED	sy-muut	%	%		0															
 MAPPED	sy-muut				3013794		30410-5	Leukocytes other/Leukocytes in Synovial fluid	LOINC	FALSE	Leukocytes other/leukocytes	Number Fraction				%	lab2clean			
 MAPPED	sy-muutsol	%	%		46234831		75355-8	Other cells/Leukocytes in Synovial fluid by Manual count	LOINC	FALSE	Other cells/Leukocytes	Number Fraction				%	lab2clean	%	1	
@@ -26356,7 +26361,7 @@ MAPPED	sy-polymorfologisetleukosyytit,nivelnesteestä				3006571		26522-3	Granul
 NOT-MAPPED	sy-polymorfonukleaarisetsolut	%	%		0															
 MAPPED	sy-polymorfonukleaarisetvalkosolut	%	%		3006571		26522-3	Granulocytes/Leukocytes in Synovial fluid	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean	%	1	
 MAPPED	sy-polymorfonukleaarisetvalkosolut				3006571		26522-3	Granulocytes/Leukocytes in Synovial fluid	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean			
-NOT-MAPPED	sy-polymorfonukleaarisetvalkosolutmikroskopoidut	%	%		0															
+MAPPED	sy-polymorfonukleaarisetvalkosolutmikroskopoidut	%	%		3006571		26522-3	Granulocytes/Leukocytes in Synovial fluid	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean	%	1	
 MAPPED	sy-polynuk	%	%		3006571		26522-3	Granulocytes/Leukocytes in Synovial fluid	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean	%	1	
 MAPPED	sy-polynuk				3006571		26522-3	Granulocytes/Leukocytes in Synovial fluid	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean			
 MAPPED	sy-polynukl	%	%		3006571		26522-3	Granulocytes/Leukocytes in Synovial fluid	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean	%	1	
