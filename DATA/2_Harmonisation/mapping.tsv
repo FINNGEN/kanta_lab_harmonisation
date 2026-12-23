@@ -13116,7 +13116,7 @@ s-suolistoisoentsyymi	u/l	3020013			223	medium	Alkaline phosphatase.intestinal b
 s-urtikar		3035293			34	low	Fc epsilon RI Ab bcs urtikar in s-urtikar (urticaria IgE-receptor autoantibody / functional urticaria test) ; [Presence] bcs pos_neg_p POS 18%, NEG 78% ; in Serum bcs s- prefix (Serum) plus pos_neg_p	doubt: If s-urtikar specifically reports Basophil histamine release [Presence] in Serum rather than Fc epsilon RI Ab, that concept is missing from the candidate table.
 u-prot-0		3037185			79	medium	Protein bcs prot ; [Presence] bcs -0 suffix (qualitative -O), POS 10%, and no numeric deciles ; in Urine bcs u- prefix ; no method stated in code	
 u-tutk-ped		3036941			82	low	Urinalysis panel bcs tutk in u-tutk-ped with no unit and value_missing_p 100 (pediatric urinalysis order) ; in Urine bcs u- prefix ; closest unmethoded general urinalysis panel in candidates	3037467 Urinalysis macro (dipstick) panel - Urine: Urinalysis macro (dipstick) panel - Urine if u-tutk-ped orders only chemical dipstick screening; 40760139 Urinalysis dipstick W Reflex Microscopic panel - Urine: Urinalysis dipstick W Reflex Microscopic panel - Urine if pediatric urinalysis reflexes to microscopy
-valkosolu,vasta-aineet,		0			139		TEST_NAME 'valkosolu,vasta-aineet,' means leukocyte antibodies (with no specimen stated), and the candidate table contains only Neutrophil Ab and HLA Ab rather than a Leukocyte Ab concept	
+valkosolu,vasta-aineet,		3026712			139		TEST_NAME 'valkosolu,vasta-aineet,' means leukocyte antibodies (with no specimen stated), and the candidate table contains only Neutrophil Ab and HLA Ab rather than a Leukocyte Ab concept	
 -sien-vr		3008193			111	medium	Fungus bcs sien (sieni) in -sien-vr ; identified bcs qualitative microscopic stain ; in Specimen bcs no specimen prefix in -sien-vr ; by Fungus stain bcs -vr suffix (Staining) on a fungus test	40758434 Fungus [Presence] in Specimen by KOH preparation: KOH preparation is a common fungal microscopy method, though -vr specifically denotes staining (varjays)
 adalimumabi,pitoisuusjavasta-aine-paketti		1989156			231	medium	Adalimumab and Adalimumab Ab panel bcs TEST_NAME adalimumabi,pitoisuusjavasta-aine-paketti ; in Serum or Plasma bcs no specimen stated in the code (inferred from routine drug monitoring) ; by Immunoassay bcs no method stated in the code (only available panel candidate)	doubt: Neither Serum or Plasma nor Immunoassay is explicitly stated in TEST_NAME
 b-tnt/pik		3052931			85	medium	Troponin T.cardiac bcs tnt in TEST_NAME ; [Presence] bcs value_missing_p 100 and pos_neg_p POS 5% NEG 69% ; in Blood bcs b- prefix	3048529 Troponin T.cardiac [Mass/volume] in Blood: pos_neg_p also shows BELOW 12% and POS+NEG is 74% (under 80%)
@@ -15360,7 +15360,7 @@ koivue		0
 l-erblast	u/100le	0						
 liikkujantutkimuspaketti		0						
 naisenterveyspaketti		0						
-neutrofiiliensytoplasma-antigeeni,vasta-aine		0						
+neutrofiiliensytoplasma-antigeeni,vasta-aine		3009628						
 näkös		0						
 p-ferritin	ug/l	0						
 p-gluk/120	mmol/l	0						
@@ -16517,7 +16517,7 @@ s-lipa		0
 s-mpoab	kiu/l	0						
 s-puumalavirus,igg:naviditeetti		0						
 s-rnapolymeraasiiii,vasta-aineet		0						
-s-sytoplasminenc-anca		0						
+s-sytoplasminenc-anca		3036073						
 s-vilj3er		0						
 spr-infekt		0						
 streptococcuspneumoniae,igg	mg/l	0						
@@ -16746,7 +16746,7 @@ s-inbabcf	titre	0
 s-kor/dxm	nmol/l	0						
 s-leu-ks		0						
 s-natrium(kela65)	mmol/l	0						
-s-perinukleaarinenneutrofiiliensytoplasmava		0						
+s-perinukleaarinenneutrofiiliensytoplasmava		3043453						
 s-proteiini,fraktiot(elektroforeesi)		0						
 s-rvesv5e		0						
 s-ttpakd		0						
@@ -17315,7 +17315,7 @@ li-trab		0
 li-zic4ab		0						
 natrium,vieritutkimus	mmol/l	0						
 nt-b-sikiö		0						
-p-ancab		0						
+p-ancab		3001334						
 p-fibriinidimeerit		0						
 p-kalium-vieritesti	mmol/l	0						
 p-krea-vieri		0						
@@ -17923,7 +17923,7 @@ u-huumeseulonta,pika,virtsasta		0
 u-kemiallinenseulonta,osavastausu-ph	1	0						
 u-kreatiniini,huumeseulonnanyhteydessä	mmol/l	0						
 u-sappiv		0						
-valkosoluvasta-ainelausunto		0						
+valkosoluvasta-ainelausunto		3010463						
 vapaanjakokonais-psa:nsuhde		0						
 vb-aktuaalibikarbonaatti,vierilaitteella	mmol/l	0						
 vb-ca-ion-vt,vieritesti		0						
@@ -18553,7 +18553,7 @@ u-huume-jalääkeaineseulonta,kval.,virtsasta		0
 u-kappa		0						
 u-lambda		0						
 u-legionellapneumophila,antigeeninosoitus		0						
-valkosolu,vasta-aineet,värjäytymiskuvioc-anca		0						
+valkosolu,vasta-aineet,värjäytymiskuvioc-anca		3016193						
 vesirokkovirus,vasta-aineet		0						
 virtsannitriitti,vieritesti		0						
 virtsanvalkosolut,vieritesti		0						
@@ -18968,7 +18968,7 @@ s-kolesteroli,triglyseridit	mmol/l	0
 s-luustoperäinenisoentsyymi	u/l	0						
 s-norbupr	ug/l	0						
 s-parvovirus,igg:naviditeetti		0						
-s-perinukleaarinenp-anca	titre	0						
+s-perinukleaarinenp-anca	titre	3043453						
 s-pisthiv		0						
 s-päh22er	u/ml	3051304						
 s-riisie	u/ml	0						
@@ -19502,9 +19502,9 @@ s-kilpirauhastutkimuspaketti		0
 s-kissanhilse(e1),igevasta-aineet		0						
 s-koivu,igevasta-aineet		0						
 s-lam-va	mg/l	0						
-s-neutrofiiliensytoplasma-antigeeni	titre	0						
+s-neutrofiiliensytoplasma-antigeeni	titre	3026712						
 s-parapäe		0						
-s-perinukleaarinenneutrofiiliensytoplasmava	titre	0						
+s-perinukleaarinenneutrofiiliensytoplasmava	titre	3043453						
 s-pla2rab	ru/ml	0						
 s-puuerittely,igevasta-aineet	u/ml	0						
 s-pölyryhmäjatarvittaessaerittely,igevasta-aineet	u/ml	0						
@@ -19528,7 +19528,7 @@ u-sakka,eryt:		0
 u-sakka,leuk:		0						
 u-sakka,muut:		0						
 urogenitaalinäytteenseulonta,virtsasta,nukleiinihaponosoitus(pcr)		0						
-valkosolu,vasta-aineet,	titre	0						
+valkosolu,vasta-aineet,	titre	3026712						
 vb-ca	mmol/l	0						
 vb-hiilioksidiosapaine,vierilaitteella	kpa	0						
 veriryhmä+veriryhmäkortt		0						
@@ -20302,7 +20302,7 @@ s-mycoplasmapneumoniaeigg,vasta-aineet	eiu	0
 s-myeloperoksidaasi,igg-vasta-aineet		0						
 s-neurospesifinenenolaasi	ug/l	0						
 s-parv-ab		0						
-s-perinukleaarinenp-anca		0						
+s-perinukleaarinenp-anca		3043453						
 s-prolaktiini,biologisestiaktiivinenosuus	%	0						
 s-proteiini,fraktiot,tilaamyös2516s-prot		0						
 s-puumalavirus,pikatesti		0						
@@ -20357,7 +20357,7 @@ u-leukbv,u-leukosyytit,virtasatieinfektionseu	e6/l	0
 u-metyylifenidaatti(kval)hoitoyksikönanalyysi		0						
 u-phpik		0						
 u-pregabaliini(kval),hoitoyksikönanalyysi		0						
-valkosolu,vasta-aineet,värjäytymi		0						
+valkosolu,vasta-aineet,värjäytymi		0	UNDECIDED	valkosolu,vasta-aineet,värjäytymi is a truncated 'staining pattern' (värjäytymiskuvio) row of the 'valkosolu, vasta-aineet' ANCA immunofluorescence series, test_outcome N[32], no value; the truncation drops whether it is the c-ANCA or the p-ANCA pattern or the pattern report. Options: 3019395 Neutrophil cytoplasmic Ab pattern [Interpretation] in Serum by IF: for, a pattern row; against, N flags fit a presence result; 3016193 Neutrophil cytoplasmic Ab.classic [Presence] by IF (as valkosolu,vasta-aineet,värjäytymiskuvioc-anca[]); 3000423 Neutrophil cytoplasmic Ab.perinuclear [Presence] by IF (as valkosolu,v-a,värjäytymiskuviop[]). The lab's code list would decide				
 vana/b-geeni,nukleiinihaponosoitusosatutk.		0						
 vehnjae		0						
 vim,karbapenemaasigeeni,nukleiinihaponosoitusosatutk.		0						
@@ -20872,7 +20872,7 @@ u-solut,lieriöt		0
 u-tryp2ov		0						
 ulosteenbakteeripatogeenitnukleiinihaponosoitus		0						
 valionpaketti-9		0						
-valkosolu,vasta-aineet,värjäytymiskuviop-anca		0						
+valkosolu,vasta-aineet,värjäytymiskuviop-anca		3003284						
 verenhemoglobiini	g/l	0						
 verialtistus,tutkimuksetaltistuneesta		0						
 vt-hcvagab		0						
@@ -21373,7 +21373,7 @@ mycobakteriumtuberculosis-herkistyn.sol		0
 mycoplasmahominis,nukl.happo(kval)		0						
 n-terminaalinenpro-bnp(nt-probnp)		0						
 neulanpisto,altistunut		0						
-neutrofiiliensytoplasma-antigeenienvasta-ainetutkimus,seerumista		0						
+neutrofiiliensytoplasma-antigeenienvasta-ainetutkimus,seerumista		3009628						
 neutrofiilit+eosinofiilit,aspiraatti	%	0						
 neutrofiilit+eosinofiilit,p		0						
 nk-solut(cd16/56)		0						
@@ -21817,10 +21817,10 @@ ruoka-aine-erittely,ige-vasta-aineet,seerumista	u/ml	0
 s-alkot		0						
 s-allergeeni,pölyerittely(phadiatop)/inhalations(pi)	u/ml	0						
 s-ampi5e	u/ml	0						
-s-anca,perinukleaarinenvätjäyskuvio		0						
-s-anca,sytoplasminenvärjäyskuvio		0						
+s-anca,perinukleaarinenvätjäyskuvio		3000423						
+s-anca,sytoplasminenvärjäyskuvio		3016193						
 s-borreliaburgdorferi,iggvasta-aineet(ko)		0						
-s-c-anca-vasta-aineet,immunofluoresenssi	titre	0						
+s-c-anca-vasta-aineet,immunofluoresenssi	titre	3004383						
 s-c1-esteraasininhibiittori	g/l	0						
 s-campylobacter,igavasta-aineet		0						
 s-desmetyylivenlafaksiini	nmol/l	0						
@@ -22343,7 +22343,7 @@ s-litium		0
 s-luu	u/l	0						
 s-malsppe	u/ml	0						
 s-mangoe	u/ml	0						
-s-neutrof.sytoplasma-antigeeni,vasta-aineet		0						
+s-neutrof.sytoplasma-antigeeni,vasta-aineet		3009628						
 s-ovarab	titre	0						
 s-phombee	u/ml	0						
 s-pl-abm		0						
@@ -22877,7 +22877,7 @@ s-levetirasetaami	umol/l	0
 s-lysotse		0						
 s-mx4ryh	u/ml	0						
 s-myeloperoksidaasi,iggvasta-aineet	iu/ml	0						
-s-neutrofiiliensytoplasma-antigeeni,c-anca-vasta-aineet		0						
+s-neutrofiiliensytoplasma-antigeeni,c-anca-vasta-aineet		3036073						
 s-neuvthl		0						
 s-pelsiee	u/ml	0						
 s-pl-abg		0						
@@ -23266,9 +23266,9 @@ zb-biodna		0
 -influenssabvirus,antigeeni		0						
 -leisnho		0						
 -papilloomavirus,nukleiinihappo,suurenriskin(kval)		3029511						
--s-c-anca-vasta-aineet,pika		0						
+-s-c-anca-vasta-aineet,pika		3036073						
 -s-myeloperoksidaasi,vasta-aineet,pika		0						
--s-p-anca-vasta-aineet,pika		0						
+-s-p-anca-vasta-aineet,pika		3036588						
 -s-proteinaasi,vasta-aineet,pika		0						
 -staphylococcusaureus,metisilliiniresistentti		0						
 -ureaplasmaurealyticumnukleenihaponosoitus(pcr)		0						
@@ -23503,7 +23503,7 @@ s-maksa-1-isoentsyymi(afos)		0
 s-maksa-2-isoentsyymi(afos)		0						
 s-mypnab,igg		0						
 s-mypnab,igm		0						
-s-neutrofiiliensytoplasma-antigeeni,vasta-aineet,pikatesti		0						
+s-neutrofiiliensytoplasma-antigeeni,vasta-aineet,pikatesti		3009628						
 s-ovalbue		0						
 s-pakkasi		0						
 s-paragab		0						
@@ -23566,7 +23566,7 @@ u-spma	ug/g	0
 u-thc-hy		0						
 u-tml-hy		0						
 u-työelämänhuumenäytteenotto,valvonnallinen		0						
-valkosolu,vasta-aineet,värjäytymiskuviop-anca	titre	0						
+valkosolu,vasta-aineet,värjäytymiskuviop-anca	titre	3003284						
 vara-lihep		0						
 vb-happoemästasejaelektrolyytit		0						
 verensokeripikatesti	u	0						
@@ -23810,7 +23810,7 @@ s-myeloperoksidaasi,iggvta-aineet		0
 s-mypnabm	form	0						
 s-non-kolesteroli,highdensitylipoproteiinit		0						
 s-non-kolesteroli,highdensitylipoproteiinit	mmol/l	0						
-s-p-anca-vasta-aineet,immunofluoresenssi	titre	0						
+s-p-anca-vasta-aineet,immunofluoresenssi	titre	3003284						
 s-pakkas2		0						
 s-parpähe		0						
 s-prostataspesifinenantigeeni,suhde	%	0						
@@ -24624,7 +24624,7 @@ ug-urogenitaalialueennäytteenhistologinentutkimus,laajaleikkausprepar		0
 uroflow-mittaus		0						
 urogenitaalialueennäytteenhistologinentutkimus		0						
 v-so2		0						
-valkosolu,v-a,värjäytymiskuvioc-an		0						
+valkosolu,v-a,värjäytymiskuvioc-an		3016193						
 vankomysiiniresistenttienterokokki(vre),jatkoviljely		0						
 vb-happoemästase,epoc		0						
 vcs		0						
@@ -24860,7 +24860,7 @@ munuaisenhistologinentutkimu		0
 muutlöydökset		0						
 nainen50+		0						
 naisentsep		0						
-neutrofiilinensytopagc		0						
+neutrofiilinensytopagc		3036073						
 neutrofiilit,koneellinen	%	0						
 neutrofiilit,koneellinen	e9/l	0						
 nkt-solut(cd3+,cd56+,tcrg/dnegat.lymfosyytit)	%	0						
@@ -24974,7 +24974,7 @@ s-mpnabcf	titre	0
 s-munanvalkuainen(f1),igevasta-aineet		0						
 s-mustike	u/ml	0						
 s-mypnabl		0						
-s-neutrofiiliensytoplasma-antigeeni,p-anca-vasta-aineet		0						
+s-neutrofiiliensytoplasma-antigeeni,p-anca-vasta-aineet		3036588						
 s-ohkloro		0						
 s-okskarbatsepiini	umol/l	0						
 s-papaije	u/ml	0						
@@ -25064,7 +25064,7 @@ u-tuberkuloosibakteeri,viljely		0
 u-virtsanirtosolututkimusvainterveyskeskustenkäyttöön		0						
 unipolygrafia(psg,sis.univaiheet)kotona		0						
 val.vap.s-alaniiniaminotransferaasi	u/l	0						
-valkosolu,v-a,värjäytymiskuviop		0						
+valkosolu,v-a,värjäytymiskuviop		3000423						
 vb-k		0						
 vehnä,allergkomponent		0						
 venlafaksiininjadesmetyylivenlafaksiininyht.pitoisuus	nmol/l	0						
@@ -25293,8 +25293,8 @@ myeliinioligodendrosyyttiglykoproteiini,vasta-aineet,seerumista		0
 natrium	mmol	0						
 naudanliha	u/ml	0						
 neisseriagonorrhoeae,viljely		0						
-neutrofiilinensytopagp		0						
-neutrofiilisetsytoplasta-antigeeni,vasta-aineet,seerumista		0						
+neutrofiilinensytopagp		3036588						
+neutrofiilisetsytoplasta-antigeeni,vasta-aineet,seerumista		3009628						
 noroviruksennukleiinihappo-osoitus		0						
 ns-neutrofiilit		0						
 nu-alb-12h	ug/min	0						
@@ -28313,7 +28313,7 @@ s-allige,sinisimpukka/blamussla		0
 s-allige,soijapapu/sojaböna	u/ml	0						
 s-ampa2ab		0						
 s-ampimye		0						
-s-anca,perinukleaarinenvärjäytymiskuvio	titre	0						
+s-anca,perinukleaarinenvärjäytymiskuvio	titre	3003284						
 s-asetylkoliinireseptori,vasta-aineet,akor-va	nmol/l	0						
 s-aspergillus(m3),ige-vasta-aineet	u/ml	0						
 s-beeta-1-globuliini	g/l	0						
@@ -28415,8 +28415,8 @@ s-munanvalkuainen(f1),ige-vasta-aineet	u/ml	0
 s-mycoplasmapneumoniae,igm-vasta-aineet		0						
 s-mykoplasmapneumoniae,iggvasta-aineet	au/ml	0						
 s-net		0						
-s-neutrofiiliensytoplasma-antigeeni,if-vasta-aineet		0						
-s-neutrofiiliensytoplasma-antigeeni,v-a		0						
+s-neutrofiiliensytoplasma-antigeeni,if-vasta-aineet		3032077						
+s-neutrofiiliensytoplasma-antigeeni,v-a		3009628						
 s-niitspe		0						
 s-nordiat	umol/l	0						
 s-nurnspe	u/ml	0						
@@ -29183,7 +29183,7 @@ s-metyylimalonaatti	nmol/l	0
 s-mitokondria,vasta-aineet	titre	0						
 s-morbillivirus,vasta-aineet		0						
 s-mykoplasmapneumoniae,igg-vasta-aineet	eiu	0						
-s-neurofiiliensytoplasma-antigeeni,vasta-ainetutkimus		0						
+s-neurofiiliensytoplasma-antigeeni,vasta-ainetutkimus		3009628						
 s-nipam		0						
 s-nlaseul		0						
 s-nor90		42529576						
@@ -29891,7 +29891,7 @@ s-mononukleoosi,vasta-aineet		0
 s-munanvalkuainen(f1),ige-vasta-aineet		0						
 s-mycoplasmapneumoniae,iggvasta-aineet	au/ml	0						
 s-neurofilamentti,kevytketjus	ng/l	0						
-s-neutrofiiliensytoplasmaantigeeni,vasta-aineet		0						
+s-neutrofiiliensytoplasmaantigeeni,vasta-aineet		3009628						
 s-nordiat		0						
 s-nt-2	mm	0						
 s-ohrajauho(f6),ige-vasta-aineet		0						
@@ -29943,7 +29943,7 @@ s-tyreoideaperoksidaasi,vasta-aineet(pi)	u/ml	0
 s-tyreotropiini-pa	mu/l	0						
 s-tyroksiini,vapaa,65+	pmol/l	0						
 s-ustekinumpitoisuus	mg/l	0						
-s-valkosoluvasta-aineet,värjäytymiskuvioc-anca		0						
+s-valkosoluvasta-aineet,värjäytymiskuvioc-anca		3016193						
 s-vegfd	ng/l	0						
 s-vehnä(ravintoaine),igevasta-aineet	u/ml	0						
 s-veritapaturma,lähde		0	UNDECIDED	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the possible source of infection (lähde), HIV/HBV/HCV serology; no value; the source-side twin of veritapaturmatutk,kohde[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel				
