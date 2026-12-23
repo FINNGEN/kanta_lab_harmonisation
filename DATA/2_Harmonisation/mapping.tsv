@@ -6996,7 +6996,7 @@ zb-hco3		3006576
 zb-pco2		1616989			252	high	same concept as zb-pco2[kpa], the TEST_NAME with a unit	
 zb-ph		1616438			251	high	pH bcs zb-ph in TEST_NAME and zB-Happamuusaste in LongName ; [pH] bcs deciles 7.29-7.44 and reference range [7.32,7.42] ; of Central venous blood bcs zb- prefix (central venous blood, keskuslaskimoveri) decoded as Central blood	
 b-muut	e9/l	3008511			16	high	Leukocytes other bcs muut in blood differential denotes other/mid leukocytes ; [#/volume] bcs UNIT e9/l and deciles 0.3-0.8 fit 10*9/L ; in Blood bcs prefix b- ; no method stated in code	
-hct	%	3009542			19	high	Hematocrit bcs hct ; [Volume Fraction] bcs UNIT %, deciles [0.34..0.46], and AF[0.35,0.46] AM[0.39,0.5] ; of Blood bcs standard HCT specimen (no methodless LOINC candidate)	
+hct	ratio	3009542			19	high	Hematocrit bcs hct ; [Volume Fraction] bcs UNIT %, deciles [0.34..0.46], and AF[0.35,0.46] AM[0.39,0.5] ; of Blood bcs standard HCT specimen (no methodless LOINC candidate)	
 plt	e9/l	3007461			128	high	Platelets bcs plt and ref range 150-360 ; [#/volume] bcs unit e9/l and values 172-350 ; in Blood bcs routine blood count (no specimen prefix in code) ; no method stated	
 lymph	e9/l	3019198			108	high	Lymphocytes bcs TEST_NAME lymph ; [#/volume] bcs UNIT e9/l, values 1.2-3.1, ref AF[1.2,3.5] ; in Blood bcs blood lymphocyte ref range (no specimen stated in code)	
 p-lakveka	mmol/l	3014111			56	high	Lactate bcs lak in p-lakveka ; [Moles/volume] bcs UNIT mmol/l and values 0.9-2.8 ; in Serum or Plasma bcs p- prefix	

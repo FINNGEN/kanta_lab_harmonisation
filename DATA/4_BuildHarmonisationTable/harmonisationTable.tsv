@@ -9987,7 +9987,8 @@ MAPPED	hcgbvkmom		ratio	This is a statistical value. It's a deviation from the m
 MAPPED	hcgvb/dkmo				3011372		32122-4	Choriogonadotropin.beta subunit free [Multiple of the median] in Serum or Plasma	LOINC	FALSE	Choriogonadotropin.beta subunit free	Multiple of the median				1	lab2clean			
 MAPPED	hcov				3031229		41454-0	Human coronavirus identified in Specimen	LOINC	FALSE	Human coronavirus	Presence or Identity								
 NOT-MAPPED	hcov,ihmisenkoronavirus				0															
-MAPPED	hct	%	%		3009542		20570-8	Hematocrit [Volume Fraction] of Blood by calculation	LOINC	FALSE	Erythrocyte/Blood	Volume Fraction				%	lab2clean	%	1	
+MAPPED	hct	%	ratio	MEASUREMENT_UNIT '%' but deciles 0.34-0.46 and ranges AF[0.35,0.46] AM[0.39,0.5] are a volume fraction in ratio, as b-hkr[osuus->ratio]	3009542		20570-8	Hematocrit [Volume Fraction] of Blood by calculation	LOINC	FALSE	Erythrocyte/Blood	Volume Fraction				%	lab2clean	%	100	
+MAPPED	hct	ratio	ratio		3009542		20570-8	Hematocrit [Volume Fraction] of Blood by calculation	LOINC	FALSE	Erythrocyte/Blood	Volume Fraction				%	lab2clean	%	100	
 NOT-MAPPED	hct				0															
 NOT-MAPPED	hct(hkr)-v	%pcv	%pcv		0															
 MAPPED	hcvab-o/ko				3017143		16128-1	Hepatitis C virus Ab [Presence] in Serum	LOINC	FALSE	Hepatitis C virus Ab	Presence or Threshold					isQualitative			
