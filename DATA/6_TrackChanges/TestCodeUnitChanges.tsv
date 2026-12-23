@@ -328,6 +328,12 @@ afer-trom	e9/l	2e15e30	Fix errors one by one	Platelets in the stem cell apheresi
 aika/ed.virt		0755520				
 aikuistyypindiabetes,vuosikontrolli		212bfa6	Fix errors one by one	Type 2 diabetes yearly follow-up package with no value of its own; left UNDECIDED suggesting IGNORE, as verenpainetauti,vuosikontrolli	high	1
 akustrhino		b2d58b0	Fix errors one by one	Acoustic rhinometry, an ENT physiological measurement, not a lab test; Suggest IGNORE	high	1
+aldosteroni,alaonttolaskimo,	pmol/l	58eafab	Fix errors one by one	Adrenal vein sampling aldosterone (long-name code) has no own concept in the target; mapped to Serum or Plasma aldosterone, as s-oaldos, s-valdos, s-aaldos (MAPPED to 3001788)	medium	1
+aldosteroni,alaonttolaskimo,perifeerinennäyte	pmol/l	58eafab	Fix errors one by one	Adrenal vein sampling aldosterone (long-name code) has no own concept in the target; mapped to Serum or Plasma aldosterone, as s-oaldos, s-valdos, s-aaldos (MAPPED to 3001788)	medium	1
+aldosteroni,oikealisämunuain	pmol/l	58eafab	Fix errors one by one	Adrenal vein sampling aldosterone (long-name code) has no own concept in the target; mapped to Serum or Plasma aldosterone, as s-oaldos, s-valdos, s-aaldos (MAPPED to 3001788)	medium	1
+aldosteroni,oikealisämunuainen	pmol/l	58eafab	Fix errors one by one	Adrenal vein sampling aldosterone (long-name code) has no own concept in the target; mapped to Serum or Plasma aldosterone, as s-oaldos, s-valdos, s-aaldos (MAPPED to 3001788)	medium	1
+aldosteroni,vasenlisämunuain	pmol/l	58eafab	Fix errors one by one	Adrenal vein sampling aldosterone (long-name code) has no own concept in the target; mapped to Serum or Plasma aldosterone, as s-oaldos, s-valdos, s-aaldos (MAPPED to 3001788)	medium	1
+aldosteroni,vasenlisämunuainen	pmol/l	58eafab	Fix errors one by one	Adrenal vein sampling aldosterone (long-name code) has no own concept in the target; mapped to Serum or Plasma aldosterone, as s-oaldos, s-valdos, s-aaldos (MAPPED to 3001788)	medium	1
 alfalinoleenihappo	%	1d464e1	Map NOT-MAPPED by records	Alpha-linolenic acid % of total fatty acids; the target has only a Moles/volume concept, no fraction concept	high	2
 alkoholimaksasairausriski		bcf6a10	Map NOT-MAPPED by records	Alcoholic liver disease risk group; the target has no such risk concept; left undecided, Suggest IGNORE as an option	high	1
 alkoholimaksasairausriski,vertailu		bcf6a10	Map NOT-MAPPED by records	Risk compared with people of the same age and sex; a relative risk group with no value and no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
@@ -1037,6 +1043,10 @@ kolonoskopianäyte,suolistosyöpäseulonta		564daf9	Map NOT-MAPPED by records	Na
 kolonoskopianäytteenhistologinentutkimus		564daf9	Map NOT-MAPPED by records	Free-text spelling of kolonoskopianäytteidenhistologinentutkimus[], which is IGNORE; Suggest IGNORE (Histology/pathology procedure)	high	1
 konsulf		d74550a	Fix errors one by one	Clinical physiology consultation, not a lab result; left UNDECIDED suggesting IGNORE (Diagnostic procedure), as pt-ekgkons (IGNORE)	high	1
 konsultaatiopyyntöerikoislääkärille		f487030	Fix errors one by one	Referral, dispatch or consultation request with no value, not a lab result; left UNDECIDED, Suggest IGNORE, as lähetefysikaaliseenhoitoon[] (UNDECIDED) and pt-lisälau[] (IGNORE)	high	1
+kortisoli,alaonttolaskimo,pe	nmol/l	58eafab	Fix errors one by one	Adrenal vein sampling cortisol (right/left adrenal vein or inferior vena cava) has no own concept in the target; mapped to Serum or Plasma cortisol, as the adrenal vein aldosterone codes s-oaldos, s-valdos, s-aaldos	medium	1
+kortisoli,alaonttolaskimo,perifeerinennäyte	nmol/l	58eafab	Fix errors one by one	Adrenal vein sampling cortisol (right/left adrenal vein or inferior vena cava) has no own concept in the target; mapped to Serum or Plasma cortisol, as the adrenal vein aldosterone codes s-oaldos, s-valdos, s-aaldos	medium	1
+kortisoli,oikealisämunuainen	nmol/l	58eafab	Fix errors one by one	Adrenal vein sampling cortisol (right/left adrenal vein or inferior vena cava) has no own concept in the target; mapped to Serum or Plasma cortisol, as the adrenal vein aldosterone codes s-oaldos, s-valdos, s-aaldos	medium	1
+kortisoli,vasenlisämunuainen	nmol/l	58eafab	Fix errors one by one	Adrenal vein sampling cortisol (right/left adrenal vein or inferior vena cava) has no own concept in the target; mapped to Serum or Plasma cortisol, as the adrenal vein aldosterone codes s-oaldos, s-valdos, s-aaldos	medium	1
 kreatiniini		81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
 kreatiniini	mmol/l	81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
 kreatiniini	umol/l	81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
@@ -1088,6 +1098,8 @@ li-värisup		a288265	Batch error fixing	The prefix covers the has_system of the 
 likvorivaraputki		e091071	Fix errors one by one	Spare CSF tube code, not a lab result; left undecided suggesting IGNORE (Sample collection/processing code) as li-vara	high	1
 lisälaus		ed1b0fb	Fix errors one by one	Additional report, statement, surcharge, investigation-work or diagnosis field, not a lab result; left undecided with Suggest IGNORE (Non-test metadata/admin field)	high	1
 lisälausuntotutkimukselle		6a4662f	Map NOT-MAPPED by records	Additional statement for a study, not a lab result; left UNDECIDED, Suggest IGNORE (Non-test metadata/admin field) as pt-lisälau	high	1
+lisämunuaislaskimokatetrisaati		58eafab	Fix errors one by one	Adrenal vein catheterisation, an interventional procedure with no value, not a lab result; left UNDECIDED suggesting IGNORE (Diagnostic procedure, not lab test)	high	1
+lisämunuaislaskimokatetrisaatio		58eafab	Fix errors one by one	Adrenal vein catheterisation, an interventional procedure with no value, not a lab result; left UNDECIDED suggesting IGNORE (Diagnostic procedure, not lab test)	high	1
 lisäpyyntö		8d96b3e	Map NOT-MAPPED by records	Additional request ordering flag, not a lab result; Suggest IGNORE (Non-test metadata/admin field) as lisävast[]	high	1
 lisätutkim		ed1b0fb	Fix errors one by one	Additional report, statement, surcharge, investigation-work or diagnosis field, not a lab result; left undecided with Suggest IGNORE (Non-test metadata/admin field)	high	1
 lisäv2		ed1b0fb	Fix errors one by one	Additional report, statement, surcharge, investigation-work or diagnosis field, not a lab result; left undecided with Suggest IGNORE (Non-test metadata/admin field)	high	1
@@ -1197,6 +1209,7 @@ omega6-rasvahappojenkokonaismäärä	%	1d464e1	Map NOT-MAPPED by records	Total o
 otettujenpurkkien/putkienlkm	u	93cd6d8	Map NOT-MAPPED by records	Number of tubes/containers taken, not a lab result; the unitless row is IGNORE (Sample collection/processing code); Suggest IGNORE	high	1
 p-aboabg		8739e0d	Map NOT-MAPPED by records	Order of the anti-A and anti-B IgG titres (siblings p-aboabag/p-aboabbg); no ABO antibody panel in the target, mapped to the A,B blood group antibody identification	medium	2
 p-aboabm		8739e0d	Map NOT-MAPPED by records	Order of the anti-A and anti-B IgM titres (siblings p-aboabam/p-aboabbm); no ABO antibody panel in the target, mapped to the A,B blood group antibody identification	medium	2
+p-akorsol	nmol/l	58eafab	Fix errors one by one	Adrenal vein sampling cortisol (right/left adrenal vein or inferior vena cava) has no own concept in the target; mapped to Serum or Plasma cortisol, as the adrenal vein aldosterone codes s-oaldos, s-valdos, s-aaldos	medium	1
 p-apcres.	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 p-apot		b6b2469	Fix errors one by one	Plasma apolipoprotein panel order (no value); mapped as s-apot[]	medium	1
 p-aptt.		05bd082	Manual mapping differences	The batch concept 3013466 aPTT in Blood by Coagulation assay was in ERROR; took the hand mapping's 3018677 aPTT in Platelet poor plasma by Coagulation assay, which has no error	medium	1
@@ -1269,6 +1282,7 @@ p-luakrvv		0755520	Batch error fixing	Non-LOINC concept; remapped to 3033295 wit
 p-luakrvv	ratio	0755520	Batch error fixing	Non-LOINC concept; remapped to 3033295 with target 1 and rule Relative time ratio to 1	medium	1
 p-nkäs10		1a35f53	Map NOT-MAPPED by records	Plasma sample handling code (näytteen käsittely, as pt-nkäsp), no value; Suggest IGNORE (Sample collection/processing code)	medium	1
 p-non-hdl.		6819edd	Fix errors one by one	No unit given; non-HDL cholesterol deciles 1.6-4.1 are mmol/l as p-non-hdl[mmol/l]; unit fixed to mmol/l, now AGREE (KS 0.2)	high	1
+p-okorsol	nmol/l	58eafab	Fix errors one by one	Adrenal vein sampling cortisol (right/left adrenal vein or inferior vena cava) has no own concept in the target; mapped to Serum or Plasma cortisol, as the adrenal vein aldosterone codes s-oaldos, s-valdos, s-aaldos	medium	1
 p-omagluk,,potilasmittaringlukoosi		a288265	Batch error fixing	Plasma prefix on a capillary blood glucometer concept; remapped to Glucose in Serum or Plasma, as cp- codes	high	1
 p-pakk-si		1b9718f	Fix errors one by one	No-value sample/storage/handling code, not a lab result; left UNDECIDED with Suggest IGNORE (Sample collection/processing code), following the precedents of its series	medium	1
 p-pbmcbio		007eddf	Map NOT-MAPPED by records	Biobank plasma and PBMC sample, not a lab result; Suggest IGNORE (Sample collection/processing code) as b-bio[]	medium	1
@@ -1288,6 +1302,7 @@ p-tromboplastiiniaika,nycotest,pt,inr-tuloste	inr	a288265	Batch error fixing	Pla
 p-ttinrspr	inr	a288265	Batch error fixing	Plasma prefix on INR in Blood; remapped to INR in Platelet poor plasma, as cp-inr	high	1
 p-veriryhmävasta-aineet,tunnistus		8739e0d	Map NOT-MAPPED by records	Blood group antibody identification, as s-vrabtu[]	high	2
 p-viskos	mpas	3006e50	Batch error fixing	Unit mpas had no rule for Viscosity; rule added (mpas = cP)	high	1
+p-vkorsol	nmol/l	58eafab	Fix errors one by one	Adrenal vein sampling cortisol (right/left adrenal vein or inferior vena cava) has no own concept in the target; mapped to Serum or Plasma cortisol, as the adrenal vein aldosterone codes s-oaldos, s-valdos, s-aaldos	medium	1
 p-vrabos		8739e0d	Map NOT-MAPPED by records	Blood group antibody screen (VRAb-O seulonta), as p-vrabosp[] and p-vrab-o[]	high	2
 paino		e97fdba				
 paino	kg	e97fdba				
@@ -1412,6 +1427,7 @@ pt-paino	kg	e97fdba	Fix errors one by one	The body weight concepts had no target
 pt-papepyy		a1ea974	Fix errors one by one	Local pt- code not in the national list, no LongName and no value, meaning only guessed; left UNDECIDED with options until a person identifies it	medium	1
 pt-paraspq		b2d58b0	Fix errors one by one	Parathyroid SPECT imaging, sibling of pt-paratyg; Suggest IGNORE as pt-psmapet (IGNORE)	medium	1
 pt-paratyg		b2d58b0	Fix errors one by one	Parathyroid scintigraphy, nuclear medicine imaging, not a lab test; Suggest IGNORE as pt-psmapet (IGNORE)	high	1
+pt-pha-avs		58eafab	Fix errors one by one	Adrenal venous sampling order (PHA-AVS) with no value; its results come under the component cortisol and aldosterone codes; left UNDECIDED suggesting IGNORE (Bundled test package)	medium	1
 pt-pituus	cm	e97fdba	Fix errors one by one	Body height had no target unit (not in lab2clean); target unit set to cm with a Length cm -> cm rule	high	1
 pt-pol-eil		968d3a2	Map NOT-MAPPED by records	Code not identified (not in the national KNF list); options are Polysomnography panel as pt-pol[] or Suggest IGNORE as pt-pol-as[]	medium	1
 pt-potilastap.kliinispatologinenkäsittelyeilisälaus		212bfa6	Fix errors one by one	Clinicopathological case review without extra statement, a pathology procedure; left UNDECIDED suggesting IGNORE	high	1
