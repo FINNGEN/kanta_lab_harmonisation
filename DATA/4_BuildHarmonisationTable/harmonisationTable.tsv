@@ -192,7 +192,8 @@ MAPPED	-candvi				3034171		18482-0	Yeast [Presence] in Specimen by Organism spec
 MAPPED	-canho				1175462		91081-0	Candida sp DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Candida sp DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	-cantulos				0															
 NOT-MAPPED	-cd138-solujeneristysluuydin-taiverinäytteestä				0															
-MAPPED	-cd4-solujensuhdecd8-soluihin				40757349		54218-3	CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood	LOINC	FALSE	Cells.CD3+CD4+/Cells.CD3+CD8+	Number Ratio				%	lab2clean			
+MAPPED	-cd4-solujensuhdecd8-soluihin	ratio	ratio		40757349		54218-3	CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood	LOINC	FALSE	Cells.CD3+CD4+/Cells.CD3+CD8+	Number Ratio				%	lab2clean	%	100	
+MAPPED	-cd4-solujensuhdecd8-soluihin		ratio	No unit given; CD4/CD8 cell ratio (suhde), deciles 0.27-2.9 are a plain ratio, as cd4/cd8[->ratio] (0.3-3.29)	40757349		54218-3	CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood	LOINC	FALSE	Cells.CD3+CD4+/Cells.CD3+CD8+	Number Ratio				%	lab2clean	%	100	
 MAPPED	-cdt	mg/l	mg/l		3025059		12949-4	Transferrin.carbohydrate deficient [Mass/volume] in Serum or Plasma	LOINC	FALSE	Transferrin.carbohydrate deficient	Mass Concentration				mg/L	lab2clean	mg/L	1	
 MAPPED	-cdt		mg/l	injection_script	3025059		12949-4	Transferrin.carbohydrate deficient [Mass/volume] in Serum or Plasma	LOINC	FALSE	Transferrin.carbohydrate deficient	Mass Concentration				mg/L	lab2clean	mg/L	1	
 NOT-MAPPED	-cea	ug/l	ug/l		0															
@@ -13035,7 +13036,8 @@ MAPPED	ly-cd4-t				3014037		8123-2	CD3+CD4+ (T4 helper) cells/cells in Blood	LOI
 MAPPED	ly-cd4/cd8	ratio	ratio		40757349		54218-3	CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood	LOINC	FALSE	Cells.CD3+CD4+/Cells.CD3+CD8+	Number Ratio				%	lab2clean	%	100	
 MAPPED	ly-cd4/cd8		ratio	No harmonized reference data	40757349		54218-3	CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood	LOINC	FALSE	Cells.CD3+CD4+/Cells.CD3+CD8+	Number Ratio				%	lab2clean	%	100	
 NOT-MAPPED	ly-cd4/cd8,t-auttaja/estäjäsolujensuhde,bal-näyte				0															
-MAPPED	ly-cd4/cd8suhde				40757349		54218-3	CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood	LOINC	FALSE	Cells.CD3+CD4+/Cells.CD3+CD8+	Number Ratio				%	lab2clean			
+MAPPED	ly-cd4/cd8suhde	ratio	ratio		40757349		54218-3	CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood	LOINC	FALSE	Cells.CD3+CD4+/Cells.CD3+CD8+	Number Ratio				%	lab2clean	%	100	
+MAPPED	ly-cd4/cd8suhde		ratio	No unit given; CD4/CD8 ratio (suhde), deciles 0.45-3.69 are a plain ratio, as ly-cd4/cd8[->ratio] (0.37-3.21)	40757349		54218-3	CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood	LOINC	FALSE	Cells.CD3+CD4+/Cells.CD3+CD8+	Number Ratio				%	lab2clean	%	100	
 MAPPED	ly-cd8	%	%		3007449		8101-8	CD3+CD8+ (T8 suppressor) cells/cells in Blood	LOINC	FALSE	Cells.CD3+CD8+/Cells	Number Fraction				%	lab2clean	%	1	
 MAPPED	ly-cd8				3007449		8101-8	CD3+CD8+ (T8 suppressor) cells/cells in Blood	LOINC	FALSE	Cells.CD3+CD8+/Cells	Number Fraction				%	lab2clean			
 NOT-MAPPED	ly-eliluov				0															
@@ -13053,7 +13055,8 @@ NOT-MAPPED	ly-lymfosyytit,nk-solujenosuus				0
 NOT-MAPPED	ly-lymfosyytit,t-auttaja/estäjäsolujensuhde				0															
 MAPPED	ly-lymfosyytit,t-cd3-solujenosuus	%	%		1175426		90304-7	CD3 cells/Lymphocytes in Blood	LOINC	FALSE	Cells.CD3/Lymphocytes	Number Fraction				%	lab2clean	%	1	
 NOT-MAPPED	ly-lymfosyytit,t-cd3-solujenosuus				0															
-MAPPED	ly-lymfosyytit,t-cd4/cd8-suhde				40757349		54218-3	CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood	LOINC	FALSE	Cells.CD3+CD4+/Cells.CD3+CD8+	Number Ratio				%	lab2clean			
+MAPPED	ly-lymfosyytit,t-cd4/cd8-suhde	ratio	ratio		40757349		54218-3	CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood	LOINC	FALSE	Cells.CD3+CD4+/Cells.CD3+CD8+	Number Ratio				%	lab2clean	%	100	
+MAPPED	ly-lymfosyytit,t-cd4/cd8-suhde		ratio	No unit given; T-cell CD4/CD8 ratio (suhde), deciles 0.5-2.8 are a plain ratio, as ly-t-cd4/8[ratio] (0.5-3.6)	40757349		54218-3	CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood	LOINC	FALSE	Cells.CD3+CD4+/Cells.CD3+CD8+	Number Ratio				%	lab2clean	%	100	
 MAPPED	ly-lymfosyytit,t-estäjäsolujenosuus	%	%		21494814		80222-3	CD8 cells/Lymphocytes in Specimen	LOINC	FALSE	Cells.CD8/Lymphocytes	Number Fraction				%	lab2clean	%	1	
 NOT-MAPPED	ly-lymfosyytit,t-estäjäsolujenosuus				0															
 NOT-MAPPED	ly-lymfosyytit,t-solujenosuus	%	%		0															
@@ -13079,7 +13082,8 @@ MAPPED	ly-t-cd4.	%	%		3014037		8123-2	CD3+CD4+ (T4 helper) cells/cells in Blood	
 NOT-MAPPED	ly-t-cd4.				0															
 MAPPED	ly-t-cd4/8	ratio	ratio		40757349		54218-3	CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood	LOINC	FALSE	Cells.CD3+CD4+/Cells.CD3+CD8+	Number Ratio				%	lab2clean	%	100	
 MAPPED	ly-t-cd4/8				40757349		54218-3	CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood	LOINC	FALSE	Cells.CD3+CD4+/Cells.CD3+CD8+	Number Ratio				%	lab2clean			
-MAPPED	ly-t-cd4/cd8,t-auttaja/estäjäsolujensuhde				40757349		54218-3	CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood	LOINC	FALSE	Cells.CD3+CD4+/Cells.CD3+CD8+	Number Ratio				%	lab2clean			
+MAPPED	ly-t-cd4/cd8,t-auttaja/estäjäsolujensuhde	ratio	ratio		40757349		54218-3	CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood	LOINC	FALSE	Cells.CD3+CD4+/Cells.CD3+CD8+	Number Ratio				%	lab2clean	%	100	
+MAPPED	ly-t-cd4/cd8,t-auttaja/estäjäsolujensuhde		ratio	No unit given; T helper/suppressor (CD4/CD8) ratio, deciles 0.9-4.3 are a plain ratio, as ly-t-cd4/8[ratio] (0.5-3.6)	40757349		54218-3	CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood	LOINC	FALSE	Cells.CD3+CD4+/Cells.CD3+CD8+	Number Ratio				%	lab2clean	%	100	
 MAPPED	ly-t-cd8	%	%		21494814		80222-3	CD8 cells/Lymphocytes in Specimen	LOINC	FALSE	Cells.CD8/Lymphocytes	Number Fraction				%	lab2clean	%	1	
 MAPPED	ly-t-cd8				21494814		80222-3	CD8 cells/Lymphocytes in Specimen	LOINC	FALSE	Cells.CD8/Lymphocytes	Number Fraction				%	lab2clean			
 NOT-MAPPED	ly-tbspota	sp/e6lym	sp/e6lym		0															
@@ -13095,7 +13099,8 @@ UNDECIDED	ly-tbspppd	spot/e6ly	spot/e6ly		0	ly-tbspppd is the PPD (tuberculin) s
 UNDECIDED	ly-tbspppd	spot/e6lymfos	spot/e6lymfos		0	ly-tbspppd is the PPD (tuberculin) stimulated gamma interferon spot count of the T-SPOT test (deciles 0-531 spots/1e6 lymphocytes), sibling of ly-tbspota/ly-tbspotb (ESAT-6 44786921, CFP10 44786920); the target has no PPD spot count concept; options: a tuberculin spot count concept if one is added to the target; 3046425 tuberculin gamma interferon [Presence] is qualitative and does not fit a count														
 UNDECIDED	ly-tbspppd				0	ly-tbspppd is the PPD (tuberculin) stimulated gamma interferon spot count of the T-SPOT test (deciles 0-531 spots/1e6 lymphocytes), sibling of ly-tbspota/ly-tbspotb (ESAT-6 44786921, CFP10 44786920); the target has no PPD spot count concept; options: a tuberculin spot count concept if one is added to the target; 3046425 tuberculin gamma interferon [Presence] is qualitative and does not fit a count														
 NOT-MAPPED	ly-tcd4/8				0															
-MAPPED	ly-tcd4/8.				40757349		54218-3	CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood	LOINC	FALSE	Cells.CD3+CD4+/Cells.CD3+CD8+	Number Ratio				%	lab2clean			
+MAPPED	ly-tcd4/8.	ratio	ratio		40757349		54218-3	CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood	LOINC	FALSE	Cells.CD3+CD4+/Cells.CD3+CD8+	Number Ratio				%	lab2clean	%	100	
+MAPPED	ly-tcd4/8.		ratio	No unit given; CD4/CD8 ratio, deciles 0.5-3.2 are a plain ratio, as ly-t-cd4/8[ratio] (0.5-3.6) and ly-cd4/cd8[->ratio]	40757349		54218-3	CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood	LOINC	FALSE	Cells.CD3+CD4+/Cells.CD3+CD8+	Number Ratio				%	lab2clean	%	100	
 NOT-MAPPED	ly-tsc-fc	form	form		0															
 MAPPED	ly-tsc-fc				36031400		96493-2	T-cell naive and memory and activated subsets panel - Blood	LOINC	TRUE	T-cell naive and memory and activated subsets panel	-					panel			
 MAPPED	ly-tt-cd8	%	%		3007449		8101-8	CD3+CD8+ (T8 suppressor) cells/cells in Blood	LOINC	FALSE	Cells.CD3+CD8+/Cells	Number Fraction				%	lab2clean	%	1	
