@@ -1755,36 +1755,57 @@ u-alb-o	form	47c88f3	Fix errors one by one	'form' is not a unit; the ordinal str
 u-albkrea		944b03b	Fix errors one by one	No unit given; deciles 0.4-37.6 and ranges [,3.5]/[,2.5] are urine albumin/creatinine in mg/mmol as u-albkrea[mg/mmol]; unit fixed to mg/mmol (KS 0.2, median higher than the Group)	high	1
 u-albumiinijaglukoosi		0fe57f9	Fix errors one by one	Urine albumin and glucose panel order with no value; the target only has a protein and glucose strip panel (3043821); left undecided with that option or Suggest IGNORE	high	1
 u-albumiininjakreatiniininsuhde,klooni		944b03b	Fix errors one by one	No unit given; deciles 0.4-12.3 and range [,3] are urine albumin/creatinine in mg/mmol as u-albumiininjakreatiniininsuhde[mg/mmol]; unit fixed to mg/mmol (KS 0.2)	high	1
+u-amfetamiini,huumeseula		8889607	Fix errors one by one	Amphetamine component of a urine drug screen (NEG[68]); mapped as u-amfet-o and u-amfetamiini(kval)	high	1
 u-annat	u/field	66c8627	Fix errors one by one	Other elements of the urine sediment is a finding with no count concept in the target; only 10-12 records carry 0; unit removed so the pair joins the [] row of the test	medium	1
 u-bact		d40899f	Fix errors one by one	No unit given; urine bacteria deciles 0.9-1910 are e6/l (= /ul) as u-bakt[e6/l] (1-5240); unit fixed to e6/l, concept kept	high	1
 u-bakteerintunnistusjaherkkyys		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+u-bentsodiatsepiinit(k		8889607	Fix errors one by one	Truncated u-bentsodiatsepiinit(kval) (N[35]); mapped as u-bendi-o and u-bentsodiatsepiinit(kval)	high	1
 u-bio		8d96b3e	Map NOT-MAPPED by records	Biobank urine sample, not a lab result; Suggest IGNORE (Sample collection/processing code)	high	1
+u-bubre-o		8889607	Fix errors one by one	Misspelling of u-bupre-o (qualitative urine buprenorphine); mapped as u-bupre-o	medium	1
+u-bupr-o		8889607	Fix errors one by one	Short spelling of u-bupre-o (NEG[28]); mapped as u-bupre-o	medium	1
 u-bupre-o		3ef4328	Manual mapping differences	Buprenorphine screening in urine (-o): Buprenorphine [Presence] in Urine by Screen method, as in the hand mapping	medium	1
 u-bupre-o	estimate	3ef4328	Manual mapping differences	Buprenorphine screening in urine (-o): Buprenorphine [Presence] in Urine by Screen method, as in the hand mapping	medium	1
+u-buprenorfiini,varmistus		8889607	Fix errors one by one	Urine buprenorphine confirmation (varmistus); mapped as buprenorfiini,varmistus and u-buprect	high	1
+u-coc		8889607	Fix errors one by one	Cocaine of the urine rapid panel (u-amp, u-thc, u-mdma...); mapped as u-koka-o	high	1
 u-eryt	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to u/field, checked against the deciles	high	1
 u-eryt	u/field	cd53f13				
 u-eryt-o	form	47c88f3	Fix errors one by one	'form' is not a unit; the ordinal strip result is a Presence estimate as in u-eryt-o[estimate] and u-hb-o[form->estimate]; unit fixed to estimate, concept kept	high	1
 u-gluk-o	form	47c88f3	Fix errors one by one	'form' is not a unit; the ordinal strip result is a Presence estimate as in u-gluk-o[estimate] and u-hb-o[form->estimate]; unit fixed to estimate, concept kept	high	1
 u-happamuusaste	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 u-happamuusaste(kval)	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to ph, checked against the deciles	high	1
+u-huume-jalääkeaineseulonta,laaja		8889607	Fix errors one by one	Broad urine drug and medication screen (seulonta); mapped as u-huuml-o (Huume- ja lääkeaineseulonta)	medium	1
+u-huumeseula+varmistus		8889607	Fix errors one by one	Urine drug screen with confirmation order; mapped as u-huumoct	medium	1
+u-huuml-o	form	8889607	Fix errors one by one	Unit 'form' is a report, not a unit; fixed to no unit and mapped with u-huuml-o[]	high	1
+u-huums-o		8889607	Fix errors one by one	Qualitative urine drug screen order (huumeseulonta); mapped as u-huum-o	medium	1
 u-hyalier	u/field	0755520	Batch error fixing	No rule to /[LPF]; added rule Number Areic (per area) u/field to /[LPF]	high	1
 u-i/u-kreaosatutkimus	ug/g	3006e50	Batch error fixing	Unit ug/g had no rule for Mass Ratio; rule added (ug/g = /10*6)	high	1
 u-intp	nmol/mmol	3006e50	Batch error fixing	Unit nmol/mmol had no rule for Substance Ratio; rule added (nmol/mmol = /10*6)	high	1
+u-kanna-o		8889607	Fix errors one by one	Qualitative urine cannabinoids (-o); mapped as u-canna-o	high	1
+u-kannabis,huumeseula		8889607	Fix errors one by one	Cannabis component of a urine drug screen (POS[7];NEG[66]); mapped as u-canna-o and u-kannabis(kval)	high	1
 u-kemseul,ph		81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; other units remapped to 3022621 (pH of Urine by Test strip)	high	1
 u-kemseul,u-ph		81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; other units remapped to 3022621 (pH of Urine by Test strip)	high	1
 u-keto-o	form	47c88f3	Fix errors one by one	'form' is not a unit; the ordinal strip result is a Presence estimate as in u-keto-o[estimate] and u-hb-o[form->estimate]; unit fixed to estimate, concept kept	high	1
+u-kokaiini,huumeseula		8889607	Fix errors one by one	Cocaine component of a urine drug screen (NEG[71]); mapped as u-koka-o	high	1
+u-kokaiinit,kvalitatiivinen		8889607	Fix errors one by one	Qualitative urine cocaine; mapped as u-koka-o and u-kokaiini(kval), as the other ,kvalitatiivinen siblings	high	1
 u-käsma		1a35f53	Map NOT-MAPPED by records	Urine sample handling fee, not a lab result; Suggest IGNORE (Sample collection/processing code) as s-prkäsit[]	high	1
 u-leloag		e0c7dec	Map NOT-MAPPED by records	Legionella longbeachae antigen in urine; no such concept in the target; left UNDECIDED (option: Legionella sp Ag in Urine)	medium	1
 u-leuk-o	form	47c88f3	Fix errors one by one	'form' is not a unit; the ordinal strip result is a Presence estimate as in u-leuk-o[estimate] and u-hb-o[form->estimate]; unit fixed to estimate, concept kept	high	1
+u-mdma		8889607	Fix errors one by one	MDMA of the urine rapid panel (u-amp, u-thc, u-bup, u-tml...; NEG[69]); mapped as u-mdma-o	high	1
+u-metadoni-o		8889607	Fix errors one by one	Qualitative urine methadone (-o); mapped as u-metad-o and u-metadoni(kval)	high	1
+u-metamfetamiinit(kval)		8889607	Fix errors one by one	Qualitative urine methamphetamines (NEG[73]); mapped as u-metamfetamiini(kval) and u-metam-o	high	1
+u-mor		8889607	Fix errors one by one	Morphine of the urine rapid panel; mapped as u-morf-o (Opiates 3027008 is the alternative, as mor/opi300)	medium	1
 u-muuta	u/field	66c8627	Fix errors one by one	Other elements of the urine sediment is a finding with no count concept in the target; only 10-12 records carry 0; unit removed so the pair joins the [] row of the test	medium	1
 u-nitr-o	form	47c88f3	Fix errors one by one	'form' is not a unit; the ordinal strip result is a Presence estimate as in u-nitr-o[estimate] and u-hb-o[form->estimate]; unit fixed to estimate, concept kept	high	1
 u-näytk10		007eddf	Map NOT-MAPPED by records	Urine sample container code (k10 not decoded), no value; Suggest IGNORE (Sample collection/processing code) as näyte[]	medium	1
 u-näytkäs		1b9718f	Fix errors one by one	No-value sample/storage/handling code, not a lab result; left UNDECIDED with Suggest IGNORE (Sample collection/processing code), following the precedents of its series	high	1
+u-opiaatit,huumeseula		8889607	Fix errors one by one	Opiates component of a urine drug screen (NEG[68]); mapped as u-opiaa-o and u-opiaatit(kval)	high	1
 u-osmoest	e6/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'e6/l' is not the unit of the values; unitFix to mosm/kgh2o, checked against the deciles	high	1
 u-ottotap		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 u-partik		05bd082	Manual mapping differences	Same concepts as a pair decided manual in the top 100 review: 40761535 Cells panel - Urine sediment (hand mapping) rather than 3022113 Urinalysis microscopic panel - Urine sediment	medium	1
 u-ph	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 u-povnh		b53329e	Map NOT-MAPPED by records	Urine polyomavirus nucleic acid (HUS 6321 U -PoVNh) with flags only; no BK+JC urine concept, mapped to the BK+JC concept of povnh[]	medium	1
+u-prega		8889607	Fix errors one by one	Urine pregabalin, spelling of u-prega-o (NEG[37]); mapped to the pregabalin presence concept	medium	1
+u-prega-o		8889607	Fix errors one by one	Qualitative urine pregabalin (NEG[56]); mapped as u-pregabaliini,kvalitatiivinen	medium	1
 u-prot-o	form	47c88f3	Fix errors one by one	'form' is not a unit; the ordinal strip result is a Presence estimate as in u-prot-o[estimate] and u-hb-o[form->estimate]; unit fixed to estimate, concept kept	high	1
 u-pyr		2fee920	Fix errors one by one	Urine 1-hydroxypyrene (PAH exposure biomarker); the target has no 1-hydroxypyrene concept	high	1
 u-pyr	ug/l	2fee920	Fix errors one by one	Unit row of urine 1-hydroxypyrene; the target has no 1-hydroxypyrene concept	high	1
@@ -1794,9 +1815,12 @@ u-sakka,eryt	u/field	cd53f13
 u-solu		05bd082	Manual mapping differences	Same concepts as a pair decided manual in the top 100 review: 40761535 Cells panel - Urine sediment (hand mapping) rather than 3022113 Urinalysis microscopic panel - Urine sediment	medium	1
 u-solu.		3ef4328	Manual mapping differences	Urine sediment cells: Cells panel - Urine sediment, as in the hand mapping	medium	1
 u-solutla		05bd082	Manual mapping differences	Same concepts as a pair decided manual in the top 100 review: 40761535 Cells panel - Urine sediment (hand mapping) rather than 3022113 Urinalysis microscopic panel - Urine sediment	medium	1
+u-spice-o		8889607	Fix errors one by one	Synthetic cannabinoid urine screen; the target has only the Confirmatory-method concept 40769760 and the code states no method	medium	1
 u-suhteellinentiheys	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 u-suhti	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 u-talteen.kttutkimusnäytteille		f487030	Fix errors one by one	Sample saved for research samples, no value, not a lab result; left UNDECIDED, Suggest IGNORE (Sample collection/processing code), as s-talteen[] (UNDECIDED) and näyte[] (IGNORE)	high	1
+u-tml-o		8889607	Fix errors one by one	Qualitative urine tramadol (tml, NEG[28]); mapped as u-trama-o and u-tml	high	1
+u-tramact		8889607	Fix errors one by one	Urine tramadol confirmation (-ct); mapped to the confirmatory concept as u-buprect and u-metadct	high	1
 u-tubulep		05bd082	Manual mapping differences	The batch concept 3015023 Epithelial cells.renal [#/area] in Urine sediment by Microscopy high power field was in ERROR; took the hand mapping's 3043138 Epithelial cells.renal [#/area] in Urine by Computer assisted method, which has no error	medium	1
 u-tubulep	u/field	05bd082	Manual mapping differences	The batch concept 1091888 Epithelial cells.renal [#/area] in Urine sediment was in ERROR; took the hand mapping's 3043138 Epithelial cells.renal [#/area] in Urine by Computer assisted method, which has no error	medium	1
 u-tutk-1,ph		81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; other units remapped to 3022621 (pH of Urine by Test strip)	high	1
